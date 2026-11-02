@@ -62,6 +62,10 @@ const envSchema = z.object({
     .string()
     .default(process.env.BUNNY_STORAGE_ZONE_PASSWORD as string),
   BUNNY_PULL_ZONE: z.string().default(process.env.BUNNY_PULL_ZONE as string),
+  // Student submissions must use a storage zone with no public pull zone attached.
+  BUNNY_ASSESSMENT_STORAGE_ZONE: z.string().default(''),
+  BUNNY_ASSESSMENT_STORAGE_PASSWORD: z.string().default(''),
+  BUNNY_ASSESSMENT_STORAGE_REGION: z.enum(['', 'sg', 'de', 'ny', 'la', 'uk', 'se', 'br', 'jh', 'syd']).default('sg'),
   SSLCOMMERCE_STORE_ID: z.string().default(process.env.SSLCOMMERCE_STORE_ID as string),
   SSLCOMMERCE_STORE_PASSWORD: z.string().default(process.env.SSLCOMMERCE_STORE_PASS as string),
   UDDOKTAPAY_URL: z.string().default(process.env.UDDOKTAPAY_URL as string),

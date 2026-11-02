@@ -180,6 +180,7 @@ export type TransactionType = (typeof TransactionType)[keyof typeof TransactionT
 
 
 export const PaymentProviders = {
+  NO_PAYMENT_REQUIRED: 'NO_PAYMENT_REQUIRED',
   SSLCommerce: 'SSLCommerce',
   UDDOKTAPAY: 'UDDOKTAPAY',
   CASH_ON_DELIVERY: 'CASH_ON_DELIVERY',
@@ -192,6 +193,7 @@ export type PaymentProviders = (typeof PaymentProviders)[keyof typeof PaymentPro
 
 
 export const PaymentMethod = {
+  NO_PAYMENT_REQUIRED: 'NO_PAYMENT_REQUIRED',
   CREDIT_CARD: 'CREDIT_CARD',
   DEBIT_CARD: 'DEBIT_CARD',
   MOBILE_WALLET: 'MOBILE_WALLET',
@@ -379,6 +381,17 @@ export const DeliveryArea = {
 } as const
 
 export type DeliveryArea = (typeof DeliveryArea)[keyof typeof DeliveryArea]
+
+
+export const ProductStatus = {
+  DRAFT: 'DRAFT',
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  SUSPENDED: 'SUSPENDED'
+} as const
+
+export type ProductStatus = (typeof ProductStatus)[keyof typeof ProductStatus]
 
 
 export const PlatformFeeType = {

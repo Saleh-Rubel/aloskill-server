@@ -7,6 +7,7 @@ const handle = (work: (req: Request) => Promise<unknown>) =>
     ResponseHandler.ok(res, "Finance request completed.", await work(req));
   });
 export const financeController = {
+  catalog: handle(s.catalog),
   myOverview: handle(s.myOverview),
   myTransactions: handle((req) => s.transactions(req)),
   myPayouts: handle((req) => s.payouts(req)),

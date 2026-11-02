@@ -67,7 +67,7 @@ cron.schedule(
             id: true,
             orderItems: {
               where: { format: 'PHYSICAL' },
-              select: { bookId: true, quantity: true },
+              select: { bookId: true, productId: true, quantity: true },
             },
           },
           take: 100,
@@ -89,6 +89,7 @@ cron.schedule(
               return;
             }
             for (const item of order.orderItems) {
+              if (item.productId) await tx.product.update({ where: { id: item.productId }, data: { stock: { increment: item.quantity } } });
               if (item.bookId) {
                 await tx.book.update({
                   where: { id: item.bookId },

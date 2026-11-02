@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-shadow */
 /* eslint-disable @typescript-eslint/no-unsafe-argument */
 /* eslint-disable require-await */
 /* eslint-disable @typescript-eslint/require-await */
@@ -5,11 +6,19 @@
 /* eslint-disable @typescript-eslint/explicit-module-boundary-types */
 /* eslint-disable @typescript-eslint/explicit-function-return-type */
 import { type Request } from 'express';
-import { settleVerifiedOrder } from '../finance/finance.service.js';
-import { scaled } from '../finance/finance.math.js';
 import { createHmac } from 'node:crypto';
 import { executeDbOperation } from '../../config/database.js';
 import { config } from '../../config/env.js';
+import { AppError } from '../../middleware/errorHandler.js';
+import { identity } from '../course/video.service.js';
+import { money, scaled } from '../finance/finance.math.js';
+import { settleVerifiedOrder } from '../finance/finance.service.js';
+import { completeNoPaymentOrder } from './checkout.fulfillment.js';
+import {
+  assertCheckoutTotal,
+  buildCheckoutQuote,
+  checkoutFingerprint,
+} from './checkout.pricing.js';
 
 import {
   ApplicationStatus,
@@ -261,7 +270,7 @@ const createCourierConsignmentForOrder = async (orderId: string) => {
         shippingAddress: true,
         orderItems: {
           where: { format: PurchaseFormat.PHYSICAL },
-          include: { book: { select: { title: true } } },
+          include: { book: { select: { title: true } }, product: { select: { title: true } } },
         },
       },
     })
@@ -293,7 +302,7 @@ const createCourierConsignmentForOrder = async (orderId: string) => {
 
   try {
     const itemDescription = order.orderItems
-      .map(item => `${item.book?.title ?? 'Book'} x${item.quantity}`)
+      .map(item => `${item.book?.title ?? item.product?.title ?? 'Product'} x${item.quantity}`)
       .join(', ');
     const address = order.shippingAddress;
     const consignment = await createSteadfastConsignment({
@@ -359,7 +368,20 @@ const releasePhysicalStockForFailedOrder = async (
       if (!order || order.status !== OrderStatus.PENDING) {
         return;
       }
+      const claimed = await tx.order.updateMany({
+        where: { id: order.id, status: OrderStatus.PENDING },
+        data: { status: finalStatus, stockReservationExpiresAt: null },
+      });
+      if (claimed.count !== 1) {
+        return;
+      }
       for (const item of order.orderItems) {
+        if (item.productId) {
+          await tx.product.update({
+            where: { id: item.productId },
+            data: { stock: { increment: item.quantity } },
+          });
+        }
         if (item.bookId) {
           await tx.book.update({
             where: { id: item.bookId },
@@ -367,10 +389,6 @@ const releasePhysicalStockForFailedOrder = async (
           });
         }
       }
-      await tx.order.update({
-        where: { id: order.id },
-        data: { status: finalStatus, stockReservationExpiresAt: null },
-      });
     })
   );
 };
@@ -616,7 +634,9 @@ const validateIPN = async (req: Request) => {
           return;
         }
 
-        if (scaled(order.totalAmount.toFixed(2)) !== scaled(String(amount))) throw new Error('Verified payment amount mismatch.');
+        if (scaled(order.totalAmount.toFixed(2)) !== scaled(String(amount))) {
+          throw new Error('Verified payment amount mismatch.');
+        }
         await tx.order.update({
           where: { id: tran_id },
           data: {
@@ -949,6 +969,7 @@ const createOrderWithUDDOKTAPAY = async (req: Request) => {
                 price: true,
                 course: { select: { title: true } },
                 book: { select: { title: true } },
+                product: { select: { title: true } },
               },
             },
             shippingAddress: true,
@@ -1051,19 +1072,71 @@ const verifyPayment = async (req: Request) => {
 
   const orderId = uddoktaPayData.metadata?.order_id;
   if (uddoktaPayData.status === 'COMPLETED' && orderId) {
-    const changed = await executeDbOperation(prisma => prisma.$transaction(async tx => {
-      await tx.$queryRaw`SELECT id FROM orders WHERE id = ${orderId} FOR UPDATE`;
-      const order = await tx.order.findUniqueOrThrow({where:{id:orderId}});
-      if (order.financeSettledAt || order.status === OrderStatus.REFUNDED || order.status === OrderStatus.PAID) return {count:0};
-      if (!new Set<OrderStatus>([OrderStatus.PENDING, OrderStatus.CONFIRMED]).has(order.status)) throw new Error('Order cannot be paid.');
-      const providerAmount=(uddoktaPayData as {amount?:string|number}).amount;
-      if (providerAmount === undefined || String(providerAmount) === '' || scaled(String(providerAmount))!==scaled(order.totalAmount.toFixed(2))) throw new Error('Verified payment amount mismatch or missing amount.');
-      await tx.order.update({where:{id:orderId},data:{status:OrderStatus.PAID,providerOrderId:uddoktaPayData.transaction_id??invoice_id,stockReservationExpiresAt:null}});
-      const payment=await tx.paymentTransaction.create({data:{userId:order.userId,orderId,amount:order.totalAmount,provider:PaymentProviders.UDDOKTAPAY,providerTransactionId:uddoktaPayData.transaction_id??invoice_id,type:TransactionType.PURCHASE,status:TransactionStatus.SUCCEEDED}});
-      await tx.orderItem.updateMany({where:{orderId,status:OrderItemStatus.PENDING},data:{status:OrderItemStatus.COMPLETED}});
-      for(const item of await tx.orderItem.findMany({where:{orderId,courseId:{not:null}}})) await tx.enrollment.createMany({data:[{userId:order.userId,courseId:item.courseId!,pricePaid:item.price,originalPriceAtTime:item.price,status:EnrollmentStatus.ACTIVE}],skipDuplicates:true});
-      await settleVerifiedOrder(tx,orderId,payment.id);return {count:1};
-    }));
+    const changed = await executeDbOperation(prisma =>
+      prisma.$transaction(async tx => {
+        await tx.$queryRaw`SELECT id FROM orders WHERE id = ${orderId} FOR UPDATE`;
+        const order = await tx.order.findUniqueOrThrow({ where: { id: orderId } });
+        if (
+          order.financeSettledAt ||
+          order.status === OrderStatus.REFUNDED ||
+          order.status === OrderStatus.PAID
+        ) {
+          return { count: 0 };
+        }
+        if (!new Set<OrderStatus>([OrderStatus.PENDING, OrderStatus.CONFIRMED]).has(order.status)) {
+          throw new Error('Order cannot be paid.');
+        }
+        const providerAmount = (uddoktaPayData as { amount?: string | number }).amount;
+        if (
+          providerAmount === undefined ||
+          String(providerAmount) === '' ||
+          scaled(String(providerAmount)) !== scaled(order.totalAmount.toFixed(2))
+        ) {
+          throw new Error('Verified payment amount mismatch or missing amount.');
+        }
+        await tx.order.update({
+          where: { id: orderId },
+          data: {
+            status: OrderStatus.PAID,
+            providerOrderId: uddoktaPayData.transaction_id ?? invoice_id,
+            stockReservationExpiresAt: null,
+          },
+        });
+        const payment = await tx.paymentTransaction.create({
+          data: {
+            userId: order.userId,
+            orderId,
+            amount: order.totalAmount,
+            provider: PaymentProviders.UDDOKTAPAY,
+            providerTransactionId: uddoktaPayData.transaction_id ?? invoice_id,
+            type: TransactionType.PURCHASE,
+            status: TransactionStatus.SUCCEEDED,
+          },
+        });
+        await tx.orderItem.updateMany({
+          where: { orderId, status: OrderItemStatus.PENDING },
+          data: { status: OrderItemStatus.COMPLETED },
+        });
+        for (const item of await tx.orderItem.findMany({
+          where: { orderId, courseId: { not: null } },
+        })) {
+          await tx.enrollment.createMany({
+            data: [
+              {
+                userId: order.userId,
+                courseId: item.courseId!,
+                pricePaid: item.price,
+                originalPriceAtTime: item.price,
+                status: EnrollmentStatus.ACTIVE,
+              },
+            ],
+            skipDuplicates: true,
+          });
+        }
+        await settleVerifiedOrder(tx, orderId, payment.id);
+        return { count: 1 };
+      })
+    );
     await createCourierConsignmentForOrder(orderId);
     if (changed.count) {
       await notifyOrder(
@@ -1082,8 +1155,24 @@ const verifyPayment = async (req: Request) => {
 
 // for EPS payment system Start
 
+const getCheckoutQuote = async (req: Request) => {
+  const userId = await identity(req);
+  const data = req.body as EPSPayload['body'];
+  return executeDbOperation(
+    prisma =>
+      prisma.$transaction(async tx => {
+        await assertInstructorCanPurchaseCourses(
+          tx,
+          userId,
+          data.orderSummary.items.courses.map(course => course.id)
+        );
+        return buildCheckoutQuote(tx, data, userId);
+      }),
+    'Calculate checkout total'
+  );
+};
+
 const createOrderWithEPS = async (req: Request) => {
-  console.log('hit the EPS');
   const data = req.body as EPSPayload['body'];
   const user = req.user;
   const shippingDetails = data.shippingDetails;
@@ -1132,156 +1221,97 @@ const createOrderWithEPS = async (req: Request) => {
         throw new Error('User not found');
       }
 
-      // Safe fallbacks for items and quantities arrays
+      // One transaction-scoped lock per buyer prevents simultaneous free enrollments
+      // and makes repeated checkout request keys safe across API instances.
+      // The lock returns PostgreSQL void; execute it without decoding a result row.
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${`checkout:${userData.id}`}, 0))`;
+      const checkoutKey = data.checkoutRequestId
+        ? `${userData.id}:${data.checkoutRequestId}`
+        : null;
+      const fingerprint = checkoutFingerprint(data);
+      if (checkoutKey) {
+        const existing = await tx.order.findUnique({
+          where: { checkoutKey },
+          include: {
+            orderItems: {
+              include: {
+                course: { select: { title: true } },
+                book: { select: { title: true } },
+                product: { select: { title: true } },
+              },
+            },
+            shippingAddress: true,
+          },
+        });
+        if (existing) {
+          if (existing.checkoutFingerprint !== fingerprint) {
+            throw new AppError(
+              'This checkout request has changed. Refresh checkout before confirming.',
+              409
+            );
+          }
+          return { ...userData, orderData: existing, replayed: true };
+        }
+      }
       const sessionCourses = data.orderSummary.items.courses;
-      const sessionBooks = data.orderSummary.items.books;
-      const bookQuantities = data.orderSummary.quantities.books;
-
       await assertInstructorCanPurchaseCourses(
         tx,
         userData.id,
         sessionCourses.map(course => course.id)
       );
-
-      // 2. Fetch courses and books from Database
-      const dbCourses = await tx.course.findMany({
-        where: {
-          id: { in: sessionCourses.map(c => c.id) },
-          deletedAt: null,
-          status: 'PUBLISHED',
-        },
-        select: { id: true, originalPrice: true, discountPrice: true, isDiscountActive: true },
-      });
-
-      const requestedBookIds = [...new Set(sessionBooks.map(book => book.id))];
-      const dbBooks = await tx.book.findMany({
-        where: {
-          id: { in: requestedBookIds },
-          deletedAt: null,
-          status: 'APPROVED',
-        },
-        select: {
-          id: true,
-          physicalRegularPrice: true,
-          physicalSalePrice: true,
-          digitalRegularPrice: true,
-          digitalSalePrice: true,
-          weight: true,
-          stock: true,
-          formats: true,
-        },
-      });
-
-      if (dbCourses.length !== sessionCourses.length) {
-        throw new Error('One or more courses not found');
+      const quote = await buildCheckoutQuote(tx, data, userData.id);
+      assertCheckoutTotal(quote, data.expectedTotal);
+      const { total, shippingCost, totalWeight, hasPhysicalItems, deliveryArea } = quote;
+      if (quote.needsShipping) {
+        throw new AppError('Shipping details are required for physical items.', 400);
       }
-      if (dbBooks.length !== requestedBookIds.length) {
-        throw new Error('One or more books not found');
+      if (total > 0 && isCashOnDelivery && (!hasPhysicalItems || sessionCourses.length)) {
+        throw new AppError(
+          'Choose online payment for orders containing courses. Cash on Delivery is available for physical item orders.',
+          400
+        );
       }
-
-      let subtotal = 0;
-      let totalWeight = 0;
-      const orderItemsData = [];
-
-      // 3. Process Course Prices
-      for (const course of dbCourses) {
-        const price =
-          course.isDiscountActive && course.discountPrice
-            ? course.discountPrice
-            : course.originalPrice;
-
-        subtotal += Number(price);
-        orderItemsData.push({
-          courseId: course.id,
-          format: PurchaseFormat.DIGITAL,
+      if (
+        total > 0 &&
+        !isCashOnDelivery &&
+        !shippingDetails?.phoneNumber &&
+        !userData.studentProfile?.encryptedPhone &&
+        !userData.instructorProfile?.encryptedPhone
+      ) {
+        throw new AppError(
+          'Add a phone number to your profile before proceeding to online payment.',
+          400
+        );
+      }
+      for (const item of quote.items.filter(item => item.format === 'PHYSICAL')) {
+        const result = item.productId
+          ? await tx.product.updateMany({
+              where: {
+                id: item.productId,
+                status: 'APPROVED',
+                approvedPrice: money(scaled(item.price) / BigInt(item.quantity)),
+                stock: { gte: item.quantity },
+              },
+              data: { stock: { decrement: item.quantity } },
+            })
+          : await tx.book.updateMany({
+              where: { id: item.bookId!, stock: { gte: item.quantity } },
+              data: { stock: { decrement: item.quantity } },
+            });
+        if (result.count !== 1) {
+          throw new AppError(`Insufficient stock for ${item.title}. Refresh your cart.`, 409);
+        }
+      }
+      const orderItemsData = quote.items.map(
+        ({ productId, courseId, bookId, format, price, quantity }) => ({
+          productId,
+          courseId,
+          bookId,
+          format,
           price,
-          quantity: 1,
-        });
-      }
-
-      // 4. Create one order item per requested format. A physical book may
-      // have a second, zero-price DIGITAL item for its complimentary e-book.
-      let hasPhysicalItems = false;
-
-      for (const quantityMeta of bookQuantities) {
-        const bookItem = sessionBooks.find(book => book.id === quantityMeta.bookId);
-        const dbBook = dbBooks.find(book => book.id === quantityMeta.bookId);
-        if (!dbBook) {
-          throw new Error('System mismatch fetching book data');
-        }
-        if (!bookItem) {
-          throw new Error(`Book ${quantityMeta.bookId} is missing from the order summary`);
-        }
-
-        const isPhysical = quantityMeta.format === 'PHYSICAL';
-        const quantity = quantityMeta.quantity;
-        if (!Number.isInteger(quantity) || quantity < 1) {
-          throw new Error(`Invalid quantity for book: ${bookItem.id}`);
-        }
-
-        if (isPhysical && !dbBook.formats.includes(BookFormat.HARDCOVER)) {
-          throw new Error(`${bookItem.title} is not available as a physical book`);
-        }
-        if (!isPhysical && !dbBook.formats.includes(BookFormat.E_BOOK)) {
-          throw new Error(`${bookItem.title} is not available as an e-book`);
-        }
-        if (isPhysical) {
-          hasPhysicalItems = true;
-          // Atomic stock checkpoint. The transaction rolls back every earlier
-          // decrement if any physical book cannot satisfy its requested quantity.
-          const stockUpdate = await tx.book.updateMany({
-            where: { id: dbBook.id, stock: { gte: quantity } },
-            data: { stock: { decrement: quantity } },
-          });
-          if (stockUpdate.count !== 1) {
-            throw new Error(
-              `Insufficient stock for ${bookItem.title}. Requested ${quantity}, available ${dbBook.stock}.`
-            );
-          }
-        }
-
-        const complimentaryEbook =
-          !isPhysical &&
-          bookQuantities.some(item => item.bookId === dbBook.id && item.format === 'PHYSICAL');
-
-        let unitPrice = 0;
-        if (isPhysical) {
-          const decimalPrice = dbBook.physicalSalePrice ?? dbBook.physicalRegularPrice ?? 0;
-          unitPrice = Number(decimalPrice);
-        } else if (!complimentaryEbook) {
-          const decimalPrice = dbBook.digitalSalePrice ?? dbBook.digitalRegularPrice ?? 0;
-          unitPrice = Number(decimalPrice);
-        }
-
-        const lineTotal = unitPrice * quantity;
-        subtotal += lineTotal;
-        if (isPhysical) {
-          totalWeight += Number(dbBook.weight) * quantity;
-        }
-        orderItemsData.push({
-          bookId: dbBook.id,
-          format: isPhysical ? PurchaseFormat.PHYSICAL : PurchaseFormat.DIGITAL,
-          price: lineTotal,
           quantity,
-        });
-      }
-
-      if (hasPhysicalItems && !shippingDetails) {
-        throw new Error('Shipping details are required for physical books');
-      }
-      if (isCashOnDelivery && !hasPhysicalItems) {
-        throw new Error('Cash on Delivery is available only for physical books');
-      }
-
-      const deliveryArea = shippingDetails
-        ? getDeliveryArea({
-            districtId: shippingDetails.district.id,
-            upazilaId: shippingDetails.upazila.id,
-          })
-        : null;
-      const shippingCost =
-        hasPhysicalItems && deliveryArea ? calculateShippingCost(deliveryArea, totalWeight) : 0;
-      const total = subtotal + shippingCost;
+        })
+      );
 
       // 5. Build dynamic shipping address relation
       let shippingAddressId: string | null = null;
@@ -1304,6 +1334,8 @@ const createOrderWithEPS = async (req: Request) => {
 
       const orderPayload: any = {
         userId: userData.id,
+        checkoutKey,
+        checkoutFingerprint: fingerprint,
         totalAmount: total,
         status: 'PENDING',
         provider: 'EPS',
@@ -1312,7 +1344,8 @@ const createOrderWithEPS = async (req: Request) => {
           : PaymentMethod.ONLINE_PAYMENT,
         shippingCost,
         totalWeight,
-        stockReservationExpiresAt: isCashOnDelivery ? null : new Date(Date.now() + 15 * 60 * 1000),
+        stockReservationExpiresAt:
+          total === 0 || isCashOnDelivery ? null : new Date(Date.now() + 15 * 60 * 1000),
         orderItems: {
           create: orderItemsData,
         },
@@ -1327,25 +1360,43 @@ const createOrderWithEPS = async (req: Request) => {
       }
 
       // 6. Generate final order record
-      return {
-        ...userData,
-        orderData: await tx.order.create({
-          data: orderPayload,
-          select: {
-            id: true,
-            totalAmount: true,
-            orderItems: {
-              select: {
-                format: true,
-                price: true,
-                course: { select: { title: true } },
-                book: { select: { title: true } },
-              },
+      const orderData = await tx.order.create({
+        data: orderPayload,
+        select: {
+          id: true,
+          totalAmount: true,
+          status: true,
+          checkoutResult: true,
+          provider: true,
+          stockReservationExpiresAt: true,
+          orderItems: {
+            select: {
+              format: true,
+              price: true,
+              course: { select: { title: true } },
+              book: { select: { title: true } },
+              product: { select: { title: true } },
             },
-            shippingAddress: true,
           },
-        }),
-      };
+          shippingAddress: true,
+        },
+      });
+      if (total === 0) {
+        await completeNoPaymentOrder(tx, orderData.id);
+      }
+      if (isCashOnDelivery && total > 0) {
+        await tx.order.update({
+          where: { id: orderData.id },
+          data: {
+            checkoutResult: {
+              orderId: orderData.id,
+              paymentType: 'CASH_ON_DELIVERY',
+              confirmationUrl: `/checkout/complete/${orderData.id}`,
+            },
+          },
+        });
+      }
+      return { ...userData, orderData, replayed: false };
     });
   });
 
@@ -1353,11 +1404,72 @@ const createOrderWithEPS = async (req: Request) => {
     throw new Error('Order Creation Failed');
   }
 
+  if (createOrder.replayed) {
+    if (['FAILED', 'CANCELLED', 'REFUNDED'].includes(createOrder.orderData.status)) {
+      throw new AppError(
+        'This checkout attempt is no longer active. Return to your cart to start a new checkout.',
+        409
+      );
+    }
+    if (createOrder.orderData.status === 'PAID') {
+      return {
+        orderId: createOrder.orderData.id,
+        paymentType:
+          createOrder.orderData.provider === 'NO_PAYMENT_REQUIRED'
+            ? ('NO_PAYMENT_REQUIRED' as const)
+            : ('ORDER_COMPLETED' as const),
+        confirmationUrl: `/checkout/complete/${createOrder.orderData.id}`,
+      };
+    }
+    if (
+      createOrder.orderData.stockReservationExpiresAt &&
+      createOrder.orderData.stockReservationExpiresAt < new Date()
+    ) {
+      throw new AppError(
+        'This payment attempt expired. Return to your cart and start a new checkout.',
+        409
+      );
+    }
+    if (createOrder.orderData.checkoutResult) {
+      return createOrder.orderData.checkoutResult as unknown as {
+        orderId: string;
+        paymentType: 'ONLINE_PAYMENT' | 'CASH_ON_DELIVERY';
+        gatewayUrl?: string;
+        confirmationUrl?: string;
+      };
+    }
+    return {
+      orderId: createOrder.orderData.id,
+      paymentType: 'PROCESSING' as const,
+      message:
+        'Your order already exists and payment is being prepared. Check its status before starting another checkout.',
+    };
+  }
+  if (Number(createOrder.orderData.totalAmount) === 0) {
+    // No EPS auth, phone requirement, payment record, revenue, or gateway call.
+    await createCourierConsignmentForOrder(createOrder.orderData.id).catch(error =>
+      console.error('Free order courier follow-up failed', error)
+    );
+    await notifyOrder(
+      createOrder.orderData.id,
+      'ORDER_UPDATE',
+      'Order confirmed',
+      'Your order is complete. No payment was required.'
+    ).catch(error => console.error('Order notification failed', error));
+    return {
+      orderId: createOrder.orderData.id,
+      paymentType: 'NO_PAYMENT_REQUIRED' as const,
+      paymentRequired: false,
+      confirmationUrl: `/checkout/complete/${createOrder.orderData.id}`,
+    };
+  }
+
   if (isCashOnDelivery) {
     const trackingCode = await createCourierConsignmentForOrder(createOrder.orderData.id);
     return {
       orderId: createOrder.orderData.id,
       paymentType: 'CASH_ON_DELIVERY' as const,
+      confirmationUrl: `/checkout/complete/${createOrder.orderData.id}`,
       courierSubmitted: Boolean(trackingCode),
       trackingCode,
     };
@@ -1379,6 +1491,30 @@ const createOrderWithEPS = async (req: Request) => {
   }
 
   try {
+    // Persist the merchant reference before contacting EPS. If EPS accepts a
+    // request whose response is lost, reconciliation can still find it and a
+    // retry with the same checkout key will not initialize a second session.
+    await executeDbOperation(prisma =>
+      prisma.$transaction([
+        prisma.order.update({
+          where: { id: createOrder.orderData.id },
+          data: { providerOrderId: merchantTransactionId },
+        }),
+        prisma.paymentTransaction.create({
+          data: {
+            userId: createOrder.id,
+            orderId: createOrder.orderData.id,
+            amount: createOrder.orderData.totalAmount,
+            currency: 'BDT',
+            provider: PaymentProviders.EPS,
+            paymentMethod: PaymentMethod.ONLINE_PAYMENT,
+            providerTransactionId: merchantTransactionId,
+            status: TransactionStatus.PENDING,
+            type: TransactionType.PURCHASE,
+          },
+        }),
+      ])
+    );
     const payment = await initializeEPSPayment({
       merchantId: config.EPS_MERCHANT_ID,
       storeId: config.EPS_STORE_ID,
@@ -1409,10 +1545,10 @@ const createOrderWithEPS = async (req: Request) => {
       NoOfItem: String(createOrder.orderData.orderItems.length),
       ProductName:
         createOrder.orderData.orderItems
-          .map(item => item.course?.title ?? item.book?.title)
+          .map(item => item.course?.title ?? item.book?.title ?? item.product?.title)
           .filter(Boolean)
           .join(', ')
-          .slice(0, 250) || 'AloSkill order',
+          .slice(0, 250) ?? 'AloSkill order',
       ProductProfile: 'general',
       ProductCategory: 'Education',
       ProductList: [],
@@ -1429,21 +1565,19 @@ const createOrderWithEPS = async (req: Request) => {
       prisma.$transaction([
         prisma.order.update({
           where: { id: createOrder.orderData.id },
-          data: { providerOrderId: merchantTransactionId },
-        }),
-        prisma.paymentTransaction.create({
           data: {
-            userId: createOrder.id,
-            orderId: createOrder.orderData.id,
-            amount: createOrder.orderData.totalAmount,
-            currency: 'BDT',
-            provider: PaymentProviders.EPS,
-            paymentMethod: PaymentMethod.ONLINE_PAYMENT,
-            providerTransactionId: merchantTransactionId,
-            providerPaymentId: payment.TransactionId,
-            status: TransactionStatus.PENDING,
-            type: TransactionType.PURCHASE,
+            providerOrderId: merchantTransactionId,
+            checkoutResult: {
+              gatewayUrl: payment.RedirectURL,
+              orderId: createOrder.orderData.id,
+              merchantTransactionId,
+              paymentType: 'ONLINE_PAYMENT',
+            },
           },
+        }),
+        prisma.paymentTransaction.update({
+          where: { providerTransactionId: merchantTransactionId },
+          data: { providerPaymentId: payment.TransactionId },
         }),
       ])
     );
@@ -1509,8 +1643,19 @@ const verifyEPSPaymentByTransactionId = async (
     throw new Error('You cannot verify another user’s order.');
   }
   if (localPayment.order.financeSettledAt || localPayment.status === TransactionStatus.REFUNDED) {
-    if (localPayment.status !== TransactionStatus.REFUNDED) await createCourierConsignmentForOrder(localPayment.order.id);
-    return { paymentStatus: localPayment.status === TransactionStatus.REFUNDED ? 'REFUNDED' as const : 'PAID' as const, orderId: localPayment.order.id, orderStatus: localPayment.order.status, amount: Number(localPayment.order.totalAmount), currency: localPayment.order.currency };
+    if (localPayment.status !== TransactionStatus.REFUNDED) {
+      await createCourierConsignmentForOrder(localPayment.order.id);
+    }
+    return {
+      paymentStatus:
+        localPayment.status === TransactionStatus.REFUNDED
+          ? ('REFUNDED' as const)
+          : ('PAID' as const),
+      orderId: localPayment.order.id,
+      orderStatus: localPayment.order.status,
+      amount: Number(localPayment.order.totalAmount),
+      currency: localPayment.order.currency,
+    };
   }
   if (localPayment.order.status === OrderStatus.PAID) {
     // Also repairs orders paid by an older version that completed only
@@ -1865,6 +2010,7 @@ const getMyOrders = async (req: Request) => {
             shippedAt: true,
             deliveredAt: true,
             book: { select: { id: true, title: true, author: true, coverImage: true } },
+            product: { select: { id: true, title: true, imageUrls: true } },
             course: { select: { id: true, title: true, thumbnailUrl: true } },
           },
         },
@@ -1922,6 +2068,7 @@ const getMyOrderById = async (req: Request) => {
             shippedAt: true,
             deliveredAt: true,
             book: { select: { id: true, title: true, author: true, coverImage: true } },
+            product: { select: { id: true, title: true, imageUrls: true } },
             course: { select: { id: true, title: true, thumbnailUrl: true } },
           },
         },
@@ -1943,6 +2090,7 @@ const getMyOrderById = async (req: Request) => {
 };
 
 export const orderService = {
+  getCheckoutQuote,
   createPayment,
   validateIPN,
   createOrderWithUDDOKTAPAY,

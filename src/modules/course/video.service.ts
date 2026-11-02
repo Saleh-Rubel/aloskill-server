@@ -17,7 +17,8 @@ export async function identity(req: Request): Promise<string> {
   return user.id;
 }
 export function isAdmin(req: Request): boolean {
-  return (req.user?.role as string[] | undefined)?.some(role => ['ADMIN', 'SUPERADMIN'].includes(role)) ?? false;
+  const roles = (req.user as unknown as { role?: string[] } | undefined)?.role;
+  return roles?.some(role => ['ADMIN', 'SUPERADMIN'].includes(role)) ?? false;
 }
 export async function assertCourseEditor(req: Request, courseId: string): Promise<void> {
   const userId = await identity(req);

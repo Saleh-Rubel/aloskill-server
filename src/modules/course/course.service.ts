@@ -1,3 +1,4 @@
+import { effectiveCoursePrice } from '../order/checkout.pricing.js';
 /* eslint-disable require-await */
 import { AppError } from '../../middleware/errorHandler.js';
 import { financeService } from '../finance/finance.service.js';
@@ -26,7 +27,7 @@ import {
   TransactionStatus,
   TransactionType,
   UserStatus,
-  type Prisma,
+  Prisma,
 } from '../../generated/client.js';
 import type { CreateCoursePayload } from './course.validation.js';
 
@@ -80,7 +81,7 @@ const getCategories = async () => {
   return categories;
 };
 
-const isCourseSlugAvailable = async (slug: string) => {
+const isCourseSlugAvailable = async (slug: string, excludeCourseId?: string) => {
   const slugify = (text: string) =>
     text
       .toLowerCase()
@@ -99,7 +100,7 @@ const isCourseSlugAvailable = async (slug: string) => {
     });
   });
 
-  return course ? false : true;
+  return !course || course.id === excludeCourseId;
 };
 
 const getCourseInstructors = async (req: Request) => {
@@ -173,7 +174,10 @@ const getCourseTags = async (req: Request) => {
 const createCourse = async (req: Request) => {
   const data = req.body as CreateCoursePayload['body'];
   if (data.id) {
-    await assertCourseEditor(req, data.id);
+    throw new AppError('This course is already saved. Use the course update endpoint to save changes.', 400);
+  }
+  if (!(await isCourseSlugAvailable(data.slug))) {
+    throw new AppError('This course URL slug is already in use. Change it in Basics, or open the existing course to edit it.', 409);
   }
   const videoAssets = await validateVideoLessons(
     req,
@@ -312,7 +316,8 @@ const createCourse = async (req: Request) => {
                     contentUrl: lesson.contentUrl?.url,
                     contentName: lesson.contentUrl?.name,
                     notes: lesson.notes,
-                    duration: lesson.type === 'QUIZ' ? lesson.quiz?.duration : lesson.duration,
+                    duration: lesson.type === 'QUIZ' ? (lesson.quiz?.duration ? lesson.quiz.duration * 60 : null) : lesson.duration,
+                    assignment: lesson.assignment ?? Prisma.DbNull,
                     files: {
                       create: lesson.files?.map(file => ({ url: file.url, name: file.name })),
                     },
@@ -325,7 +330,8 @@ const createCourse = async (req: Request) => {
                         description: lesson.quiz.description,
                         passingScore: lesson.quiz.passingScore,
                         attemptsAllowed: lesson.quiz.attemptsAllowed,
-                        duration: lesson.quiz.duration ?? 0,
+                        duration: lesson.quiz.duration ?? null,
+                        isActive: true,
                         questions: {
                           create: lesson.quiz.questions.map((q: any) => ({
                             text: q.text,
@@ -371,6 +377,9 @@ const updateCourse = async (req: Request) => {
   const data = req.body as CreateCoursePayload['body'];
   if (data.id) {
     await assertCourseEditor(req, data.id);
+    if (!(await isCourseSlugAvailable(data.slug, data.id))) {
+      throw new AppError('This course URL slug is already in use. Choose another slug in Basics.', 409);
+    }
   }
   const videoAssets = await validateVideoLessons(
     req,
@@ -471,7 +480,7 @@ const updateCourse = async (req: Request) => {
           title: data.title,
           slug: slugify(data.slug),
           description: data.description,
-          status: CourseStatus.PENDING,
+          status: data.status === 'DRAFT' ? CourseStatus.DRAFT : CourseStatus.PENDING,
           welcomeMessage: data.welcomeMessage,
           congratulationsMessage: data.congratulationsMessage,
           originalPrice: data.originalPrice,
@@ -565,7 +574,8 @@ const updateCourse = async (req: Request) => {
             notes: lesson.notes,
             contentUrl: lesson.contentUrl?.url ?? null,
             contentName: lesson.contentUrl?.name ?? null,
-            duration: lesson.type === 'QUIZ' ? lesson.quiz?.duration : lesson.duration,
+            duration: lesson.type === 'QUIZ' ? (lesson.quiz?.duration ? lesson.quiz.duration * 60 : null) : lesson.duration,
+                    assignment: lesson.assignment ?? Prisma.DbNull,
             deletedAt: null,
           };
           const saved = oldLesson
@@ -585,7 +595,8 @@ const updateCourse = async (req: Request) => {
               description: q.description,
               passingScore: q.passingScore,
               attemptsAllowed: q.attemptsAllowed,
-              duration: q.duration ?? 0,
+              duration: q.duration ?? null,
+              isActive: true,
             };
             await tx.quiz.upsert({
               where: { lessonId: saved.id },
@@ -610,6 +621,9 @@ const updateCourse = async (req: Request) => {
                 },
               },
             });
+          } else {
+            // Disable instead of deleting so existing attempts keep their history.
+            await tx.quiz.updateMany({ where: { lessonId: saved.id }, data: { isActive: false } });
           }
         }
       }
@@ -1624,7 +1638,8 @@ const getSingleCourseForPaidView = async (req: Request) => {
         enrollments: {
           some: {
             userId,
-            status: EnrollmentStatus.ACTIVE,
+            status: { in: [EnrollmentStatus.ACTIVE, EnrollmentStatus.COMPLETED] },
+            deletedAt: null,
           },
         },
         deletedAt: null,
@@ -1653,6 +1668,8 @@ const getSingleCourseForPaidView = async (req: Request) => {
                 notes: true,
                 type: true,
                 duration: true,
+                assignment: true,
+                quiz: { select: { id: true, isActive: true, title: true, description: true, duration: true, passingScore: true, attemptsAllowed: true, _count: { select: { questions: true } } } },
                 files: {
                   select: {
                     name: true,
@@ -1727,6 +1744,8 @@ const getSingleCourseForPaidView = async (req: Request) => {
             notes: l.notes,
             duration: totalDurationForLesson,
             type: l.type,
+            assignment: l.assignment,
+            quiz: l.quiz?.isActive ? { id: l.quiz.id, title: l.quiz.title, description: l.quiz.description, duration: l.quiz.duration, passingScore: l.quiz.passingScore, attemptsAllowed: l.quiz.attemptsAllowed, questionCount: l.quiz._count.questions } : null,
             contentUrl: l.contentUrl,
             files: l.files,
             lessonProgress: l.progressRecords,
@@ -2010,6 +2029,7 @@ const getSingleCourseForInstructorEdit = async (req: Request) => {
                 contentUrl: true,
                 contentName: true,
                 duration: true,
+                assignment: true,
                 files: {
                   select: {
                     url: true,
@@ -2018,6 +2038,7 @@ const getSingleCourseForInstructorEdit = async (req: Request) => {
                 },
                 quiz: {
                   select: {
+                    isActive: true,
                     title: true,
                     description: true,
                     passingScore: true,
@@ -2088,11 +2109,12 @@ const getSingleCourseForInstructorEdit = async (req: Request) => {
             name: f.name,
           })),
           duration: l.duration,
-          quiz: l.quiz
+          assignment: l.assignment ?? undefined,
+          quiz: l.quiz?.isActive
             ? {
                 title: l.quiz.title,
                 description: l.quiz.description,
-                duration: l.quiz.duration,
+                duration: l.quiz.duration || undefined,
                 passingScore: l.quiz.passingScore,
                 attemptsAllowed: l.quiz.attemptsAllowed,
                 questions: l.quiz.questions.map(q => ({
@@ -2139,6 +2161,8 @@ const getSingleCourseForCheckout = async (req: Request) => {
             },
           },
           discountPrice: true,
+          isDiscountActive: true,
+          discountEndDate: true,
           originalPrice: true,
           courseInstructors: {
             select: {
@@ -2180,8 +2204,8 @@ const getSingleCourseForCheckout = async (req: Request) => {
     title: course.title,
     thumbnailUrl: course.thumbnailUrl,
     category: course.category?.name,
-    originalPrice: course.originalPrice,
-    discountPrice: course.discountPrice,
+    originalPrice: Number(course.originalPrice),
+    discountPrice: Number(effectiveCoursePrice(course)) < Number(course.originalPrice) ? Number(effectiveCoursePrice(course)) : undefined,
   };
 };
 
@@ -2251,7 +2275,7 @@ const getInstructorDashboardData = async (req: Request) => {
     const paidSaleFilter: Prisma.OrderItemWhereInput = {
       status: { not: OrderItemStatus.REFUNDED },
       price: { gt: 0 },
-      OR: [{ courseId: { in: ownedCourseIds } }, { book: { is: ownedBookFilter } }],
+      OR: [{ courseId: { in: ownedCourseIds } }, { book: { is: ownedBookFilter } }, { product: { ownerId: instructor.userId } }],
       order: {
         status: { not: OrderStatus.REFUNDED },
         OR: [
@@ -2355,6 +2379,7 @@ const getInstructorDashboardData = async (req: Request) => {
             createdAt: true,
             course: { select: { id: true, title: true } },
             book: { select: { id: true, title: true } },
+            product: { select: { id: true, title: true } },
             order: {
               select: {
                 status: true,
@@ -2447,7 +2472,7 @@ const getInstructorDashboardData = async (req: Request) => {
         id: `purchase-${item.id}`,
         type: 'PURCHASE' as const,
         title: `${item.order.user.studentProfile?.displayName ?? 'A customer'} made a purchase`,
-        detail: item.course?.title ?? item.book?.title ?? 'AloSkill content',
+        detail: item.course?.title ?? item.book?.title ?? item.product?.title ?? 'AloSkill content',
         timestamp: paidAtForItem(item),
         avatarUrl: item.order.user.avatarUrl,
       }));
@@ -2518,11 +2543,11 @@ const updateLessonProgress = async (req: Request) => {
           deletedAt: null,
           course: {
             deletedAt: null,
-            enrollments: { some: { userId: String(req.params.userId), status: 'ACTIVE' } },
+            enrollments: { some: { userId: String(req.params.userId), status: { in: ['ACTIVE', 'COMPLETED'] } } },
           },
         },
       },
-      select: { id: true },
+      select: { id: true, type: true },
     })
   );
   if (!access) {
@@ -2556,6 +2581,13 @@ const updateLessonProgress = async (req: Request) => {
     typeof isFinished !== 'boolean'
   ) {
     throw new AppError('Invalid lesson progress.', 400);
+  }
+  if (access.type === 'QUIZ' && (isFinished || progressValue === 100)) {
+    const passed = await executeDbOperation(p => p.quizResult.findFirst({
+      where: { userId: String(userId), isPassed: true, submittedAt: { not: null }, quiz: { lessonId } },
+      select: { id: true },
+    }));
+    if (!passed) throw new AppError('Pass this quiz before marking the lesson complete.', 409);
   }
   const updateData = await executeDbOperation(async prisma => {
     return await prisma.lessonProgress.upsert({

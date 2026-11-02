@@ -25,7 +25,7 @@ const requireAdmin = async (tx: any, email: string | undefined) => {
 const allApprovals = async (req: Request) =>
   executeDbOperation(async prisma => {
     await requireAdmin(prisma, req.user.email);
-    const [pendingBooks, pendingInstructors, pendingCourses] = await Promise.all([
+    const [pendingBooks, pendingInstructors, pendingCourses, pendingProducts] = await Promise.all([
       prisma.book.findMany({
         where: { status: 'PENDING', deletedAt: null },
         select: { id: true, title: true, author: true, createdAt: true, coverImage: true },
@@ -52,8 +52,16 @@ const allApprovals = async (req: Request) =>
         },
         orderBy: { createdAt: 'asc' },
       }),
+      prisma.product.findMany({
+        where: { status: 'PENDING' },
+        select: {
+          id: true, title: true, createdAt: true, imageUrls: true,
+          owner: { select: { email: true, instructorProfile: { select: { displayName: true } } } },
+        },
+        orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+      }),
     ]);
-    return { pendingBooks, pendingInstructors, pendingCourses };
+    return { pendingBooks, pendingInstructors, pendingCourses, pendingProducts };
   }, 'Fetch Pending Approvals');
 
 const approvalDetail = async (req: Request) =>
@@ -62,6 +70,15 @@ const approvalDetail = async (req: Request) =>
     const { type, id } = req.params;
     if (!id || !/^[0-9a-f]{8}-[0-9a-f-]{27,}$/i.test(id as string)) {
       throw new Error('Invalid approval ID.');
+    }
+    if (type === 'product') {
+      return prisma.product.findFirst({
+        where: { id: id as string, status: 'PENDING' },
+        include: { owner: { select: {
+          id: true, email: true, avatarUrl: true,
+          instructorProfile: { select: { id: true, displayName: true, bio: true } },
+        } } },
+      });
     }
     if (type === 'book') {
       return prisma.book.findFirst({

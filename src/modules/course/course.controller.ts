@@ -107,7 +107,8 @@ const checkCourseSlugAvailability = catchAsync(async (req, res): Promise<void> =
     ResponseHandler.badRequest(res, 'A valid course slug must be a single string.');
     return;
   }
-  const isAvailable = await courseService.isCourseSlugAvailable(slug);
+  const courseId = typeof req.query.courseId === 'string' ? req.query.courseId : undefined;
+  const isAvailable = await courseService.isCourseSlugAvailable(slug, courseId);
 
   if (isAvailable) {
     ResponseHandler.ok(res, 'Course slug is available', { canProceed: true });

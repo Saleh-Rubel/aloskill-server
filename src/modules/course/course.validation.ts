@@ -45,10 +45,10 @@ const quizQuestionSchema = z
         path: ['options'],
       });
     }
-    if (data.type === 'SINGLE_CHOICE' && correctOptions.length > 1) {
+    if (['SINGLE_CHOICE', 'TRUE_FALSE'].includes(data.type) && correctOptions.length > 1) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: 'Only one option can be marked as correct for SINGLE_CHOICE questions.',
+        message: 'Single-choice and true/false questions require exactly one correct answer.',
         path: ['options'],
       });
     }
@@ -90,6 +90,18 @@ const courseQuizSchema = z.object({
   passingScore: z.number('Passing score must be a number').int().positive().min(1).max(100),
   attemptsAllowed: z.number('attemptsAllowed must be a number').int().positive().min(1).max(10),
   questions: z.array(quizQuestionSchema).nonempty('At least one question is required'),
+});
+
+const assignmentSchema = z.object({
+  title: z.string().trim().min(5).max(200),
+  instructions: z.string().trim().min(20).max(10000),
+  submissionTypes: z.array(z.enum(['TEXT', 'LINK', 'FILE'])).min(1).max(3)
+    .refine(values => new Set(values).size === values.length, 'Choose unique submission types.'),
+  maxScore: z.literal(100).default(100),
+  passingScore: z.number().int().min(0).max(100).default(50),
+  dueAt: z.string().datetime({ offset: true }).nullable().optional(),
+  allowLate: z.boolean().default(false),
+  maxAttempts: z.number().int().min(1).max(10).default(3),
 });
 
 const courseLessonSchema = z.object({
@@ -152,6 +164,11 @@ const courseLessonSchema = z.object({
     .nullable()
     .optional(),
   quiz: courseQuizSchema.optional(),
+  assignment: assignmentSchema.nullable().optional(),
+}).superRefine((lesson, ctx) => {
+  if (lesson.type === 'QUIZ' && !lesson.quiz) {
+    ctx.addIssue({ code: 'custom', path: ['quiz'], message: 'A quiz lesson needs at least one question.' });
+  }
 });
 
 const courseModuleSchema = z.object({

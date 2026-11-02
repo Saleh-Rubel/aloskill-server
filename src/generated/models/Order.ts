@@ -39,6 +39,8 @@ export type OrderSumAggregateOutputType = {
 }
 
 export type OrderMinAggregateOutputType = {
+  checkoutKey: string | null
+  checkoutFingerprint: string | null
   financeSettledAt: Date | null
   id: string | null
   userId: string | null
@@ -63,6 +65,8 @@ export type OrderMinAggregateOutputType = {
 }
 
 export type OrderMaxAggregateOutputType = {
+  checkoutKey: string | null
+  checkoutFingerprint: string | null
   financeSettledAt: Date | null
   id: string | null
   userId: string | null
@@ -87,6 +91,9 @@ export type OrderMaxAggregateOutputType = {
 }
 
 export type OrderCountAggregateOutputType = {
+  checkoutKey: number
+  checkoutFingerprint: number
+  checkoutResult: number
   financeSettledAt: number
   id: number
   userId: number
@@ -125,6 +132,8 @@ export type OrderSumAggregateInputType = {
 }
 
 export type OrderMinAggregateInputType = {
+  checkoutKey?: true
+  checkoutFingerprint?: true
   financeSettledAt?: true
   id?: true
   userId?: true
@@ -149,6 +158,8 @@ export type OrderMinAggregateInputType = {
 }
 
 export type OrderMaxAggregateInputType = {
+  checkoutKey?: true
+  checkoutFingerprint?: true
   financeSettledAt?: true
   id?: true
   userId?: true
@@ -173,6 +184,9 @@ export type OrderMaxAggregateInputType = {
 }
 
 export type OrderCountAggregateInputType = {
+  checkoutKey?: true
+  checkoutFingerprint?: true
+  checkoutResult?: true
   financeSettledAt?: true
   id?: true
   userId?: true
@@ -284,6 +298,9 @@ export type OrderGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 }
 
 export type OrderGroupByOutputType = {
+  checkoutKey: string | null
+  checkoutFingerprint: string | null
+  checkoutResult: runtime.JsonValue | null
   financeSettledAt: Date | null
   id: string
   userId: string
@@ -331,6 +348,9 @@ export type OrderWhereInput = {
   AND?: Prisma.OrderWhereInput | Prisma.OrderWhereInput[]
   OR?: Prisma.OrderWhereInput[]
   NOT?: Prisma.OrderWhereInput | Prisma.OrderWhereInput[]
+  checkoutKey?: Prisma.StringNullableFilter<"Order"> | string | null
+  checkoutFingerprint?: Prisma.StringNullableFilter<"Order"> | string | null
+  checkoutResult?: Prisma.JsonNullableFilter<"Order">
   financeSettledAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   id?: Prisma.StringFilter<"Order"> | string
   userId?: Prisma.StringFilter<"Order"> | string
@@ -360,6 +380,9 @@ export type OrderWhereInput = {
 }
 
 export type OrderOrderByWithRelationInput = {
+  checkoutKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  checkoutFingerprint?: Prisma.SortOrderInput | Prisma.SortOrder
+  checkoutResult?: Prisma.SortOrderInput | Prisma.SortOrder
   financeSettledAt?: Prisma.SortOrderInput | Prisma.SortOrder
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -389,12 +412,15 @@ export type OrderOrderByWithRelationInput = {
 }
 
 export type OrderWhereUniqueInput = Prisma.AtLeast<{
+  checkoutKey?: string
   id?: string
   courierConsignmentId?: string
   courierTrackingCode?: string
   AND?: Prisma.OrderWhereInput | Prisma.OrderWhereInput[]
   OR?: Prisma.OrderWhereInput[]
   NOT?: Prisma.OrderWhereInput | Prisma.OrderWhereInput[]
+  checkoutFingerprint?: Prisma.StringNullableFilter<"Order"> | string | null
+  checkoutResult?: Prisma.JsonNullableFilter<"Order">
   financeSettledAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   userId?: Prisma.StringFilter<"Order"> | string
   totalAmount?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -418,9 +444,12 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   paymentTransactions?: Prisma.PaymentTransactionListRelationFilter
   orderItems?: Prisma.OrderItemListRelationFilter
   shippingAddress?: Prisma.XOR<Prisma.ShippingAddressNullableScalarRelationFilter, Prisma.ShippingAddressWhereInput> | null
-}, "id" | "courierConsignmentId" | "courierTrackingCode">
+}, "id" | "checkoutKey" | "courierConsignmentId" | "courierTrackingCode">
 
 export type OrderOrderByWithAggregationInput = {
+  checkoutKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  checkoutFingerprint?: Prisma.SortOrderInput | Prisma.SortOrder
+  checkoutResult?: Prisma.SortOrderInput | Prisma.SortOrder
   financeSettledAt?: Prisma.SortOrderInput | Prisma.SortOrder
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -453,6 +482,9 @@ export type OrderScalarWhereWithAggregatesInput = {
   AND?: Prisma.OrderScalarWhereWithAggregatesInput | Prisma.OrderScalarWhereWithAggregatesInput[]
   OR?: Prisma.OrderScalarWhereWithAggregatesInput[]
   NOT?: Prisma.OrderScalarWhereWithAggregatesInput | Prisma.OrderScalarWhereWithAggregatesInput[]
+  checkoutKey?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
+  checkoutFingerprint?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
+  checkoutResult?: Prisma.JsonNullableWithAggregatesFilter<"Order">
   financeSettledAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
   id?: Prisma.StringWithAggregatesFilter<"Order"> | string
   userId?: Prisma.StringWithAggregatesFilter<"Order"> | string
@@ -477,6 +509,9 @@ export type OrderScalarWhereWithAggregatesInput = {
 }
 
 export type OrderCreateInput = {
+  checkoutKey?: string | null
+  checkoutFingerprint?: string | null
+  checkoutResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   financeSettledAt?: Date | string | null
   id?: string
   totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -504,6 +539,9 @@ export type OrderCreateInput = {
 }
 
 export type OrderUncheckedCreateInput = {
+  checkoutKey?: string | null
+  checkoutFingerprint?: string | null
+  checkoutResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   financeSettledAt?: Date | string | null
   id?: string
   userId: string
@@ -531,6 +569,9 @@ export type OrderUncheckedCreateInput = {
 }
 
 export type OrderUpdateInput = {
+  checkoutKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   financeSettledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -558,6 +599,9 @@ export type OrderUpdateInput = {
 }
 
 export type OrderUncheckedUpdateInput = {
+  checkoutKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   financeSettledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -585,6 +629,9 @@ export type OrderUncheckedUpdateInput = {
 }
 
 export type OrderCreateManyInput = {
+  checkoutKey?: string | null
+  checkoutFingerprint?: string | null
+  checkoutResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   financeSettledAt?: Date | string | null
   id?: string
   userId: string
@@ -609,6 +656,9 @@ export type OrderCreateManyInput = {
 }
 
 export type OrderUpdateManyMutationInput = {
+  checkoutKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   financeSettledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -631,6 +681,9 @@ export type OrderUpdateManyMutationInput = {
 }
 
 export type OrderUncheckedUpdateManyInput = {
+  checkoutKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   financeSettledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -665,6 +718,9 @@ export type OrderOrderByRelationAggregateInput = {
 }
 
 export type OrderCountOrderByAggregateInput = {
+  checkoutKey?: Prisma.SortOrder
+  checkoutFingerprint?: Prisma.SortOrder
+  checkoutResult?: Prisma.SortOrder
   financeSettledAt?: Prisma.SortOrder
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -695,6 +751,8 @@ export type OrderAvgOrderByAggregateInput = {
 }
 
 export type OrderMaxOrderByAggregateInput = {
+  checkoutKey?: Prisma.SortOrder
+  checkoutFingerprint?: Prisma.SortOrder
   financeSettledAt?: Prisma.SortOrder
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -719,6 +777,8 @@ export type OrderMaxOrderByAggregateInput = {
 }
 
 export type OrderMinOrderByAggregateInput = {
+  checkoutKey?: Prisma.SortOrder
+  checkoutFingerprint?: Prisma.SortOrder
   financeSettledAt?: Prisma.SortOrder
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -903,6 +963,9 @@ export type OrderUpdateOneRequiredWithoutFinancialEntriesNestedInput = {
 }
 
 export type OrderCreateWithoutUserInput = {
+  checkoutKey?: string | null
+  checkoutFingerprint?: string | null
+  checkoutResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   financeSettledAt?: Date | string | null
   id?: string
   totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -929,6 +992,9 @@ export type OrderCreateWithoutUserInput = {
 }
 
 export type OrderUncheckedCreateWithoutUserInput = {
+  checkoutKey?: string | null
+  checkoutFingerprint?: string | null
+  checkoutResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   financeSettledAt?: Date | string | null
   id?: string
   totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -984,6 +1050,9 @@ export type OrderScalarWhereInput = {
   AND?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
   OR?: Prisma.OrderScalarWhereInput[]
   NOT?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
+  checkoutKey?: Prisma.StringNullableFilter<"Order"> | string | null
+  checkoutFingerprint?: Prisma.StringNullableFilter<"Order"> | string | null
+  checkoutResult?: Prisma.JsonNullableFilter<"Order">
   financeSettledAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   id?: Prisma.StringFilter<"Order"> | string
   userId?: Prisma.StringFilter<"Order"> | string
@@ -1008,6 +1077,9 @@ export type OrderScalarWhereInput = {
 }
 
 export type OrderCreateWithoutOrderItemsInput = {
+  checkoutKey?: string | null
+  checkoutFingerprint?: string | null
+  checkoutResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   financeSettledAt?: Date | string | null
   id?: string
   totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1034,6 +1106,9 @@ export type OrderCreateWithoutOrderItemsInput = {
 }
 
 export type OrderUncheckedCreateWithoutOrderItemsInput = {
+  checkoutKey?: string | null
+  checkoutFingerprint?: string | null
+  checkoutResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   financeSettledAt?: Date | string | null
   id?: string
   userId: string
@@ -1076,6 +1151,9 @@ export type OrderUpdateToOneWithWhereWithoutOrderItemsInput = {
 }
 
 export type OrderUpdateWithoutOrderItemsInput = {
+  checkoutKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   financeSettledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1102,6 +1180,9 @@ export type OrderUpdateWithoutOrderItemsInput = {
 }
 
 export type OrderUncheckedUpdateWithoutOrderItemsInput = {
+  checkoutKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   financeSettledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1128,6 +1209,9 @@ export type OrderUncheckedUpdateWithoutOrderItemsInput = {
 }
 
 export type OrderCreateWithoutShippingAddressInput = {
+  checkoutKey?: string | null
+  checkoutFingerprint?: string | null
+  checkoutResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   financeSettledAt?: Date | string | null
   id?: string
   totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1154,6 +1238,9 @@ export type OrderCreateWithoutShippingAddressInput = {
 }
 
 export type OrderUncheckedCreateWithoutShippingAddressInput = {
+  checkoutKey?: string | null
+  checkoutFingerprint?: string | null
+  checkoutResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   financeSettledAt?: Date | string | null
   id?: string
   userId: string
@@ -1206,6 +1293,9 @@ export type OrderUpdateManyWithWhereWithoutShippingAddressInput = {
 }
 
 export type OrderCreateWithoutPaymentTransactionsInput = {
+  checkoutKey?: string | null
+  checkoutFingerprint?: string | null
+  checkoutResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   financeSettledAt?: Date | string | null
   id?: string
   totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1232,6 +1322,9 @@ export type OrderCreateWithoutPaymentTransactionsInput = {
 }
 
 export type OrderUncheckedCreateWithoutPaymentTransactionsInput = {
+  checkoutKey?: string | null
+  checkoutFingerprint?: string | null
+  checkoutResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   financeSettledAt?: Date | string | null
   id?: string
   userId: string
@@ -1274,6 +1367,9 @@ export type OrderUpdateToOneWithWhereWithoutPaymentTransactionsInput = {
 }
 
 export type OrderUpdateWithoutPaymentTransactionsInput = {
+  checkoutKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   financeSettledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1300,6 +1396,9 @@ export type OrderUpdateWithoutPaymentTransactionsInput = {
 }
 
 export type OrderUncheckedUpdateWithoutPaymentTransactionsInput = {
+  checkoutKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   financeSettledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1326,6 +1425,9 @@ export type OrderUncheckedUpdateWithoutPaymentTransactionsInput = {
 }
 
 export type OrderCreateWithoutFinancialEntriesInput = {
+  checkoutKey?: string | null
+  checkoutFingerprint?: string | null
+  checkoutResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   financeSettledAt?: Date | string | null
   id?: string
   totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1352,6 +1454,9 @@ export type OrderCreateWithoutFinancialEntriesInput = {
 }
 
 export type OrderUncheckedCreateWithoutFinancialEntriesInput = {
+  checkoutKey?: string | null
+  checkoutFingerprint?: string | null
+  checkoutResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   financeSettledAt?: Date | string | null
   id?: string
   userId: string
@@ -1394,6 +1499,9 @@ export type OrderUpdateToOneWithWhereWithoutFinancialEntriesInput = {
 }
 
 export type OrderUpdateWithoutFinancialEntriesInput = {
+  checkoutKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   financeSettledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1420,6 +1528,9 @@ export type OrderUpdateWithoutFinancialEntriesInput = {
 }
 
 export type OrderUncheckedUpdateWithoutFinancialEntriesInput = {
+  checkoutKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   financeSettledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1446,6 +1557,9 @@ export type OrderUncheckedUpdateWithoutFinancialEntriesInput = {
 }
 
 export type OrderCreateManyUserInput = {
+  checkoutKey?: string | null
+  checkoutFingerprint?: string | null
+  checkoutResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   financeSettledAt?: Date | string | null
   id?: string
   totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1469,6 +1583,9 @@ export type OrderCreateManyUserInput = {
 }
 
 export type OrderUpdateWithoutUserInput = {
+  checkoutKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   financeSettledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1495,6 +1612,9 @@ export type OrderUpdateWithoutUserInput = {
 }
 
 export type OrderUncheckedUpdateWithoutUserInput = {
+  checkoutKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   financeSettledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1521,6 +1641,9 @@ export type OrderUncheckedUpdateWithoutUserInput = {
 }
 
 export type OrderUncheckedUpdateManyWithoutUserInput = {
+  checkoutKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   financeSettledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1544,6 +1667,9 @@ export type OrderUncheckedUpdateManyWithoutUserInput = {
 }
 
 export type OrderCreateManyShippingAddressInput = {
+  checkoutKey?: string | null
+  checkoutFingerprint?: string | null
+  checkoutResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   financeSettledAt?: Date | string | null
   id?: string
   userId: string
@@ -1567,6 +1693,9 @@ export type OrderCreateManyShippingAddressInput = {
 }
 
 export type OrderUpdateWithoutShippingAddressInput = {
+  checkoutKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   financeSettledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1593,6 +1722,9 @@ export type OrderUpdateWithoutShippingAddressInput = {
 }
 
 export type OrderUncheckedUpdateWithoutShippingAddressInput = {
+  checkoutKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   financeSettledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1619,6 +1751,9 @@ export type OrderUncheckedUpdateWithoutShippingAddressInput = {
 }
 
 export type OrderUncheckedUpdateManyWithoutShippingAddressInput = {
+  checkoutKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutResult?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   financeSettledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1691,6 +1826,9 @@ export type OrderCountOutputTypeCountOrderItemsArgs<ExtArgs extends runtime.Type
 
 
 export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  checkoutKey?: boolean
+  checkoutFingerprint?: boolean
+  checkoutResult?: boolean
   financeSettledAt?: boolean
   id?: boolean
   userId?: boolean
@@ -1721,6 +1859,9 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 }, ExtArgs["result"]["order"]>
 
 export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  checkoutKey?: boolean
+  checkoutFingerprint?: boolean
+  checkoutResult?: boolean
   financeSettledAt?: boolean
   id?: boolean
   userId?: boolean
@@ -1747,6 +1888,9 @@ export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 }, ExtArgs["result"]["order"]>
 
 export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  checkoutKey?: boolean
+  checkoutFingerprint?: boolean
+  checkoutResult?: boolean
   financeSettledAt?: boolean
   id?: boolean
   userId?: boolean
@@ -1773,6 +1917,9 @@ export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 }, ExtArgs["result"]["order"]>
 
 export type OrderSelectScalar = {
+  checkoutKey?: boolean
+  checkoutFingerprint?: boolean
+  checkoutResult?: boolean
   financeSettledAt?: boolean
   id?: boolean
   userId?: boolean
@@ -1796,7 +1943,7 @@ export type OrderSelectScalar = {
   updatedAt?: boolean
 }
 
-export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"financeSettledAt" | "id" | "userId" | "totalAmount" | "shippingCost" | "totalWeight" | "paymentMethod" | "currency" | "status" | "provider" | "providerOrderId" | "courierName" | "courierConsignmentId" | "courierTrackingCode" | "courierStatus" | "courierStatusUpdatedAt" | "courierLastError" | "stockReservationExpiresAt" | "shippingAddressId" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
+export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"checkoutKey" | "checkoutFingerprint" | "checkoutResult" | "financeSettledAt" | "id" | "userId" | "totalAmount" | "shippingCost" | "totalWeight" | "paymentMethod" | "currency" | "status" | "provider" | "providerOrderId" | "courierName" | "courierConsignmentId" | "courierTrackingCode" | "courierStatus" | "courierStatusUpdatedAt" | "courierLastError" | "stockReservationExpiresAt" | "shippingAddressId" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
 export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   financialEntries?: boolean | Prisma.Order$financialEntriesArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1824,6 +1971,9 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     shippingAddress: Prisma.$ShippingAddressPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
+    checkoutKey: string | null
+    checkoutFingerprint: string | null
+    checkoutResult: runtime.JsonValue | null
     financeSettledAt: Date | null
     id: string
     userId: string
@@ -1928,8 +2078,8 @@ export interface OrderDelegate<ExtArgs extends runtime.Types.Extensions.Internal
    * // Get first 10 Orders
    * const orders = await prisma.order.findMany({ take: 10 })
    * 
-   * // Only select the `financeSettledAt`
-   * const orderWithFinanceSettledAtOnly = await prisma.order.findMany({ select: { financeSettledAt: true } })
+   * // Only select the `checkoutKey`
+   * const orderWithCheckoutKeyOnly = await prisma.order.findMany({ select: { checkoutKey: true } })
    * 
    */
   findMany<T extends OrderFindManyArgs>(args?: Prisma.SelectSubset<T, OrderFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -1973,9 +2123,9 @@ export interface OrderDelegate<ExtArgs extends runtime.Types.Extensions.Internal
    *   ]
    * })
    * 
-   * // Create many Orders and only return the `financeSettledAt`
-   * const orderWithFinanceSettledAtOnly = await prisma.order.createManyAndReturn({
-   *   select: { financeSettledAt: true },
+   * // Create many Orders and only return the `checkoutKey`
+   * const orderWithCheckoutKeyOnly = await prisma.order.createManyAndReturn({
+   *   select: { checkoutKey: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -2064,9 +2214,9 @@ export interface OrderDelegate<ExtArgs extends runtime.Types.Extensions.Internal
    *   ]
    * })
    * 
-   * // Update zero or more Orders and only return the `financeSettledAt`
-   * const orderWithFinanceSettledAtOnly = await prisma.order.updateManyAndReturn({
-   *   select: { financeSettledAt: true },
+   * // Update zero or more Orders and only return the `checkoutKey`
+   * const orderWithCheckoutKeyOnly = await prisma.order.updateManyAndReturn({
+   *   select: { checkoutKey: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -2273,6 +2423,9 @@ export interface Prisma__OrderClient<T, Null = never, ExtArgs extends runtime.Ty
  * Fields of the Order model
  */
 export interface OrderFieldRefs {
+  readonly checkoutKey: Prisma.FieldRef<"Order", 'String'>
+  readonly checkoutFingerprint: Prisma.FieldRef<"Order", 'String'>
+  readonly checkoutResult: Prisma.FieldRef<"Order", 'Json'>
   readonly financeSettledAt: Prisma.FieldRef<"Order", 'DateTime'>
   readonly id: Prisma.FieldRef<"Order", 'String'>
   readonly userId: Prisma.FieldRef<"Order", 'String'>

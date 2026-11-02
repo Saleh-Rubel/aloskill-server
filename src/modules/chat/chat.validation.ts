@@ -18,3 +18,15 @@ export const adminMessageSearchSchema = z.object({
     limit: z.coerce.number().int().min(1).max(50).default(20),
   }),
 });
+
+export const messagesQuerySchema = z.object({
+  limit: z.coerce.number().int().min(1).max(50).default(30),
+  before: z.string().min(1).max(100).optional(),
+});
+export const markReadSchema = z.object({
+  params: z.object({ id: z.uuid() }),
+  body: z.object({ messageId: z.uuid().optional() }).strict().optional(),
+});
+export const deleteMessageSchema = z.object({
+  params: z.object({ id: z.uuid(), messageId: z.uuid() }),
+});

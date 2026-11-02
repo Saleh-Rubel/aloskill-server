@@ -9,6 +9,8 @@ import {
 import { generalLimiter, instructorQueryLimiter } from '../../middleware/security.js';
 import { validate } from '../../middleware/validation.js';
 import { courseController } from './course.controller.js';
+import { downloadCourseAttachment } from './course.attachments.js';
+import catchAsync from '../../utils/asyncHandler.js';
 import {
   CreateCourseReviewSchema,
   CreateCourseSchema,
@@ -81,6 +83,8 @@ router.get(
   requireStudent,
   courseController.getSingleCourseForPaidView
 );
+
+router.get('/private/attachments/:courseId/:lessonId', requireStudent, catchAsync(downloadCourseAttachment));
 
 router.get(
   '/getAndEditCourse/:courseId',

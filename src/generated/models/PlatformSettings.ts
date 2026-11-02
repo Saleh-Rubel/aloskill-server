@@ -27,6 +27,7 @@ export type AggregatePlatformSettings = {
 }
 
 export type PlatformSettingsAvgAggregateOutputType = {
+  globalProductCommission: runtime.Decimal | null
   globalBookCommission: runtime.Decimal | null
   globalCourseCommission: runtime.Decimal | null
   coursePlatformFeeValue: runtime.Decimal | null
@@ -36,6 +37,7 @@ export type PlatformSettingsAvgAggregateOutputType = {
 }
 
 export type PlatformSettingsSumAggregateOutputType = {
+  globalProductCommission: runtime.Decimal | null
   globalBookCommission: runtime.Decimal | null
   globalCourseCommission: runtime.Decimal | null
   coursePlatformFeeValue: runtime.Decimal | null
@@ -45,6 +47,7 @@ export type PlatformSettingsSumAggregateOutputType = {
 }
 
 export type PlatformSettingsMinAggregateOutputType = {
+  globalProductCommission: runtime.Decimal | null
   globalBookCommission: runtime.Decimal | null
   globalCourseCommission: runtime.Decimal | null
   coursePlatformFeeType: $Enums.PlatformFeeType | null
@@ -69,6 +72,7 @@ export type PlatformSettingsMinAggregateOutputType = {
 }
 
 export type PlatformSettingsMaxAggregateOutputType = {
+  globalProductCommission: runtime.Decimal | null
   globalBookCommission: runtime.Decimal | null
   globalCourseCommission: runtime.Decimal | null
   coursePlatformFeeType: $Enums.PlatformFeeType | null
@@ -93,6 +97,7 @@ export type PlatformSettingsMaxAggregateOutputType = {
 }
 
 export type PlatformSettingsCountAggregateOutputType = {
+  globalProductCommission: number
   globalBookCommission: number
   globalCourseCommission: number
   coursePlatformFeeType: number
@@ -119,6 +124,7 @@ export type PlatformSettingsCountAggregateOutputType = {
 
 
 export type PlatformSettingsAvgAggregateInputType = {
+  globalProductCommission?: true
   globalBookCommission?: true
   globalCourseCommission?: true
   coursePlatformFeeValue?: true
@@ -128,6 +134,7 @@ export type PlatformSettingsAvgAggregateInputType = {
 }
 
 export type PlatformSettingsSumAggregateInputType = {
+  globalProductCommission?: true
   globalBookCommission?: true
   globalCourseCommission?: true
   coursePlatformFeeValue?: true
@@ -137,6 +144,7 @@ export type PlatformSettingsSumAggregateInputType = {
 }
 
 export type PlatformSettingsMinAggregateInputType = {
+  globalProductCommission?: true
   globalBookCommission?: true
   globalCourseCommission?: true
   coursePlatformFeeType?: true
@@ -161,6 +169,7 @@ export type PlatformSettingsMinAggregateInputType = {
 }
 
 export type PlatformSettingsMaxAggregateInputType = {
+  globalProductCommission?: true
   globalBookCommission?: true
   globalCourseCommission?: true
   coursePlatformFeeType?: true
@@ -185,6 +194,7 @@ export type PlatformSettingsMaxAggregateInputType = {
 }
 
 export type PlatformSettingsCountAggregateInputType = {
+  globalProductCommission?: true
   globalBookCommission?: true
   globalCourseCommission?: true
   coursePlatformFeeType?: true
@@ -296,6 +306,7 @@ export type PlatformSettingsGroupByArgs<ExtArgs extends runtime.Types.Extensions
 }
 
 export type PlatformSettingsGroupByOutputType = {
+  globalProductCommission: runtime.Decimal
   globalBookCommission: runtime.Decimal
   globalCourseCommission: runtime.Decimal
   coursePlatformFeeType: $Enums.PlatformFeeType
@@ -343,6 +354,7 @@ export type PlatformSettingsWhereInput = {
   AND?: Prisma.PlatformSettingsWhereInput | Prisma.PlatformSettingsWhereInput[]
   OR?: Prisma.PlatformSettingsWhereInput[]
   NOT?: Prisma.PlatformSettingsWhereInput | Prisma.PlatformSettingsWhereInput[]
+  globalProductCommission?: Prisma.DecimalFilter<"PlatformSettings"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   globalBookCommission?: Prisma.DecimalFilter<"PlatformSettings"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   globalCourseCommission?: Prisma.DecimalFilter<"PlatformSettings"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   coursePlatformFeeType?: Prisma.EnumPlatformFeeTypeFilter<"PlatformSettings"> | $Enums.PlatformFeeType
@@ -367,6 +379,7 @@ export type PlatformSettingsWhereInput = {
 }
 
 export type PlatformSettingsOrderByWithRelationInput = {
+  globalProductCommission?: Prisma.SortOrder
   globalBookCommission?: Prisma.SortOrder
   globalCourseCommission?: Prisma.SortOrder
   coursePlatformFeeType?: Prisma.SortOrder
@@ -395,6 +408,7 @@ export type PlatformSettingsWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.PlatformSettingsWhereInput | Prisma.PlatformSettingsWhereInput[]
   OR?: Prisma.PlatformSettingsWhereInput[]
   NOT?: Prisma.PlatformSettingsWhereInput | Prisma.PlatformSettingsWhereInput[]
+  globalProductCommission?: Prisma.DecimalFilter<"PlatformSettings"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   globalBookCommission?: Prisma.DecimalFilter<"PlatformSettings"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   globalCourseCommission?: Prisma.DecimalFilter<"PlatformSettings"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   coursePlatformFeeType?: Prisma.EnumPlatformFeeTypeFilter<"PlatformSettings"> | $Enums.PlatformFeeType
@@ -418,6 +432,7 @@ export type PlatformSettingsWhereUniqueInput = Prisma.AtLeast<{
 }, "id">
 
 export type PlatformSettingsOrderByWithAggregationInput = {
+  globalProductCommission?: Prisma.SortOrder
   globalBookCommission?: Prisma.SortOrder
   globalCourseCommission?: Prisma.SortOrder
   coursePlatformFeeType?: Prisma.SortOrder
@@ -450,6 +465,7 @@ export type PlatformSettingsScalarWhereWithAggregatesInput = {
   AND?: Prisma.PlatformSettingsScalarWhereWithAggregatesInput | Prisma.PlatformSettingsScalarWhereWithAggregatesInput[]
   OR?: Prisma.PlatformSettingsScalarWhereWithAggregatesInput[]
   NOT?: Prisma.PlatformSettingsScalarWhereWithAggregatesInput | Prisma.PlatformSettingsScalarWhereWithAggregatesInput[]
+  globalProductCommission?: Prisma.DecimalWithAggregatesFilter<"PlatformSettings"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   globalBookCommission?: Prisma.DecimalWithAggregatesFilter<"PlatformSettings"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   globalCourseCommission?: Prisma.DecimalWithAggregatesFilter<"PlatformSettings"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   coursePlatformFeeType?: Prisma.EnumPlatformFeeTypeWithAggregatesFilter<"PlatformSettings"> | $Enums.PlatformFeeType
@@ -474,6 +490,7 @@ export type PlatformSettingsScalarWhereWithAggregatesInput = {
 }
 
 export type PlatformSettingsCreateInput = {
+  globalProductCommission?: runtime.Decimal | runtime.DecimalJsLike | number | string
   globalBookCommission?: runtime.Decimal | runtime.DecimalJsLike | number | string
   globalCourseCommission?: runtime.Decimal | runtime.DecimalJsLike | number | string
   coursePlatformFeeType?: $Enums.PlatformFeeType
@@ -498,6 +515,7 @@ export type PlatformSettingsCreateInput = {
 }
 
 export type PlatformSettingsUncheckedCreateInput = {
+  globalProductCommission?: runtime.Decimal | runtime.DecimalJsLike | number | string
   globalBookCommission?: runtime.Decimal | runtime.DecimalJsLike | number | string
   globalCourseCommission?: runtime.Decimal | runtime.DecimalJsLike | number | string
   coursePlatformFeeType?: $Enums.PlatformFeeType
@@ -522,6 +540,7 @@ export type PlatformSettingsUncheckedCreateInput = {
 }
 
 export type PlatformSettingsUpdateInput = {
+  globalProductCommission?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   globalBookCommission?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   globalCourseCommission?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   coursePlatformFeeType?: Prisma.EnumPlatformFeeTypeFieldUpdateOperationsInput | $Enums.PlatformFeeType
@@ -546,6 +565,7 @@ export type PlatformSettingsUpdateInput = {
 }
 
 export type PlatformSettingsUncheckedUpdateInput = {
+  globalProductCommission?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   globalBookCommission?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   globalCourseCommission?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   coursePlatformFeeType?: Prisma.EnumPlatformFeeTypeFieldUpdateOperationsInput | $Enums.PlatformFeeType
@@ -570,6 +590,7 @@ export type PlatformSettingsUncheckedUpdateInput = {
 }
 
 export type PlatformSettingsCreateManyInput = {
+  globalProductCommission?: runtime.Decimal | runtime.DecimalJsLike | number | string
   globalBookCommission?: runtime.Decimal | runtime.DecimalJsLike | number | string
   globalCourseCommission?: runtime.Decimal | runtime.DecimalJsLike | number | string
   coursePlatformFeeType?: $Enums.PlatformFeeType
@@ -594,6 +615,7 @@ export type PlatformSettingsCreateManyInput = {
 }
 
 export type PlatformSettingsUpdateManyMutationInput = {
+  globalProductCommission?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   globalBookCommission?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   globalCourseCommission?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   coursePlatformFeeType?: Prisma.EnumPlatformFeeTypeFieldUpdateOperationsInput | $Enums.PlatformFeeType
@@ -618,6 +640,7 @@ export type PlatformSettingsUpdateManyMutationInput = {
 }
 
 export type PlatformSettingsUncheckedUpdateManyInput = {
+  globalProductCommission?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   globalBookCommission?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   globalCourseCommission?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   coursePlatformFeeType?: Prisma.EnumPlatformFeeTypeFieldUpdateOperationsInput | $Enums.PlatformFeeType
@@ -642,6 +665,7 @@ export type PlatformSettingsUncheckedUpdateManyInput = {
 }
 
 export type PlatformSettingsCountOrderByAggregateInput = {
+  globalProductCommission?: Prisma.SortOrder
   globalBookCommission?: Prisma.SortOrder
   globalCourseCommission?: Prisma.SortOrder
   coursePlatformFeeType?: Prisma.SortOrder
@@ -666,6 +690,7 @@ export type PlatformSettingsCountOrderByAggregateInput = {
 }
 
 export type PlatformSettingsAvgOrderByAggregateInput = {
+  globalProductCommission?: Prisma.SortOrder
   globalBookCommission?: Prisma.SortOrder
   globalCourseCommission?: Prisma.SortOrder
   coursePlatformFeeValue?: Prisma.SortOrder
@@ -675,6 +700,7 @@ export type PlatformSettingsAvgOrderByAggregateInput = {
 }
 
 export type PlatformSettingsMaxOrderByAggregateInput = {
+  globalProductCommission?: Prisma.SortOrder
   globalBookCommission?: Prisma.SortOrder
   globalCourseCommission?: Prisma.SortOrder
   coursePlatformFeeType?: Prisma.SortOrder
@@ -699,6 +725,7 @@ export type PlatformSettingsMaxOrderByAggregateInput = {
 }
 
 export type PlatformSettingsMinOrderByAggregateInput = {
+  globalProductCommission?: Prisma.SortOrder
   globalBookCommission?: Prisma.SortOrder
   globalCourseCommission?: Prisma.SortOrder
   coursePlatformFeeType?: Prisma.SortOrder
@@ -723,6 +750,7 @@ export type PlatformSettingsMinOrderByAggregateInput = {
 }
 
 export type PlatformSettingsSumOrderByAggregateInput = {
+  globalProductCommission?: Prisma.SortOrder
   globalBookCommission?: Prisma.SortOrder
   globalCourseCommission?: Prisma.SortOrder
   coursePlatformFeeValue?: Prisma.SortOrder
@@ -738,6 +766,7 @@ export type EnumPlatformFeeTypeFieldUpdateOperationsInput = {
 
 
 export type PlatformSettingsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  globalProductCommission?: boolean
   globalBookCommission?: boolean
   globalCourseCommission?: boolean
   coursePlatformFeeType?: boolean
@@ -762,6 +791,7 @@ export type PlatformSettingsSelect<ExtArgs extends runtime.Types.Extensions.Inte
 }, ExtArgs["result"]["platformSettings"]>
 
 export type PlatformSettingsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  globalProductCommission?: boolean
   globalBookCommission?: boolean
   globalCourseCommission?: boolean
   coursePlatformFeeType?: boolean
@@ -786,6 +816,7 @@ export type PlatformSettingsSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
 }, ExtArgs["result"]["platformSettings"]>
 
 export type PlatformSettingsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  globalProductCommission?: boolean
   globalBookCommission?: boolean
   globalCourseCommission?: boolean
   coursePlatformFeeType?: boolean
@@ -810,6 +841,7 @@ export type PlatformSettingsSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
 }, ExtArgs["result"]["platformSettings"]>
 
 export type PlatformSettingsSelectScalar = {
+  globalProductCommission?: boolean
   globalBookCommission?: boolean
   globalCourseCommission?: boolean
   coursePlatformFeeType?: boolean
@@ -833,12 +865,13 @@ export type PlatformSettingsSelectScalar = {
   registrationOpen?: boolean
 }
 
-export type PlatformSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"globalBookCommission" | "globalCourseCommission" | "coursePlatformFeeType" | "coursePlatformFeeValue" | "holdingPeriodDays" | "minimumPayout" | "financeActivatedAt" | "id" | "createdAt" | "updatedAt" | "platformName" | "logo" | "favicon" | "contactEmail" | "supportPhone" | "smtpHost" | "smtpPort" | "smtpUser" | "smtpPassword" | "maintenanceMode" | "registrationOpen", ExtArgs["result"]["platformSettings"]>
+export type PlatformSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"globalProductCommission" | "globalBookCommission" | "globalCourseCommission" | "coursePlatformFeeType" | "coursePlatformFeeValue" | "holdingPeriodDays" | "minimumPayout" | "financeActivatedAt" | "id" | "createdAt" | "updatedAt" | "platformName" | "logo" | "favicon" | "contactEmail" | "supportPhone" | "smtpHost" | "smtpPort" | "smtpUser" | "smtpPassword" | "maintenanceMode" | "registrationOpen", ExtArgs["result"]["platformSettings"]>
 
 export type $PlatformSettingsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "PlatformSettings"
   objects: {}
   scalars: runtime.Types.Extensions.GetPayloadResult<{
+    globalProductCommission: runtime.Decimal
     globalBookCommission: runtime.Decimal
     globalCourseCommission: runtime.Decimal
     coursePlatformFeeType: $Enums.PlatformFeeType
@@ -943,8 +976,8 @@ export interface PlatformSettingsDelegate<ExtArgs extends runtime.Types.Extensio
    * // Get first 10 PlatformSettings
    * const platformSettings = await prisma.platformSettings.findMany({ take: 10 })
    * 
-   * // Only select the `globalBookCommission`
-   * const platformSettingsWithGlobalBookCommissionOnly = await prisma.platformSettings.findMany({ select: { globalBookCommission: true } })
+   * // Only select the `globalProductCommission`
+   * const platformSettingsWithGlobalProductCommissionOnly = await prisma.platformSettings.findMany({ select: { globalProductCommission: true } })
    * 
    */
   findMany<T extends PlatformSettingsFindManyArgs>(args?: Prisma.SelectSubset<T, PlatformSettingsFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlatformSettingsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -988,9 +1021,9 @@ export interface PlatformSettingsDelegate<ExtArgs extends runtime.Types.Extensio
    *   ]
    * })
    * 
-   * // Create many PlatformSettings and only return the `globalBookCommission`
-   * const platformSettingsWithGlobalBookCommissionOnly = await prisma.platformSettings.createManyAndReturn({
-   *   select: { globalBookCommission: true },
+   * // Create many PlatformSettings and only return the `globalProductCommission`
+   * const platformSettingsWithGlobalProductCommissionOnly = await prisma.platformSettings.createManyAndReturn({
+   *   select: { globalProductCommission: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -1079,9 +1112,9 @@ export interface PlatformSettingsDelegate<ExtArgs extends runtime.Types.Extensio
    *   ]
    * })
    * 
-   * // Update zero or more PlatformSettings and only return the `globalBookCommission`
-   * const platformSettingsWithGlobalBookCommissionOnly = await prisma.platformSettings.updateManyAndReturn({
-   *   select: { globalBookCommission: true },
+   * // Update zero or more PlatformSettings and only return the `globalProductCommission`
+   * const platformSettingsWithGlobalProductCommissionOnly = await prisma.platformSettings.updateManyAndReturn({
+   *   select: { globalProductCommission: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -1283,6 +1316,7 @@ export interface Prisma__PlatformSettingsClient<T, Null = never, ExtArgs extends
  * Fields of the PlatformSettings model
  */
 export interface PlatformSettingsFieldRefs {
+  readonly globalProductCommission: Prisma.FieldRef<"PlatformSettings", 'Decimal'>
   readonly globalBookCommission: Prisma.FieldRef<"PlatformSettings", 'Decimal'>
   readonly globalCourseCommission: Prisma.FieldRef<"PlatformSettings", 'Decimal'>
   readonly coursePlatformFeeType: Prisma.FieldRef<"PlatformSettings", 'PlatformFeeType'>

@@ -27,6 +27,10 @@ const createOrderWithEPS = catchAsync(async (req, res): Promise<void> => {
   ResponseHandler.ok(res, 'Order Created Successfully!', result);
 });
 
+const getCheckoutQuote = catchAsync(async (req, res): Promise<void> => {
+  ResponseHandler.ok(res, 'Checkout total calculated.', await orderService.getCheckoutQuote(req));
+});
+
 const verifyEPSPayment = catchAsync(async (req, res): Promise<void> => {
   const result = await orderService.verifyEPSPayment(req);
   ResponseHandler.ok(res, 'EPS payment status retrieved successfully.', result);
@@ -58,6 +62,7 @@ const retrySteadfastConsignment = catchAsync(async (req, res): Promise<void> => 
 });
 
 export const orderController = {
+  getCheckoutQuote,
   createPayment,
   validateIPN,
   createOrderWithUDDOKTAPAY,

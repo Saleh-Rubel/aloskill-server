@@ -40,6 +40,7 @@ export type QuizSumAggregateOutputType = {
 
 export type QuizMinAggregateOutputType = {
   id: string | null
+  isActive: boolean | null
   lessonId: string | null
   title: string | null
   description: string | null
@@ -52,6 +53,7 @@ export type QuizMinAggregateOutputType = {
 
 export type QuizMaxAggregateOutputType = {
   id: string | null
+  isActive: boolean | null
   lessonId: string | null
   title: string | null
   description: string | null
@@ -64,6 +66,7 @@ export type QuizMaxAggregateOutputType = {
 
 export type QuizCountAggregateOutputType = {
   id: number
+  isActive: number
   lessonId: number
   title: number
   description: number
@@ -90,6 +93,7 @@ export type QuizSumAggregateInputType = {
 
 export type QuizMinAggregateInputType = {
   id?: true
+  isActive?: true
   lessonId?: true
   title?: true
   description?: true
@@ -102,6 +106,7 @@ export type QuizMinAggregateInputType = {
 
 export type QuizMaxAggregateInputType = {
   id?: true
+  isActive?: true
   lessonId?: true
   title?: true
   description?: true
@@ -114,6 +119,7 @@ export type QuizMaxAggregateInputType = {
 
 export type QuizCountAggregateInputType = {
   id?: true
+  isActive?: true
   lessonId?: true
   title?: true
   description?: true
@@ -213,6 +219,7 @@ export type QuizGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 
 export type QuizGroupByOutputType = {
   id: string
+  isActive: boolean
   lessonId: string
   title: string
   description: string | null
@@ -248,6 +255,7 @@ export type QuizWhereInput = {
   OR?: Prisma.QuizWhereInput[]
   NOT?: Prisma.QuizWhereInput | Prisma.QuizWhereInput[]
   id?: Prisma.StringFilter<"Quiz"> | string
+  isActive?: Prisma.BoolFilter<"Quiz"> | boolean
   lessonId?: Prisma.StringFilter<"Quiz"> | string
   title?: Prisma.StringFilter<"Quiz"> | string
   description?: Prisma.StringNullableFilter<"Quiz"> | string | null
@@ -263,6 +271,7 @@ export type QuizWhereInput = {
 
 export type QuizOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   lessonId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -282,6 +291,7 @@ export type QuizWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.QuizWhereInput | Prisma.QuizWhereInput[]
   OR?: Prisma.QuizWhereInput[]
   NOT?: Prisma.QuizWhereInput | Prisma.QuizWhereInput[]
+  isActive?: Prisma.BoolFilter<"Quiz"> | boolean
   title?: Prisma.StringFilter<"Quiz"> | string
   description?: Prisma.StringNullableFilter<"Quiz"> | string | null
   duration?: Prisma.IntNullableFilter<"Quiz"> | number | null
@@ -296,6 +306,7 @@ export type QuizWhereUniqueInput = Prisma.AtLeast<{
 
 export type QuizOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   lessonId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -316,6 +327,7 @@ export type QuizScalarWhereWithAggregatesInput = {
   OR?: Prisma.QuizScalarWhereWithAggregatesInput[]
   NOT?: Prisma.QuizScalarWhereWithAggregatesInput | Prisma.QuizScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Quiz"> | string
+  isActive?: Prisma.BoolWithAggregatesFilter<"Quiz"> | boolean
   lessonId?: Prisma.StringWithAggregatesFilter<"Quiz"> | string
   title?: Prisma.StringWithAggregatesFilter<"Quiz"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Quiz"> | string | null
@@ -328,6 +340,7 @@ export type QuizScalarWhereWithAggregatesInput = {
 
 export type QuizCreateInput = {
   id?: string
+  isActive?: boolean
   title: string
   description?: string | null
   duration?: number | null
@@ -342,6 +355,7 @@ export type QuizCreateInput = {
 
 export type QuizUncheckedCreateInput = {
   id?: string
+  isActive?: boolean
   lessonId: string
   title: string
   description?: string | null
@@ -356,6 +370,7 @@ export type QuizUncheckedCreateInput = {
 
 export type QuizUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   duration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -370,6 +385,7 @@ export type QuizUpdateInput = {
 
 export type QuizUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lessonId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -384,6 +400,7 @@ export type QuizUncheckedUpdateInput = {
 
 export type QuizCreateManyInput = {
   id?: string
+  isActive?: boolean
   lessonId: string
   title: string
   description?: string | null
@@ -396,6 +413,7 @@ export type QuizCreateManyInput = {
 
 export type QuizUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   duration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -407,6 +425,7 @@ export type QuizUpdateManyMutationInput = {
 
 export type QuizUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lessonId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -424,6 +443,7 @@ export type QuizNullableScalarRelationFilter = {
 
 export type QuizCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   lessonId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -442,6 +462,7 @@ export type QuizAvgOrderByAggregateInput = {
 
 export type QuizMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   lessonId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -454,6 +475,7 @@ export type QuizMaxOrderByAggregateInput = {
 
 export type QuizMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   lessonId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -537,6 +559,7 @@ export type QuizUpdateOneRequiredWithoutResultsNestedInput = {
 
 export type QuizCreateWithoutLessonInput = {
   id?: string
+  isActive?: boolean
   title: string
   description?: string | null
   duration?: number | null
@@ -550,6 +573,7 @@ export type QuizCreateWithoutLessonInput = {
 
 export type QuizUncheckedCreateWithoutLessonInput = {
   id?: string
+  isActive?: boolean
   title: string
   description?: string | null
   duration?: number | null
@@ -579,6 +603,7 @@ export type QuizUpdateToOneWithWhereWithoutLessonInput = {
 
 export type QuizUpdateWithoutLessonInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   duration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -592,6 +617,7 @@ export type QuizUpdateWithoutLessonInput = {
 
 export type QuizUncheckedUpdateWithoutLessonInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   duration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -605,6 +631,7 @@ export type QuizUncheckedUpdateWithoutLessonInput = {
 
 export type QuizCreateWithoutQuestionsInput = {
   id?: string
+  isActive?: boolean
   title: string
   description?: string | null
   duration?: number | null
@@ -618,6 +645,7 @@ export type QuizCreateWithoutQuestionsInput = {
 
 export type QuizUncheckedCreateWithoutQuestionsInput = {
   id?: string
+  isActive?: boolean
   lessonId: string
   title: string
   description?: string | null
@@ -647,6 +675,7 @@ export type QuizUpdateToOneWithWhereWithoutQuestionsInput = {
 
 export type QuizUpdateWithoutQuestionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   duration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -660,6 +689,7 @@ export type QuizUpdateWithoutQuestionsInput = {
 
 export type QuizUncheckedUpdateWithoutQuestionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lessonId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -673,6 +703,7 @@ export type QuizUncheckedUpdateWithoutQuestionsInput = {
 
 export type QuizCreateWithoutResultsInput = {
   id?: string
+  isActive?: boolean
   title: string
   description?: string | null
   duration?: number | null
@@ -686,6 +717,7 @@ export type QuizCreateWithoutResultsInput = {
 
 export type QuizUncheckedCreateWithoutResultsInput = {
   id?: string
+  isActive?: boolean
   lessonId: string
   title: string
   description?: string | null
@@ -715,6 +747,7 @@ export type QuizUpdateToOneWithWhereWithoutResultsInput = {
 
 export type QuizUpdateWithoutResultsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   duration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -728,6 +761,7 @@ export type QuizUpdateWithoutResultsInput = {
 
 export type QuizUncheckedUpdateWithoutResultsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lessonId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -781,6 +815,7 @@ export type QuizCountOutputTypeCountResultsArgs<ExtArgs extends runtime.Types.Ex
 
 export type QuizSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  isActive?: boolean
   lessonId?: boolean
   title?: boolean
   description?: boolean
@@ -797,6 +832,7 @@ export type QuizSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 
 export type QuizSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  isActive?: boolean
   lessonId?: boolean
   title?: boolean
   description?: boolean
@@ -810,6 +846,7 @@ export type QuizSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
 
 export type QuizSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  isActive?: boolean
   lessonId?: boolean
   title?: boolean
   description?: boolean
@@ -823,6 +860,7 @@ export type QuizSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
 
 export type QuizSelectScalar = {
   id?: boolean
+  isActive?: boolean
   lessonId?: boolean
   title?: boolean
   description?: boolean
@@ -833,7 +871,7 @@ export type QuizSelectScalar = {
   updatedAt?: boolean
 }
 
-export type QuizOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "lessonId" | "title" | "description" | "duration" | "passingScore" | "attemptsAllowed" | "createdAt" | "updatedAt", ExtArgs["result"]["quiz"]>
+export type QuizOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "isActive" | "lessonId" | "title" | "description" | "duration" | "passingScore" | "attemptsAllowed" | "createdAt" | "updatedAt", ExtArgs["result"]["quiz"]>
 export type QuizInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   lesson?: boolean | Prisma.Quiz$lessonArgs<ExtArgs>
   questions?: boolean | Prisma.Quiz$questionsArgs<ExtArgs>
@@ -856,6 +894,7 @@ export type $QuizPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    isActive: boolean
     lessonId: string
     title: string
     description: string | null
@@ -1291,6 +1330,7 @@ export interface Prisma__QuizClient<T, Null = never, ExtArgs extends runtime.Typ
  */
 export interface QuizFieldRefs {
   readonly id: Prisma.FieldRef<"Quiz", 'String'>
+  readonly isActive: Prisma.FieldRef<"Quiz", 'Boolean'>
   readonly lessonId: Prisma.FieldRef<"Quiz", 'String'>
   readonly title: Prisma.FieldRef<"Quiz", 'String'>
   readonly description: Prisma.FieldRef<"Quiz", 'String'>

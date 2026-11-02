@@ -1,3 +1,4 @@
+import { instructorCatalog } from "./finance.catalog.js";
 /* eslint-disable @typescript-eslint/no-unnecessary-condition */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-base-to-string */
@@ -98,7 +99,7 @@ export async function getSettings(tx: Tx) {
   });
   return tx.platformSettings.findUniqueOrThrow({ where: { id: financeId } });
 }
-async function actor(tx: Tx, req: Request, admin = false) {
+export async function actor(tx: Tx, req: Request, admin = false) {
   const u = await tx.user.findUnique({
     where: { email: req.user.email },
     include: { assignedRole: true, instructorProfile: true },
@@ -123,12 +124,17 @@ export async function lockInstructor(tx: Tx, userId: string) {
 /** Common ordering: order row, then sorted instructor user rows. */
 export async function resolveCommission(
   tx: Tx,
-  type: "book" | "course",
+  type: "book" | "course" | "product",
   id: string,
 ) {
   const settings = await getSettings(tx);
   const product =
-    type === "book"
+    type === "product"
+      ? await tx.product.findUniqueOrThrow({
+          where: { id },
+          include: { owner: { include: { instructorProfile: true } } },
+        })
+      : type === "book"
       ? await tx.book.findUniqueOrThrow({
           where: { id },
           include: { owner: { include: { instructorProfile: true } } },
@@ -140,11 +146,15 @@ export async function resolveCommission(
   const profile =
     "owner" in product ? product.owner.instructorProfile : product.createdBy;
   const override =
-    type === "book"
+    type === "product"
+      ? profile?.productCommissionRate
+      : type === "book"
       ? profile?.bookCommissionRate
       : profile?.courseCommissionRate;
   const global =
-    type === "book"
+    type === "product"
+      ? settings.globalProductCommission
+      : type === "book"
       ? settings.globalBookCommission
       : settings.globalCourseCommission;
   return {
@@ -162,7 +172,7 @@ export async function resolveCommission(
 }
 export async function finalizeCommission(
   tx: Tx,
-  type: "book" | "course",
+  type: "book" | "course" | "product",
   id: string,
   proposed?: unknown,
 ) {
@@ -212,12 +222,12 @@ export async function settleVerifiedOrder(
   );
   const resolved = await Promise.all(
     order.orderItems.map((i) => {
-      if (Boolean(i.courseId) === Boolean(i.bookId))
+      if ([i.courseId, i.bookId, i.productId].filter(Boolean).length !== 1)
         {return fail("Order item must contain exactly one product.");}
       return resolveCommission(
         tx,
-        i.courseId ? "course" : "book",
-        (i.courseId ?? i.bookId)!,
+        i.productId ? "product" : i.courseId ? "course" : "book",
+        (i.courseId ?? i.bookId ?? i.productId)!,
       );
     }),
   );
@@ -247,8 +257,8 @@ export async function settleVerifiedOrder(
         orderItemId: item.id,
         paymentId,
         instructorId: r.profile?.userId ?? null,
-        productId: (item.courseId ?? item.bookId)!,
-        productType: item.courseId ? "COURSE" : "BOOK",
+        productId: (item.courseId ?? item.bookId ?? item.productId)!,
+        productType: item.productId ? "PRODUCT" : item.courseId ? "COURSE" : "BOOK",
         productTitle: r.product.title,
         quantity: item.quantity,
         currency: order.currency,
@@ -366,7 +376,7 @@ async function listEntries(tx: Tx, req: Request, instructorId?: string) {
       ? { instructorId }
       : {};
   if (req.query.productType) {
-    if (!["BOOK", "COURSE"].includes(String(req.query.productType)))
+    if (!["BOOK", "COURSE", "PRODUCT"].includes(String(req.query.productType)))
       {fail("Invalid product type.");}
     where.productType = String(req.query.productType);
   }
@@ -761,6 +771,7 @@ const updatePayout = (req: Request, admin = true) =>
     return saved;
   });
 const settingsView = (s: Awaited<ReturnType<typeof getSettings>>) => ({
+  globalProductCommission: s.globalProductCommission,
   globalBookCommission: s.globalBookCommission,
   globalCourseCommission: s.globalCourseCommission,
   coursePlatformFeeType: s.coursePlatformFeeType,
@@ -788,6 +799,7 @@ const updateSettings = (req: Request) =>
     )
       {fail("Holding period must be an integer from 0 to 3650 days.");}
     const data = {
+      globalProductCommission: percentage(b.globalProductCommission ?? previous.globalProductCommission),
       globalBookCommission: percentage(b.globalBookCommission),
       globalCourseCommission: percentage(b.globalCourseCommission),
       coursePlatformFeeType: b.coursePlatformFeeType as PlatformFeeType,
@@ -812,10 +824,10 @@ const commissionSuggestion = (req: Request) =>
   read(async (tx) => {
     await actor(tx, req, true);
     const type = String(req.params.type);
-    if (!["book", "course"].includes(type)) {fail("Invalid product type.");}
+    if (!["book", "course", "product"].includes(type)) {fail("Invalid product type.");}
     const r = await resolveCommission(
       tx,
-      type as "book" | "course",
+      type as "book" | "course" | "product",
       String(req.params.id),
     );
     return {
@@ -829,9 +841,9 @@ const updateProductCommission = (req: Request) =>
   write(async (tx) => {
     const u = await actor(tx, req, true),
       type = String(req.params.type);
-    if (!["book", "course"].includes(type)) {fail("Invalid product type.");}
+    if (!["book", "course", "product"].includes(type)) {fail("Invalid product type.");}
     const id = String(req.params.id),
-      r = await resolveCommission(tx, type as "book" | "course", id);
+      r = await resolveCommission(tx, type as "book" | "course" | "product", id);
     const data =
       req.body.rate === null
         ? {
@@ -841,11 +853,12 @@ const updateProductCommission = (req: Request) =>
           }
         : await finalizeCommission(
             tx,
-            type as "book" | "course",
+            type as "book" | "course" | "product",
             id,
             req.body.rate,
           );
     if (type === "book") {await tx.book.update({ where: { id }, data });}
+    else if (type === "product") {await tx.product.update({ where: { id }, data });}
     else {await tx.course.update({ where: { id }, data });}
     await audit(tx, u.id, "PRODUCT_COMMISSION_CHANGED", id, {
       previous: r.product.commissionRate,
@@ -869,6 +882,7 @@ const instructors = (req: Request) =>
           id: true,
           userId: true,
           displayName: true,
+          productCommissionRate: true,
           bookCommissionRate: true,
           courseCommissionRate: true,
         },
@@ -893,6 +907,7 @@ const updateOverride = (req: Request) =>
     const id = String(req.params.id),
       old = await tx.instructorProfile.findUniqueOrThrow({ where: { id } });
     const data = {
+      ...(req.body.productCommissionRate === undefined ? {} : { productCommissionRate: req.body.productCommissionRate === null ? null : D(percentage(req.body.productCommissionRate)) }),
       bookCommissionRate:
         req.body.bookCommissionRate === null
           ? null
@@ -905,6 +920,7 @@ const updateOverride = (req: Request) =>
     await tx.instructorProfile.update({ where: { id }, data });
     await audit(tx, u.id, "INSTRUCTOR_COMMISSION_CHANGED", id, {
       previous: {
+        product: old.productCommissionRate,
         book: old.bookCommissionRate,
         course: old.courseCommissionRate,
       },
@@ -988,6 +1004,7 @@ const overview = (req: Request) =>
     return {
       period: { from: start, to: end },
       grossSales: sum("netSaleAmount", "SALE").toFixed(2),
+      productSales: sum("netSaleAmount", "SALE", "PRODUCT").toFixed(2),
       bookSales: sum("netSaleAmount", "SALE", "BOOK").toFixed(2),
       courseSales: sum("netSaleAmount", "SALE", "COURSE").toFixed(2),
       commissionRevenue: sum("commissionAmount", "SALE").toFixed(2),
@@ -1124,6 +1141,10 @@ const refund = (req: Request) =>
     return { id: entry.id };
   });
 export const financeService = {
+  catalog: (req: Request) => read(async tx => {
+    const user = await actor(tx, req);
+    return instructorCatalog(tx, user.id, user.instructorProfile!, await getSettings(tx), req.query.type);
+  }),
   myOverview,
   transactions,
   payouts,

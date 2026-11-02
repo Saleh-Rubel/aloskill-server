@@ -4,6 +4,7 @@ import { generalLimiter } from "../../middleware/security.js";
 import { financeController as c } from "./finance.controller.js";
 const router = express.Router({ caseSensitive: true });
 router.use(generalLimiter);
+router.get("/instructor/catalog", requireInstructor, c.catalog);
 router.get("/instructor/overview", requireInstructor, c.myOverview);
 router.get("/instructor/transactions", requireInstructor, c.myTransactions);
 router.get("/instructor/payouts", requireInstructor, c.myPayouts);

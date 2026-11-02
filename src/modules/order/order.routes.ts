@@ -34,6 +34,10 @@ router.post('/uddoktapay-webhook', orderController.verifyPayment);
 
 // EPS Payment Routes
 
+router.post('/checkout-quote', requireAuth, validate(CreateOrderWithEPS), orderController.getCheckoutQuote);
+// The checkout decides whether a payment provider is needed; retain the old URL as an alias.
+router.post('/checkout', requireAuth, validate(CreateOrderWithEPS), orderController.createOrderWithEPS);
+
 router.post(
   '/create-order-with-EPS',
   requireAuth,

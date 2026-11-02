@@ -11,9 +11,11 @@
   },
   "scripts": {
     "prepare": "husky install",
-    "dev": "tsx watch src/server.ts",
-    "worker": "npx tsx src/emails/worker.ts",
-    "dev:worker": "run-p dev worker worker:video",
+    "dev": "run-p dev:server worker worker:video",
+    "dev:server": "tsx watch src/server.ts",
+    "worker": "tsx watch src/emails/worker.ts",
+    "worker:video": "tsx watch src/modules/course/video.worker.ts",
+    "dev:worker": "npm run dev",
     "clean": "rimraf dist",
     "postinstall": "prisma generate",
     "build": "npm run clean && tsc",
@@ -37,7 +39,6 @@
     "check-lint-prettier": "run-p lint:check prettier:check",
     "check-all": "run-p typecheck lint:check prettier:check security:audit",
     "format-all": "run-p lint:fix prettier:fix",
-    "worker:video": "tsx src/modules/course/video.worker.ts",
     "worker:video:prod": "node dist/modules/course/video.worker.js"
   },
   "dependencies": {

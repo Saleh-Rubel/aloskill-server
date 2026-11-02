@@ -253,6 +253,16 @@ export type QuestionOption = Prisma.QuestionOptionModel
  */
 export type QuizResult = Prisma.QuizResultModel
 /**
+ * Model AssignmentSubmission
+ * 
+ */
+export type AssignmentSubmission = Prisma.AssignmentSubmissionModel
+/**
+ * Model AssignmentFile
+ * 
+ */
+export type AssignmentFile = Prisma.AssignmentFileModel
+/**
  * Model AuditLog
  * 
  */
@@ -262,6 +272,16 @@ export type AuditLog = Prisma.AuditLogModel
  * 
  */
 export type PlatformSettings = Prisma.PlatformSettingsModel
+/**
+ * Model Product
+ * 
+ */
+export type Product = Prisma.ProductModel
+/**
+ * Model ProductReceipt
+ * 
+ */
+export type ProductReceipt = Prisma.ProductReceiptModel
 /**
  * Model FinancialEntry
  * 

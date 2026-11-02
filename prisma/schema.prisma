@@ -129,6 +129,7 @@ enum TransactionType {
 }
 
 enum PaymentProviders {
+  NO_PAYMENT_REQUIRED
   SSLCommerce
   UDDOKTAPAY
   CASH_ON_DELIVERY
@@ -138,6 +139,7 @@ enum PaymentProviders {
 }
 
 enum PaymentMethod {
+  NO_PAYMENT_REQUIRED
   CREDIT_CARD
   DEBIT_CARD
   MOBILE_WALLET
@@ -311,9 +313,11 @@ model User {
   wishlists                Wishlist[]
   orders                   Order[]
   books                    Book[]
+  products                 Product[]
   LessonDiscussion         LessonDiscussion[]
   LessonComment            LessonComment[]
   QuizResult               QuizResult[]
+  assignmentSubmissions    AssignmentSubmission[]
   AuditLog                 AuditLog[]
   paymentMethod            PayoutMethod[]
   financialEntries         FinancialEntry[]
@@ -477,6 +481,7 @@ model InstructorProfile {
 
   bookCommissionRate   Decimal? @db.Decimal(5, 2)
   courseCommissionRate Decimal? @db.Decimal(5, 2)
+  productCommissionRate Decimal? @db.Decimal(5, 2)
 
   //==Personnal Info
   displayName String
@@ -764,6 +769,8 @@ model Lesson {
   progressRecords LessonProgress[]
   discussions     LessonDiscussion[]
   quiz            Quiz?
+  assignment      Json?
+  assignmentSubmissions AssignmentSubmission[]
 
   @@index([moduleId])
   @@index([moduleId, position])
@@ -1057,6 +1064,9 @@ model Wishlist {
 
 //== ORDER ==//
 model Order {
+  checkoutKey String? @unique
+  checkoutFingerprint String?
+  checkoutResult Json?
   financialEntries FinancialEntry[]
   financeSettledAt DateTime?
   id                        String               @id @default(uuid())
@@ -1104,6 +1114,8 @@ model OrderItem {
   courseId String?
   book     Book?   @relation(fields: [bookId], references: [id], onDelete: Restrict)
   bookId   String?
+  productId String?
+  product Product? @relation(fields: [productId], references: [id], onDelete: Restrict)
 
   format PurchaseFormat @default(DIGITAL)
 
@@ -1119,6 +1131,7 @@ model OrderItem {
 
   @@index([orderId])
   @@index([courseId])
+  @@index([productId])
   @@map("order_items")
 }
 
@@ -1414,6 +1427,7 @@ model Message {
 // Quizzes
 model Quiz {
   id          String  @id @default(uuid())
+  isActive    Boolean @default(true)
   lesson      Lesson? @relation(fields: [lessonId], references: [id], onDelete: Cascade)
   lessonId    String  @unique
   title       String
@@ -1493,6 +1507,41 @@ model QuizResult {
   @@map("quiz_results")
 }
 
+model AssignmentSubmission {
+  id String @id @default(uuid())
+  lessonId String
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  text String?
+  link String?
+  fileIds String[]
+  status String @default("SUBMITTED")
+  score Float?
+  feedback String?
+  gradedById String?
+  gradedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([lessonId, userId, createdAt])
+  @@map("assignment_submissions")
+}
+
+model AssignmentFile {
+  id String @id @default(uuid())
+  lessonId String
+  userId String
+  name String
+  mimeType String
+  size Int
+  storageKey String
+  createdAt DateTime @default(now())
+
+  @@index([lessonId, userId])
+  @@map("assignment_files")
+}
+
 model AuditLog {
   id     String @id @default(uuid())
   // Relations
@@ -1522,6 +1571,7 @@ model AuditLog {
 
 // === BASIC PLATFORM SETTINGS ===
 model PlatformSettings {
+  globalProductCommission Decimal @default(20) @db.Decimal(5, 2)
   globalBookCommission Decimal @default(0) @db.Decimal(5, 2)
   globalCourseCommission Decimal @default(20) @db.Decimal(5, 2)
   coursePlatformFeeType PlatformFeeType @default(NONE)
@@ -1551,6 +1601,57 @@ model PlatformSettings {
   registrationOpen Boolean @default(true)
 
   @@map("platform_settings")
+}
+
+enum ProductStatus {
+  DRAFT
+  PENDING
+  APPROVED
+  REJECTED
+  SUSPENDED
+}
+
+model Product {
+  id String @id @default(uuid())
+  ownerId String
+  owner User @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+  title String
+  description String @db.Text
+  category String
+  imageUrls String[]
+  proposedPrice Decimal @db.Decimal(15, 2)
+  approvedPrice Decimal? @db.Decimal(15, 2)
+  weight Int
+  stock Int @default(0)
+  status ProductStatus @default(DRAFT)
+  reviewNote String?
+  commissionRate Decimal? @db.Decimal(5, 2)
+  commissionSource String?
+  commissionApprovedAt DateTime?
+  relatedCourseId String?
+  relatedBookId String?
+  receipts ProductReceipt[]
+  orderItems OrderItem[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([ownerId, createdAt])
+  @@index([status, createdAt])
+  @@map("products")
+}
+
+model ProductReceipt {
+  id String @id @default(uuid())
+  productId String
+  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+  receivedQuantity Int
+  damagedQuantity Int @default(0)
+  receivedById String
+  note String?
+  createdAt DateTime @default(now())
+
+  @@index([productId, createdAt])
+  @@map("product_receipts")
 }
 
 

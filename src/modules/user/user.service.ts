@@ -173,8 +173,10 @@ const getStudentDashboard = (req: Request) => {
               price: true,
               courseId: true,
               bookId: true,
+              productId: true,
               course: { select: { title: true } },
               book: { select: { title: true } },
+              product: { select: { title: true } },
             },
           },
         },
@@ -217,6 +219,7 @@ const getStudentDashboard = (req: Request) => {
     ).length;
     const coursesPurchased = enrollments.length;
     const booksPurchased = uniquePurchasedBookIds.size;
+    const productsPurchased = new Set(successfulOrders.flatMap(order => order.orderItems.flatMap(item => item.productId ? [item.productId] : []))).size;
     const inTransitOrders = orders.filter(order =>
       ['PROCESSING', 'SHIPPED', 'OUT_FOR_DELIVERY'].includes(order.status)
     ).length;
@@ -250,7 +253,7 @@ const getStudentDashboard = (req: Request) => {
       itemCount: order.orderItems.reduce((sum, item) => sum + item.quantity, 0),
       orderItems: order.orderItems.map(item => ({
         id: item.id,
-        title: item.course?.title ?? item.book?.title ?? 'AloSkill item',
+        title: item.course?.title ?? item.book?.title ?? item.product?.title ?? 'AloSkill item',
         quantity: item.quantity,
         format: item.format,
       })),
@@ -264,7 +267,8 @@ const getStudentDashboard = (req: Request) => {
         displayName: user.studentProfile?.displayName ?? user.email,
       },
       stats: {
-        totalPurchases: coursesPurchased + booksPurchased,
+        totalPurchases: coursesPurchased + booksPurchased + productsPurchased,
+        productsPurchased,
         coursesPurchased,
         booksPurchased,
         ebookPurchases,

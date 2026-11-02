@@ -21,6 +21,7 @@ export const CreateOrderWithUDDOKTAPAY = z.object({
     orderSummary: z
       .object({
         items: z.object({
+          products: z.array(z.never()).max(0).optional(),
           books: z.array(
             z.object({
               id: z.string(),
@@ -47,6 +48,7 @@ export const CreateOrderWithUDDOKTAPAY = z.object({
           ),
         }),
         quantities: z.object({
+          products: z.array(z.never()).max(0).optional(),
           courses: z.array(
             z.object({
               courseId: z.string(),
@@ -69,6 +71,8 @@ export const CreateOrderWithUDDOKTAPAY = z.object({
 
 export const CreateOrderWithEPS = z.object({
   body: z.object({
+    checkoutRequestId: z.string().uuid().optional(),
+    expectedTotal: z.number().finite().nonnegative().multipleOf(0.01).optional(),
     paymentMethod: z.enum(['CASH_ON_DELIVERY', 'ONLINE_PAYMENT']),
     shippingDetails: z
       .object({
@@ -88,6 +92,10 @@ export const CreateOrderWithEPS = z.object({
     orderSummary: z
       .object({
         items: z.object({
+          products: z.array(z.object({
+            id: z.string().uuid(), title: z.string(), thumbnailUrl: z.string().optional(),
+            category: z.string().optional(), weight: z.number(), approvedPrice: z.number().finite().nonnegative(),
+          })).max(100).optional(),
           books: z.array(
             z.object({
               id: z.string(),
@@ -114,6 +122,7 @@ export const CreateOrderWithEPS = z.object({
           ),
         }),
         quantities: z.object({
+          products: z.array(z.object({ productId: z.string().uuid(), quantity: z.number().int().min(1).max(100) })).max(100).optional(),
           courses: z.array(
             z.object({
               courseId: z.string(),

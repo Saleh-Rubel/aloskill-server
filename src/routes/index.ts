@@ -1,4 +1,6 @@
+import { ProductRoutes } from "../modules/product/product.routes.js";
 import express from 'express';
+import { AssessmentRoutes } from '../modules/assessment/assessment.routes.js';
 import { FinanceRoutes } from '../modules/finance/finance.routes.js';
 import { AdminRoutes } from '../modules/admin/admin.routes.js';
 import { AuthRoutes } from '../modules/auth/auth.routes.js';
@@ -15,6 +17,8 @@ import { UserRoutes } from '../modules/user/user.routes.js';
 const router = express.Router({ caseSensitive: true });
 
 const moduleRoutes = [
+  { path: '/product', route: ProductRoutes },
+  { path: '/assessments', route: AssessmentRoutes },
   { path: '/finance', route: FinanceRoutes },
   { path: '/auth', route: AuthRoutes },
   { path: '/user', route: UserRoutes },
