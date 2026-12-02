@@ -435,6 +435,7 @@ export const ModelName = {
   AssignmentFile: 'AssignmentFile',
   AuditLog: 'AuditLog',
   PlatformSettings: 'PlatformSettings',
+  SiteAppearance: 'SiteAppearance',
   Product: 'Product',
   ProductReceipt: 'ProductReceipt',
   FinancialEntry: 'FinancialEntry',
@@ -454,7 +455,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "userSession" | "refreshToken" | "userRoleAssignment" | "permission" | "rolePermission" | "studentProfile" | "instructorProfile" | "instructorSkill" | "socialLink" | "videoUploadJob" | "videoHostingSettings" | "course" | "courseInstructor" | "module" | "lesson" | "lessonFile" | "lessonDiscussion" | "lessonComment" | "enrollment" | "lessonProgress" | "review" | "book" | "bookAuthor" | "bookFile" | "viewLog" | "wishlist" | "order" | "orderItem" | "shippingAddress" | "paymentTransaction" | "payout" | "payoutMethod" | "bankName" | "category" | "bookCategory" | "tag" | "courseTag" | "certificate" | "notification" | "conversation" | "conversationParticipant" | "message" | "quiz" | "quizQuestion" | "questionOption" | "quizResult" | "assignmentSubmission" | "assignmentFile" | "auditLog" | "platformSettings" | "product" | "productReceipt" | "financialEntry" | "payoutItem"
+    modelProps: "user" | "userSession" | "refreshToken" | "userRoleAssignment" | "permission" | "rolePermission" | "studentProfile" | "instructorProfile" | "instructorSkill" | "socialLink" | "videoUploadJob" | "videoHostingSettings" | "course" | "courseInstructor" | "module" | "lesson" | "lessonFile" | "lessonDiscussion" | "lessonComment" | "enrollment" | "lessonProgress" | "review" | "book" | "bookAuthor" | "bookFile" | "viewLog" | "wishlist" | "order" | "orderItem" | "shippingAddress" | "paymentTransaction" | "payout" | "payoutMethod" | "bankName" | "category" | "bookCategory" | "tag" | "courseTag" | "certificate" | "notification" | "conversation" | "conversationParticipant" | "message" | "quiz" | "quizQuestion" | "questionOption" | "quizResult" | "assignmentSubmission" | "assignmentFile" | "auditLog" | "platformSettings" | "siteAppearance" | "product" | "productReceipt" | "financialEntry" | "payoutItem"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -4232,6 +4233,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    SiteAppearance: {
+      payload: Prisma.$SiteAppearancePayload<ExtArgs>
+      fields: Prisma.SiteAppearanceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SiteAppearanceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SiteAppearancePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SiteAppearanceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SiteAppearancePayload>
+        }
+        findFirst: {
+          args: Prisma.SiteAppearanceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SiteAppearancePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SiteAppearanceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SiteAppearancePayload>
+        }
+        findMany: {
+          args: Prisma.SiteAppearanceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SiteAppearancePayload>[]
+        }
+        create: {
+          args: Prisma.SiteAppearanceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SiteAppearancePayload>
+        }
+        createMany: {
+          args: Prisma.SiteAppearanceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SiteAppearanceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SiteAppearancePayload>[]
+        }
+        delete: {
+          args: Prisma.SiteAppearanceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SiteAppearancePayload>
+        }
+        update: {
+          args: Prisma.SiteAppearanceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SiteAppearancePayload>
+        }
+        deleteMany: {
+          args: Prisma.SiteAppearanceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SiteAppearanceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SiteAppearanceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SiteAppearancePayload>[]
+        }
+        upsert: {
+          args: Prisma.SiteAppearanceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SiteAppearancePayload>
+        }
+        aggregate: {
+          args: Prisma.SiteAppearanceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSiteAppearance>
+        }
+        groupBy: {
+          args: Prisma.SiteAppearanceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SiteAppearanceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SiteAppearanceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SiteAppearanceCountAggregateOutputType> | number
+        }
+      }
+    }
     Product: {
       payload: Prisma.$ProductPayload<ExtArgs>
       fields: Prisma.ProductFieldRefs
@@ -5502,6 +5577,24 @@ export const PlatformSettingsScalarFieldEnum = {
 export type PlatformSettingsScalarFieldEnum = (typeof PlatformSettingsScalarFieldEnum)[keyof typeof PlatformSettingsScalarFieldEnum]
 
 
+export const SiteAppearanceScalarFieldEnum = {
+  id: 'id',
+  bodyFont: 'bodyFont',
+  headingFont: 'headingFont',
+  baseFontSize: 'baseFontSize',
+  primaryColor: 'primaryColor',
+  primaryLight: 'primaryLight',
+  primaryDark: 'primaryDark',
+  navyColor: 'navyColor',
+  navyDeep: 'navyDeep',
+  updatedById: 'updatedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SiteAppearanceScalarFieldEnum = (typeof SiteAppearanceScalarFieldEnum)[keyof typeof SiteAppearanceScalarFieldEnum]
+
+
 export const ProductScalarFieldEnum = {
   id: 'id',
   ownerId: 'ownerId',
@@ -6472,6 +6565,7 @@ export type GlobalOmitConfig = {
   assignmentFile?: Prisma.AssignmentFileOmit
   auditLog?: Prisma.AuditLogOmit
   platformSettings?: Prisma.PlatformSettingsOmit
+  siteAppearance?: Prisma.SiteAppearanceOmit
   product?: Prisma.ProductOmit
   productReceipt?: Prisma.ProductReceiptOmit
   financialEntry?: Prisma.FinancialEntryOmit

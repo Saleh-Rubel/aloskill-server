@@ -1603,6 +1603,26 @@ model PlatformSettings {
   @@map("platform_settings")
 }
 
+/// Site-wide look & feel, edited from the admin panel (singleton row, id = "default").
+/// Font fields hold keys from the server allowlist (src/modules/appearance/appearance.constants.ts),
+/// never raw CSS. Colors are validated #RRGGBB hex strings.
+model SiteAppearance {
+  id           String   @id @default("default")
+  bodyFont     String   @default("inter")
+  headingFont  String   @default("playfair-display")
+  baseFontSize Int      @default(16)
+  primaryColor String   @default("#da7c36")
+  primaryLight String   @default("#fc9759")
+  primaryDark  String   @default("#d15100")
+  navyColor    String   @default("#0d1f3c")
+  navyDeep     String   @default("#070f1e")
+  updatedById  String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("site_appearance")
+}
+
 enum ProductStatus {
   DRAFT
   PENDING

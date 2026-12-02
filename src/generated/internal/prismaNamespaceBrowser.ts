@@ -102,6 +102,7 @@ export const ModelName = {
   AssignmentFile: 'AssignmentFile',
   AuditLog: 'AuditLog',
   PlatformSettings: 'PlatformSettings',
+  SiteAppearance: 'SiteAppearance',
   Product: 'Product',
   ProductReceipt: 'ProductReceipt',
   FinancialEntry: 'FinancialEntry',
@@ -1057,6 +1058,24 @@ export const PlatformSettingsScalarFieldEnum = {
 } as const
 
 export type PlatformSettingsScalarFieldEnum = (typeof PlatformSettingsScalarFieldEnum)[keyof typeof PlatformSettingsScalarFieldEnum]
+
+
+export const SiteAppearanceScalarFieldEnum = {
+  id: 'id',
+  bodyFont: 'bodyFont',
+  headingFont: 'headingFont',
+  baseFontSize: 'baseFontSize',
+  primaryColor: 'primaryColor',
+  primaryLight: 'primaryLight',
+  primaryDark: 'primaryDark',
+  navyColor: 'navyColor',
+  navyDeep: 'navyDeep',
+  updatedById: 'updatedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SiteAppearanceScalarFieldEnum = (typeof SiteAppearanceScalarFieldEnum)[keyof typeof SiteAppearanceScalarFieldEnum]
 
 
 export const ProductScalarFieldEnum = {

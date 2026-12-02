@@ -295,6 +295,13 @@ export type AuditLog = Prisma.AuditLogModel
  */
 export type PlatformSettings = Prisma.PlatformSettingsModel
 /**
+ * Model SiteAppearance
+ * Site-wide look & feel, edited from the admin panel (singleton row, id = "default").
+ * Font fields hold keys from the server allowlist (src/modules/appearance/appearance.constants.ts),
+ * never raw CSS. Colors are validated #RRGGBB hex strings.
+ */
+export type SiteAppearance = Prisma.SiteAppearanceModel
+/**
  * Model Product
  * 
  */
