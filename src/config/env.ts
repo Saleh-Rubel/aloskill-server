@@ -62,12 +62,52 @@ const envSchema = z.object({
     .string()
     .default(process.env.BUNNY_STORAGE_ZONE_PASSWORD as string),
   BUNNY_PULL_ZONE: z.string().default(process.env.BUNNY_PULL_ZONE as string),
+  // Student submissions must use a storage zone with no public pull zone attached.
+  BUNNY_ASSESSMENT_STORAGE_ZONE: z.string().default(''),
+  BUNNY_ASSESSMENT_STORAGE_PASSWORD: z.string().default(''),
+  BUNNY_ASSESSMENT_STORAGE_REGION: z.enum(['', 'sg', 'de', 'ny', 'la', 'uk', 'se', 'br', 'jh', 'syd']).default('sg'),
   SSLCOMMERCE_STORE_ID: z.string().default(process.env.SSLCOMMERCE_STORE_ID as string),
   SSLCOMMERCE_STORE_PASSWORD: z.string().default(process.env.SSLCOMMERCE_STORE_PASS as string),
   UDDOKTAPAY_URL: z.string().default(process.env.UDDOKTAPAY_URL as string),
   UDDOKTPAY_CHECKOUT_API: z.string().default(process.env.UDDOKTPAY_CHECKOUT_API as string),
   UDDOKTPAY_VERIFY_API: z.string().default(process.env.UDDOKTPAY_VERIFY_API as string),
   UDDOKTPAY_RETURN_API: z.string().default(process.env.UDDOKTPAY_RETURN_API as string),
+  UDDOKTAPAY_WEBHOOK_URL: z.url().optional(),
+  STEADFAST_BASE_URL: z
+    .url({ message: 'Invalid Steadfast base URL' })
+    .default('https://portal.packzy.com/api/v1'),
+  STEADFAST_API_KEY: z.string().default(process.env.STEADFAST_API_KEY ?? ''),
+  STEADFAST_SECRET_KEY: z.string().default(process.env.STEADFAST_SECRET_KEY ?? ''),
+  SHIPPING_INSIDE_DHAKA: z.coerce.number().nonnegative().default(70),
+  SHIPPING_DHAKA_SUBURBAN: z.coerce.number().nonnegative().default(100),
+  SHIPPING_OUTSIDE_DHAKA: z.coerce.number().nonnegative().default(130),
+  SHIPPING_BASE_WEIGHT_KG: z.coerce.number().positive().default(.5),
+  SHIPPING_EXTRA_PER_KG: z.coerce.number().nonnegative().default(20),
+
+  GOOGLE_CLIENT_ID: z.string().default(''),
+  GOOGLE_CLIENT_SECRET: z.string().default(''),
+  GOOGLE_REDIRECT_URI: z.string().default(''),
+  YOUTUBE_CHANNEL_ID: z.string().default(''),
+  VIDEO_TOKEN_ENCRYPTION_KEY: z.string().default(''),
+  VIDEO_TEMP_DIR: z.string().default('./private-video-uploads'),
+  VIDEO_WORKER_CONCURRENCY: z.coerce.number().int().min(1).max(8).default(2),
+
+  // EPS_USERNAME: z.string().default(process.env.EPS_USERNAME as string),
+  // EPS_PASSWORD: z.string().default(process.env.EPS_PASSWORD as string),
+  // EPS_HASH_KEY: z.string().default(process.env.EPS_HASH_KEY as string),
+  // EPS_MERCHANT_ID: z.string().default(process.env.EPS_MERCHANT_ID as string),
+  // EPS_STORE_ID: z.string().default(process.env.EPS_STORE_ID as string),
+  // EPS_SANDBOX: z.coerce.boolean().default(process.env.EPS_SANDBOX === 'true'),
+
+  EPS_USERNAME: z.string().min(1, 'EPS_USERNAME is required'),
+  EPS_PASSWORD: z.string().min(1, 'EPS_PASSWORD is required'),
+  EPS_HASH_KEY: z.string().min(20, 'EPS_HASH_KEY is invalid'),
+  EPS_MERCHANT_ID: z.string().uuid('EPS_MERCHANT_ID must be a UUID'),
+  EPS_STORE_ID: z.string().uuid('EPS_STORE_ID must be a UUID'),
+  EPS_SANDBOX: z.preprocess(
+    value => value === true || value === 'true',
+    z.boolean()
+  ).default(true),
 });
 
 export const config = envSchema.parse(process.env);

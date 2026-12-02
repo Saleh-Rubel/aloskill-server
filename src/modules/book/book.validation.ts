@@ -11,6 +11,7 @@ export const CreateBookSchema = z.object({
         .string()
         .min(1, 'Author name is required')
         .regex(/^[^<>]*$/, 'Author name must not contain any opening or closing HTML tags'),
+      authorProfileId: z.uuid().optional(),
       translator: z
         .string()
         .regex(/^[^<>]*$/, 'Translator name must not contain any opening or closing HTML tags')
@@ -43,7 +44,10 @@ export const CreateBookSchema = z.object({
         .regex(/^[^<>]*$/, 'Description must not contain any opening or closing HTML tags'),
 
       purchaseCost: z.coerce.number().min(0, 'Purchase Cost cannot be negative').optional(),
-      physicalRegularPrice: z.coerce.number().min(0, 'Physical Regular Price cannot be negative').optional(),
+      physicalRegularPrice: z.coerce
+        .number()
+        .min(0, 'Physical Regular Price cannot be negative')
+        .optional(),
       physicalSalePrice: z.coerce
         .number()
         .min(0, 'Physical Sale Price cannot be negative')
@@ -99,14 +103,14 @@ export const CreateBookSchema = z.object({
     })
     .refine(
       data => {
-        if (data.formats.includes("Hardcover") && !data.physicalRegularPrice) {
+        if (data.formats.includes('Hardcover') && !data.physicalRegularPrice) {
           return false;
         }
         return true;
       },
       {
-        message: "Physical Prices are required when Hardcover format is selected",
-        path: ["physicalRegularPrice"],
+        message: 'Physical Prices are required when Hardcover format is selected',
+        path: ['physicalRegularPrice'],
       }
     )
     .refine(
@@ -159,3 +163,119 @@ export type UploadBookPayload = z.infer<typeof CreateBookSchema>;
 
 export const CreateBookBodySchema = CreateBookSchema.shape.body;
 export type CreateBookInput = z.infer<typeof CreateBookBodySchema>;
+
+const AdminNoteSchema = z
+  .string()
+  .trim()
+  .min(5, 'Admin note must be at least 5 characters.')
+  .max(500, 'Admin note cannot exceed 500 characters.')
+  .regex(/^[^<>]*$/, 'Admin note cannot contain HTML tags.');
+
+export const UpdateBookSellingSchema = z.object({
+  params: z.object({ bookId: z.uuid() }),
+  body: z.object({
+    action: z.enum(['STOP', 'RESUME']),
+    note: AdminNoteSchema,
+  }),
+});
+
+export const UpdateBookStockSchema = z.object({
+  params: z.object({ bookId: z.uuid() }),
+  body: z.object({
+    stock: z.coerce.number().int().min(0).max(1_000_000),
+    note: AdminNoteSchema,
+  }),
+});
+
+export const DeleteBookSchema = z.object({
+  params: z.object({ bookId: z.uuid() }),
+  body: z.object({ note: AdminNoteSchema }),
+});
+
+export const CreateBookCategorySchema = z.object({
+  body: z.object({
+    name: z
+      .string()
+      .trim()
+      .min(2)
+      .max(80)
+      .regex(/^[^<>]*$/),
+    parentId: z.uuid().nullable().optional(),
+  }),
+});
+
+export const CreateBookAuthorSchema = z.object({
+  body: z
+    .object({
+      name: z
+        .string()
+        .trim()
+        .min(2)
+        .max(120)
+        .regex(/^[^<>]*$/)
+        .optional(),
+      instructorProfileId: z.uuid().optional(),
+      bio: z
+        .string()
+        .trim()
+        .max(3000)
+        .regex(/^[^<>]*$/)
+        .optional(),
+      photoUrl: z.url().optional().or(z.literal('')),
+      websiteUrl: z.url().optional().or(z.literal('')),
+    })
+    .refine(data => Boolean(data.name ?? data.instructorProfileId), {
+      message: 'Provide an author name or select an instructor.',
+      path: ['name'],
+    }),
+});
+
+export const UpdateBookAuthorSchema = z.object({
+  body: z
+    .object({
+      name: z
+        .string()
+        .trim()
+        .min(2)
+        .max(120)
+        .regex(/^[^<>]*$/)
+        .optional(),
+      bio: z
+        .string()
+        .trim()
+        .max(3000)
+        .regex(/^[^<>]*$/)
+        .nullable()
+        .optional(),
+      photoUrl: z.url().nullable().optional(),
+      websiteUrl: z.url().nullable().optional(),
+      isActive: z.boolean().optional(),
+    })
+    .refine(data => Object.keys(data).length > 0, 'At least one change is required.'),
+});
+
+export const CreateBookReviewSchema = z.object({
+  params: z.object({
+    bookId: z.uuid(),
+  }),
+  body: z.object({
+    rating: z.coerce
+      .number()
+      .int()
+      .min(1, 'Rating must be at least 1')
+      .max(5, 'Rating cannot exceed 5'),
+    title: z
+      .string()
+      .trim()
+      .max(120, 'Review title cannot exceed 120 characters')
+      .regex(/^[^<>]*$/, 'Review title cannot contain HTML tags')
+      .optional()
+      .or(z.literal('')),
+    body: z
+      .string()
+      .trim()
+      .min(5, 'Review must be at least 5 characters')
+      .max(2000, 'Review cannot exceed 2000 characters')
+      .regex(/^[^<>]*$/, 'Review cannot contain HTML tags'),
+  }),
+});

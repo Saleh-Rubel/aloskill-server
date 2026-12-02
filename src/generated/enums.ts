@@ -127,10 +127,28 @@ export const NotificationType = {
   COURSE_UPDATE: 'COURSE_UPDATE',
   NEW_MESSAGE: 'NEW_MESSAGE',
   PAYMENT_SUCCESS: 'PAYMENT_SUCCESS',
+  ORDER_UPDATE: 'ORDER_UPDATE',
+  APPROVAL_UPDATE: 'APPROVAL_UPDATE',
+  ACCOUNT_UPDATE: 'ACCOUNT_UPDATE',
   SYSTEM_ALERT: 'SYSTEM_ALERT'
 } as const
 
 export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType]
+
+
+export const ConversationType = {
+  DIRECT: 'DIRECT'
+} as const
+
+export type ConversationType = (typeof ConversationType)[keyof typeof ConversationType]
+
+
+export const MessageType = {
+  TEXT: 'TEXT',
+  SYSTEM: 'SYSTEM'
+} as const
+
+export type MessageType = (typeof MessageType)[keyof typeof MessageType]
 
 
 export const PaymentStatus = {
@@ -162,17 +180,20 @@ export type TransactionType = (typeof TransactionType)[keyof typeof TransactionT
 
 
 export const PaymentProviders = {
+  NO_PAYMENT_REQUIRED: 'NO_PAYMENT_REQUIRED',
   SSLCommerce: 'SSLCommerce',
   UDDOKTAPAY: 'UDDOKTAPAY',
   CASH_ON_DELIVERY: 'CASH_ON_DELIVERY',
   STRIPE: 'STRIPE',
-  PAYPAL: 'PAYPAL'
+  PAYPAL: 'PAYPAL',
+  EPS: 'EPS'
 } as const
 
 export type PaymentProviders = (typeof PaymentProviders)[keyof typeof PaymentProviders]
 
 
 export const PaymentMethod = {
+  NO_PAYMENT_REQUIRED: 'NO_PAYMENT_REQUIRED',
   CREDIT_CARD: 'CREDIT_CARD',
   DEBIT_CARD: 'DEBIT_CARD',
   MOBILE_WALLET: 'MOBILE_WALLET',
@@ -308,6 +329,7 @@ export type BookFileType = (typeof BookFileType)[keyof typeof BookFileType]
 export const BookStatus = {
   PENDING: 'PENDING',
   APPROVED: 'APPROVED',
+  SUSPENDED: 'SUSPENDED',
   DRAFT: 'DRAFT'
 } as const
 
@@ -322,9 +344,88 @@ export const PurchaseFormat = {
 export type PurchaseFormat = (typeof PurchaseFormat)[keyof typeof PurchaseFormat]
 
 
+export const VideoHostingType = {
+  FREE: 'FREE',
+  PREMIUM: 'PREMIUM'
+} as const
+
+export type VideoHostingType = (typeof VideoHostingType)[keyof typeof VideoHostingType]
+
+
+export const VideoProvider = {
+  YOUTUBE: 'YOUTUBE',
+  BUNNY: 'BUNNY'
+} as const
+
+export type VideoProvider = (typeof VideoProvider)[keyof typeof VideoProvider]
+
+
+export const VideoJobStatus = {
+  STAGING: 'STAGING',
+  QUEUED: 'QUEUED',
+  UPLOADING: 'UPLOADING',
+  PROCESSING: 'PROCESSING',
+  READY: 'READY',
+  FAILED: 'FAILED',
+  CANCELLED: 'CANCELLED',
+  RETIRED: 'RETIRED'
+} as const
+
+export type VideoJobStatus = (typeof VideoJobStatus)[keyof typeof VideoJobStatus]
+
+
 export const DeliveryArea = {
   INSIDE_DHAKA: 'INSIDE_DHAKA',
+  DHAKA_SUBURBAN: 'DHAKA_SUBURBAN',
   OUTSIDE_DHAKA: 'OUTSIDE_DHAKA'
 } as const
 
 export type DeliveryArea = (typeof DeliveryArea)[keyof typeof DeliveryArea]
+
+
+export const ProductStatus = {
+  DRAFT: 'DRAFT',
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  SUSPENDED: 'SUSPENDED'
+} as const
+
+export type ProductStatus = (typeof ProductStatus)[keyof typeof ProductStatus]
+
+
+export const PlatformFeeType = {
+  NONE: 'NONE',
+  FIXED: 'FIXED',
+  PERCENTAGE: 'PERCENTAGE'
+} as const
+
+export type PlatformFeeType = (typeof PlatformFeeType)[keyof typeof PlatformFeeType]
+
+
+export const FinancialEntryKind = {
+  SALE: 'SALE',
+  REFUND: 'REFUND'
+} as const
+
+export type FinancialEntryKind = (typeof FinancialEntryKind)[keyof typeof FinancialEntryKind]
+
+
+export const EarningStatus = {
+  PENDING: 'PENDING',
+  AVAILABLE: 'AVAILABLE'
+} as const
+
+export type EarningStatus = (typeof EarningStatus)[keyof typeof EarningStatus]
+
+
+export const PayoutWorkflowStatus = {
+  REQUESTED: 'REQUESTED',
+  APPROVED: 'APPROVED',
+  PROCESSING: 'PROCESSING',
+  PAID: 'PAID',
+  REJECTED: 'REJECTED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type PayoutWorkflowStatus = (typeof PayoutWorkflowStatus)[keyof typeof PayoutWorkflowStatus]

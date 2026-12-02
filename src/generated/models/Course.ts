@@ -14,7 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace.js"
 
 /**
  * Model Course
- * Courses & content
+ * 
  */
 export type CourseModel = runtime.Types.Result.DefaultSelection<Prisma.$CoursePayload>
 
@@ -27,6 +27,7 @@ export type AggregateCourse = {
 }
 
 export type CourseAvgAggregateOutputType = {
+  commissionRate: runtime.Decimal | null
   originalPrice: runtime.Decimal | null
   discountPercent: number | null
   discountPrice: runtime.Decimal | null
@@ -40,6 +41,7 @@ export type CourseAvgAggregateOutputType = {
 }
 
 export type CourseSumAggregateOutputType = {
+  commissionRate: runtime.Decimal | null
   originalPrice: runtime.Decimal | null
   discountPercent: number | null
   discountPrice: runtime.Decimal | null
@@ -53,6 +55,13 @@ export type CourseSumAggregateOutputType = {
 }
 
 export type CourseMinAggregateOutputType = {
+  defaultHosting: $Enums.VideoHostingType | null
+  youtubePlaylistId: string | null
+  playlistSyncError: string | null
+  playlistSyncedAt: Date | null
+  commissionRate: runtime.Decimal | null
+  commissionSource: string | null
+  commissionApprovedAt: Date | null
   id: string | null
   title: string | null
   slug: string | null
@@ -87,6 +96,13 @@ export type CourseMinAggregateOutputType = {
 }
 
 export type CourseMaxAggregateOutputType = {
+  defaultHosting: $Enums.VideoHostingType | null
+  youtubePlaylistId: string | null
+  playlistSyncError: string | null
+  playlistSyncedAt: Date | null
+  commissionRate: runtime.Decimal | null
+  commissionSource: string | null
+  commissionApprovedAt: Date | null
   id: string | null
   title: string | null
   slug: string | null
@@ -121,6 +137,13 @@ export type CourseMaxAggregateOutputType = {
 }
 
 export type CourseCountAggregateOutputType = {
+  defaultHosting: number
+  youtubePlaylistId: number
+  playlistSyncError: number
+  playlistSyncedAt: number
+  commissionRate: number
+  commissionSource: number
+  commissionApprovedAt: number
   id: number
   title: number
   slug: number
@@ -158,6 +181,7 @@ export type CourseCountAggregateOutputType = {
 
 
 export type CourseAvgAggregateInputType = {
+  commissionRate?: true
   originalPrice?: true
   discountPercent?: true
   discountPrice?: true
@@ -171,6 +195,7 @@ export type CourseAvgAggregateInputType = {
 }
 
 export type CourseSumAggregateInputType = {
+  commissionRate?: true
   originalPrice?: true
   discountPercent?: true
   discountPrice?: true
@@ -184,6 +209,13 @@ export type CourseSumAggregateInputType = {
 }
 
 export type CourseMinAggregateInputType = {
+  defaultHosting?: true
+  youtubePlaylistId?: true
+  playlistSyncError?: true
+  playlistSyncedAt?: true
+  commissionRate?: true
+  commissionSource?: true
+  commissionApprovedAt?: true
   id?: true
   title?: true
   slug?: true
@@ -218,6 +250,13 @@ export type CourseMinAggregateInputType = {
 }
 
 export type CourseMaxAggregateInputType = {
+  defaultHosting?: true
+  youtubePlaylistId?: true
+  playlistSyncError?: true
+  playlistSyncedAt?: true
+  commissionRate?: true
+  commissionSource?: true
+  commissionApprovedAt?: true
   id?: true
   title?: true
   slug?: true
@@ -252,6 +291,13 @@ export type CourseMaxAggregateInputType = {
 }
 
 export type CourseCountAggregateInputType = {
+  defaultHosting?: true
+  youtubePlaylistId?: true
+  playlistSyncError?: true
+  playlistSyncedAt?: true
+  commissionRate?: true
+  commissionSource?: true
+  commissionApprovedAt?: true
   id?: true
   title?: true
   slug?: true
@@ -374,6 +420,13 @@ export type CourseGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 }
 
 export type CourseGroupByOutputType = {
+  defaultHosting: $Enums.VideoHostingType
+  youtubePlaylistId: string | null
+  playlistSyncError: string | null
+  playlistSyncedAt: Date | null
+  commissionRate: runtime.Decimal | null
+  commissionSource: string | null
+  commissionApprovedAt: Date | null
   id: string
   title: string
   slug: string
@@ -432,6 +485,13 @@ export type CourseWhereInput = {
   AND?: Prisma.CourseWhereInput | Prisma.CourseWhereInput[]
   OR?: Prisma.CourseWhereInput[]
   NOT?: Prisma.CourseWhereInput | Prisma.CourseWhereInput[]
+  defaultHosting?: Prisma.EnumVideoHostingTypeFilter<"Course"> | $Enums.VideoHostingType
+  youtubePlaylistId?: Prisma.StringNullableFilter<"Course"> | string | null
+  playlistSyncError?: Prisma.StringNullableFilter<"Course"> | string | null
+  playlistSyncedAt?: Prisma.DateTimeNullableFilter<"Course"> | Date | string | null
+  commissionRate?: Prisma.DecimalNullableFilter<"Course"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.StringNullableFilter<"Course"> | string | null
+  commissionApprovedAt?: Prisma.DateTimeNullableFilter<"Course"> | Date | string | null
   id?: Prisma.StringFilter<"Course"> | string
   title?: Prisma.StringFilter<"Course"> | string
   slug?: Prisma.StringFilter<"Course"> | string
@@ -478,6 +538,13 @@ export type CourseWhereInput = {
 }
 
 export type CourseOrderByWithRelationInput = {
+  defaultHosting?: Prisma.SortOrder
+  youtubePlaylistId?: Prisma.SortOrderInput | Prisma.SortOrder
+  playlistSyncError?: Prisma.SortOrderInput | Prisma.SortOrder
+  playlistSyncedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  commissionRate?: Prisma.SortOrderInput | Prisma.SortOrder
+  commissionSource?: Prisma.SortOrderInput | Prisma.SortOrder
+  commissionApprovedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
   slug?: Prisma.SortOrder
@@ -529,6 +596,13 @@ export type CourseWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.CourseWhereInput | Prisma.CourseWhereInput[]
   OR?: Prisma.CourseWhereInput[]
   NOT?: Prisma.CourseWhereInput | Prisma.CourseWhereInput[]
+  defaultHosting?: Prisma.EnumVideoHostingTypeFilter<"Course"> | $Enums.VideoHostingType
+  youtubePlaylistId?: Prisma.StringNullableFilter<"Course"> | string | null
+  playlistSyncError?: Prisma.StringNullableFilter<"Course"> | string | null
+  playlistSyncedAt?: Prisma.DateTimeNullableFilter<"Course"> | Date | string | null
+  commissionRate?: Prisma.DecimalNullableFilter<"Course"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.StringNullableFilter<"Course"> | string | null
+  commissionApprovedAt?: Prisma.DateTimeNullableFilter<"Course"> | Date | string | null
   title?: Prisma.StringFilter<"Course"> | string
   description?: Prisma.StringFilter<"Course"> | string
   welcomeMessage?: Prisma.StringNullableFilter<"Course"> | string | null
@@ -573,6 +647,13 @@ export type CourseWhereUniqueInput = Prisma.AtLeast<{
 }, "id" | "slug">
 
 export type CourseOrderByWithAggregationInput = {
+  defaultHosting?: Prisma.SortOrder
+  youtubePlaylistId?: Prisma.SortOrderInput | Prisma.SortOrder
+  playlistSyncError?: Prisma.SortOrderInput | Prisma.SortOrder
+  playlistSyncedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  commissionRate?: Prisma.SortOrderInput | Prisma.SortOrder
+  commissionSource?: Prisma.SortOrderInput | Prisma.SortOrder
+  commissionApprovedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
   slug?: Prisma.SortOrder
@@ -616,6 +697,13 @@ export type CourseScalarWhereWithAggregatesInput = {
   AND?: Prisma.CourseScalarWhereWithAggregatesInput | Prisma.CourseScalarWhereWithAggregatesInput[]
   OR?: Prisma.CourseScalarWhereWithAggregatesInput[]
   NOT?: Prisma.CourseScalarWhereWithAggregatesInput | Prisma.CourseScalarWhereWithAggregatesInput[]
+  defaultHosting?: Prisma.EnumVideoHostingTypeWithAggregatesFilter<"Course"> | $Enums.VideoHostingType
+  youtubePlaylistId?: Prisma.StringNullableWithAggregatesFilter<"Course"> | string | null
+  playlistSyncError?: Prisma.StringNullableWithAggregatesFilter<"Course"> | string | null
+  playlistSyncedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Course"> | Date | string | null
+  commissionRate?: Prisma.DecimalNullableWithAggregatesFilter<"Course"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.StringNullableWithAggregatesFilter<"Course"> | string | null
+  commissionApprovedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Course"> | Date | string | null
   id?: Prisma.StringWithAggregatesFilter<"Course"> | string
   title?: Prisma.StringWithAggregatesFilter<"Course"> | string
   slug?: Prisma.StringWithAggregatesFilter<"Course"> | string
@@ -651,6 +739,13 @@ export type CourseScalarWhereWithAggregatesInput = {
 }
 
 export type CourseCreateInput = {
+  defaultHosting?: $Enums.VideoHostingType
+  youtubePlaylistId?: string | null
+  playlistSyncError?: string | null
+  playlistSyncedAt?: Date | string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
   id?: string
   title: string
   slug: string
@@ -695,6 +790,13 @@ export type CourseCreateInput = {
 }
 
 export type CourseUncheckedCreateInput = {
+  defaultHosting?: $Enums.VideoHostingType
+  youtubePlaylistId?: string | null
+  playlistSyncError?: string | null
+  playlistSyncedAt?: Date | string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
   id?: string
   title: string
   slug: string
@@ -739,6 +841,13 @@ export type CourseUncheckedCreateInput = {
 }
 
 export type CourseUpdateInput = {
+  defaultHosting?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  youtubePlaylistId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -783,6 +892,13 @@ export type CourseUpdateInput = {
 }
 
 export type CourseUncheckedUpdateInput = {
+  defaultHosting?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  youtubePlaylistId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -827,6 +943,13 @@ export type CourseUncheckedUpdateInput = {
 }
 
 export type CourseCreateManyInput = {
+  defaultHosting?: $Enums.VideoHostingType
+  youtubePlaylistId?: string | null
+  playlistSyncError?: string | null
+  playlistSyncedAt?: Date | string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
   id?: string
   title: string
   slug: string
@@ -862,6 +985,13 @@ export type CourseCreateManyInput = {
 }
 
 export type CourseUpdateManyMutationInput = {
+  defaultHosting?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  youtubePlaylistId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -895,6 +1025,13 @@ export type CourseUpdateManyMutationInput = {
 }
 
 export type CourseUncheckedUpdateManyInput = {
+  defaultHosting?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  youtubePlaylistId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -940,6 +1077,13 @@ export type CourseOrderByRelationAggregateInput = {
 }
 
 export type CourseCountOrderByAggregateInput = {
+  defaultHosting?: Prisma.SortOrder
+  youtubePlaylistId?: Prisma.SortOrder
+  playlistSyncError?: Prisma.SortOrder
+  playlistSyncedAt?: Prisma.SortOrder
+  commissionRate?: Prisma.SortOrder
+  commissionSource?: Prisma.SortOrder
+  commissionApprovedAt?: Prisma.SortOrder
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
   slug?: Prisma.SortOrder
@@ -975,6 +1119,7 @@ export type CourseCountOrderByAggregateInput = {
 }
 
 export type CourseAvgOrderByAggregateInput = {
+  commissionRate?: Prisma.SortOrder
   originalPrice?: Prisma.SortOrder
   discountPercent?: Prisma.SortOrder
   discountPrice?: Prisma.SortOrder
@@ -988,6 +1133,13 @@ export type CourseAvgOrderByAggregateInput = {
 }
 
 export type CourseMaxOrderByAggregateInput = {
+  defaultHosting?: Prisma.SortOrder
+  youtubePlaylistId?: Prisma.SortOrder
+  playlistSyncError?: Prisma.SortOrder
+  playlistSyncedAt?: Prisma.SortOrder
+  commissionRate?: Prisma.SortOrder
+  commissionSource?: Prisma.SortOrder
+  commissionApprovedAt?: Prisma.SortOrder
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
   slug?: Prisma.SortOrder
@@ -1022,6 +1174,13 @@ export type CourseMaxOrderByAggregateInput = {
 }
 
 export type CourseMinOrderByAggregateInput = {
+  defaultHosting?: Prisma.SortOrder
+  youtubePlaylistId?: Prisma.SortOrder
+  playlistSyncError?: Prisma.SortOrder
+  playlistSyncedAt?: Prisma.SortOrder
+  commissionRate?: Prisma.SortOrder
+  commissionSource?: Prisma.SortOrder
+  commissionApprovedAt?: Prisma.SortOrder
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
   slug?: Prisma.SortOrder
@@ -1056,6 +1215,7 @@ export type CourseMinOrderByAggregateInput = {
 }
 
 export type CourseSumOrderByAggregateInput = {
+  commissionRate?: Prisma.SortOrder
   originalPrice?: Prisma.SortOrder
   discountPercent?: Prisma.SortOrder
   discountPrice?: Prisma.SortOrder
@@ -1118,14 +1278,6 @@ export type CourseUncheckedUpdateManyWithoutCreatedByNestedInput = {
   update?: Prisma.CourseUpdateWithWhereUniqueWithoutCreatedByInput | Prisma.CourseUpdateWithWhereUniqueWithoutCreatedByInput[]
   updateMany?: Prisma.CourseUpdateManyWithWhereWithoutCreatedByInput | Prisma.CourseUpdateManyWithWhereWithoutCreatedByInput[]
   deleteMany?: Prisma.CourseScalarWhereInput | Prisma.CourseScalarWhereInput[]
-}
-
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
 }
 
 export type EnumCourseStatusFieldUpdateOperationsInput = {
@@ -1313,6 +1465,13 @@ export type CourseUpdateOneRequiredWithoutTagsNestedInput = {
 }
 
 export type CourseCreateWithoutCreatedByInput = {
+  defaultHosting?: $Enums.VideoHostingType
+  youtubePlaylistId?: string | null
+  playlistSyncError?: string | null
+  playlistSyncedAt?: Date | string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
   id?: string
   title: string
   slug: string
@@ -1356,6 +1515,13 @@ export type CourseCreateWithoutCreatedByInput = {
 }
 
 export type CourseUncheckedCreateWithoutCreatedByInput = {
+  defaultHosting?: $Enums.VideoHostingType
+  youtubePlaylistId?: string | null
+  playlistSyncError?: string | null
+  playlistSyncedAt?: Date | string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
   id?: string
   title: string
   slug: string
@@ -1428,6 +1594,13 @@ export type CourseScalarWhereInput = {
   AND?: Prisma.CourseScalarWhereInput | Prisma.CourseScalarWhereInput[]
   OR?: Prisma.CourseScalarWhereInput[]
   NOT?: Prisma.CourseScalarWhereInput | Prisma.CourseScalarWhereInput[]
+  defaultHosting?: Prisma.EnumVideoHostingTypeFilter<"Course"> | $Enums.VideoHostingType
+  youtubePlaylistId?: Prisma.StringNullableFilter<"Course"> | string | null
+  playlistSyncError?: Prisma.StringNullableFilter<"Course"> | string | null
+  playlistSyncedAt?: Prisma.DateTimeNullableFilter<"Course"> | Date | string | null
+  commissionRate?: Prisma.DecimalNullableFilter<"Course"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.StringNullableFilter<"Course"> | string | null
+  commissionApprovedAt?: Prisma.DateTimeNullableFilter<"Course"> | Date | string | null
   id?: Prisma.StringFilter<"Course"> | string
   title?: Prisma.StringFilter<"Course"> | string
   slug?: Prisma.StringFilter<"Course"> | string
@@ -1463,6 +1636,13 @@ export type CourseScalarWhereInput = {
 }
 
 export type CourseCreateWithoutCourseInstructorsInput = {
+  defaultHosting?: $Enums.VideoHostingType
+  youtubePlaylistId?: string | null
+  playlistSyncError?: string | null
+  playlistSyncedAt?: Date | string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
   id?: string
   title: string
   slug: string
@@ -1506,6 +1686,13 @@ export type CourseCreateWithoutCourseInstructorsInput = {
 }
 
 export type CourseUncheckedCreateWithoutCourseInstructorsInput = {
+  defaultHosting?: $Enums.VideoHostingType
+  youtubePlaylistId?: string | null
+  playlistSyncError?: string | null
+  playlistSyncedAt?: Date | string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
   id?: string
   title: string
   slug: string
@@ -1565,6 +1752,13 @@ export type CourseUpdateToOneWithWhereWithoutCourseInstructorsInput = {
 }
 
 export type CourseUpdateWithoutCourseInstructorsInput = {
+  defaultHosting?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  youtubePlaylistId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1608,6 +1802,13 @@ export type CourseUpdateWithoutCourseInstructorsInput = {
 }
 
 export type CourseUncheckedUpdateWithoutCourseInstructorsInput = {
+  defaultHosting?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  youtubePlaylistId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1651,6 +1852,13 @@ export type CourseUncheckedUpdateWithoutCourseInstructorsInput = {
 }
 
 export type CourseCreateWithoutModulesInput = {
+  defaultHosting?: $Enums.VideoHostingType
+  youtubePlaylistId?: string | null
+  playlistSyncError?: string | null
+  playlistSyncedAt?: Date | string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
   id?: string
   title: string
   slug: string
@@ -1694,6 +1902,13 @@ export type CourseCreateWithoutModulesInput = {
 }
 
 export type CourseUncheckedCreateWithoutModulesInput = {
+  defaultHosting?: $Enums.VideoHostingType
+  youtubePlaylistId?: string | null
+  playlistSyncError?: string | null
+  playlistSyncedAt?: Date | string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
   id?: string
   title: string
   slug: string
@@ -1753,6 +1968,13 @@ export type CourseUpdateToOneWithWhereWithoutModulesInput = {
 }
 
 export type CourseUpdateWithoutModulesInput = {
+  defaultHosting?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  youtubePlaylistId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1796,6 +2018,13 @@ export type CourseUpdateWithoutModulesInput = {
 }
 
 export type CourseUncheckedUpdateWithoutModulesInput = {
+  defaultHosting?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  youtubePlaylistId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1839,6 +2068,13 @@ export type CourseUncheckedUpdateWithoutModulesInput = {
 }
 
 export type CourseCreateWithoutEnrollmentsInput = {
+  defaultHosting?: $Enums.VideoHostingType
+  youtubePlaylistId?: string | null
+  playlistSyncError?: string | null
+  playlistSyncedAt?: Date | string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
   id?: string
   title: string
   slug: string
@@ -1882,6 +2118,13 @@ export type CourseCreateWithoutEnrollmentsInput = {
 }
 
 export type CourseUncheckedCreateWithoutEnrollmentsInput = {
+  defaultHosting?: $Enums.VideoHostingType
+  youtubePlaylistId?: string | null
+  playlistSyncError?: string | null
+  playlistSyncedAt?: Date | string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
   id?: string
   title: string
   slug: string
@@ -1941,6 +2184,13 @@ export type CourseUpdateToOneWithWhereWithoutEnrollmentsInput = {
 }
 
 export type CourseUpdateWithoutEnrollmentsInput = {
+  defaultHosting?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  youtubePlaylistId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1984,6 +2234,13 @@ export type CourseUpdateWithoutEnrollmentsInput = {
 }
 
 export type CourseUncheckedUpdateWithoutEnrollmentsInput = {
+  defaultHosting?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  youtubePlaylistId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2027,6 +2284,13 @@ export type CourseUncheckedUpdateWithoutEnrollmentsInput = {
 }
 
 export type CourseCreateWithoutLessonProgressInput = {
+  defaultHosting?: $Enums.VideoHostingType
+  youtubePlaylistId?: string | null
+  playlistSyncError?: string | null
+  playlistSyncedAt?: Date | string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
   id?: string
   title: string
   slug: string
@@ -2070,6 +2334,13 @@ export type CourseCreateWithoutLessonProgressInput = {
 }
 
 export type CourseUncheckedCreateWithoutLessonProgressInput = {
+  defaultHosting?: $Enums.VideoHostingType
+  youtubePlaylistId?: string | null
+  playlistSyncError?: string | null
+  playlistSyncedAt?: Date | string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
   id?: string
   title: string
   slug: string
@@ -2129,6 +2400,13 @@ export type CourseUpdateToOneWithWhereWithoutLessonProgressInput = {
 }
 
 export type CourseUpdateWithoutLessonProgressInput = {
+  defaultHosting?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  youtubePlaylistId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2172,6 +2450,13 @@ export type CourseUpdateWithoutLessonProgressInput = {
 }
 
 export type CourseUncheckedUpdateWithoutLessonProgressInput = {
+  defaultHosting?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  youtubePlaylistId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2215,6 +2500,13 @@ export type CourseUncheckedUpdateWithoutLessonProgressInput = {
 }
 
 export type CourseCreateWithoutReviewsInput = {
+  defaultHosting?: $Enums.VideoHostingType
+  youtubePlaylistId?: string | null
+  playlistSyncError?: string | null
+  playlistSyncedAt?: Date | string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
   id?: string
   title: string
   slug: string
@@ -2258,6 +2550,13 @@ export type CourseCreateWithoutReviewsInput = {
 }
 
 export type CourseUncheckedCreateWithoutReviewsInput = {
+  defaultHosting?: $Enums.VideoHostingType
+  youtubePlaylistId?: string | null
+  playlistSyncError?: string | null
+  playlistSyncedAt?: Date | string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
   id?: string
   title: string
   slug: string
@@ -2317,6 +2616,13 @@ export type CourseUpdateToOneWithWhereWithoutReviewsInput = {
 }
 
 export type CourseUpdateWithoutReviewsInput = {
+  defaultHosting?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  youtubePlaylistId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2360,6 +2666,13 @@ export type CourseUpdateWithoutReviewsInput = {
 }
 
 export type CourseUncheckedUpdateWithoutReviewsInput = {
+  defaultHosting?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  youtubePlaylistId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2403,6 +2716,13 @@ export type CourseUncheckedUpdateWithoutReviewsInput = {
 }
 
 export type CourseCreateWithoutWishlistedByInput = {
+  defaultHosting?: $Enums.VideoHostingType
+  youtubePlaylistId?: string | null
+  playlistSyncError?: string | null
+  playlistSyncedAt?: Date | string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
   id?: string
   title: string
   slug: string
@@ -2446,6 +2766,13 @@ export type CourseCreateWithoutWishlistedByInput = {
 }
 
 export type CourseUncheckedCreateWithoutWishlistedByInput = {
+  defaultHosting?: $Enums.VideoHostingType
+  youtubePlaylistId?: string | null
+  playlistSyncError?: string | null
+  playlistSyncedAt?: Date | string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
   id?: string
   title: string
   slug: string
@@ -2505,6 +2832,13 @@ export type CourseUpdateToOneWithWhereWithoutWishlistedByInput = {
 }
 
 export type CourseUpdateWithoutWishlistedByInput = {
+  defaultHosting?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  youtubePlaylistId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2548,6 +2882,13 @@ export type CourseUpdateWithoutWishlistedByInput = {
 }
 
 export type CourseUncheckedUpdateWithoutWishlistedByInput = {
+  defaultHosting?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  youtubePlaylistId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2591,6 +2932,13 @@ export type CourseUncheckedUpdateWithoutWishlistedByInput = {
 }
 
 export type CourseCreateWithoutOrderItemInput = {
+  defaultHosting?: $Enums.VideoHostingType
+  youtubePlaylistId?: string | null
+  playlistSyncError?: string | null
+  playlistSyncedAt?: Date | string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
   id?: string
   title: string
   slug: string
@@ -2634,6 +2982,13 @@ export type CourseCreateWithoutOrderItemInput = {
 }
 
 export type CourseUncheckedCreateWithoutOrderItemInput = {
+  defaultHosting?: $Enums.VideoHostingType
+  youtubePlaylistId?: string | null
+  playlistSyncError?: string | null
+  playlistSyncedAt?: Date | string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
   id?: string
   title: string
   slug: string
@@ -2693,6 +3048,13 @@ export type CourseUpdateToOneWithWhereWithoutOrderItemInput = {
 }
 
 export type CourseUpdateWithoutOrderItemInput = {
+  defaultHosting?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  youtubePlaylistId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2736,6 +3098,13 @@ export type CourseUpdateWithoutOrderItemInput = {
 }
 
 export type CourseUncheckedUpdateWithoutOrderItemInput = {
+  defaultHosting?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  youtubePlaylistId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2779,6 +3148,13 @@ export type CourseUncheckedUpdateWithoutOrderItemInput = {
 }
 
 export type CourseCreateWithoutPaymentTransactionInput = {
+  defaultHosting?: $Enums.VideoHostingType
+  youtubePlaylistId?: string | null
+  playlistSyncError?: string | null
+  playlistSyncedAt?: Date | string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
   id?: string
   title: string
   slug: string
@@ -2822,6 +3198,13 @@ export type CourseCreateWithoutPaymentTransactionInput = {
 }
 
 export type CourseUncheckedCreateWithoutPaymentTransactionInput = {
+  defaultHosting?: $Enums.VideoHostingType
+  youtubePlaylistId?: string | null
+  playlistSyncError?: string | null
+  playlistSyncedAt?: Date | string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
   id?: string
   title: string
   slug: string
@@ -2881,6 +3264,13 @@ export type CourseUpdateToOneWithWhereWithoutPaymentTransactionInput = {
 }
 
 export type CourseUpdateWithoutPaymentTransactionInput = {
+  defaultHosting?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  youtubePlaylistId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2924,6 +3314,13 @@ export type CourseUpdateWithoutPaymentTransactionInput = {
 }
 
 export type CourseUncheckedUpdateWithoutPaymentTransactionInput = {
+  defaultHosting?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  youtubePlaylistId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2967,6 +3364,13 @@ export type CourseUncheckedUpdateWithoutPaymentTransactionInput = {
 }
 
 export type CourseCreateWithoutCategoryInput = {
+  defaultHosting?: $Enums.VideoHostingType
+  youtubePlaylistId?: string | null
+  playlistSyncError?: string | null
+  playlistSyncedAt?: Date | string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
   id?: string
   title: string
   slug: string
@@ -3010,6 +3414,13 @@ export type CourseCreateWithoutCategoryInput = {
 }
 
 export type CourseUncheckedCreateWithoutCategoryInput = {
+  defaultHosting?: $Enums.VideoHostingType
+  youtubePlaylistId?: string | null
+  playlistSyncError?: string | null
+  playlistSyncedAt?: Date | string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
   id?: string
   title: string
   slug: string
@@ -3079,6 +3490,13 @@ export type CourseUpdateManyWithWhereWithoutCategoryInput = {
 }
 
 export type CourseCreateWithoutTagsInput = {
+  defaultHosting?: $Enums.VideoHostingType
+  youtubePlaylistId?: string | null
+  playlistSyncError?: string | null
+  playlistSyncedAt?: Date | string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
   id?: string
   title: string
   slug: string
@@ -3122,6 +3540,13 @@ export type CourseCreateWithoutTagsInput = {
 }
 
 export type CourseUncheckedCreateWithoutTagsInput = {
+  defaultHosting?: $Enums.VideoHostingType
+  youtubePlaylistId?: string | null
+  playlistSyncError?: string | null
+  playlistSyncedAt?: Date | string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
   id?: string
   title: string
   slug: string
@@ -3181,6 +3606,13 @@ export type CourseUpdateToOneWithWhereWithoutTagsInput = {
 }
 
 export type CourseUpdateWithoutTagsInput = {
+  defaultHosting?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  youtubePlaylistId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3224,6 +3656,13 @@ export type CourseUpdateWithoutTagsInput = {
 }
 
 export type CourseUncheckedUpdateWithoutTagsInput = {
+  defaultHosting?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  youtubePlaylistId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3267,6 +3706,13 @@ export type CourseUncheckedUpdateWithoutTagsInput = {
 }
 
 export type CourseCreateManyCreatedByInput = {
+  defaultHosting?: $Enums.VideoHostingType
+  youtubePlaylistId?: string | null
+  playlistSyncError?: string | null
+  playlistSyncedAt?: Date | string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
   id?: string
   title: string
   slug: string
@@ -3301,6 +3747,13 @@ export type CourseCreateManyCreatedByInput = {
 }
 
 export type CourseUpdateWithoutCreatedByInput = {
+  defaultHosting?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  youtubePlaylistId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3344,6 +3797,13 @@ export type CourseUpdateWithoutCreatedByInput = {
 }
 
 export type CourseUncheckedUpdateWithoutCreatedByInput = {
+  defaultHosting?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  youtubePlaylistId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3387,6 +3847,13 @@ export type CourseUncheckedUpdateWithoutCreatedByInput = {
 }
 
 export type CourseUncheckedUpdateManyWithoutCreatedByInput = {
+  defaultHosting?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  youtubePlaylistId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3421,6 +3888,13 @@ export type CourseUncheckedUpdateManyWithoutCreatedByInput = {
 }
 
 export type CourseCreateManyCategoryInput = {
+  defaultHosting?: $Enums.VideoHostingType
+  youtubePlaylistId?: string | null
+  playlistSyncError?: string | null
+  playlistSyncedAt?: Date | string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
   id?: string
   title: string
   slug: string
@@ -3455,6 +3929,13 @@ export type CourseCreateManyCategoryInput = {
 }
 
 export type CourseUpdateWithoutCategoryInput = {
+  defaultHosting?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  youtubePlaylistId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3498,6 +3979,13 @@ export type CourseUpdateWithoutCategoryInput = {
 }
 
 export type CourseUncheckedUpdateWithoutCategoryInput = {
+  defaultHosting?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  youtubePlaylistId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3541,6 +4029,13 @@ export type CourseUncheckedUpdateWithoutCategoryInput = {
 }
 
 export type CourseUncheckedUpdateManyWithoutCategoryInput = {
+  defaultHosting?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  youtubePlaylistId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3678,6 +4173,13 @@ export type CourseCountOutputTypeCountWishlistedByArgs<ExtArgs extends runtime.T
 
 
 export type CourseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  defaultHosting?: boolean
+  youtubePlaylistId?: boolean
+  playlistSyncError?: boolean
+  playlistSyncedAt?: boolean
+  commissionRate?: boolean
+  commissionSource?: boolean
+  commissionApprovedAt?: boolean
   id?: boolean
   title?: boolean
   slug?: boolean
@@ -3725,6 +4227,13 @@ export type CourseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
 }, ExtArgs["result"]["course"]>
 
 export type CourseSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  defaultHosting?: boolean
+  youtubePlaylistId?: boolean
+  playlistSyncError?: boolean
+  playlistSyncedAt?: boolean
+  commissionRate?: boolean
+  commissionSource?: boolean
+  commissionApprovedAt?: boolean
   id?: boolean
   title?: boolean
   slug?: boolean
@@ -3762,6 +4271,13 @@ export type CourseSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
 }, ExtArgs["result"]["course"]>
 
 export type CourseSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  defaultHosting?: boolean
+  youtubePlaylistId?: boolean
+  playlistSyncError?: boolean
+  playlistSyncedAt?: boolean
+  commissionRate?: boolean
+  commissionSource?: boolean
+  commissionApprovedAt?: boolean
   id?: boolean
   title?: boolean
   slug?: boolean
@@ -3799,6 +4315,13 @@ export type CourseSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
 }, ExtArgs["result"]["course"]>
 
 export type CourseSelectScalar = {
+  defaultHosting?: boolean
+  youtubePlaylistId?: boolean
+  playlistSyncError?: boolean
+  playlistSyncedAt?: boolean
+  commissionRate?: boolean
+  commissionSource?: boolean
+  commissionApprovedAt?: boolean
   id?: boolean
   title?: boolean
   slug?: boolean
@@ -3833,7 +4356,7 @@ export type CourseSelectScalar = {
   updatedContent?: boolean
 }
 
-export type CourseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "slug" | "description" | "welcomeMessage" | "congratulationsMessage" | "originalPrice" | "discountPercent" | "discountPrice" | "discountEndDate" | "isDiscountActive" | "currency" | "enrollmentCount" | "reviewCount" | "totalRevenueAmount" | "moduleCount" | "status" | "suspendReason" | "adminNote" | "language" | "level" | "thumbnailUrl" | "trailerUrl" | "categoryId" | "createdById" | "ratingAverage" | "ratingCount" | "views" | "deletedAt" | "createdAt" | "updatedAt" | "updatedContent", ExtArgs["result"]["course"]>
+export type CourseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"defaultHosting" | "youtubePlaylistId" | "playlistSyncError" | "playlistSyncedAt" | "commissionRate" | "commissionSource" | "commissionApprovedAt" | "id" | "title" | "slug" | "description" | "welcomeMessage" | "congratulationsMessage" | "originalPrice" | "discountPercent" | "discountPrice" | "discountEndDate" | "isDiscountActive" | "currency" | "enrollmentCount" | "reviewCount" | "totalRevenueAmount" | "moduleCount" | "status" | "suspendReason" | "adminNote" | "language" | "level" | "thumbnailUrl" | "trailerUrl" | "categoryId" | "createdById" | "ratingAverage" | "ratingCount" | "views" | "deletedAt" | "createdAt" | "updatedAt" | "updatedContent", ExtArgs["result"]["course"]>
 export type CourseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.Course$categoryArgs<ExtArgs>
   createdBy?: boolean | Prisma.Course$createdByArgs<ExtArgs>
@@ -3873,6 +4396,13 @@ export type $CoursePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     wishlistedBy: Prisma.$WishlistPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
+    defaultHosting: $Enums.VideoHostingType
+    youtubePlaylistId: string | null
+    playlistSyncError: string | null
+    playlistSyncedAt: Date | null
+    commissionRate: runtime.Decimal | null
+    commissionSource: string | null
+    commissionApprovedAt: Date | null
     id: string
     title: string
     slug: string
@@ -3988,8 +4518,8 @@ export interface CourseDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    * // Get first 10 Courses
    * const courses = await prisma.course.findMany({ take: 10 })
    * 
-   * // Only select the `id`
-   * const courseWithIdOnly = await prisma.course.findMany({ select: { id: true } })
+   * // Only select the `youtubePlaylistId`
+   * const courseWithYoutubePlaylistIdOnly = await prisma.course.findMany({ select: { youtubePlaylistId: true } })
    * 
    */
   findMany<T extends CourseFindManyArgs>(args?: Prisma.SelectSubset<T, CourseFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CoursePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -4033,9 +4563,9 @@ export interface CourseDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    *   ]
    * })
    * 
-   * // Create many Courses and only return the `id`
-   * const courseWithIdOnly = await prisma.course.createManyAndReturn({
-   *   select: { id: true },
+   * // Create many Courses and only return the `youtubePlaylistId`
+   * const courseWithYoutubePlaylistIdOnly = await prisma.course.createManyAndReturn({
+   *   select: { youtubePlaylistId: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -4124,9 +4654,9 @@ export interface CourseDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    *   ]
    * })
    * 
-   * // Update zero or more Courses and only return the `id`
-   * const courseWithIdOnly = await prisma.course.updateManyAndReturn({
-   *   select: { id: true },
+   * // Update zero or more Courses and only return the `youtubePlaylistId`
+   * const courseWithYoutubePlaylistIdOnly = await prisma.course.updateManyAndReturn({
+   *   select: { youtubePlaylistId: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -4339,6 +4869,13 @@ export interface Prisma__CourseClient<T, Null = never, ExtArgs extends runtime.T
  * Fields of the Course model
  */
 export interface CourseFieldRefs {
+  readonly defaultHosting: Prisma.FieldRef<"Course", 'VideoHostingType'>
+  readonly youtubePlaylistId: Prisma.FieldRef<"Course", 'String'>
+  readonly playlistSyncError: Prisma.FieldRef<"Course", 'String'>
+  readonly playlistSyncedAt: Prisma.FieldRef<"Course", 'DateTime'>
+  readonly commissionRate: Prisma.FieldRef<"Course", 'Decimal'>
+  readonly commissionSource: Prisma.FieldRef<"Course", 'String'>
+  readonly commissionApprovedAt: Prisma.FieldRef<"Course", 'DateTime'>
   readonly id: Prisma.FieldRef<"Course", 'String'>
   readonly title: Prisma.FieldRef<"Course", 'String'>
   readonly slug: Prisma.FieldRef<"Course", 'String'>

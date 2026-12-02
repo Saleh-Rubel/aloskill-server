@@ -11,7 +11,6 @@ generator client {
   // previewFeatures = ["fullTextSearchPostgres", "driverAdapters"]
 }
 
-
 /// Enums
 enum UserRole {
   STUDENT
@@ -95,7 +94,19 @@ enum NotificationType {
   COURSE_UPDATE
   NEW_MESSAGE
   PAYMENT_SUCCESS
+  ORDER_UPDATE
+  APPROVAL_UPDATE
+  ACCOUNT_UPDATE
   SYSTEM_ALERT
+}
+
+enum ConversationType {
+  DIRECT
+}
+
+enum MessageType {
+  TEXT
+  SYSTEM
 }
 
 enum PaymentStatus {
@@ -118,14 +129,17 @@ enum TransactionType {
 }
 
 enum PaymentProviders {
-   SSLCommerce
+  NO_PAYMENT_REQUIRED
+  SSLCommerce
   UDDOKTAPAY
   CASH_ON_DELIVERY
   STRIPE
   PAYPAL
+  EPS
 }
 
 enum PaymentMethod {
+  NO_PAYMENT_REQUIRED
   CREDIT_CARD
   DEBIT_CARD
   MOBILE_WALLET
@@ -136,11 +150,11 @@ enum PaymentMethod {
 }
 
 enum MobileBanking {
-    BKASH
-    ROCKET
-    NAGAD
-    UPAY
-    QCASH
+  BKASH
+  ROCKET
+  NAGAD
+  UPAY
+  QCASH
 }
 
 enum OrderStatus {
@@ -222,6 +236,7 @@ enum BookFileType {
 enum BookStatus {
   PENDING
   APPROVED
+  SUSPENDED
   DRAFT
 }
 
@@ -287,20 +302,26 @@ model User {
   sessions UserSession[]
 
   // Others Relations
-  enrollments      Enrollment[]
-  reviews          Review[]
-  payments         PaymentTransaction[]
-  lessonProgresses LessonProgress[]
-  notifications    Notification[]
-  wishlists        Wishlist[]
-  orders           Order[]
-  books            Book[]
-  LessonDiscussion LessonDiscussion[]
-  LessonComment    LessonComment[]
-  QuizResult       QuizResult[]
-  AuditLog         AuditLog[]
-  paymentMethod    PayoutMethod[]
-  payouts          Payout[]
+  enrollments              Enrollment[]
+  reviews                  Review[]
+  payments                 PaymentTransaction[]
+  lessonProgresses         LessonProgress[]
+  notifications            Notification[]
+  actedNotifications       Notification[]            @relation("NotificationActor")
+  conversationParticipants ConversationParticipant[]
+  sentMessages             Message[]                 @relation("MessageSender")
+  wishlists                Wishlist[]
+  orders                   Order[]
+  books                    Book[]
+  products                 Product[]
+  LessonDiscussion         LessonDiscussion[]
+  LessonComment            LessonComment[]
+  QuizResult               QuizResult[]
+  assignmentSubmissions    AssignmentSubmission[]
+  AuditLog                 AuditLog[]
+  paymentMethod            PayoutMethod[]
+  financialEntries         FinancialEntry[]
+  payouts                  Payout[]
 
   @@index([id])
   @@index([email])
@@ -458,6 +479,10 @@ model InstructorProfile {
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId String @unique
 
+  bookCommissionRate   Decimal? @db.Decimal(5, 2)
+  courseCommissionRate Decimal? @db.Decimal(5, 2)
+  productCommissionRate Decimal? @db.Decimal(5, 2)
+
   //==Personnal Info
   displayName String
   DOB         DateTime
@@ -482,7 +507,7 @@ model InstructorProfile {
   courseType             CourseType
 
   //== Content & Teaching Skills
-  teachingExperience   Decimal?     @default(0) @db.Decimal(5, 2)
+  teachingExperience   Decimal?         @default(0) @db.Decimal(5, 2)
   prevTeachingApproach TeachingApproach
   language             TeachingLanguage
   demoVideo            String?
@@ -511,6 +536,7 @@ model InstructorProfile {
   // Relations
   ownedCourses      Course[]           @relation("CourseOwner")
   courseInstructors CourseInstructor[]
+  authorProfile     BookAuthor?
 
   @@index([userId])
   @@index([status])
@@ -543,11 +569,85 @@ model SocialLink {
 }
 
 /// Courses & content
+enum VideoHostingType {
+  FREE
+  PREMIUM
+}
+
+enum VideoProvider {
+  YOUTUBE
+  BUNNY
+}
+
+enum VideoJobStatus {
+  STAGING
+  QUEUED
+  UPLOADING
+  PROCESSING
+  READY
+  FAILED
+  CANCELLED
+  RETIRED
+}
+
+// Jobs also serve as the durable asset ledger, independent of lesson deletion.
+model VideoUploadJob {
+  id String @id @default(uuid())
+  ownerUserId String
+  courseId String?
+  provider VideoProvider
+  status VideoJobStatus @default(STAGING)
+  fileName String
+  mimeType String
+  fileSize BigInt
+  receivedBytes BigInt @default(0)
+  transferredBytes BigInt @default(0)
+  processingProgress Int?
+  title String
+  description String @default("")
+  acknowledged Boolean @default(false)
+  sessionUrl String?
+  externalVideoId String?
+  contentUrl String?
+  providerStatus String?
+  duration Int?
+  uploadError String?
+  lastSyncedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([ownerUserId, status])
+  @@index([status, updatedAt])
+  @@map("video_upload_jobs")
+}
+
+model VideoHostingSettings {
+  id String @id @default("central")
+  defaultHosting VideoHostingType @default(PREMIUM)
+  allowFreePaid Boolean @default(true)
+  freeEnabled Boolean @default(false)
+  premiumEnabled Boolean @default(true)
+  maxUploadBytes BigInt @default(10737418240)
+  allowedMimeTypes String[] @default(["video/mp4", "video/quicktime", "video/webm"])
+  encryptedRefreshToken String?
+  channelId String?
+  channelTitle String?
+  lastError String?
+  updatedAt DateTime @updatedAt
+  @@map("video_hosting_settings")
+}
+
 model Course {
-  id          String @id @default(uuid())
-  title       String
-  slug        String @unique
-  description String
+  defaultHosting VideoHostingType @default(PREMIUM)
+  youtubePlaylistId String?
+  playlistSyncError String?
+  playlistSyncedAt DateTime?
+  commissionRate Decimal? @db.Decimal(5, 2)
+  commissionSource String?
+  commissionApprovedAt DateTime?
+  id                     String  @id @default(uuid())
+  title                  String
+  slug                   String  @unique
+  description            String
   welcomeMessage         String?
   congratulationsMessage String?
 
@@ -564,26 +664,26 @@ model Course {
   totalRevenueAmount Decimal @default(0) @db.Decimal(15, 2)
   moduleCount        Int     @default(0)
 
-  status       CourseStatus @default(DRAFT)
-  suspendReason   String?
-  adminNote       String?
-  language     Language     @default(BANGLA)
-  level        CourseLevel  @default(BEGINNER)
-  thumbnailUrl String?
-  trailerUrl   String?
+  status        CourseStatus @default(DRAFT)
+  suspendReason String?
+  adminNote     String?
+  language      Language     @default(BANGLA)
+  level         CourseLevel  @default(BEGINNER)
+  thumbnailUrl  String?
+  trailerUrl    String?
 
   categoryId  String?
   category    Category?          @relation(fields: [categoryId], references: [id], onDelete: SetNull)
   createdById String?
   createdBy   InstructorProfile? @relation("CourseOwner", fields: [createdById], references: [id], onDelete: SetNull)
 
-  ratingAverage Decimal?  @default(0) @db.Decimal(2, 1)
-  ratingCount   Int       @default(0)
-  views         Int       @default(0)
-  deletedAt     DateTime?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-  updatedContent          Json?
+  ratingAverage  Decimal?  @default(0) @db.Decimal(2, 1)
+  ratingCount    Int       @default(0)
+  views          Int       @default(0)
+  deletedAt      DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  updatedContent Json?
 
   courseInstructors  CourseInstructor[]
   LessonProgress     LessonProgress[]
@@ -603,7 +703,6 @@ model Course {
   @@index([ratingAverage])
   @@index([categoryId])
   @@index([createdById, status, deletedAt, createdAt])
-
   @@map("courses")
 }
 
@@ -619,7 +718,6 @@ model CourseInstructor {
   @@unique([courseId, instructorId])
   @@index([courseId])
   @@index([instructorId])
-
   @@map("course_instructors")
 }
 
@@ -637,38 +735,45 @@ model Module {
 
   @@index([courseId])
   @@index([courseId, position])
-
   @@map("modules")
 }
 
 model Lesson {
-  id         String     @id @default(uuid())
-  module     Module     @relation(fields: [moduleId], references: [id], onDelete: Cascade)
-  moduleId   String
-  position   Int
-  title      String
-  description String?
-  notes      String?
-  type       LessonType
-  contentUrl  String?
-  contentName String?
-  files      LessonFile[]
-  duration   Int?
-  deletedAt  DateTime?
-  createdAt  DateTime   @default(now())
-  updatedAt  DateTime   @updatedAt
-  isNew      Boolean    @default(false)
-  isUpdated  Boolean    @default(false)
-  suspendReason   String?
-  adminNote       String?
+  hostingType VideoHostingType @default(PREMIUM)
+  videoProvider VideoProvider @default(BUNNY)
+  externalVideoId String?
+  videoUploadJobId String?
+  providerVideoStatus String?
+  uploadedAt DateTime?
+  lastSyncedAt DateTime?
+  id            String       @id @default(uuid())
+  module        Module       @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  moduleId      String
+  position      Int
+  title         String
+  description   String?
+  notes         String?
+  type          LessonType
+  contentUrl    String?
+  contentName   String?
+  files         LessonFile[]
+  duration      Int?
+  deletedAt     DateTime?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  isNew         Boolean      @default(false)
+  isUpdated     Boolean      @default(false)
+  suspendReason String?
+  adminNote     String?
 
   progressRecords LessonProgress[]
   discussions     LessonDiscussion[]
   quiz            Quiz?
+  assignment      Json?
+  assignmentSubmissions AssignmentSubmission[]
 
   @@index([moduleId])
   @@index([moduleId, position])
-
   @@map("lessons")
 }
 
@@ -703,7 +808,6 @@ model LessonDiscussion {
   @@index([lessonId])
   @@index([createdById])
   @@index([lessonId, createdAt])
-
   @@map("lesson_discussions")
 }
 
@@ -735,7 +839,6 @@ model LessonComment {
   @@index([authorId])
   @@index([parentCommentId])
   @@index([discussionId, createdAt])
-
   @@map("lesson_comments")
 }
 
@@ -770,7 +873,6 @@ model Enrollment {
   @@index([status])
   @@index([startedAt])
   @@index([status, startedAt])
-
   @@map("enrollments")
 }
 
@@ -786,7 +888,7 @@ model LessonProgress {
 
   completed     Boolean   @default(false)
   progressValue Int       @default(0)
-  lastPosition  Decimal   @db.Decimal(10,2)
+  lastPosition  Decimal   @db.Decimal(10, 2)
   lastViewedAt  DateTime?
   attempts      Int?      @default(0)
   completedAt   DateTime?
@@ -797,7 +899,6 @@ model LessonProgress {
   @@index([completed])
   @@index([userId, courseId])
   @@index([userId, completed, updatedAt])
-
   @@map("lesson_progresses")
 }
 
@@ -806,7 +907,7 @@ model Review {
   id        String    @id @default(uuid())
   user      User      @relation(fields: [userId], references: [id], onDelete: Restrict)
   userId    String
-  course    Course?    @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  course    Course?   @relation(fields: [courseId], references: [id], onDelete: Cascade)
   courseId  String?
   bookId    String?
   book      Book?     @relation(fields: [bookId], references: [id], onDelete: Cascade)
@@ -824,94 +925,120 @@ model Review {
   @@index([createdAt])
   @@index([courseId, rating, createdAt])
   @@index([bookId, rating, createdAt])
-
   @@map("reviews")
 }
 
 model Book {
-  id              String   @id @default(uuid())
+  commissionRate Decimal? @db.Decimal(5, 2)
+  commissionSource String?
+  commissionApprovedAt DateTime?
+  id              String      @id @default(uuid())
   title           String
   author          String
+  authorProfileId String?
+  authorProfile   BookAuthor? @relation(fields: [authorProfileId], references: [id], onDelete: SetNull)
   translator      String?
   editor          String?
   publisher       String
-  publishYear     Int @default(0)
-  ratings         Decimal @db.Decimal(2, 1) @default(0.0)
-  description     String   @db.Text
+  publishYear     Int         @default(0)
+  ratings         Decimal     @default(0.0) @db.Decimal(2, 1)
+  description     String      @db.Text
 
-  purchaseCost         Decimal?  @db.Decimal(10, 2) @default(0.0)
-  physicalRegularPrice Decimal?  @db.Decimal(10, 2)
-  physicalSalePrice    Decimal?  @db.Decimal(10, 2)
-  digitalRegularPrice  Decimal?  @db.Decimal(10, 2)
-  digitalSalePrice     Decimal?  @db.Decimal(10, 2)
+  purchaseCost         Decimal? @default(0.0) @db.Decimal(10, 2)
+  physicalRegularPrice Decimal? @db.Decimal(10, 2)
+  physicalSalePrice    Decimal? @db.Decimal(10, 2)
+  digitalRegularPrice  Decimal? @db.Decimal(10, 2)
+  digitalSalePrice     Decimal? @db.Decimal(10, 2)
 
   // isDiscountActive field is required
 
-  stock           Int      @default(0)
+  stock Int @default(0)
 
-  isbn            String?  @unique
-  edition         String?
-  pages           Int?
-  weight          Decimal @db.Decimal(10, 2) @default(0.0)
-  language        String
-  formats         BookFormat[]
-  totalEarning    Decimal   @default(0) @db.Decimal(15, 2)
-  viewCount       Int       @default(0)
-  status          BookStatus  @default(PENDING)
-  suspendReason   String?
-  adminNote       String?
-  updatedContent  Json?
+  isbn           String?      @unique
+  edition        String?
+  pages          Int?
+  weight         Decimal      @default(0.0) @db.Decimal(10, 2)
+  language       String
+  formats        BookFormat[]
+  totalEarning   Decimal      @default(0) @db.Decimal(15, 2)
+  viewCount      Int          @default(0)
+  status         BookStatus   @default(PENDING)
+  suspendReason  String?
+  adminNote      String?
+  updatedContent Json?
 
   // tags are not listing yet for showing related book or course
 
   metaKeywords    String?
   metaDescription String?
 
-  coverImage      String
-  files           BookFile[]
+  coverImage String
+  files      BookFile[]
 
-  ownerId         String
-  owner           User    @relation(fields: [ownerId], references: [id])
+  ownerId String
+  owner   User   @relation(fields: [ownerId], references: [id])
 
-  categoryId      String?
-  category        BookCategory?    @relation(fields: [categoryId], references: [id])
+  categoryId String?
+  category   BookCategory? @relation(fields: [categoryId], references: [id])
 
-  orderItem       OrderItem[]
-  reviews         Review[]
+  orderItem          OrderItem[]
+  reviews            Review[]
   PaymentTransaction PaymentTransaction[]
   wishlistedBy       Wishlist[]
 
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
-  deletedAt       DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
 
-  @@map("books")
   @@index([isbn])
   @@index([isbn, ownerId])
+  @@index([authorProfileId])
+  @@map("books")
+}
+
+model BookAuthor {
+  id                  String             @id @default(uuid())
+  instructorProfileId String?            @unique
+  instructorProfile   InstructorProfile? @relation(fields: [instructorProfileId], references: [id], onDelete: SetNull)
+  name                String
+  slug                String             @unique
+  bio                 String?            @db.Text
+  photoUrl            String?
+  websiteUrl          String?
+  isActive            Boolean            @default(true)
+  books               Book[]
+  createdAt           DateTime           @default(now())
+  updatedAt           DateTime           @updatedAt
+  deletedAt           DateTime?
+
+  @@index([name])
+  @@index([instructorProfileId])
+  @@index([isActive, deletedAt])
+  @@map("book_authors")
 }
 
 model BookFile {
-  id         String   @id @default(uuid())
-  name       String
-  url        String
-  fileType   BookFileType
+  id       String       @id @default(uuid())
+  name     String
+  url      String
+  fileType BookFileType
 
-  bookId     String
-  book       Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  bookId String
+  book   Book   @relation(fields: [bookId], references: [id], onDelete: Cascade)
 
-  createdAt  DateTime @default(now())
+  createdAt DateTime @default(now())
 
   @@map("book_files")
 }
 
 model ViewLog {
-  id          String   @id @default(uuid())
-  entityId    String   // ID of the Course, Book, or InstructorProfile
-  entityType  ViewEntityType
-  viewerId    String?
-  viewedAt    DateTime @default(now())
-  ipAddress   String?
-  createdAt   DateTime @default(now())
+  id         String         @id @default(uuid())
+  entityId   String // ID of the Course, Book, or InstructorProfile
+  entityType ViewEntityType
+  viewerId   String?
+  viewedAt   DateTime       @default(now())
+  ipAddress  String?
+  createdAt  DateTime       @default(now())
 
   @@index([entityId, entityType])
   @@map("view_logs")
@@ -926,76 +1053,90 @@ model Wishlist {
   course   Course? @relation(fields: [courseId], references: [id], onDelete: Cascade)
   courseId String?
 
-  book      Book? @relation(fields: [bookId], references: [id], onDelete: Cascade)
-  bookId    String?
+  book   Book?   @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  bookId String?
 
   createdAt DateTime @default(now())
 
   @@unique([userId, courseId])
-
   @@map("wishlists")
 }
 
 //== ORDER ==//
 model Order {
-  id                  String               @id @default(uuid())
-  user                User                 @relation(fields: [userId], references: [id], onDelete: Restrict)
-  userId              String
-  totalAmount         Decimal              @db.Decimal(15, 2)
-  shippingCost       Decimal              @default(0) @db.Decimal(10, 2)
-  totalWeight        Decimal              @default(0) @db.Decimal(10, 2)
-  paymentMethod      PaymentMethod?
-  currency            String               @default("BDT")
-  status              OrderStatus          @default(PENDING)
-  provider            PaymentProviders?
-  providerOrderId     String?
-  paymentTransactions PaymentTransaction[]
-  orderItems          OrderItem[]
+  checkoutKey String? @unique
+  checkoutFingerprint String?
+  checkoutResult Json?
+  financialEntries FinancialEntry[]
+  financeSettledAt DateTime?
+  id                        String               @id @default(uuid())
+  user                      User                 @relation(fields: [userId], references: [id], onDelete: Restrict)
+  userId                    String
+  totalAmount               Decimal              @db.Decimal(15, 2)
+  shippingCost              Decimal              @default(0) @db.Decimal(10, 2)
+  totalWeight               Decimal              @default(0) @db.Decimal(10, 2)
+  paymentMethod             PaymentMethod?
+  currency                  String               @default("BDT")
+  status                    OrderStatus          @default(PENDING)
+  provider                  PaymentProviders?
+  providerOrderId           String?
+  courierName               Courier?
+  courierConsignmentId      String?              @unique
+  courierTrackingCode       String?              @unique
+  courierStatus             String?
+  courierStatusUpdatedAt    DateTime?
+  courierLastError          String?
+  stockReservationExpiresAt DateTime?
+  paymentTransactions       PaymentTransaction[]
+  orderItems                OrderItem[]
 
   shippingAddressId String?
   shippingAddress   ShippingAddress? @relation(fields: [shippingAddressId], references: [id], onDelete: Cascade)
 
-  createdAt           DateTime             @default(now())
-  updatedAt           DateTime             @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([userId, status])
   @@index([status, createdAt])
   @@index([userId, createdAt, status])
   @@index([totalAmount])
-
+  @@index([stockReservationExpiresAt, status])
   @@map("orders")
 }
 
 model OrderItem {
-  id       String @id @default(uuid())
+  financialEntries FinancialEntry[]
+  id       String  @id @default(uuid())
   // Relations
-  order    Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  order    Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
   orderId  String
   course   Course? @relation(fields: [courseId], references: [id], onDelete: Restrict)
   courseId String?
-  book     Book?  @relation(fields: [bookId], references: [id], onDelete: Restrict)
+  book     Book?   @relation(fields: [bookId], references: [id], onDelete: Restrict)
   bookId   String?
+  productId String?
+  product Product? @relation(fields: [productId], references: [id], onDelete: Restrict)
 
-  format    PurchaseFormat @default(DIGITAL)
+  format PurchaseFormat @default(DIGITAL)
 
-  price     Decimal         @db.Decimal(15, 2)
-  quantity  Int             @default(1)
-  currency  String?         @default("BDT")
-  status    OrderItemStatus @default(PENDING)
-  courierName     Courier?
-  trackingNumber  String?
-  shippedAt       DateTime?
-  deliveredAt     DateTime?
-  createdAt DateTime        @default(now())
+  price          Decimal         @db.Decimal(15, 2)
+  quantity       Int             @default(1)
+  currency       String?         @default("BDT")
+  status         OrderItemStatus @default(PENDING)
+  courierName    Courier?
+  trackingNumber String?
+  shippedAt      DateTime?
+  deliveredAt    DateTime?
+  createdAt      DateTime        @default(now())
 
   @@index([orderId])
   @@index([courseId])
-
+  @@index([productId])
   @@map("order_items")
 }
 
 model ShippingAddress {
-  id           String  @id @default(uuid())
+  id           String        @id @default(uuid())
   fullName     String
   addressLine  String
   city         String
@@ -1010,12 +1151,13 @@ model ShippingAddress {
 
 enum DeliveryArea {
   INSIDE_DHAKA
+  DHAKA_SUBURBAN
   OUTSIDE_DHAKA
 }
 
-
 /// Payments & payouts
 model PaymentTransaction {
+  financialEntries FinancialEntry[]
   id       String  @id @default(uuid())
   // Relations
   user     User    @relation(fields: [userId], references: [id], onDelete: Restrict)
@@ -1043,18 +1185,30 @@ model PaymentTransaction {
 
   @@index([courseId])
   @@index([userId, status, createdAt])
-
   @@map("payment_transactions")
 }
 
 model Payout {
-  id           String            @id @default(uuid())
+  workflowStatus PayoutWorkflowStatus?
+  methodId String?
+  method PayoutMethod? @relation(fields: [methodId], references: [id], onDelete: Restrict)
+  methodType String?
+  encryptedAccountSnapshot String?
+  accountLastFour String?
+  requestedAt DateTime @default(now())
+  processedAt DateTime?
+  paidAt DateTime?
+  transactionReference String?
+  adminNote String?
+  requestKey String? @unique
+  items PayoutItem[]
+  id           String @id @default(uuid())
   // Relations
-  instructor   User @relation(fields: [instructorId], references: [id], onDelete: Restrict)
+  instructor   User   @relation(fields: [instructorId], references: [id], onDelete: Restrict)
   instructorId String
 
-  amount           Decimal       @db.Decimal(10, 2)
-  fee              Decimal?      @db.Decimal(10, 2)
+  amount           Decimal       @db.Decimal(15, 2)
+  fee              Decimal?      @db.Decimal(15, 2)
   currency         String        @default("BDT")
   payoutDate       DateTime
   providerPayoutId String?       @unique
@@ -1079,32 +1233,34 @@ model Payout {
   @@index([payoutDate])
   @@index([instructorId, status])
   @@index([status, payoutDate])
-
   @@map("payouts")
 }
 
 model PayoutMethod {
-  id           String            @id @default(uuid())
+  encryptedAccount String?
+  accountLastFour String?
+  payouts Payout[]
+  id           String @id @default(uuid())
   instructorId String
   instructor   User   @relation(fields: [instructorId], references: [id], onDelete: Cascade)
 
-  type           PaymentMethod
-  bankName       String?
-  mobileBankingName     MobileBanking?
-  accHolderName  String
-  accountNumber  String
-  branchName     String?
-  routingNumber  String?
+  type              PaymentMethod
+  bankName          String?
+  mobileBankingName MobileBanking?
+  accHolderName     String
+  accountNumber     String
+  branchName        String?
+  routingNumber     String?
 
-  isDefault    Boolean           @default(false)
-  createdAt    DateTime          @default(now())
+  isDefault Boolean  @default(false)
+  createdAt DateTime @default(now())
 
   @@map("payout_methods")
 }
 
 model BankName {
-  id    String @id @default(uuid())
-  name  String @unique
+  id   String @id @default(uuid())
+  name String @unique
 
   @@map("bank_names")
 }
@@ -1124,7 +1280,6 @@ model Category {
   @@index([slug])
   @@index([name])
   @@index([parentId])
-
   @@map("categories")
 }
 
@@ -1142,7 +1297,6 @@ model BookCategory {
   @@index([slug])
   @@index([name])
   @@index([parentId])
-
   @@map("book_categories")
 }
 
@@ -1154,7 +1308,6 @@ model Tag {
 
   @@index([slug])
   @@index([name])
-
   @@map("tags")
 }
 
@@ -1169,7 +1322,6 @@ model CourseTag {
   @@unique([courseId, tagId])
   @@index([courseId])
   @@index([tagId])
-
   @@map("course_tags")
 }
 
@@ -1193,7 +1345,6 @@ model Certificate {
   revokedAt     DateTime?
 
   @@index([issuedAt])
-
   @@map("certificates")
 }
 
@@ -1205,20 +1356,78 @@ model Notification {
   type       NotificationType
   title      String
   message    String?
+  actor      User?            @relation("NotificationActor", fields: [actorId], references: [id], onDelete: SetNull)
+  actorId    String?
+  entityType String?
+  entityId   String?
+  actionUrl  String?
+  metadata   Json?
   isRead     Boolean          @default(false)
   isArchived Boolean          @default(false)
+  readAt     DateTime?
   createdAt  DateTime         @default(now())
 
   @@index([userId, isRead, isArchived])
   @@index([userId, isArchived, createdAt])
   @@index([createdAt])
-
+  @@index([entityType, entityId])
   @@map("notifications")
+}
+
+model Conversation {
+  id            String                    @id @default(uuid())
+  type          ConversationType          @default(DIRECT)
+  directKey     String?                   @unique
+  participants  ConversationParticipant[]
+  messages      Message[]
+  lastMessageAt DateTime?
+  createdAt     DateTime                  @default(now())
+  updatedAt     DateTime                  @updatedAt
+
+  @@index([lastMessageAt])
+  @@map("conversations")
+}
+
+model ConversationParticipant {
+  id             String       @id @default(uuid())
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  conversationId String
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId         String
+  lastReadAt     DateTime?
+  isMuted        Boolean      @default(false)
+  isArchived     Boolean      @default(false)
+  joinedAt       DateTime     @default(now())
+
+  @@unique([conversationId, userId])
+  @@index([userId, isArchived])
+  @@index([conversationId, lastReadAt])
+  @@map("conversation_participants")
+}
+
+model Message {
+  id             String       @id @default(uuid())
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  conversationId String
+  sender         User         @relation("MessageSender", fields: [senderId], references: [id], onDelete: Restrict)
+  senderId       String
+  clientId       String?
+  type           MessageType  @default(TEXT)
+  content        String       @db.Text
+  editedAt       DateTime?
+  deletedAt      DateTime?
+  createdAt      DateTime     @default(now())
+
+  @@unique([senderId, clientId])
+  @@index([conversationId, createdAt])
+  @@index([senderId, createdAt])
+  @@map("messages")
 }
 
 // Quizzes
 model Quiz {
   id          String  @id @default(uuid())
+  isActive    Boolean @default(true)
   lesson      Lesson? @relation(fields: [lessonId], references: [id], onDelete: Cascade)
   lessonId    String  @unique
   title       String
@@ -1226,8 +1435,8 @@ model Quiz {
 
   // Quiz Rules
   duration        Int?
-  passingScore    Int     @default(0) @db.SmallInt()
-  attemptsAllowed Int     @default(1) @db.SmallInt()
+  passingScore    Int  @default(0) @db.SmallInt()
+  attemptsAllowed Int  @default(1) @db.SmallInt()
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -1237,7 +1446,6 @@ model Quiz {
   results   QuizResult[]
 
   @@index([lessonId])
-
   @@map("quizzes")
 }
 
@@ -1259,7 +1467,6 @@ model QuizQuestion {
 
   @@index([quizId])
   @@index([quizId, position])
-
   @@map("quiz_questions")
 }
 
@@ -1276,7 +1483,6 @@ model QuestionOption {
   createdAt        DateTime @default(now())
 
   @@index([questionId])
-
   @@map("question_options")
 }
 
@@ -1298,8 +1504,42 @@ model QuizResult {
   @@index([quizId, userId])
   @@index([userId, isPassed])
   @@index([submittedAt])
-
   @@map("quiz_results")
+}
+
+model AssignmentSubmission {
+  id String @id @default(uuid())
+  lessonId String
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  text String?
+  link String?
+  fileIds String[]
+  status String @default("SUBMITTED")
+  score Float?
+  feedback String?
+  gradedById String?
+  gradedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([lessonId, userId, createdAt])
+  @@map("assignment_submissions")
+}
+
+model AssignmentFile {
+  id String @id @default(uuid())
+  lessonId String
+  userId String
+  name String
+  mimeType String
+  size Int
+  storageKey String
+  createdAt DateTime @default(now())
+
+  @@index([lessonId, userId])
+  @@map("assignment_files")
 }
 
 model AuditLog {
@@ -1326,12 +1566,19 @@ model AuditLog {
   @@index([userId, timestamp])
   @@index([entityType, entityId, timestamp])
   @@index([action, timestamp])
-
   @@map("audit_logs")
 }
 
 // === BASIC PLATFORM SETTINGS ===
 model PlatformSettings {
+  globalProductCommission Decimal @default(20) @db.Decimal(5, 2)
+  globalBookCommission Decimal @default(0) @db.Decimal(5, 2)
+  globalCourseCommission Decimal @default(20) @db.Decimal(5, 2)
+  coursePlatformFeeType PlatformFeeType @default(NONE)
+  coursePlatformFeeValue Decimal @default(0) @db.Decimal(15, 2)
+  holdingPeriodDays Int @default(15)
+  minimumPayout Decimal @default(500) @db.Decimal(15, 2)
+  financeActivatedAt DateTime?
   id        String   @id @default(uuid())
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -1354,4 +1601,142 @@ model PlatformSettings {
   registrationOpen Boolean @default(true)
 
   @@map("platform_settings")
+}
+
+enum ProductStatus {
+  DRAFT
+  PENDING
+  APPROVED
+  REJECTED
+  SUSPENDED
+}
+
+model Product {
+  id String @id @default(uuid())
+  ownerId String
+  owner User @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+  title String
+  description String @db.Text
+  category String
+  imageUrls String[]
+  proposedPrice Decimal @db.Decimal(15, 2)
+  approvedPrice Decimal? @db.Decimal(15, 2)
+  weight Int
+  stock Int @default(0)
+  status ProductStatus @default(DRAFT)
+  reviewNote String?
+  commissionRate Decimal? @db.Decimal(5, 2)
+  commissionSource String?
+  commissionApprovedAt DateTime?
+  relatedCourseId String?
+  relatedBookId String?
+  receipts ProductReceipt[]
+  orderItems OrderItem[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([ownerId, createdAt])
+  @@index([status, createdAt])
+  @@map("products")
+}
+
+model ProductReceipt {
+  id String @id @default(uuid())
+  productId String
+  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+  receivedQuantity Int
+  damagedQuantity Int @default(0)
+  receivedById String
+  note String?
+  createdAt DateTime @default(now())
+
+  @@index([productId, createdAt])
+  @@map("product_receipts")
+}
+
+
+// Immutable sale/refund snapshots; status changes only for maturity.
+enum PlatformFeeType {
+  NONE
+  FIXED
+  PERCENTAGE
+}
+
+enum FinancialEntryKind {
+  SALE
+  REFUND
+}
+
+enum EarningStatus {
+  PENDING
+  AVAILABLE
+}
+
+enum PayoutWorkflowStatus {
+  REQUESTED
+  APPROVED
+  PROCESSING
+  PAID
+  REJECTED
+  CANCELLED
+}
+
+model FinancialEntry {
+  id String @id @default(uuid())
+  kind FinancialEntryKind
+  orderItemId String
+  orderItem OrderItem @relation(fields: [orderItemId], references: [id], onDelete: Restrict)
+  orderId String
+  order Order @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  paymentId String
+  payment PaymentTransaction @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+  instructorId String?
+  instructor User? @relation(fields: [instructorId], references: [id], onDelete: Restrict)
+  productId String
+  productType String
+  productTitle String
+  quantity Int
+  currency String @default("BDT")
+  grossAmount Decimal @db.Decimal(15, 2)
+  discountAmount Decimal @db.Decimal(15, 2)
+  netSaleAmount Decimal @db.Decimal(15, 2)
+  commissionRate Decimal @db.Decimal(5, 2)
+  commissionSource String
+  commissionAmount Decimal @db.Decimal(15, 2)
+  platformFeeType PlatformFeeType
+  platformFeeValue Decimal @db.Decimal(15, 2)
+  platformFeeAmount Decimal @db.Decimal(15, 2)
+  instructorEarning Decimal @db.Decimal(15, 2)
+  platformRevenue Decimal @db.Decimal(15, 2)
+  holdingPeriodDays Int
+  status EarningStatus @default(PENDING)
+  availableAt DateTime
+  reversalOfId String? @unique
+  reversalOf FinancialEntry? @relation("FinancialReversal", fields: [reversalOfId], references: [id], onDelete: Restrict)
+  reversal FinancialEntry? @relation("FinancialReversal")
+  refundReference String?
+  note String?
+  items PayoutItem[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([orderItemId, kind])
+  @@index([instructorId, status, availableAt])
+  @@index([createdAt, productType, kind])
+  @@index([orderId])
+  @@map("financial_entries")
+}
+
+model PayoutItem {
+  id String @id @default(uuid())
+  payoutId String
+  payout Payout @relation(fields: [payoutId], references: [id], onDelete: Restrict)
+  earningId String
+  earning FinancialEntry @relation(fields: [earningId], references: [id], onDelete: Restrict)
+  // Signed allocations: negative refund debt offsets positive sale earnings.
+  amount Decimal @db.Decimal(15, 2)
+  createdAt DateTime @default(now())
+  @@unique([payoutId, earningId])
+  @@index([earningId])
+  @@map("payout_items")
 }

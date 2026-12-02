@@ -93,7 +93,9 @@ const mapPrismaError = (
 ): { status: 400 | 404 | 409; message: string } => {
   switch (err.code) {
     case 'P2002':
-      return { status: 409, message: 'Resource already exists' };
+      return { status: 409, message: err.meta?.modelName === 'Course' || (!err.meta?.modelName && String(err.meta?.target ?? '').includes('slug'))
+        ? 'This course URL slug is already in use. Change it in Basics, or open the existing course to edit it.'
+        : 'Resource already exists' };
     case 'P2003':
       return { status: 400, message: 'Invalid reference to related resource' };
     case 'P2025':
@@ -118,6 +120,12 @@ export const errorHandler: ErrorRequestHandler = (err, req, res, _next) => {
   });
 
   // Handle Zod validation errors
+  // The database helper preserves the real error as cause. Map that error so
+  // conflicts/validation/permission failures are not disguised as HTTP 500s.
+  if (err?.name === 'DatabaseQueryError' && err.cause instanceof Error) {
+    err = err.cause;
+  }
+
   if (err instanceof ZodError) {
     return ResponseHandler.unprocessableEntity(res, 'Validation failed', {
       errors: sanitizeZodIssues(err.issues),

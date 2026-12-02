@@ -90,8 +90,18 @@ export type InstructorSkill = Prisma.InstructorSkillModel
  */
 export type SocialLink = Prisma.SocialLinkModel
 /**
+ * Model VideoUploadJob
+ * 
+ */
+export type VideoUploadJob = Prisma.VideoUploadJobModel
+/**
+ * Model VideoHostingSettings
+ * 
+ */
+export type VideoHostingSettings = Prisma.VideoHostingSettingsModel
+/**
  * Model Course
- * Courses & content
+ * 
  */
 export type Course = Prisma.CourseModel
 /**
@@ -144,6 +154,11 @@ export type Review = Prisma.ReviewModel
  * 
  */
 export type Book = Prisma.BookModel
+/**
+ * Model BookAuthor
+ * 
+ */
+export type BookAuthor = Prisma.BookAuthorModel
 /**
  * Model BookFile
  * 
@@ -225,6 +240,21 @@ export type Certificate = Prisma.CertificateModel
  */
 export type Notification = Prisma.NotificationModel
 /**
+ * Model Conversation
+ * 
+ */
+export type Conversation = Prisma.ConversationModel
+/**
+ * Model ConversationParticipant
+ * 
+ */
+export type ConversationParticipant = Prisma.ConversationParticipantModel
+/**
+ * Model Message
+ * 
+ */
+export type Message = Prisma.MessageModel
+/**
  * Model Quiz
  * 
  */
@@ -245,6 +275,16 @@ export type QuestionOption = Prisma.QuestionOptionModel
  */
 export type QuizResult = Prisma.QuizResultModel
 /**
+ * Model AssignmentSubmission
+ * 
+ */
+export type AssignmentSubmission = Prisma.AssignmentSubmissionModel
+/**
+ * Model AssignmentFile
+ * 
+ */
+export type AssignmentFile = Prisma.AssignmentFileModel
+/**
  * Model AuditLog
  * 
  */
@@ -254,3 +294,23 @@ export type AuditLog = Prisma.AuditLogModel
  * 
  */
 export type PlatformSettings = Prisma.PlatformSettingsModel
+/**
+ * Model Product
+ * 
+ */
+export type Product = Prisma.ProductModel
+/**
+ * Model ProductReceipt
+ * 
+ */
+export type ProductReceipt = Prisma.ProductReceiptModel
+/**
+ * Model FinancialEntry
+ * 
+ */
+export type FinancialEntry = Prisma.FinancialEntryModel
+/**
+ * Model PayoutItem
+ * 
+ */
+export type PayoutItem = Prisma.PayoutItemModel

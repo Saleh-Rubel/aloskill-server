@@ -1,17 +1,27 @@
 /* eslint-disable @typescript-eslint/explicit-module-boundary-types */
 /* eslint-disable @typescript-eslint/explicit-function-return-type */
 import { type Request } from 'express';
+import { effectiveCoursePrice } from '../order/checkout.pricing.js';
 import { executeDbOperation } from '../../config/database.js';
 import { BookStatus, CourseStatus } from '../../generated/browser.js';
 
 const getCartItems = async (req: Request) => {
-  const data = req.body as { courses?: string[]; books?: { bookId: string; format: string }[] };
+  const data = req.body as { products?: { productId: string }[]; courses?: string[]; books?: { bookId: string; format: string }[] };
 
   const responseData = {
+    products: [] as any[],
     courses: [] as any[],
     books: [] as any[],
   };
 
+  if (data.products?.length) {
+    const products = await executeDbOperation(db => db.product.findMany({
+      where: { id: { in: data.products!.map(p => p.productId) }, status: "APPROVED", approvedPrice: { not: null },
+        owner: { deletedAt: null, status: "ACTIVE", instructorProfile: { deletedAt: null, status: "APPROVED" } } },
+      select: { id: true, title: true, imageUrls: true, category: true, weight: true, stock: true, approvedPrice: true },
+    }));
+    responseData.products = products.map(({ imageUrls, approvedPrice, ...product }) => ({ ...product, thumbnailUrl: imageUrls[0], approvedPrice: Number(approvedPrice) }));
+  }
   if (data.books && data.books.length > 0) {
     const getBookDetails = await executeDbOperation(async prisma => {
       return await prisma.book.findMany({
@@ -29,6 +39,7 @@ const getCartItems = async (req: Request) => {
           digitalSalePrice: true,
           coverImage: true,
           weight: true,
+          stock: true,
           category: {
             select: {
               name: true,
@@ -40,25 +51,17 @@ const getCartItems = async (req: Request) => {
 
     if (getBookDetails && getBookDetails.length > 0) {
       responseData.books = getBookDetails.map(dbBook => {
-        const userCartItem = data.books?.find(b => b.bookId === dbBook.id);
-        const isPhysical = userCartItem?.format === 'PHYSICAL';
-
-        const originalPrice = isPhysical
-          ? Number(dbBook.physicalRegularPrice)
-          : Number(dbBook.digitalRegularPrice);
-
-        const discountPrice = isPhysical
-          ? Number(dbBook.physicalSalePrice)
-          : Number(dbBook.digitalSalePrice);
-
         return {
           id: dbBook.id,
           title: dbBook.title,
           thumbnailUrl: dbBook.coverImage,
           category: dbBook.category?.name,
-          originalPrice,
-          discountPrice,
-          weight: Number(dbBook.weight),
+          weight: dbBook.weight,
+          stock: dbBook.stock,
+          physicalRegularPrice: dbBook.physicalRegularPrice,
+          physicalSalePrice: dbBook.physicalSalePrice,
+          digitalRegularPrice: dbBook.digitalRegularPrice,
+          digitalSalePrice: dbBook.digitalSalePrice,
         };
       });
     }
@@ -77,6 +80,8 @@ const getCartItems = async (req: Request) => {
           title: true,
           originalPrice: true,
           discountPrice: true,
+          isDiscountActive: true,
+          discountEndDate: true,
           thumbnailUrl: true,
           category: {
             select: {
@@ -91,7 +96,8 @@ const getCartItems = async (req: Request) => {
       responseData.courses = getCourseDetails.map(course => ({
         ...course,
         category: course.category?.name,
-        discountPrice: course.discountPrice,
+        originalPrice: Number(course.originalPrice),
+        discountPrice: Number(effectiveCoursePrice(course)) < Number(course.originalPrice) ? Number(effectiveCoursePrice(course)) : null,
       }));
     }
   }

@@ -25,7 +25,8 @@ export const generalLimiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   skip: (req: Request) => {
-    return req.path === '/health' || req.ip === '127.0.0.1';
+    // Assessment autosaves have their own authenticated limiter.
+    return req.path === '/health' || req.ip === '127.0.0.1' || /^\/api\/v1\/assessments(?:\/|$)/.test(req.originalUrl);
   },
 });
 
@@ -81,11 +82,14 @@ export const helmetOptions = {
 export const requestSizeLimiter: RequestHandler = (req, res, next) => {
   const contentLength = parseInt(req.headers['content-length'] ?? '0');
 
-  if (contentLength > 5 * 1024 * 1024) {
+  const isAssignmentUpload = req.method === 'POST' && /^\/api\/v1\/assessments\/lessons\/[a-f0-9-]+\/files(?:\?|$)/i.test(req.originalUrl);
+  // Multipart headers add a small amount beyond the 10 MB file cap enforced by multer.
+  const maximum = isAssignmentUpload ? 10 * 1024 * 1024 + 64 * 1024 : 5 * 1024 * 1024;
+  if (contentLength > maximum) {
     // 5MB limit
     return res.status(413).json({
       error: 'Request too large',
-      message: 'Request body must be less than 5MB',
+      message: isAssignmentUpload ? 'Assignment files must be at most 10 MB.' : 'Request body must be less than 5MB',
     });
   }
 

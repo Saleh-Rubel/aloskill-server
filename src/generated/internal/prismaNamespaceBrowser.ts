@@ -61,6 +61,8 @@ export const ModelName = {
   InstructorProfile: 'InstructorProfile',
   InstructorSkill: 'InstructorSkill',
   SocialLink: 'SocialLink',
+  VideoUploadJob: 'VideoUploadJob',
+  VideoHostingSettings: 'VideoHostingSettings',
   Course: 'Course',
   CourseInstructor: 'CourseInstructor',
   Module: 'Module',
@@ -72,6 +74,7 @@ export const ModelName = {
   LessonProgress: 'LessonProgress',
   Review: 'Review',
   Book: 'Book',
+  BookAuthor: 'BookAuthor',
   BookFile: 'BookFile',
   ViewLog: 'ViewLog',
   Wishlist: 'Wishlist',
@@ -88,12 +91,21 @@ export const ModelName = {
   CourseTag: 'CourseTag',
   Certificate: 'Certificate',
   Notification: 'Notification',
+  Conversation: 'Conversation',
+  ConversationParticipant: 'ConversationParticipant',
+  Message: 'Message',
   Quiz: 'Quiz',
   QuizQuestion: 'QuizQuestion',
   QuestionOption: 'QuestionOption',
   QuizResult: 'QuizResult',
+  AssignmentSubmission: 'AssignmentSubmission',
+  AssignmentFile: 'AssignmentFile',
   AuditLog: 'AuditLog',
-  PlatformSettings: 'PlatformSettings'
+  PlatformSettings: 'PlatformSettings',
+  Product: 'Product',
+  ProductReceipt: 'ProductReceipt',
+  FinancialEntry: 'FinancialEntry',
+  PayoutItem: 'PayoutItem'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -245,6 +257,9 @@ export type StudentProfileScalarFieldEnum = (typeof StudentProfileScalarFieldEnu
 export const InstructorProfileScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
+  bookCommissionRate: 'bookCommissionRate',
+  courseCommissionRate: 'courseCommissionRate',
+  productCommissionRate: 'productCommissionRate',
   displayName: 'displayName',
   DOB: 'DOB',
   gender: 'gender',
@@ -305,7 +320,61 @@ export const SocialLinkScalarFieldEnum = {
 export type SocialLinkScalarFieldEnum = (typeof SocialLinkScalarFieldEnum)[keyof typeof SocialLinkScalarFieldEnum]
 
 
+export const VideoUploadJobScalarFieldEnum = {
+  id: 'id',
+  ownerUserId: 'ownerUserId',
+  courseId: 'courseId',
+  provider: 'provider',
+  status: 'status',
+  fileName: 'fileName',
+  mimeType: 'mimeType',
+  fileSize: 'fileSize',
+  receivedBytes: 'receivedBytes',
+  transferredBytes: 'transferredBytes',
+  processingProgress: 'processingProgress',
+  title: 'title',
+  description: 'description',
+  acknowledged: 'acknowledged',
+  sessionUrl: 'sessionUrl',
+  externalVideoId: 'externalVideoId',
+  contentUrl: 'contentUrl',
+  providerStatus: 'providerStatus',
+  duration: 'duration',
+  uploadError: 'uploadError',
+  lastSyncedAt: 'lastSyncedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type VideoUploadJobScalarFieldEnum = (typeof VideoUploadJobScalarFieldEnum)[keyof typeof VideoUploadJobScalarFieldEnum]
+
+
+export const VideoHostingSettingsScalarFieldEnum = {
+  id: 'id',
+  defaultHosting: 'defaultHosting',
+  allowFreePaid: 'allowFreePaid',
+  freeEnabled: 'freeEnabled',
+  premiumEnabled: 'premiumEnabled',
+  maxUploadBytes: 'maxUploadBytes',
+  allowedMimeTypes: 'allowedMimeTypes',
+  encryptedRefreshToken: 'encryptedRefreshToken',
+  channelId: 'channelId',
+  channelTitle: 'channelTitle',
+  lastError: 'lastError',
+  updatedAt: 'updatedAt'
+} as const
+
+export type VideoHostingSettingsScalarFieldEnum = (typeof VideoHostingSettingsScalarFieldEnum)[keyof typeof VideoHostingSettingsScalarFieldEnum]
+
+
 export const CourseScalarFieldEnum = {
+  defaultHosting: 'defaultHosting',
+  youtubePlaylistId: 'youtubePlaylistId',
+  playlistSyncError: 'playlistSyncError',
+  playlistSyncedAt: 'playlistSyncedAt',
+  commissionRate: 'commissionRate',
+  commissionSource: 'commissionSource',
+  commissionApprovedAt: 'commissionApprovedAt',
   id: 'id',
   title: 'title',
   slug: 'slug',
@@ -368,6 +437,13 @@ export type ModuleScalarFieldEnum = (typeof ModuleScalarFieldEnum)[keyof typeof 
 
 
 export const LessonScalarFieldEnum = {
+  hostingType: 'hostingType',
+  videoProvider: 'videoProvider',
+  externalVideoId: 'externalVideoId',
+  videoUploadJobId: 'videoUploadJobId',
+  providerVideoStatus: 'providerVideoStatus',
+  uploadedAt: 'uploadedAt',
+  lastSyncedAt: 'lastSyncedAt',
   id: 'id',
   moduleId: 'moduleId',
   position: 'position',
@@ -384,7 +460,8 @@ export const LessonScalarFieldEnum = {
   isNew: 'isNew',
   isUpdated: 'isUpdated',
   suspendReason: 'suspendReason',
-  adminNote: 'adminNote'
+  adminNote: 'adminNote',
+  assignment: 'assignment'
 } as const
 
 export type LessonScalarFieldEnum = (typeof LessonScalarFieldEnum)[keyof typeof LessonScalarFieldEnum]
@@ -486,9 +563,13 @@ export type ReviewScalarFieldEnum = (typeof ReviewScalarFieldEnum)[keyof typeof 
 
 
 export const BookScalarFieldEnum = {
+  commissionRate: 'commissionRate',
+  commissionSource: 'commissionSource',
+  commissionApprovedAt: 'commissionApprovedAt',
   id: 'id',
   title: 'title',
   author: 'author',
+  authorProfileId: 'authorProfileId',
   translator: 'translator',
   editor: 'editor',
   publisher: 'publisher',
@@ -524,6 +605,23 @@ export const BookScalarFieldEnum = {
 } as const
 
 export type BookScalarFieldEnum = (typeof BookScalarFieldEnum)[keyof typeof BookScalarFieldEnum]
+
+
+export const BookAuthorScalarFieldEnum = {
+  id: 'id',
+  instructorProfileId: 'instructorProfileId',
+  name: 'name',
+  slug: 'slug',
+  bio: 'bio',
+  photoUrl: 'photoUrl',
+  websiteUrl: 'websiteUrl',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type BookAuthorScalarFieldEnum = (typeof BookAuthorScalarFieldEnum)[keyof typeof BookAuthorScalarFieldEnum]
 
 
 export const BookFileScalarFieldEnum = {
@@ -563,6 +661,10 @@ export type WishlistScalarFieldEnum = (typeof WishlistScalarFieldEnum)[keyof typ
 
 
 export const OrderScalarFieldEnum = {
+  checkoutKey: 'checkoutKey',
+  checkoutFingerprint: 'checkoutFingerprint',
+  checkoutResult: 'checkoutResult',
+  financeSettledAt: 'financeSettledAt',
   id: 'id',
   userId: 'userId',
   totalAmount: 'totalAmount',
@@ -573,6 +675,13 @@ export const OrderScalarFieldEnum = {
   status: 'status',
   provider: 'provider',
   providerOrderId: 'providerOrderId',
+  courierName: 'courierName',
+  courierConsignmentId: 'courierConsignmentId',
+  courierTrackingCode: 'courierTrackingCode',
+  courierStatus: 'courierStatus',
+  courierStatusUpdatedAt: 'courierStatusUpdatedAt',
+  courierLastError: 'courierLastError',
+  stockReservationExpiresAt: 'stockReservationExpiresAt',
   shippingAddressId: 'shippingAddressId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -586,6 +695,7 @@ export const OrderItemScalarFieldEnum = {
   orderId: 'orderId',
   courseId: 'courseId',
   bookId: 'bookId',
+  productId: 'productId',
   format: 'format',
   price: 'price',
   quantity: 'quantity',
@@ -639,6 +749,17 @@ export type PaymentTransactionScalarFieldEnum = (typeof PaymentTransactionScalar
 
 
 export const PayoutScalarFieldEnum = {
+  workflowStatus: 'workflowStatus',
+  methodId: 'methodId',
+  methodType: 'methodType',
+  encryptedAccountSnapshot: 'encryptedAccountSnapshot',
+  accountLastFour: 'accountLastFour',
+  requestedAt: 'requestedAt',
+  processedAt: 'processedAt',
+  paidAt: 'paidAt',
+  transactionReference: 'transactionReference',
+  adminNote: 'adminNote',
+  requestKey: 'requestKey',
   id: 'id',
   instructorId: 'instructorId',
   amount: 'amount',
@@ -662,6 +783,8 @@ export type PayoutScalarFieldEnum = (typeof PayoutScalarFieldEnum)[keyof typeof 
 
 
 export const PayoutMethodScalarFieldEnum = {
+  encryptedAccount: 'encryptedAccount',
+  accountLastFour: 'accountLastFour',
   id: 'id',
   instructorId: 'instructorId',
   type: 'type',
@@ -748,16 +871,63 @@ export const NotificationScalarFieldEnum = {
   type: 'type',
   title: 'title',
   message: 'message',
+  actorId: 'actorId',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  actionUrl: 'actionUrl',
+  metadata: 'metadata',
   isRead: 'isRead',
   isArchived: 'isArchived',
+  readAt: 'readAt',
   createdAt: 'createdAt'
 } as const
 
 export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
 
 
+export const ConversationScalarFieldEnum = {
+  id: 'id',
+  type: 'type',
+  directKey: 'directKey',
+  lastMessageAt: 'lastMessageAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ConversationScalarFieldEnum = (typeof ConversationScalarFieldEnum)[keyof typeof ConversationScalarFieldEnum]
+
+
+export const ConversationParticipantScalarFieldEnum = {
+  id: 'id',
+  conversationId: 'conversationId',
+  userId: 'userId',
+  lastReadAt: 'lastReadAt',
+  isMuted: 'isMuted',
+  isArchived: 'isArchived',
+  joinedAt: 'joinedAt'
+} as const
+
+export type ConversationParticipantScalarFieldEnum = (typeof ConversationParticipantScalarFieldEnum)[keyof typeof ConversationParticipantScalarFieldEnum]
+
+
+export const MessageScalarFieldEnum = {
+  id: 'id',
+  conversationId: 'conversationId',
+  senderId: 'senderId',
+  clientId: 'clientId',
+  type: 'type',
+  content: 'content',
+  editedAt: 'editedAt',
+  deletedAt: 'deletedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type MessageScalarFieldEnum = (typeof MessageScalarFieldEnum)[keyof typeof MessageScalarFieldEnum]
+
+
 export const QuizScalarFieldEnum = {
   id: 'id',
+  isActive: 'isActive',
   lessonId: 'lessonId',
   title: 'title',
   description: 'description',
@@ -812,6 +982,39 @@ export const QuizResultScalarFieldEnum = {
 export type QuizResultScalarFieldEnum = (typeof QuizResultScalarFieldEnum)[keyof typeof QuizResultScalarFieldEnum]
 
 
+export const AssignmentSubmissionScalarFieldEnum = {
+  id: 'id',
+  lessonId: 'lessonId',
+  userId: 'userId',
+  text: 'text',
+  link: 'link',
+  fileIds: 'fileIds',
+  status: 'status',
+  score: 'score',
+  feedback: 'feedback',
+  gradedById: 'gradedById',
+  gradedAt: 'gradedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AssignmentSubmissionScalarFieldEnum = (typeof AssignmentSubmissionScalarFieldEnum)[keyof typeof AssignmentSubmissionScalarFieldEnum]
+
+
+export const AssignmentFileScalarFieldEnum = {
+  id: 'id',
+  lessonId: 'lessonId',
+  userId: 'userId',
+  name: 'name',
+  mimeType: 'mimeType',
+  size: 'size',
+  storageKey: 'storageKey',
+  createdAt: 'createdAt'
+} as const
+
+export type AssignmentFileScalarFieldEnum = (typeof AssignmentFileScalarFieldEnum)[keyof typeof AssignmentFileScalarFieldEnum]
+
+
 export const AuditLogScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -829,6 +1032,14 @@ export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typ
 
 
 export const PlatformSettingsScalarFieldEnum = {
+  globalProductCommission: 'globalProductCommission',
+  globalBookCommission: 'globalBookCommission',
+  globalCourseCommission: 'globalCourseCommission',
+  coursePlatformFeeType: 'coursePlatformFeeType',
+  coursePlatformFeeValue: 'coursePlatformFeeValue',
+  holdingPeriodDays: 'holdingPeriodDays',
+  minimumPayout: 'minimumPayout',
+  financeActivatedAt: 'financeActivatedAt',
   id: 'id',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -846,6 +1057,91 @@ export const PlatformSettingsScalarFieldEnum = {
 } as const
 
 export type PlatformSettingsScalarFieldEnum = (typeof PlatformSettingsScalarFieldEnum)[keyof typeof PlatformSettingsScalarFieldEnum]
+
+
+export const ProductScalarFieldEnum = {
+  id: 'id',
+  ownerId: 'ownerId',
+  title: 'title',
+  description: 'description',
+  category: 'category',
+  imageUrls: 'imageUrls',
+  proposedPrice: 'proposedPrice',
+  approvedPrice: 'approvedPrice',
+  weight: 'weight',
+  stock: 'stock',
+  status: 'status',
+  reviewNote: 'reviewNote',
+  commissionRate: 'commissionRate',
+  commissionSource: 'commissionSource',
+  commissionApprovedAt: 'commissionApprovedAt',
+  relatedCourseId: 'relatedCourseId',
+  relatedBookId: 'relatedBookId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeof ProductScalarFieldEnum]
+
+
+export const ProductReceiptScalarFieldEnum = {
+  id: 'id',
+  productId: 'productId',
+  receivedQuantity: 'receivedQuantity',
+  damagedQuantity: 'damagedQuantity',
+  receivedById: 'receivedById',
+  note: 'note',
+  createdAt: 'createdAt'
+} as const
+
+export type ProductReceiptScalarFieldEnum = (typeof ProductReceiptScalarFieldEnum)[keyof typeof ProductReceiptScalarFieldEnum]
+
+
+export const FinancialEntryScalarFieldEnum = {
+  id: 'id',
+  kind: 'kind',
+  orderItemId: 'orderItemId',
+  orderId: 'orderId',
+  paymentId: 'paymentId',
+  instructorId: 'instructorId',
+  productId: 'productId',
+  productType: 'productType',
+  productTitle: 'productTitle',
+  quantity: 'quantity',
+  currency: 'currency',
+  grossAmount: 'grossAmount',
+  discountAmount: 'discountAmount',
+  netSaleAmount: 'netSaleAmount',
+  commissionRate: 'commissionRate',
+  commissionSource: 'commissionSource',
+  commissionAmount: 'commissionAmount',
+  platformFeeType: 'platformFeeType',
+  platformFeeValue: 'platformFeeValue',
+  platformFeeAmount: 'platformFeeAmount',
+  instructorEarning: 'instructorEarning',
+  platformRevenue: 'platformRevenue',
+  holdingPeriodDays: 'holdingPeriodDays',
+  status: 'status',
+  availableAt: 'availableAt',
+  reversalOfId: 'reversalOfId',
+  refundReference: 'refundReference',
+  note: 'note',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FinancialEntryScalarFieldEnum = (typeof FinancialEntryScalarFieldEnum)[keyof typeof FinancialEntryScalarFieldEnum]
+
+
+export const PayoutItemScalarFieldEnum = {
+  id: 'id',
+  payoutId: 'payoutId',
+  earningId: 'earningId',
+  amount: 'amount',
+  createdAt: 'createdAt'
+} as const
+
+export type PayoutItemScalarFieldEnum = (typeof PayoutItemScalarFieldEnum)[keyof typeof PayoutItemScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -45,10 +45,10 @@ const quizQuestionSchema = z
         path: ['options'],
       });
     }
-    if (data.type === 'SINGLE_CHOICE' && correctOptions.length > 1) {
+    if (['SINGLE_CHOICE', 'TRUE_FALSE'].includes(data.type) && correctOptions.length > 1) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: 'Only one option can be marked as correct for SINGLE_CHOICE questions.',
+        message: 'Single-choice and true/false questions require exactly one correct answer.',
         path: ['options'],
       });
     }
@@ -92,7 +92,23 @@ const courseQuizSchema = z.object({
   questions: z.array(quizQuestionSchema).nonempty('At least one question is required'),
 });
 
+const assignmentSchema = z.object({
+  title: z.string().trim().min(5).max(200),
+  instructions: z.string().trim().min(20).max(10000),
+  submissionTypes: z.array(z.enum(['TEXT', 'LINK', 'FILE'])).min(1).max(3)
+    .refine(values => new Set(values).size === values.length, 'Choose unique submission types.'),
+  maxScore: z.literal(100).default(100),
+  passingScore: z.number().int().min(0).max(100).default(50),
+  dueAt: z.string().datetime({ offset: true }).nullable().optional(),
+  allowLate: z.boolean().default(false),
+  maxAttempts: z.number().int().min(1).max(10).default(3),
+});
+
 const courseLessonSchema = z.object({
+  id: z.string().uuid().optional(),
+  hostingType: z.enum(['FREE', 'PREMIUM']).optional(),
+  videoUploadJobId: z.string().uuid().nullable().optional(),
+  freeHostingAcknowledged: z.boolean().optional(),
   title: z
     .string()
     .trim()
@@ -148,9 +164,15 @@ const courseLessonSchema = z.object({
     .nullable()
     .optional(),
   quiz: courseQuizSchema.optional(),
+  assignment: assignmentSchema.nullable().optional(),
+}).superRefine((lesson, ctx) => {
+  if (lesson.type === 'QUIZ' && !lesson.quiz) {
+    ctx.addIssue({ code: 'custom', path: ['quiz'], message: 'A quiz lesson needs at least one question.' });
+  }
 });
 
 const courseModuleSchema = z.object({
+  id: z.string().uuid().optional(),
   title: z
     .string()
     .trim()
@@ -165,6 +187,7 @@ export const CreateCourseSchema = z.object({
   body: z
     .object({
       id: z.uuid().nullable().optional(),
+      defaultHosting: z.enum(['FREE', 'PREMIUM']).optional(),
       title: z
         .string()
         .trim()
@@ -314,3 +337,29 @@ export const GetSecureVideoToken = z.object({
 });
 
 export type CreateCoursePayload = z.infer<typeof CreateCourseSchema>;
+
+export const CreateCourseReviewSchema = z.object({
+  params: z.object({
+    courseId: z.uuid(),
+  }),
+  body: z.object({
+    rating: z.coerce
+      .number()
+      .int()
+      .min(1, 'Rating must be at least 1')
+      .max(5, 'Rating cannot exceed 5'),
+    title: z
+      .string()
+      .trim()
+      .max(120, 'Review title cannot exceed 120 characters')
+      .regex(/^[^<>]*$/, 'Review title cannot contain HTML tags')
+      .optional()
+      .or(z.literal('')),
+    body: z
+      .string()
+      .trim()
+      .min(5, 'Review must be at least 5 characters')
+      .max(2000, 'Review cannot exceed 2000 characters')
+      .regex(/^[^<>]*$/, 'Review cannot contain HTML tags'),
+  }),
+});

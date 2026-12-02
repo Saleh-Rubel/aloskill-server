@@ -1,71 +1,21 @@
 {
   "compilerOptions": {
-    "target": "ES2023",
-    "lib": ["ES2023"],
-
-    // "module": "ESNext",
-    // "moduleResolution": "bundler",
-
+    "target": "ES2022",
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
-
-    "jsx": "react-jsx",
-    "jsxImportSource": "react",
-    "allowSyntheticDefaultImports": true,
-    "esModuleInterop": true,
-    "resolveJsonModule": true,
-
-    "outDir": "dist",
     "rootDir": "src",
-    // "rootDir": ".",
-    // "include": ["src", "prisma"],
-    "removeComments": true,
-    "declaration": true,
-    "sourceMap": true,
-
+    "outDir": "dist",
     "strict": true,
-    "skipLibCheck": true,
+    "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
-    "isolatedModules": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "declaration": false,
+    "sourceMap": true,
+    "jsx": "preserve",
     "types": ["node"],
-    "baseUrl": ".",
-    // "baseUrl": ".",
-    "paths": {
-      // "@/*": ["*"],
-      "@/*": ["src/*"],
-      "@/middlewares/*": ["middlewares/*"],
-      "@/config/*": ["config/*"],
-      "@/utils/*": ["utils/*"],
-      "@/types/*": ["types/*"],
-      "@/validations/*": ["validations/*"]
-    },
-    "typeRoots": ["./node_modules/@types", "./src/types"]
+    "strictNullChecks": true
   },
-  // "include": ["src/**/*"],
-  // "exclude": [
-  //   "node_modules",
-  //   "dist",
-  //   "logs",
-  //   "**/*.test.ts",
-  //   "**/*.spec.ts",
-  //   "prisma/**/*",
-  //   "prisma.config.ts"
-  // ],
-  // "include": ["src/**/*", "src", "src/types", "**/*.ts", "**/*.tsx"],
-  // "exclude": ["node_modules", "dist", "logs", "**/*.test.ts"],
-  "include": ["src/**/*"],
-  "exclude": ["node_modules", "dist", "logs", "**/*.test.ts", "prisma.config.ts"],
-  "ts-node": {
-    "require": ["tsconfig-paths/register"],
-    "files": true,
-    "transpileOnly": true,
-    "compilerOptions": {
-      "module": "NodeNext",
-      "moduleResolution": "NodeNext",
-      "baseUrl": ".",
-      "paths": {
-        "@/*": ["src/*"]
-      }
-    }
-  }
+  "include": ["src/**/*.ts", "src/**/*.tsx"],
+  "exclude": ["node_modules", "dist"]
 }

@@ -1,11 +1,23 @@
+/* eslint-disable @typescript-eslint/no-unnecessary-condition */
 /* eslint-disable @typescript-eslint/no-base-to-string */
 /* eslint-disable @typescript-eslint/explicit-module-boundary-types */
 /* eslint-disable @typescript-eslint/explicit-function-return-type */
 import { Decimal } from '@prisma/client/runtime/client';
 import { type Request } from 'express';
+import { finalizeCommission } from '../finance/finance.service.js';
 import * as XLSX from 'xlsx';
 import { executeDbOperation } from '../../config/database.js';
-import { BookFormat, BookStatus, OrderStatus } from '../../generated/enums.js';
+import {
+  ApplicationStatus,
+  BookFileType,
+  BookFormat,
+  BookStatus,
+  OrderItemStatus,
+  OrderStatus,
+  PurchaseFormat,
+  TransactionStatus,
+} from '../../generated/enums.js';
+import { notificationService } from '../notification/notification.service.js';
 import {
   CreateBookBodySchema,
   type CreateBookInput,
@@ -30,6 +42,126 @@ const getAuthorizedOwner = async (tx: TransactionClient, email: string) => {
   return owner;
 };
 
+const getAuthorizedAdmin = async (tx: TransactionClient, email?: string) => {
+  if (!email) {
+    throw new Error('Unauthorized: User not authenticated.');
+  }
+  const admin = await tx.user.findUnique({
+    where: { email, deletedAt: null, status: 'ACTIVE' },
+    include: { assignedRole: true },
+  });
+  if (!admin?.assignedRole.some(role => role.role === 'ADMIN')) {
+    throw new Error('Security Violation: Only admins can perform this action.');
+  }
+  return admin;
+};
+
+const toSlug = (value: string) =>
+  value
+    .trim()
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^\p{Letter}\p{Number}]+/gu, '-')
+    .replace(/^-+|-+$/g, '');
+
+const uniqueAuthorSlug = async (tx: TransactionClient, name: string, excludeId?: string) => {
+  const base = toSlug(name) || 'author';
+  let slug = base;
+  let suffix = 2;
+
+  while (
+    await tx.bookAuthor.findFirst({
+      where: {
+        slug,
+        ...(excludeId ? { id: { not: excludeId } } : {}),
+      },
+      select: { id: true },
+    })
+  ) {
+    slug = `${base}-${suffix++}`;
+  }
+
+  return slug;
+};
+
+const ensureInstructorAuthorProfile = async (
+  tx: TransactionClient,
+  owner: Awaited<ReturnType<typeof getAuthorizedOwner>>
+) => {
+  const instructor = await tx.instructorProfile.findUnique({
+    where: { userId: owner.id },
+    select: {
+      id: true,
+      displayName: true,
+      bio: true,
+      website: true,
+      deletedAt: true,
+      user: { select: { avatarUrl: true } },
+    },
+  });
+
+  if (!instructor || instructor.deletedAt) {
+    throw new Error('Instructor profile not found.');
+  }
+
+  const existing = await tx.bookAuthor.findUnique({
+    where: { instructorProfileId: instructor.id },
+  });
+  if (existing) {
+    return existing;
+  }
+
+  const slug = await uniqueAuthorSlug(tx, instructor.displayName);
+  return await tx.bookAuthor.create({
+    data: {
+      instructorProfileId: instructor.id,
+      name: instructor.displayName,
+      slug,
+      bio: instructor.bio,
+      websiteUrl: instructor.website,
+      photoUrl: instructor.user.avatarUrl,
+      isActive: true,
+    },
+  });
+};
+
+const resolveBookAuthor = async (
+  tx: TransactionClient,
+  owner: Awaited<ReturnType<typeof getAuthorizedOwner>>,
+  data: CreateBookInput
+) => {
+  const isInstructor = owner.assignedRole.some(role => role.role === 'INSTRUCTOR');
+
+  if (isInstructor) {
+    const author = await ensureInstructorAuthorProfile(tx, owner);
+    return { authorName: author.name, authorProfileId: author.id };
+  }
+
+  if (data.authorProfileId) {
+    const author = await tx.bookAuthor.findFirst({
+      where: { id: data.authorProfileId, deletedAt: null, isActive: true },
+    });
+    if (!author) {
+      throw new Error('Selected author profile was not found.');
+    }
+    return { authorName: author.name, authorProfileId: author.id };
+  }
+
+  const existingAuthor = await tx.bookAuthor.findFirst({
+    where: {
+      name: { equals: data.author.trim(), mode: 'insensitive' },
+      deletedAt: null,
+      isActive: true,
+    },
+  });
+
+  return {
+    authorName: existingAuthor?.name ?? data.author.trim(),
+    authorProfileId: existingAuthor?.id ?? null,
+  };
+};
+
 const createBook = async (
   tx: TransactionClient,
   owner: Awaited<ReturnType<typeof getAuthorizedOwner>>,
@@ -40,10 +172,13 @@ const createBook = async (
     throw new Error(`Invalid category: ${data.category}.`);
   }
 
+  const resolvedAuthor = await resolveBookAuthor(tx, owner, data);
+
   const newBook = await tx.book.create({
     data: {
       title: data.title,
-      author: data.author,
+      author: resolvedAuthor.authorName,
+      authorProfileId: resolvedAuthor.authorProfileId,
       publisher: data.publisher,
       publishYear: Number(data.publishYear),
       ratings: new Decimal(data.ratings),
@@ -462,11 +597,17 @@ const updateBook = async (req: Request) => {
       if (!existingBook) {
         throw new Error('Book not found.');
       }
+      const isAdmin = owner.assignedRole.some(r => r.role === 'ADMIN');
+      if (!isAdmin && existingBook.ownerId !== owner.id) {
+        throw new Error('Forbidden: You can only update books that you uploaded.');
+      }
+      const resolvedAuthor = await resolveBookAuthor(tx, owner, data);
       const updated = await tx.book.update({
         where: { id: bookId },
         data: {
           title: data.title,
-          author: data.author,
+          author: resolvedAuthor.authorName,
+          authorProfileId: resolvedAuthor.authorProfileId,
           publisher: data.publisher,
           publishYear: Number(data.publishYear),
           ratings: new Decimal(data.ratings),
@@ -487,7 +628,6 @@ const updateBook = async (req: Request) => {
           weight: data.weight,
           metaKeywords: data.metaKeywords,
           metaDescription: data.metaDescription,
-          ownerId: owner.id,
           categoryId: category.id,
           status: data.status === 'DRAFT' ? BookStatus.DRAFT : BookStatus.PENDING,
           formats: data.formats.map(f =>
@@ -525,6 +665,77 @@ const updateBook = async (req: Request) => {
   return updatedBook.id;
 };
 
+const getPublishedBooksByInstructor = async (req: Request) => {
+  const instructorId = req.params.instructorId as string;
+  if (!instructorId) {
+    throw new Error('Instructor ID is required.');
+  }
+
+  const books = await executeDbOperation(async prisma => {
+    const instructor = await prisma.instructorProfile.findFirst({
+      where: {
+        userId: instructorId,
+        status: ApplicationStatus.APPROVED,
+        deletedAt: null,
+      },
+      select: {
+        id: true,
+        userId: true,
+        authorProfile: {
+          select: { id: true },
+        },
+      },
+    });
+
+    if (!instructor) {
+      return [];
+    }
+
+    return await prisma.book.findMany({
+      where: {
+        status: BookStatus.APPROVED,
+        deletedAt: null,
+        OR: [
+          // Legacy / instructor-uploaded books.
+          { ownerId: instructor.userId },
+
+          // Books attached to this instructor's Author Profile, including
+          // books uploaded by an admin on behalf of the instructor.
+          ...(instructor.authorProfile?.id
+            ? [{ authorProfileId: instructor.authorProfile.id }]
+            : []),
+        ],
+      },
+      select: {
+        id: true,
+        title: true,
+        author: true,
+        authorProfile: { select: { id: true, name: true, slug: true } },
+        coverImage: true,
+        physicalRegularPrice: true,
+        physicalSalePrice: true,
+        digitalRegularPrice: true,
+        digitalSalePrice: true,
+        formats: true,
+        stock: true,
+        publisher: true,
+        createdAt: true,
+        category: {
+          select: { name: true },
+        },
+      },
+      orderBy: { createdAt: 'desc' },
+    });
+  }, 'Get Published Books By Instructor');
+
+  // Keep the response shape identical to the public books endpoint so the
+  // same BookCard component can be reused in the instructor Books tab.
+  return books.map(book => ({
+    ...book,
+    stock: book.stock > 0 ? 'in-stock' : 'out-of-stock',
+  }));
+};
+
 const getAllBooksForPublicView = async () => {
   const books = await executeDbOperation(async prisma => {
     return await prisma.book.findMany({
@@ -533,6 +744,7 @@ const getAllBooksForPublicView = async () => {
         id: true,
         title: true,
         author: true,
+        authorProfile: { select: { id: true, name: true, slug: true } },
         coverImage: true,
         physicalRegularPrice: true,
         physicalSalePrice: true,
@@ -562,59 +774,474 @@ const getBookDetailsForPublicView = async (req: Request) => {
   if (!bookId) {
     throw new Error('Book ID is required.');
   }
+
+  const result = await executeDbOperation(async prisma => {
+    const [book, reviewSummary] = await Promise.all([
+      prisma.book.findUnique({
+        where: { id: bookId, status: BookStatus.APPROVED, deletedAt: null },
+        select: {
+          id: true,
+          title: true,
+          author: true,
+          authorProfile: {
+            select: {
+              id: true,
+              name: true,
+              slug: true,
+              photoUrl: true,
+              bio: true,
+              instructorProfileId: true,
+            },
+          },
+          publisher: true,
+          translator: true,
+          editor: true,
+          description: true,
+          physicalRegularPrice: true,
+          physicalSalePrice: true,
+          digitalRegularPrice: true,
+          digitalSalePrice: true,
+          stock: true,
+          language: true,
+          coverImage: true,
+          isbn: true,
+          edition: true,
+          pages: true,
+          owner: {
+            select: {
+              avatarUrl: true,
+              status: true,
+              instructorProfile: {
+                select: {
+                  displayName: true,
+                  qualifications: true,
+                  expertise: true,
+                },
+              },
+            },
+          },
+          formats: true,
+          createdAt: true,
+          category: {
+            select: {
+              name: true,
+            },
+          },
+          files: {
+            select: {
+              name: true,
+              url: true,
+              fileType: true,
+            },
+          },
+        },
+      }),
+      prisma.review.aggregate({
+        where: {
+          bookId,
+          deletedAt: null,
+          flagged: false,
+        },
+        _avg: { rating: true },
+        _count: { _all: true },
+      }),
+    ]);
+
+    return { book, reviewSummary };
+  }, 'Get Book Details for Public View');
+
+  if (!result.book) {
+    return null;
+  }
+
+  const average = Number(result.reviewSummary._avg.rating ?? 0);
+
+  return {
+    ...result.book,
+    ratings: Math.round(average * 10) / 10,
+    reviewCount: result.reviewSummary._count._all,
+  };
+};
+
+type ReviewWithUser = {
+  id: string;
+  rating: number;
+  title: string | null;
+  body: string | null;
+  createdAt: Date;
+  user: {
+    avatarUrl: string | null;
+    studentProfile: { displayName: string } | null;
+    instructorProfile: { displayName: string } | null;
+  };
+};
+
+const formatBookReview = (review: ReviewWithUser) => ({
+  id: review.id,
+  rating: review.rating,
+  title: review.title,
+  body: review.body,
+  createdAt: review.createdAt,
+  reviewer: {
+    displayName:
+      review.user.studentProfile?.displayName ??
+      review.user.instructorProfile?.displayName ??
+      'AloSkill User',
+    avatarUrl: review.user.avatarUrl,
+  },
+  verifiedPurchase: true,
+});
+
+const getBookReviews = async (req: Request) => {
+  const bookId = req.params.bookId as string;
+  const requestedPage = Number(req.query.page ?? 1);
+  const requestedLimit = Number(req.query.limit ?? 6);
+  const page = Number.isFinite(requestedPage) && requestedPage > 0 ? Math.floor(requestedPage) : 1;
+  const limit =
+    Number.isFinite(requestedLimit) && requestedLimit > 0
+      ? Math.min(Math.floor(requestedLimit), 20)
+      : 6;
+
+  if (!bookId) {
+    throw new Error('Book ID is required.');
+  }
+
+  return await executeDbOperation(async prisma => {
+    const book = await prisma.book.findUnique({
+      where: { id: bookId, status: BookStatus.APPROVED, deletedAt: null },
+      select: { id: true },
+    });
+
+    if (!book) {
+      throw new Error('Book not found or not approved.');
+    }
+
+    const where = {
+      bookId,
+      deletedAt: null,
+      flagged: false,
+    } as const;
+
+    const [reviews, aggregate] = await Promise.all([
+      prisma.review.findMany({
+        where,
+        orderBy: [{ createdAt: 'desc' }],
+        skip: (page - 1) * limit,
+        take: limit,
+        select: {
+          id: true,
+          rating: true,
+          title: true,
+          body: true,
+          createdAt: true,
+          user: {
+            select: {
+              avatarUrl: true,
+              studentProfile: { select: { displayName: true } },
+              instructorProfile: { select: { displayName: true } },
+            },
+          },
+        },
+      }),
+      prisma.review.aggregate({
+        where,
+        _avg: { rating: true },
+        _count: { _all: true },
+      }),
+    ]);
+
+    const average = Number(aggregate._avg.rating ?? 0);
+    const total = aggregate._count._all;
+
+    return {
+      items: reviews.map(review => formatBookReview(review)),
+      summary: {
+        average: Math.round(average * 10) / 10,
+        count: total,
+      },
+      pagination: {
+        page,
+        limit,
+        total,
+        hasMore: page * limit < total,
+      },
+    };
+  }, 'Get Book Reviews');
+};
+
+const getBookReviewStatus = async (req: Request) => {
+  const bookId = req.params.bookId as string;
+  const email = req.user?.email;
+
+  if (!email) {
+    throw new Error('Unauthorized: User not authenticated.');
+  }
+
+  return await executeDbOperation(async prisma => {
+    const user = await prisma.user.findUnique({
+      where: { email, deletedAt: null, status: 'ACTIVE' },
+      select: { id: true },
+    });
+
+    if (!user) {
+      throw new Error('Unauthorized: User profile not found.');
+    }
+
+    const [book, purchase, existingReview] = await Promise.all([
+      prisma.book.findUnique({
+        where: { id: bookId, status: BookStatus.APPROVED, deletedAt: null },
+        select: { id: true },
+      }),
+      prisma.orderItem.findFirst({
+        where: {
+          bookId,
+          status: { not: OrderItemStatus.REFUNDED },
+          order: {
+            userId: user.id,
+            OR: [
+              { status: OrderStatus.PAID },
+              { status: OrderStatus.DELIVERED },
+              {
+                paymentTransactions: {
+                  some: {
+                    status: TransactionStatus.SUCCEEDED,
+                    deletedAt: null,
+                  },
+                },
+              },
+            ],
+          },
+        },
+        select: { id: true },
+      }),
+      prisma.review.findFirst({
+        where: { userId: user.id, bookId, deletedAt: null },
+        select: {
+          id: true,
+          rating: true,
+          title: true,
+          body: true,
+          createdAt: true,
+          flagged: true,
+        },
+      }),
+    ]);
+
+    if (!book) {
+      throw new Error('Book not found or not approved.');
+    }
+
+    return {
+      canReview: Boolean(purchase),
+      hasPurchased: Boolean(purchase),
+      existingReview,
+    };
+  }, 'Get Book Review Status');
+};
+
+const submitBookReview = async (req: Request) => {
+  const bookId = req.params.bookId as string;
+  const email = req.user?.email;
+  const { rating, title, body } = req.body as {
+    rating: number;
+    title?: string;
+    body: string;
+  };
+
+  if (!email) {
+    throw new Error('Unauthorized: User not authenticated.');
+  }
+
+  return await executeDbOperation(async prisma => {
+    return await prisma.$transaction(async tx => {
+      const user = await tx.user.findUnique({
+        where: { email, deletedAt: null, status: 'ACTIVE' },
+        select: { id: true },
+      });
+
+      if (!user) {
+        throw new Error('Unauthorized: User profile not found.');
+      }
+
+      const book = await tx.book.findUnique({
+        where: { id: bookId, status: BookStatus.APPROVED, deletedAt: null },
+        select: { id: true },
+      });
+
+      if (!book) {
+        throw new Error('Book not found or not approved.');
+      }
+
+      const purchase = await tx.orderItem.findFirst({
+        where: {
+          bookId,
+          status: { not: OrderItemStatus.REFUNDED },
+          order: {
+            userId: user.id,
+            OR: [
+              { status: OrderStatus.PAID },
+              { status: OrderStatus.DELIVERED },
+              {
+                paymentTransactions: {
+                  some: {
+                    status: TransactionStatus.SUCCEEDED,
+                    deletedAt: null,
+                  },
+                },
+              },
+            ],
+          },
+        },
+        select: { id: true },
+      });
+
+      if (!purchase) {
+        throw new Error('Only users who purchased this book can review it.');
+      }
+
+      const existingReview = await tx.review.findFirst({
+        where: { userId: user.id, bookId, deletedAt: null },
+        select: { id: true },
+      });
+
+      const reviewSelect = {
+        id: true,
+        rating: true,
+        title: true,
+        body: true,
+        createdAt: true,
+        user: {
+          select: {
+            avatarUrl: true,
+            studentProfile: { select: { displayName: true } },
+            instructorProfile: { select: { displayName: true } },
+          },
+        },
+      } as const;
+
+      const review = existingReview
+        ? await tx.review.update({
+            where: { id: existingReview.id },
+            data: {
+              rating,
+              title: title?.trim() ?? null,
+              body: body.trim(),
+            },
+            select: reviewSelect,
+          })
+        : await tx.review.create({
+            data: {
+              userId: user.id,
+              bookId,
+              rating,
+              title: title?.trim() ?? null,
+              body: body.trim(),
+            },
+            select: reviewSelect,
+          });
+
+      if (!existingReview) {
+        await tx.user.update({
+          where: { id: user.id },
+          data: { reviewCount: { increment: 1 } },
+        });
+      }
+
+      const aggregate = await tx.review.aggregate({
+        where: {
+          bookId,
+          deletedAt: null,
+          flagged: false,
+        },
+        _avg: { rating: true },
+        _count: { _all: true },
+      });
+
+      const average = Number(aggregate._avg.rating ?? 0);
+      const roundedAverage = Math.round(average * 10) / 10;
+
+      await tx.book.update({
+        where: { id: bookId },
+        data: { ratings: new Decimal(roundedAverage.toFixed(1)) },
+      });
+
+      return {
+        review: formatBookReview(review),
+        summary: {
+          average: roundedAverage,
+          count: aggregate._count._all,
+        },
+        updated: Boolean(existingReview),
+      };
+    });
+  }, 'Submit Book Review');
+};
+
+const getSingleBookForCheckout = async (req: Request) => {
+  const bookId = req.params.bookId as string;
+  const format = req.query.format as string;
+
+  if (!bookId) {
+    throw new Error('Book ID is required.');
+  }
   const book = await executeDbOperation(async prisma => {
     return await prisma.book.findUnique({
       where: { id: bookId, status: BookStatus.APPROVED, deletedAt: null },
       select: {
         id: true,
         title: true,
-        author: true,
-        publisher: true,
-        translator: true,
-        editor: true,
-        description: true,
-        physicalRegularPrice: true,
-        physicalSalePrice: true,
-        digitalRegularPrice: true,
-        digitalSalePrice: true,
-        stock: true,
-        language: true,
         coverImage: true,
-        isbn: true,
-        edition: true,
-        pages: true,
-        owner: {
-          select: {
-            avatarUrl: true,
-            status: true,
-            instructorProfile: {
-              select: {
-                displayName: true,
-                qualifications: true,
-                expertise: true,
-              },
-            },
-          },
-        },
-        formats: true,
-        createdAt: true,
         category: {
           select: {
             name: true,
           },
         },
-        files: {
-          select: {
-            name: true,
-            url: true,
-            fileType: true,
-          },
-        },
+        weight: true,
+        physicalRegularPrice: true,
+        physicalSalePrice: true,
+        digitalRegularPrice: true,
+        digitalSalePrice: true,
+        formats: true,
+        stock: true,
       },
     });
-  }, 'Get Book Details for Public View');
+  }, 'Get Single Book for Checkout');
 
-  return book;
+  if (!book) {
+    throw new Error('Book not found or not approved.');
+  }
+
+  const requestedFormat = format === 'EBOOK' ? BookFormat.E_BOOK : BookFormat.HARDCOVER;
+
+  if (!book.formats.includes(requestedFormat)) {
+    throw new Error(`This book is not available in ${format.toLowerCase()} format.`);
+  }
+
+  if (
+    book.formats.includes(BookFormat.E_BOOK) &&
+    format === 'EBOOK' &&
+    book.digitalSalePrice === null
+  ) {
+    throw new Error('The digital copy of this book is currently unavailable for purchase.');
+  }
+
+  if (book.formats.includes(BookFormat.HARDCOVER) && format === 'PHYSICAL' && book.stock <= 0) {
+    throw new Error('The physical copy of this book is currently out of stock.');
+  }
+
+  return {
+    id: book.id,
+    title: book.title,
+    thumbnailUrl: book.coverImage,
+    category: book.category?.name,
+    weight: book.weight,
+    physicalRegularPrice: book.physicalRegularPrice,
+    physicalSalePrice: book.physicalSalePrice,
+    digitalRegularPrice: book.digitalRegularPrice,
+    digitalSalePrice: book.digitalSalePrice,
+    hasDigital: book.formats.includes(BookFormat.E_BOOK),
+    stock: book.stock,
+  };
 };
 
 // User Dashboard
@@ -646,11 +1273,41 @@ const getAllBooksDataforUser = async (req: Request) => {
     // 2. Query purchased books via OrderItems where the Order status is successful
     const purchasedBookItems = await prisma.orderItem.findMany({
       where: {
-        order: {
-          userId: userProfile.id,
-          status: 'PAID',
-        },
         bookId: { not: null },
+        status: { not: OrderItemStatus.REFUNDED },
+        OR: [
+          {
+            format: PurchaseFormat.PHYSICAL,
+            order: {
+              userId: userProfile.id,
+              status: {
+                in: [
+                  OrderStatus.PAID,
+                  OrderStatus.CONFIRMED,
+                  OrderStatus.PROCESSING,
+                  OrderStatus.SHIPPED,
+                  OrderStatus.OUT_FOR_DELIVERY,
+                  OrderStatus.DELIVERED,
+                ],
+              },
+            },
+          },
+          {
+            format: PurchaseFormat.DIGITAL,
+            order: {
+              userId: userProfile.id,
+              status: {
+                in: [
+                  OrderStatus.PAID,
+                  OrderStatus.PROCESSING,
+                  OrderStatus.SHIPPED,
+                  OrderStatus.OUT_FOR_DELIVERY,
+                  OrderStatus.DELIVERED,
+                ],
+              },
+            },
+          },
+        ],
       },
       select: {
         id: true,
@@ -678,7 +1335,8 @@ const getAllBooksDataforUser = async (req: Request) => {
             files: {
               select: {
                 id: true,
-                fileUrl: true,
+                name: true,
+                url: true,
                 fileType: true,
               },
             },
@@ -689,7 +1347,10 @@ const getAllBooksDataforUser = async (req: Request) => {
     });
 
     return purchasedBookItems.map(item => {
-      const isDigital = item.format === 'DIGITAL';
+      const isDigital = item.format === PurchaseFormat.DIGITAL;
+      const ebookFile = isDigital
+        ? item.book?.files.find(file => file.fileType === BookFileType.EBOOK)
+        : undefined;
 
       return {
         orderItemId: item.id,
@@ -701,24 +1362,98 @@ const getAllBooksDataforUser = async (req: Request) => {
           id: item.book?.id,
           title: item.book?.title,
           coverImage: item.book?.coverImage,
+          author: item.book?.author,
           format: item.format,
-          price: item.price,
+          price: Number(item.price),
+          ebookAccess: isDigital
+            ? {
+                available: Boolean(ebookFile),
+                fileName: ebookFile?.name ?? null,
+              }
+            : null,
         },
         delivery: isDigital
           ? null
           : {
-              status: item.status,
+              status:
+                item.status === 'PENDING' && item.order.status === 'PAID' ? 'PAID' : item.status,
               courierName: item.courierName,
               trackingNumber: item.trackingNumber,
               shippedAt: item.shippedAt,
               deliveredAt: item.deliveredAt,
             },
-        downloadUrls: isDigital ? (item.book?.files.map(file => file.fileUrl) ?? []) : null,
       };
     });
   }, 'Get All Purchased Books for Student');
 
   return booksData;
+};
+
+const getPurchasedEbookFile = async (req: Request) => {
+  const userEmail = req.user?.email;
+  const orderItemId = req.params.orderItemId as string | undefined;
+
+  if (!userEmail) {
+    throw new Error('Unauthorized: User not authenticated.');
+  }
+  if (!orderItemId) {
+    throw new Error('Order item ID is required.');
+  }
+
+  const purchasedItem = await executeDbOperation(async prisma => {
+    return await prisma.orderItem.findFirst({
+      where: {
+        id: orderItemId,
+        format: PurchaseFormat.DIGITAL,
+        status: { not: OrderItemStatus.REFUNDED },
+        bookId: { not: null },
+        order: {
+          user: { email: userEmail, deletedAt: null, status: 'ACTIVE' },
+          status: {
+            in: [
+              OrderStatus.PAID,
+              OrderStatus.PROCESSING,
+              OrderStatus.SHIPPED,
+              OrderStatus.OUT_FOR_DELIVERY,
+              OrderStatus.DELIVERED,
+            ],
+          },
+        },
+      },
+      select: {
+        id: true,
+        book: {
+          select: {
+            id: true,
+            title: true,
+            files: {
+              where: { fileType: BookFileType.EBOOK },
+              select: { id: true, name: true, url: true, fileType: true },
+              orderBy: { createdAt: 'desc' },
+              take: 1,
+            },
+          },
+        },
+      },
+    });
+  }, 'Resolve Purchased Ebook File');
+
+  if (!purchasedItem?.book) {
+    throw new Error('Purchased eBook not found.');
+  }
+
+  const ebookFile = purchasedItem.book.files[0];
+  if (!ebookFile) {
+    throw new Error('The full eBook file is not available for this purchase.');
+  }
+
+  return {
+    orderItemId: purchasedItem.id,
+    bookId: purchasedItem.book.id,
+    title: purchasedItem.book.title,
+    fileName: ebookFile.name || `${purchasedItem.book.title}.pdf`,
+    url: ebookFile.url,
+  };
 };
 
 // Admin Dashboard
@@ -747,7 +1482,7 @@ const getAllBooksDataforAdmin = async (req: Request) => {
 
       const stats = await tx.orderItem.aggregate({
         where: {
-          bookId: { not: null },
+          book: { deletedAt: null, status: { in: [BookStatus.APPROVED, BookStatus.SUSPENDED] } },
           order: {
             status: OrderStatus.PAID,
           },
@@ -757,14 +1492,17 @@ const getAllBooksDataforAdmin = async (req: Request) => {
         },
         _sum: {
           price: true,
+          quantity: true,
         },
       });
       const bookBreakdown = await tx.book.findMany({
+        where: { deletedAt: null, status: { in: [BookStatus.APPROVED, BookStatus.SUSPENDED] } },
         select: {
           id: true,
           title: true,
           author: true,
           totalEarning: true,
+          purchaseCost: true,
           formats: true,
           physicalRegularPrice: true,
           physicalSalePrice: true,
@@ -772,6 +1510,13 @@ const getAllBooksDataforAdmin = async (req: Request) => {
           digitalSalePrice: true,
           stock: true,
           status: true,
+          coverImage: true,
+          viewCount: true,
+          suspendReason: true,
+          adminNote: true,
+          createdAt: true,
+          updatedAt: true,
+          category: { select: { id: true, name: true } },
           orderItem: {
             where: {
               order: { status: OrderStatus.PAID },
@@ -779,12 +1524,65 @@ const getAllBooksDataforAdmin = async (req: Request) => {
             select: {
               id: true,
               price: true,
+              quantity: true,
+              order: { select: { createdAt: true } },
             },
           },
+          _count: { select: { reviews: true, wishlistedBy: true } },
         },
-        orderBy: { createdAt: 'asc' },
+        orderBy: { updatedAt: 'desc' },
       });
+      bookBreakdown.sort((a, b) => {
+        const count = (book: typeof a) =>
+          book.orderItem.reduce((sum, item) => sum + item.quantity, 0);
+        return count(b) - count(a) || b.updatedAt.getTime() - a.updatedAt.getTime();
+      });
+      // Count paid orders by order creation date; the schema has no paidAt field.
+      // Calendar weeks begin Monday in Bangladesh (UTC+06:00).
+      const now = new Date();
+      const offset = 6 * 60 * 60 * 1000;
+      const local = new Date(now.getTime() + offset);
+      const weekday = (local.getUTCDay() + 6) % 7;
+      const weekStart =
+        Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate() - weekday) -
+        offset;
+      const previousStart = weekStart - 7 * 86400000;
+      const emptyWeek = () => ({
+        units: 0,
+        sales: 0,
+        revenue: 0,
+        dailyUnits: Array<number>(7).fill(0),
+        dailySales: Array<number>(7).fill(0),
+        dailyRevenue: Array<number>(7).fill(0),
+      });
+      const thisWeek = emptyWeek();
+      const previousWeek = emptyWeek();
+      let totalProfit = 0;
+      for (const book of bookBreakdown) {
+        for (const item of book.orderItem) {
+          const sale = Number(item.price);
+          const profit = sale - Number(book.purchaseCost ?? 0) * item.quantity;
+          totalProfit += profit;
+          const time = item.order.createdAt.getTime();
+          const week = time >= weekStart ? thisWeek : time >= previousStart ? previousWeek : null;
+          if (!week || time > now.getTime()) {
+            continue;
+          }
+          const start = week === thisWeek ? weekStart : previousStart;
+          const day = Math.floor((time - start) / 86400000);
+          if (day < 0 || day > 6) {
+            continue;
+          }
+          week.units += item.quantity;
+          week.sales += sale;
+          week.revenue += profit;
+          week.dailyUnits[day] += item.quantity;
+          week.dailySales[day] += sale;
+          week.dailyRevenue[day] += profit;
+        }
+      }
       const stockData = await tx.book.aggregate({
+        where: { deletedAt: null, status: { in: [BookStatus.APPROVED, BookStatus.SUSPENDED] } },
         _sum: {
           stock: true,
         },
@@ -795,9 +1593,11 @@ const getAllBooksDataforAdmin = async (req: Request) => {
 
       return {
         totalBooks: stockData._count.id,
-        totalSold: stats._count.id,
+        totalSold: stats._sum.quantity ?? 0,
         totalStock: stockData._sum.stock ?? 0,
         totalRevenue: stats._sum.price ?? 0,
+        totalProfit,
+        salesInsights: { thisWeek, previousWeek },
         bookBreakdown,
       };
     });
@@ -883,7 +1683,7 @@ const approveBook = async (req: Request) => {
       }
       const updatedBook = await tx.book.update({
         where: { id: modifiedBookId },
-        data: { status: BookStatus.APPROVED },
+        data: { status: BookStatus.APPROVED, ...await finalizeCommission(tx, 'book', modifiedBookId, req.body?.commissionRate) },
       });
 
       await tx.auditLog.create({
@@ -901,18 +1701,715 @@ const approveBook = async (req: Request) => {
     });
   }, 'Approve Book');
 
+  await notificationService.create({
+    userId: approvedBook.ownerId,
+    type: 'APPROVAL_UPDATE',
+    title: `${approvedBook.title} approved`,
+    entityType: 'BOOK',
+    entityId: approvedBook.id,
+    actionUrl: '/dashboard/instructor/books',
+  });
+
   return approvedBook.id;
+};
+
+const updateBookSelling = async (req: Request) => {
+  const { bookId } = req.params as { bookId: string };
+  const { action, note } = req.body as { action: 'STOP' | 'RESUME'; note: string };
+
+  const result = await executeDbOperation(
+    prisma =>
+      prisma.$transaction(async tx => {
+        const admin = await getAuthorizedAdmin(tx, req.user.email);
+        const book = await tx.book.findFirst({ where: { id: bookId, deletedAt: null } });
+        if (!book) {
+          throw new Error('Book not found.');
+        }
+        if (book.status === BookStatus.PENDING) {
+          throw new Error('Pending books must be handled from the approvals route.');
+        }
+
+        if (action === 'STOP' && book.status !== BookStatus.APPROVED) {
+          throw new Error('Only approved books can be stopped.');
+        }
+        if (action === 'RESUME' && book.status !== BookStatus.SUSPENDED) {
+          throw new Error('Only suspended books can resume selling.');
+        }
+
+        const nextStatus = action === 'STOP' ? BookStatus.SUSPENDED : BookStatus.APPROVED;
+        const updatedBook = await tx.book.update({
+          where: { id: bookId },
+          data: {
+            status: nextStatus,
+            suspendReason: action === 'STOP' ? note : null,
+            adminNote: note,
+          },
+        });
+
+        await tx.auditLog.create({
+          data: {
+            userId: admin.id,
+            action: action === 'STOP' ? 'BOOK_SELLING_STOPPED' : 'BOOK_SELLING_RESUMED',
+            entityType: 'BOOK',
+            entityId: bookId,
+            changesBefore: JSON.parse(JSON.stringify(book)),
+            changesAfter: JSON.parse(JSON.stringify(updatedBook)),
+            ipAddress: req.ip,
+            userAgent: req.get('user-agent'),
+          },
+        });
+        return updatedBook;
+      }),
+    'Update Book Selling State'
+  );
+  await notificationService.create({
+    userId: result.ownerId,
+    type: 'APPROVAL_UPDATE',
+    title:
+      action === 'STOP' ? `${result.title} selling suspended` : `${result.title} selling resumed`,
+    message: note,
+    entityType: 'BOOK',
+    entityId: result.id,
+    actionUrl: '/dashboard/instructor/books',
+  });
+  return result;
+};
+
+const updateBookStock = async (req: Request) => {
+  const { bookId } = req.params as { bookId: string };
+  const { stock, note } = req.body as { stock: number; note: string };
+
+  return await executeDbOperation(
+    prisma =>
+      prisma.$transaction(async tx => {
+        const admin = await getAuthorizedAdmin(tx, req.user.email);
+        const book = await tx.book.findFirst({ where: { id: bookId, deletedAt: null } });
+        if (!book) {
+          throw new Error('Book not found.');
+        }
+
+        const updatedBook = await tx.book.update({
+          where: { id: bookId },
+          data: { stock, adminNote: note },
+        });
+        await tx.auditLog.create({
+          data: {
+            userId: admin.id,
+            action: 'BOOK_STOCK_UPDATED',
+            entityType: 'BOOK',
+            entityId: bookId,
+            changesBefore: { stock: book.stock },
+            changesAfter: { stock, note },
+            ipAddress: req.ip,
+            userAgent: req.get('user-agent'),
+          },
+        });
+        return updatedBook;
+      }),
+    'Update Book Stock'
+  );
+};
+
+const deleteBook = async (req: Request) => {
+  const { bookId } = req.params as { bookId: string };
+  const { note } = req.body as { note: string };
+
+  return await executeDbOperation(
+    prisma =>
+      prisma.$transaction(async tx => {
+        const admin = await getAuthorizedAdmin(tx, req.user.email);
+        const book = await tx.book.findFirst({ where: { id: bookId, deletedAt: null } });
+        if (!book) {
+          throw new Error('Book not found.');
+        }
+
+        const deletedBook = await tx.book.update({
+          where: { id: bookId },
+          data: {
+            deletedAt: new Date(),
+            status: BookStatus.SUSPENDED,
+            suspendReason: note,
+            adminNote: note,
+          },
+        });
+        await tx.auditLog.create({
+          data: {
+            userId: admin.id,
+            action: 'BOOK_SOFT_DELETED',
+            entityType: 'BOOK',
+            entityId: bookId,
+            changesBefore: JSON.parse(JSON.stringify(book)),
+            changesAfter: JSON.parse(JSON.stringify(deletedBook)),
+            ipAddress: req.ip,
+            userAgent: req.get('user-agent'),
+          },
+        });
+        return { id: deletedBook.id };
+      }),
+    'Soft Delete Book'
+  );
+};
+
+const createBookCategory = async (req: Request) => {
+  const { name, parentId } = req.body as { name: string; parentId?: string | null };
+  return await executeDbOperation(
+    prisma =>
+      prisma.$transaction(async tx => {
+        const admin = await getAuthorizedAdmin(tx, req.user.email);
+        const category = await tx.bookCategory.create({
+          data: { name: name.trim(), slug: toSlug(name), parentId: parentId ?? null },
+        });
+        await tx.auditLog.create({
+          data: {
+            userId: admin.id,
+            action: 'BOOK_CATEGORY_CREATED',
+            entityType: 'BOOK_CATEGORY',
+            entityId: category.id,
+            changesAfter: JSON.parse(JSON.stringify(category)),
+            ipAddress: req.ip,
+            userAgent: req.get('user-agent'),
+          },
+        });
+        return category;
+      }),
+    'Create Book Category'
+  );
+};
+
+const getBookAuthors = async (req: Request) => {
+  // Keep requests without a search term compatible with existing consumers.
+  const search = typeof req.query.search === 'string' ? req.query.search.trim().slice(0, 100) : '';
+  return await executeDbOperation(async prisma => {
+    return await prisma.bookAuthor.findMany({
+      where: {
+        deletedAt: null,
+        isActive: true,
+        ...(search ? { name: { contains: search, mode: 'insensitive' as const } } : {}),
+      },
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+        photoUrl: true,
+        instructorProfileId: true,
+      },
+      orderBy: { name: 'asc' },
+      ...(search ? { take: 20 } : {}),
+    });
+  }, 'Get Book Authors');
+};
+
+const getAdminBookAuthors = async (req: Request) => {
+  return await executeDbOperation(async prisma => {
+    return await prisma.$transaction(async tx => {
+      await getAuthorizedAdmin(tx, req.user.email);
+      return await tx.bookAuthor.findMany({
+        where: { deletedAt: null },
+        select: {
+          id: true,
+          name: true,
+          slug: true,
+          bio: true,
+          photoUrl: true,
+          websiteUrl: true,
+          instructorProfileId: true,
+          isActive: true,
+          createdAt: true,
+          _count: { select: { books: { where: { deletedAt: null } } } },
+        },
+        orderBy: { name: 'asc' },
+      });
+    });
+  }, 'Get Admin Book Authors');
+};
+
+const getAdminBookAuthorDetails = async (req: Request) => {
+  const authorId = req.params.authorId as string;
+  return await executeDbOperation(async prisma => {
+    return await prisma.$transaction(async tx => {
+      await getAuthorizedAdmin(tx, req.user.email);
+      const author = await tx.bookAuthor.findFirst({
+        where: { id: authorId, deletedAt: null },
+        select: {
+          id: true,
+          name: true,
+          slug: true,
+          bio: true,
+          photoUrl: true,
+          websiteUrl: true,
+          instructorProfileId: true,
+          isActive: true,
+          createdAt: true,
+          books: {
+            where: { deletedAt: null },
+            select: {
+              id: true,
+              title: true,
+              status: true,
+              coverImage: true,
+              formats: true,
+              stock: true,
+              viewCount: true,
+              orderItem: {
+                where: { order: { status: OrderStatus.PAID } },
+                select: { quantity: true, price: true },
+              },
+              reviews: {
+                where: { deletedAt: null, flagged: false },
+                select: { rating: true },
+              },
+            },
+            orderBy: { createdAt: 'desc' },
+          },
+        },
+      });
+      if (!author) {
+        throw new Error('Author profile not found.');
+      }
+
+      const books = author.books.map(book => {
+        const unitsSold = book.orderItem.reduce((sum, item) => sum + item.quantity, 0);
+        const sales = book.orderItem.reduce((sum, item) => sum + Number(item.price), 0);
+        const reviewCount = book.reviews.length;
+        const rating = reviewCount
+          ? book.reviews.reduce((sum, review) => sum + review.rating, 0) / reviewCount
+          : null;
+        return {
+          id: book.id,
+          title: book.title,
+          status: book.status,
+          coverImage: book.coverImage,
+          formats: book.formats,
+          stock: book.stock,
+          viewCount: book.viewCount,
+          unitsSold,
+          sales,
+          reviewCount,
+          rating,
+        };
+      });
+      const reviewCount = books.reduce((sum, book) => sum + book.reviewCount, 0);
+      const rating = reviewCount
+        ? books.reduce((sum, book) => sum + (book.rating ?? 0) * book.reviewCount, 0) / reviewCount
+        : null;
+      return {
+        id: author.id,
+        name: author.name,
+        slug: author.slug,
+        bio: author.bio,
+        photoUrl: author.photoUrl,
+        websiteUrl: author.websiteUrl,
+        instructorProfileId: author.instructorProfileId,
+        isActive: author.isActive,
+        createdAt: author.createdAt,
+        books,
+        stats: {
+          bookCount: books.length,
+          publishedBooks: books.filter(book => book.status === BookStatus.APPROVED).length,
+          unitsSold: books.reduce((sum, book) => sum + book.unitsSold, 0),
+          sales: books.reduce((sum, book) => sum + book.sales, 0),
+          views: books.reduce((sum, book) => sum + book.viewCount, 0),
+          reviewCount,
+          rating,
+        },
+      };
+    });
+  }, 'Get Admin Author Details');
+};
+
+const updateBookAuthor = async (req: Request) => {
+  const authorId = req.params.authorId as string;
+  const input = req.body as {
+    name?: string;
+    bio?: string | null;
+    photoUrl?: string | null;
+    websiteUrl?: string | null;
+    isActive?: boolean;
+  };
+  return await executeDbOperation(async prisma => {
+    return await prisma.$transaction(async tx => {
+      const admin = await getAuthorizedAdmin(tx, req.user.email);
+      const existing = await tx.bookAuthor.findFirst({
+        where: { id: authorId, deletedAt: null },
+      });
+      if (!existing) {
+        throw new Error('Author profile not found.');
+      }
+      if (input.name && existing.instructorProfileId && input.name !== existing.name) {
+        throw new Error('An instructor author name is managed by their instructor profile.');
+      }
+      const author = await tx.bookAuthor.update({
+        where: { id: authorId },
+        data: {
+          ...(input.name !== undefined ? { name: input.name.trim() } : {}),
+          ...(input.bio !== undefined ? { bio: input.bio } : {}),
+          ...(input.photoUrl !== undefined ? { photoUrl: input.photoUrl } : {}),
+          ...(input.websiteUrl !== undefined ? { websiteUrl: input.websiteUrl } : {}),
+          ...(input.isActive !== undefined ? { isActive: input.isActive } : {}),
+        },
+      });
+      // Book rows also store the author as text for legacy and search views.
+      if (input.name && input.name.trim() !== existing.name) {
+        await tx.book.updateMany({
+          where: { authorProfileId: authorId, deletedAt: null },
+          data: { author: author.name },
+        });
+      }
+      await tx.auditLog.create({
+        data: {
+          userId: admin.id,
+          action: 'BOOK_AUTHOR_UPDATED',
+          entityType: 'BOOK_AUTHOR',
+          entityId: authorId,
+          changesBefore: JSON.parse(JSON.stringify(existing)),
+          changesAfter: JSON.parse(JSON.stringify(author)),
+          ipAddress: req.ip,
+          userAgent: req.get('user-agent'),
+        },
+      });
+      return author;
+    });
+  }, 'Update Book Author');
+};
+
+const getAuthorCandidates = async (req: Request) => {
+  return await executeDbOperation(async prisma => {
+    return await prisma.$transaction(async tx => {
+      await getAuthorizedAdmin(tx, req.user.email);
+      return await tx.instructorProfile.findMany({
+        where: {
+          deletedAt: null,
+          status: ApplicationStatus.APPROVED,
+          authorProfile: null,
+        },
+        select: {
+          id: true,
+          userId: true,
+          displayName: true,
+          bio: true,
+          website: true,
+          user: { select: { avatarUrl: true } },
+        },
+        orderBy: { displayName: 'asc' },
+      });
+    });
+  }, 'Get Instructor Author Candidates');
+};
+
+const createBookAuthor = async (req: Request) => {
+  const { name, instructorProfileId, bio, photoUrl, websiteUrl } = req.body as {
+    name?: string;
+    instructorProfileId?: string;
+    bio?: string;
+    photoUrl?: string;
+    websiteUrl?: string;
+  };
+
+  return await executeDbOperation(
+    prisma =>
+      prisma.$transaction(async tx => {
+        const admin = await getAuthorizedAdmin(tx, req.user.email);
+
+        let authorName = name?.trim();
+        let resolvedBio = bio;
+        let resolvedPhotoUrl = photoUrl;
+        let resolvedWebsiteUrl = websiteUrl;
+
+        if (instructorProfileId) {
+          const instructor = await tx.instructorProfile.findFirst({
+            where: {
+              id: instructorProfileId,
+              status: ApplicationStatus.APPROVED,
+              deletedAt: null,
+            },
+            select: {
+              id: true,
+              displayName: true,
+              bio: true,
+              website: true,
+              user: { select: { avatarUrl: true } },
+              authorProfile: { select: { id: true } },
+            },
+          });
+
+          if (!instructor) {
+            throw new Error('Instructor profile not found or is not approved.');
+          }
+          if (instructor.authorProfile) {
+            throw new Error('This instructor already has an author profile.');
+          }
+
+          authorName = instructor.displayName;
+          resolvedBio = bio ?? instructor.bio;
+          resolvedPhotoUrl = photoUrl ?? instructor.user.avatarUrl ?? undefined;
+          resolvedWebsiteUrl = websiteUrl ?? instructor.website ?? undefined;
+        }
+
+        if (!authorName) {
+          throw new Error('Author name is required.');
+        }
+
+        const slug = await uniqueAuthorSlug(tx, authorName);
+        const author = await tx.bookAuthor.create({
+          data: {
+            name: authorName,
+            slug,
+            instructorProfileId: instructorProfileId ?? null,
+            bio: resolvedBio,
+            photoUrl: resolvedPhotoUrl,
+            websiteUrl: resolvedWebsiteUrl,
+          },
+        });
+
+        // Legacy instructor books only stored the name string. When an instructor is
+        // explicitly linked as an author, attach their existing uploaded books too.
+        if (instructorProfileId) {
+          const instructor = await tx.instructorProfile.findUnique({
+            where: { id: instructorProfileId },
+            select: { userId: true },
+          });
+          if (instructor) {
+            await tx.book.updateMany({
+              where: {
+                ownerId: instructor.userId,
+                authorProfileId: null,
+                deletedAt: null,
+              },
+              data: {
+                authorProfileId: author.id,
+                author: author.name,
+              },
+            });
+          }
+        }
+
+        await tx.auditLog.create({
+          data: {
+            userId: admin.id,
+            action: 'BOOK_AUTHOR_CREATED',
+            entityType: 'BOOK_AUTHOR',
+            entityId: author.id,
+            changesAfter: JSON.parse(JSON.stringify(author)),
+            ipAddress: req.ip,
+            userAgent: req.get('user-agent'),
+          },
+        });
+        return author;
+      }),
+    'Create Book Author'
+  );
+};
+
+const getPublicAuthorProfile = async (req: Request) => {
+  const slug = req.params.slug as string;
+  if (!slug) {
+    throw new Error('Author slug is required.');
+  }
+
+  return await executeDbOperation(async prisma => {
+    const author = await prisma.bookAuthor.findFirst({
+      where: { slug, deletedAt: null, isActive: true },
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+        bio: true,
+        photoUrl: true,
+        websiteUrl: true,
+        instructorProfileId: true,
+        books: {
+          where: { status: BookStatus.APPROVED, deletedAt: null },
+          select: {
+            id: true,
+            title: true,
+            author: true,
+            coverImage: true,
+            physicalRegularPrice: true,
+            physicalSalePrice: true,
+            digitalRegularPrice: true,
+            digitalSalePrice: true,
+            formats: true,
+            stock: true,
+            publisher: true,
+            category: { select: { name: true } },
+          },
+          orderBy: { createdAt: 'desc' },
+        },
+        instructorProfile: {
+          select: {
+            userId: true,
+            displayName: true,
+            expertise: true,
+            bio: true,
+            website: true,
+            user: { select: { avatarUrl: true } },
+            ownedCourses: {
+              where: { status: 'PUBLISHED', deletedAt: null },
+              select: {
+                id: true,
+                title: true,
+                slug: true,
+                thumbnailUrl: true,
+                originalPrice: true,
+                discountPrice: true,
+                ratingAverage: true,
+                enrollmentCount: true,
+                category: { select: { name: true } },
+              },
+              orderBy: { createdAt: 'desc' },
+            },
+          },
+        },
+      },
+    });
+
+    if (!author) {
+      return null;
+    }
+
+    return {
+      ...author,
+      photoUrl: author.photoUrl ?? author.instructorProfile?.user.avatarUrl ?? null,
+      bio: author.bio ?? author.instructorProfile?.bio ?? null,
+      websiteUrl: author.websiteUrl ?? author.instructorProfile?.website ?? null,
+      instructor: author.instructorProfile
+        ? {
+            userId: author.instructorProfile.userId,
+            displayName: author.instructorProfile.displayName,
+            expertise: author.instructorProfile.expertise,
+          }
+        : null,
+      courses: author.instructorProfile?.ownedCourses ?? [],
+      instructorProfile: undefined,
+    };
+  }, 'Get Public Author Profile');
+};
+
+// Instructor Dashboard. Every query is scoped to the authenticated owner.
+const getAllBooksDataForInstructor = async (req: Request) => {
+  const email = req.user.email;
+  if (!email) {
+    throw new Error('Unauthorized: User not authenticated.');
+  }
+
+  return await executeDbOperation(async prisma => {
+    const instructor = await prisma.user.findUnique({
+      where: { email, deletedAt: null, status: 'ACTIVE' },
+      include: { assignedRole: true },
+    });
+    if (!instructor || !instructor.assignedRole.some(role => role.role === 'INSTRUCTOR')) {
+      throw new Error('Security Violation: Only instructors can access this data.');
+    }
+
+    const ownerFilter = { ownerId: instructor.id, deletedAt: null };
+    const [sales, stock, bookBreakdown] = await Promise.all([
+      prisma.orderItem.aggregate({
+        where: {
+          book: ownerFilter,
+          order: { status: OrderStatus.PAID },
+        },
+        _count: { id: true },
+        _sum: { price: true },
+      }),
+      prisma.book.aggregate({
+        where: ownerFilter,
+        _sum: { stock: true },
+        _count: { id: true },
+      }),
+      prisma.book.findMany({
+        where: ownerFilter,
+        select: {
+          id: true,
+          title: true,
+          author: true,
+          formats: true,
+          physicalRegularPrice: true,
+          physicalSalePrice: true,
+          digitalRegularPrice: true,
+          digitalSalePrice: true,
+          stock: true,
+          status: true,
+          createdAt: true,
+          orderItem: {
+            where: { order: { status: OrderStatus.PAID } },
+            select: { id: true, price: true },
+          },
+        },
+        orderBy: { createdAt: 'desc' },
+      }),
+    ]);
+
+    return {
+      totalBooks: stock._count.id,
+      totalSold: sales._count.id,
+      totalStock: stock._sum.stock ?? 0,
+      totalRevenue: sales._sum.price ?? 0,
+      bookBreakdown: bookBreakdown.map(book => ({
+        ...book,
+        totalEarning: book.orderItem.reduce((sum, item) => sum + Number(item.price), 0),
+      })),
+    };
+  }, 'Get All Books Data for Instructor');
+};
+
+const getSingleBookDataForInstructorEdit = async (req: Request) => {
+  const bookId = req.query.bookId;
+  const email = req.user.email;
+  if (typeof bookId !== 'string') {
+    throw new Error('Invalid book ID.');
+  }
+  if (!email) {
+    throw new Error('Unauthorized: User not authenticated.');
+  }
+
+  return await executeDbOperation(async prisma => {
+    const instructor = await prisma.user.findUnique({
+      where: { email, deletedAt: null, status: 'ACTIVE' },
+      include: { assignedRole: true },
+    });
+    if (!instructor || !instructor.assignedRole.some(role => role.role === 'INSTRUCTOR')) {
+      throw new Error('Security Violation: Only instructors can edit their books.');
+    }
+
+    const book = await prisma.book.findFirst({
+      where: { id: bookId, ownerId: instructor.id, deletedAt: null },
+      include: { files: true, category: true },
+    });
+    if (!book) {
+      throw new Error('Book not found or you do not have permission to edit it.');
+    }
+    return book;
+  }, 'Get Single Book Data for Instructor Edit');
 };
 
 export const bookService = {
   getBooksCategories,
+  getPublishedBooksByInstructor,
   uploadBook,
   bulkUploadBooks,
   updateBook,
   getAllBooksDataforAdmin,
   getSingleBookDataForAdminEdit,
   approveBook,
+  updateBookSelling,
+  updateBookStock,
+  deleteBook,
+  createBookCategory,
+  createBookAuthor,
+  getBookAuthors,
+  getAdminBookAuthors,
+  getAdminBookAuthorDetails,
+  updateBookAuthor,
+  getAuthorCandidates,
+  getPublicAuthorProfile,
   getAllBooksForPublicView,
   getBookDetailsForPublicView,
+  getBookReviews,
+  getBookReviewStatus,
+  submitBookReview,
   getAllBooksDataforUser,
+  getPurchasedEbookFile,
+  getSingleBookForCheckout,
+  getAllBooksDataForInstructor,
+  getSingleBookDataForInstructorEdit,
 };

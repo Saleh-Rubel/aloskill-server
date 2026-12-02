@@ -29,7 +29,11 @@ const getAllCoursesForPublic = catchAsync(async (req, res): Promise<void> => {
 
 const getAllCoursesForAdminDashboardStudentView = catchAsync(async (req, res): Promise<void> => {
   const result = await courseService.getAllCoursesForAdminDashboardStudentView(req);
-  ResponseHandler.ok(res, 'All Courses Fetched Successfully for Admin Dashboard Student View!', result);
+  ResponseHandler.ok(
+    res,
+    'All Courses Fetched Successfully for Admin Dashboard Student View!',
+    result
+  );
 });
 
 const getSingleCourseForInstructorView = catchAsync(async (req, res): Promise<void> => {
@@ -42,6 +46,26 @@ const getSingleCourseForPublicView = catchAsync(async (req, res): Promise<void> 
   ResponseHandler.ok(res, 'Course fetched successfully for Public view!', result);
 });
 
+const getCourseReviews = catchAsync(async (req, res): Promise<void> => {
+  const result = await courseService.getCourseReviews(req);
+  ResponseHandler.ok(res, 'Course reviews retrieved successfully!', result);
+});
+
+const getCourseReviewStatus = catchAsync(async (req, res): Promise<void> => {
+  const result = await courseService.getCourseReviewStatus(req);
+  ResponseHandler.ok(res, 'Course review status retrieved successfully!', result);
+});
+
+const submitCourseReview = catchAsync(async (req, res): Promise<void> => {
+  const result = await courseService.submitCourseReview(req);
+  ResponseHandler.ok(res, 'Course review saved successfully!', result);
+});
+
+const getCourseTestimonials = catchAsync(async (req, res): Promise<void> => {
+  const result = await courseService.getCourseTestimonials(req);
+  ResponseHandler.ok(res, 'Course testimonials retrieved successfully!', result);
+});
+
 const getSingleCourseForPaidView = catchAsync(async (req, res): Promise<void> => {
   const result = await courseService.getSingleCourseForPaidView(req);
   ResponseHandler.ok(res, 'Course fetched successfully for Paid view!', result);
@@ -50,6 +74,16 @@ const getSingleCourseForPaidView = catchAsync(async (req, res): Promise<void> =>
 const getSingleCourseForInstructorEdit = catchAsync(async (req, res): Promise<void> => {
   const result = await courseService.getSingleCourseForInstructorEdit(req);
   ResponseHandler.ok(res, 'Course fetched successfully for instructor edit!', result);
+});
+
+const getSingleCourseForCheckout = catchAsync(async (req, res): Promise<void> => {
+  const result = await courseService.getSingleCourseForCheckout(req);
+  ResponseHandler.ok(res, 'Course fetched successfully for checkout!', result);
+});
+
+const getInstructorEarnings = catchAsync(async (req, res): Promise<void> => {
+  const result = await courseService.getInstructorEarnings(req);
+  ResponseHandler.ok(res, 'Instructor earnings fetched successfully!', result);
 });
 
 const getInstructorDashboardData = catchAsync(async (req, res): Promise<void> => {
@@ -73,7 +107,8 @@ const checkCourseSlugAvailability = catchAsync(async (req, res): Promise<void> =
     ResponseHandler.badRequest(res, 'A valid course slug must be a single string.');
     return;
   }
-  const isAvailable = await courseService.isCourseSlugAvailable(slug);
+  const courseId = typeof req.query.courseId === 'string' ? req.query.courseId : undefined;
+  const isAvailable = await courseService.isCourseSlugAvailable(slug, courseId);
 
   if (isAvailable) {
     ResponseHandler.ok(res, 'Course slug is available', { canProceed: true });
@@ -147,8 +182,8 @@ const getVideo = catchAsync(async (req, res): Promise<void> => {
   }
 });
 
-const getSecureVideoToken = catchAsync((req, res): void => {
-  const result = courseService.getSecureVideoToken(req);
+const getSecureVideoToken = catchAsync(async (req, res): Promise<void> => {
+  const result = await courseService.getSecureVideoToken(req);
   ResponseHandler.ok(res, 'token generated successfully!', result);
 });
 
@@ -179,6 +214,7 @@ export const courseController = {
   getAllCoursesForPublic,
   getAllCoursesForAdminDashboardStudentView,
   getInstructorDashboardData,
+  getInstructorEarnings,
   getCategories,
   checkCourseSlugAvailability,
   getCourseInstructors,
@@ -187,10 +223,15 @@ export const courseController = {
   createFileToBunny,
   getSingleCourseForInstructorView,
   getSingleCourseForPublicView,
+  getCourseReviews,
+  getCourseReviewStatus,
+  submitCourseReview,
+  getCourseTestimonials,
   getSingleCourseForPaidView,
   getSingleCourseForInstructorEdit,
   deleteVideo,
   deleteFile,
   getVideo,
   getSecureVideoToken,
+  getSingleCourseForCheckout,
 };

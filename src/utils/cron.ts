@@ -1,6 +1,12 @@
-
 import cron from 'node-cron';
+import { releaseMaturedEarnings } from '../modules/finance/finance.service.js';
+
+// Independent job: an EPS/courier failure must not prevent balance maturity.
+cron.schedule('* * * * *', () => {
+  runCronDbOperation(prisma => releaseMaturedEarnings(prisma), 'Release held earnings').catch(error => console.error('Finance maturity job failed', error));
+}, { timezone: 'Asia/Dhaka' });
 import { connectCronDatabase, disconnectCronDatabase } from '../config/cronDatabase.js';
+import { orderService } from '../modules/order/order.service.js';
 
 let isRunning = false;
 
@@ -30,7 +36,7 @@ cron.schedule(
     isRunning = true;
     try {
       const now = new Date();
-      const updateCourse =await runCronDbOperation(async prisma => {
+      const updateCourse = await runCronDbOperation(async prisma => {
         return await prisma.course.updateMany({
           where: {
             discountEndDate: { lte: now },
@@ -45,6 +51,55 @@ cron.schedule(
         });
       }, 'Updating Course Discount End function');
       console.log(`Updated ${updateCourse.count} course for discountPrice and DiscountEnd date.`);
+
+      // EPS documents browser return URLs rather than a server webhook. Reconcile
+      // pending transactions before expiring their stock reservations so a paid
+      // order is completed even if the customer closes the return page.
+      await orderService.reconcilePendingEPSPayments();
+
+      const expiredOrders = await runCronDbOperation(prisma =>
+        prisma.order.findMany({
+          where: {
+            status: 'PENDING',
+            stockReservationExpiresAt: { lte: now },
+          },
+          select: {
+            id: true,
+            orderItems: {
+              where: { format: 'PHYSICAL' },
+              select: { bookId: true, productId: true, quantity: true },
+            },
+          },
+          take: 100,
+        })
+      );
+
+      for (const order of expiredOrders) {
+        await runCronDbOperation(prisma =>
+          prisma.$transaction(async tx => {
+            const claimed = await tx.order.updateMany({
+              where: {
+                id: order.id,
+                status: 'PENDING',
+                stockReservationExpiresAt: { lte: now },
+              },
+              data: { status: 'CANCELLED', stockReservationExpiresAt: null },
+            });
+            if (claimed.count !== 1) {
+              return;
+            }
+            for (const item of order.orderItems) {
+              if (item.productId) await tx.product.update({ where: { id: item.productId }, data: { stock: { increment: item.quantity } } });
+              if (item.bookId) {
+                await tx.book.update({
+                  where: { id: item.bookId },
+                  data: { stock: { increment: item.quantity } },
+                });
+              }
+            }
+          })
+        );
+      }
     } catch (error) {
       console.error('❌ Cron job failed (Update course for discount manage):', error);
     } finally {
@@ -89,7 +144,7 @@ cron.schedule('0 2 * * 0', () => {
   '';
 });
 
-const shutdown = () : void => {
+const shutdown = (): void => {
   console.log('🛑 Cron process shutting down...');
   disconnectCronDatabase()
     .catch(err => {

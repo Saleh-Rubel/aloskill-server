@@ -37,6 +37,13 @@ export type LessonSumAggregateOutputType = {
 }
 
 export type LessonMinAggregateOutputType = {
+  hostingType: $Enums.VideoHostingType | null
+  videoProvider: $Enums.VideoProvider | null
+  externalVideoId: string | null
+  videoUploadJobId: string | null
+  providerVideoStatus: string | null
+  uploadedAt: Date | null
+  lastSyncedAt: Date | null
   id: string | null
   moduleId: string | null
   position: number | null
@@ -57,6 +64,13 @@ export type LessonMinAggregateOutputType = {
 }
 
 export type LessonMaxAggregateOutputType = {
+  hostingType: $Enums.VideoHostingType | null
+  videoProvider: $Enums.VideoProvider | null
+  externalVideoId: string | null
+  videoUploadJobId: string | null
+  providerVideoStatus: string | null
+  uploadedAt: Date | null
+  lastSyncedAt: Date | null
   id: string | null
   moduleId: string | null
   position: number | null
@@ -77,6 +91,13 @@ export type LessonMaxAggregateOutputType = {
 }
 
 export type LessonCountAggregateOutputType = {
+  hostingType: number
+  videoProvider: number
+  externalVideoId: number
+  videoUploadJobId: number
+  providerVideoStatus: number
+  uploadedAt: number
+  lastSyncedAt: number
   id: number
   moduleId: number
   position: number
@@ -94,6 +115,7 @@ export type LessonCountAggregateOutputType = {
   isUpdated: number
   suspendReason: number
   adminNote: number
+  assignment: number
   _all: number
 }
 
@@ -109,6 +131,13 @@ export type LessonSumAggregateInputType = {
 }
 
 export type LessonMinAggregateInputType = {
+  hostingType?: true
+  videoProvider?: true
+  externalVideoId?: true
+  videoUploadJobId?: true
+  providerVideoStatus?: true
+  uploadedAt?: true
+  lastSyncedAt?: true
   id?: true
   moduleId?: true
   position?: true
@@ -129,6 +158,13 @@ export type LessonMinAggregateInputType = {
 }
 
 export type LessonMaxAggregateInputType = {
+  hostingType?: true
+  videoProvider?: true
+  externalVideoId?: true
+  videoUploadJobId?: true
+  providerVideoStatus?: true
+  uploadedAt?: true
+  lastSyncedAt?: true
   id?: true
   moduleId?: true
   position?: true
@@ -149,6 +185,13 @@ export type LessonMaxAggregateInputType = {
 }
 
 export type LessonCountAggregateInputType = {
+  hostingType?: true
+  videoProvider?: true
+  externalVideoId?: true
+  videoUploadJobId?: true
+  providerVideoStatus?: true
+  uploadedAt?: true
+  lastSyncedAt?: true
   id?: true
   moduleId?: true
   position?: true
@@ -166,6 +209,7 @@ export type LessonCountAggregateInputType = {
   isUpdated?: true
   suspendReason?: true
   adminNote?: true
+  assignment?: true
   _all?: true
 }
 
@@ -256,6 +300,13 @@ export type LessonGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 }
 
 export type LessonGroupByOutputType = {
+  hostingType: $Enums.VideoHostingType
+  videoProvider: $Enums.VideoProvider
+  externalVideoId: string | null
+  videoUploadJobId: string | null
+  providerVideoStatus: string | null
+  uploadedAt: Date | null
+  lastSyncedAt: Date | null
   id: string
   moduleId: string
   position: number
@@ -273,6 +324,7 @@ export type LessonGroupByOutputType = {
   isUpdated: boolean
   suspendReason: string | null
   adminNote: string | null
+  assignment: runtime.JsonValue | null
   _count: LessonCountAggregateOutputType | null
   _avg: LessonAvgAggregateOutputType | null
   _sum: LessonSumAggregateOutputType | null
@@ -299,6 +351,13 @@ export type LessonWhereInput = {
   AND?: Prisma.LessonWhereInput | Prisma.LessonWhereInput[]
   OR?: Prisma.LessonWhereInput[]
   NOT?: Prisma.LessonWhereInput | Prisma.LessonWhereInput[]
+  hostingType?: Prisma.EnumVideoHostingTypeFilter<"Lesson"> | $Enums.VideoHostingType
+  videoProvider?: Prisma.EnumVideoProviderFilter<"Lesson"> | $Enums.VideoProvider
+  externalVideoId?: Prisma.StringNullableFilter<"Lesson"> | string | null
+  videoUploadJobId?: Prisma.StringNullableFilter<"Lesson"> | string | null
+  providerVideoStatus?: Prisma.StringNullableFilter<"Lesson"> | string | null
+  uploadedAt?: Prisma.DateTimeNullableFilter<"Lesson"> | Date | string | null
+  lastSyncedAt?: Prisma.DateTimeNullableFilter<"Lesson"> | Date | string | null
   id?: Prisma.StringFilter<"Lesson"> | string
   moduleId?: Prisma.StringFilter<"Lesson"> | string
   position?: Prisma.IntFilter<"Lesson"> | number
@@ -316,14 +375,23 @@ export type LessonWhereInput = {
   isUpdated?: Prisma.BoolFilter<"Lesson"> | boolean
   suspendReason?: Prisma.StringNullableFilter<"Lesson"> | string | null
   adminNote?: Prisma.StringNullableFilter<"Lesson"> | string | null
+  assignment?: Prisma.JsonNullableFilter<"Lesson">
   module?: Prisma.XOR<Prisma.ModuleScalarRelationFilter, Prisma.ModuleWhereInput>
   files?: Prisma.LessonFileListRelationFilter
   progressRecords?: Prisma.LessonProgressListRelationFilter
   discussions?: Prisma.LessonDiscussionListRelationFilter
   quiz?: Prisma.XOR<Prisma.QuizNullableScalarRelationFilter, Prisma.QuizWhereInput> | null
+  assignmentSubmissions?: Prisma.AssignmentSubmissionListRelationFilter
 }
 
 export type LessonOrderByWithRelationInput = {
+  hostingType?: Prisma.SortOrder
+  videoProvider?: Prisma.SortOrder
+  externalVideoId?: Prisma.SortOrderInput | Prisma.SortOrder
+  videoUploadJobId?: Prisma.SortOrderInput | Prisma.SortOrder
+  providerVideoStatus?: Prisma.SortOrderInput | Prisma.SortOrder
+  uploadedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastSyncedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   id?: Prisma.SortOrder
   moduleId?: Prisma.SortOrder
   position?: Prisma.SortOrder
@@ -341,11 +409,13 @@ export type LessonOrderByWithRelationInput = {
   isUpdated?: Prisma.SortOrder
   suspendReason?: Prisma.SortOrderInput | Prisma.SortOrder
   adminNote?: Prisma.SortOrderInput | Prisma.SortOrder
+  assignment?: Prisma.SortOrderInput | Prisma.SortOrder
   module?: Prisma.ModuleOrderByWithRelationInput
   files?: Prisma.LessonFileOrderByRelationAggregateInput
   progressRecords?: Prisma.LessonProgressOrderByRelationAggregateInput
   discussions?: Prisma.LessonDiscussionOrderByRelationAggregateInput
   quiz?: Prisma.QuizOrderByWithRelationInput
+  assignmentSubmissions?: Prisma.AssignmentSubmissionOrderByRelationAggregateInput
 }
 
 export type LessonWhereUniqueInput = Prisma.AtLeast<{
@@ -353,6 +423,13 @@ export type LessonWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.LessonWhereInput | Prisma.LessonWhereInput[]
   OR?: Prisma.LessonWhereInput[]
   NOT?: Prisma.LessonWhereInput | Prisma.LessonWhereInput[]
+  hostingType?: Prisma.EnumVideoHostingTypeFilter<"Lesson"> | $Enums.VideoHostingType
+  videoProvider?: Prisma.EnumVideoProviderFilter<"Lesson"> | $Enums.VideoProvider
+  externalVideoId?: Prisma.StringNullableFilter<"Lesson"> | string | null
+  videoUploadJobId?: Prisma.StringNullableFilter<"Lesson"> | string | null
+  providerVideoStatus?: Prisma.StringNullableFilter<"Lesson"> | string | null
+  uploadedAt?: Prisma.DateTimeNullableFilter<"Lesson"> | Date | string | null
+  lastSyncedAt?: Prisma.DateTimeNullableFilter<"Lesson"> | Date | string | null
   moduleId?: Prisma.StringFilter<"Lesson"> | string
   position?: Prisma.IntFilter<"Lesson"> | number
   title?: Prisma.StringFilter<"Lesson"> | string
@@ -369,14 +446,23 @@ export type LessonWhereUniqueInput = Prisma.AtLeast<{
   isUpdated?: Prisma.BoolFilter<"Lesson"> | boolean
   suspendReason?: Prisma.StringNullableFilter<"Lesson"> | string | null
   adminNote?: Prisma.StringNullableFilter<"Lesson"> | string | null
+  assignment?: Prisma.JsonNullableFilter<"Lesson">
   module?: Prisma.XOR<Prisma.ModuleScalarRelationFilter, Prisma.ModuleWhereInput>
   files?: Prisma.LessonFileListRelationFilter
   progressRecords?: Prisma.LessonProgressListRelationFilter
   discussions?: Prisma.LessonDiscussionListRelationFilter
   quiz?: Prisma.XOR<Prisma.QuizNullableScalarRelationFilter, Prisma.QuizWhereInput> | null
+  assignmentSubmissions?: Prisma.AssignmentSubmissionListRelationFilter
 }, "id">
 
 export type LessonOrderByWithAggregationInput = {
+  hostingType?: Prisma.SortOrder
+  videoProvider?: Prisma.SortOrder
+  externalVideoId?: Prisma.SortOrderInput | Prisma.SortOrder
+  videoUploadJobId?: Prisma.SortOrderInput | Prisma.SortOrder
+  providerVideoStatus?: Prisma.SortOrderInput | Prisma.SortOrder
+  uploadedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastSyncedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   id?: Prisma.SortOrder
   moduleId?: Prisma.SortOrder
   position?: Prisma.SortOrder
@@ -394,6 +480,7 @@ export type LessonOrderByWithAggregationInput = {
   isUpdated?: Prisma.SortOrder
   suspendReason?: Prisma.SortOrderInput | Prisma.SortOrder
   adminNote?: Prisma.SortOrderInput | Prisma.SortOrder
+  assignment?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.LessonCountOrderByAggregateInput
   _avg?: Prisma.LessonAvgOrderByAggregateInput
   _max?: Prisma.LessonMaxOrderByAggregateInput
@@ -405,6 +492,13 @@ export type LessonScalarWhereWithAggregatesInput = {
   AND?: Prisma.LessonScalarWhereWithAggregatesInput | Prisma.LessonScalarWhereWithAggregatesInput[]
   OR?: Prisma.LessonScalarWhereWithAggregatesInput[]
   NOT?: Prisma.LessonScalarWhereWithAggregatesInput | Prisma.LessonScalarWhereWithAggregatesInput[]
+  hostingType?: Prisma.EnumVideoHostingTypeWithAggregatesFilter<"Lesson"> | $Enums.VideoHostingType
+  videoProvider?: Prisma.EnumVideoProviderWithAggregatesFilter<"Lesson"> | $Enums.VideoProvider
+  externalVideoId?: Prisma.StringNullableWithAggregatesFilter<"Lesson"> | string | null
+  videoUploadJobId?: Prisma.StringNullableWithAggregatesFilter<"Lesson"> | string | null
+  providerVideoStatus?: Prisma.StringNullableWithAggregatesFilter<"Lesson"> | string | null
+  uploadedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Lesson"> | Date | string | null
+  lastSyncedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Lesson"> | Date | string | null
   id?: Prisma.StringWithAggregatesFilter<"Lesson"> | string
   moduleId?: Prisma.StringWithAggregatesFilter<"Lesson"> | string
   position?: Prisma.IntWithAggregatesFilter<"Lesson"> | number
@@ -422,9 +516,17 @@ export type LessonScalarWhereWithAggregatesInput = {
   isUpdated?: Prisma.BoolWithAggregatesFilter<"Lesson"> | boolean
   suspendReason?: Prisma.StringNullableWithAggregatesFilter<"Lesson"> | string | null
   adminNote?: Prisma.StringNullableWithAggregatesFilter<"Lesson"> | string | null
+  assignment?: Prisma.JsonNullableWithAggregatesFilter<"Lesson">
 }
 
 export type LessonCreateInput = {
+  hostingType?: $Enums.VideoHostingType
+  videoProvider?: $Enums.VideoProvider
+  externalVideoId?: string | null
+  videoUploadJobId?: string | null
+  providerVideoStatus?: string | null
+  uploadedAt?: Date | string | null
+  lastSyncedAt?: Date | string | null
   id?: string
   position: number
   title: string
@@ -441,14 +543,23 @@ export type LessonCreateInput = {
   isUpdated?: boolean
   suspendReason?: string | null
   adminNote?: string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   module: Prisma.ModuleCreateNestedOneWithoutLessonsInput
   files?: Prisma.LessonFileCreateNestedManyWithoutLessonInput
   progressRecords?: Prisma.LessonProgressCreateNestedManyWithoutLessonInput
   discussions?: Prisma.LessonDiscussionCreateNestedManyWithoutLessonInput
   quiz?: Prisma.QuizCreateNestedOneWithoutLessonInput
+  assignmentSubmissions?: Prisma.AssignmentSubmissionCreateNestedManyWithoutLessonInput
 }
 
 export type LessonUncheckedCreateInput = {
+  hostingType?: $Enums.VideoHostingType
+  videoProvider?: $Enums.VideoProvider
+  externalVideoId?: string | null
+  videoUploadJobId?: string | null
+  providerVideoStatus?: string | null
+  uploadedAt?: Date | string | null
+  lastSyncedAt?: Date | string | null
   id?: string
   moduleId: string
   position: number
@@ -466,13 +577,22 @@ export type LessonUncheckedCreateInput = {
   isUpdated?: boolean
   suspendReason?: string | null
   adminNote?: string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   files?: Prisma.LessonFileUncheckedCreateNestedManyWithoutLessonInput
   progressRecords?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutLessonInput
   discussions?: Prisma.LessonDiscussionUncheckedCreateNestedManyWithoutLessonInput
   quiz?: Prisma.QuizUncheckedCreateNestedOneWithoutLessonInput
+  assignmentSubmissions?: Prisma.AssignmentSubmissionUncheckedCreateNestedManyWithoutLessonInput
 }
 
 export type LessonUpdateInput = {
+  hostingType?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  videoProvider?: Prisma.EnumVideoProviderFieldUpdateOperationsInput | $Enums.VideoProvider
+  externalVideoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoUploadJobId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerVideoStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -489,14 +609,23 @@ export type LessonUpdateInput = {
   isUpdated?: Prisma.BoolFieldUpdateOperationsInput | boolean
   suspendReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   module?: Prisma.ModuleUpdateOneRequiredWithoutLessonsNestedInput
   files?: Prisma.LessonFileUpdateManyWithoutLessonNestedInput
   progressRecords?: Prisma.LessonProgressUpdateManyWithoutLessonNestedInput
   discussions?: Prisma.LessonDiscussionUpdateManyWithoutLessonNestedInput
   quiz?: Prisma.QuizUpdateOneWithoutLessonNestedInput
+  assignmentSubmissions?: Prisma.AssignmentSubmissionUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonUncheckedUpdateInput = {
+  hostingType?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  videoProvider?: Prisma.EnumVideoProviderFieldUpdateOperationsInput | $Enums.VideoProvider
+  externalVideoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoUploadJobId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerVideoStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   moduleId?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
@@ -514,13 +643,22 @@ export type LessonUncheckedUpdateInput = {
   isUpdated?: Prisma.BoolFieldUpdateOperationsInput | boolean
   suspendReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   files?: Prisma.LessonFileUncheckedUpdateManyWithoutLessonNestedInput
   progressRecords?: Prisma.LessonProgressUncheckedUpdateManyWithoutLessonNestedInput
   discussions?: Prisma.LessonDiscussionUncheckedUpdateManyWithoutLessonNestedInput
   quiz?: Prisma.QuizUncheckedUpdateOneWithoutLessonNestedInput
+  assignmentSubmissions?: Prisma.AssignmentSubmissionUncheckedUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonCreateManyInput = {
+  hostingType?: $Enums.VideoHostingType
+  videoProvider?: $Enums.VideoProvider
+  externalVideoId?: string | null
+  videoUploadJobId?: string | null
+  providerVideoStatus?: string | null
+  uploadedAt?: Date | string | null
+  lastSyncedAt?: Date | string | null
   id?: string
   moduleId: string
   position: number
@@ -538,9 +676,17 @@ export type LessonCreateManyInput = {
   isUpdated?: boolean
   suspendReason?: string | null
   adminNote?: string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type LessonUpdateManyMutationInput = {
+  hostingType?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  videoProvider?: Prisma.EnumVideoProviderFieldUpdateOperationsInput | $Enums.VideoProvider
+  externalVideoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoUploadJobId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerVideoStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -557,9 +703,17 @@ export type LessonUpdateManyMutationInput = {
   isUpdated?: Prisma.BoolFieldUpdateOperationsInput | boolean
   suspendReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type LessonUncheckedUpdateManyInput = {
+  hostingType?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  videoProvider?: Prisma.EnumVideoProviderFieldUpdateOperationsInput | $Enums.VideoProvider
+  externalVideoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoUploadJobId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerVideoStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   moduleId?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
@@ -577,6 +731,7 @@ export type LessonUncheckedUpdateManyInput = {
   isUpdated?: Prisma.BoolFieldUpdateOperationsInput | boolean
   suspendReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type LessonListRelationFilter = {
@@ -590,6 +745,13 @@ export type LessonOrderByRelationAggregateInput = {
 }
 
 export type LessonCountOrderByAggregateInput = {
+  hostingType?: Prisma.SortOrder
+  videoProvider?: Prisma.SortOrder
+  externalVideoId?: Prisma.SortOrder
+  videoUploadJobId?: Prisma.SortOrder
+  providerVideoStatus?: Prisma.SortOrder
+  uploadedAt?: Prisma.SortOrder
+  lastSyncedAt?: Prisma.SortOrder
   id?: Prisma.SortOrder
   moduleId?: Prisma.SortOrder
   position?: Prisma.SortOrder
@@ -607,6 +769,7 @@ export type LessonCountOrderByAggregateInput = {
   isUpdated?: Prisma.SortOrder
   suspendReason?: Prisma.SortOrder
   adminNote?: Prisma.SortOrder
+  assignment?: Prisma.SortOrder
 }
 
 export type LessonAvgOrderByAggregateInput = {
@@ -615,6 +778,13 @@ export type LessonAvgOrderByAggregateInput = {
 }
 
 export type LessonMaxOrderByAggregateInput = {
+  hostingType?: Prisma.SortOrder
+  videoProvider?: Prisma.SortOrder
+  externalVideoId?: Prisma.SortOrder
+  videoUploadJobId?: Prisma.SortOrder
+  providerVideoStatus?: Prisma.SortOrder
+  uploadedAt?: Prisma.SortOrder
+  lastSyncedAt?: Prisma.SortOrder
   id?: Prisma.SortOrder
   moduleId?: Prisma.SortOrder
   position?: Prisma.SortOrder
@@ -635,6 +805,13 @@ export type LessonMaxOrderByAggregateInput = {
 }
 
 export type LessonMinOrderByAggregateInput = {
+  hostingType?: Prisma.SortOrder
+  videoProvider?: Prisma.SortOrder
+  externalVideoId?: Prisma.SortOrder
+  videoUploadJobId?: Prisma.SortOrder
+  providerVideoStatus?: Prisma.SortOrder
+  uploadedAt?: Prisma.SortOrder
+  lastSyncedAt?: Prisma.SortOrder
   id?: Prisma.SortOrder
   moduleId?: Prisma.SortOrder
   position?: Prisma.SortOrder
@@ -773,7 +950,28 @@ export type LessonUpdateOneWithoutQuizNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.LessonUpdateToOneWithWhereWithoutQuizInput, Prisma.LessonUpdateWithoutQuizInput>, Prisma.LessonUncheckedUpdateWithoutQuizInput>
 }
 
+export type LessonCreateNestedOneWithoutAssignmentSubmissionsInput = {
+  create?: Prisma.XOR<Prisma.LessonCreateWithoutAssignmentSubmissionsInput, Prisma.LessonUncheckedCreateWithoutAssignmentSubmissionsInput>
+  connectOrCreate?: Prisma.LessonCreateOrConnectWithoutAssignmentSubmissionsInput
+  connect?: Prisma.LessonWhereUniqueInput
+}
+
+export type LessonUpdateOneRequiredWithoutAssignmentSubmissionsNestedInput = {
+  create?: Prisma.XOR<Prisma.LessonCreateWithoutAssignmentSubmissionsInput, Prisma.LessonUncheckedCreateWithoutAssignmentSubmissionsInput>
+  connectOrCreate?: Prisma.LessonCreateOrConnectWithoutAssignmentSubmissionsInput
+  upsert?: Prisma.LessonUpsertWithoutAssignmentSubmissionsInput
+  connect?: Prisma.LessonWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LessonUpdateToOneWithWhereWithoutAssignmentSubmissionsInput, Prisma.LessonUpdateWithoutAssignmentSubmissionsInput>, Prisma.LessonUncheckedUpdateWithoutAssignmentSubmissionsInput>
+}
+
 export type LessonCreateWithoutModuleInput = {
+  hostingType?: $Enums.VideoHostingType
+  videoProvider?: $Enums.VideoProvider
+  externalVideoId?: string | null
+  videoUploadJobId?: string | null
+  providerVideoStatus?: string | null
+  uploadedAt?: Date | string | null
+  lastSyncedAt?: Date | string | null
   id?: string
   position: number
   title: string
@@ -790,13 +988,22 @@ export type LessonCreateWithoutModuleInput = {
   isUpdated?: boolean
   suspendReason?: string | null
   adminNote?: string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   files?: Prisma.LessonFileCreateNestedManyWithoutLessonInput
   progressRecords?: Prisma.LessonProgressCreateNestedManyWithoutLessonInput
   discussions?: Prisma.LessonDiscussionCreateNestedManyWithoutLessonInput
   quiz?: Prisma.QuizCreateNestedOneWithoutLessonInput
+  assignmentSubmissions?: Prisma.AssignmentSubmissionCreateNestedManyWithoutLessonInput
 }
 
 export type LessonUncheckedCreateWithoutModuleInput = {
+  hostingType?: $Enums.VideoHostingType
+  videoProvider?: $Enums.VideoProvider
+  externalVideoId?: string | null
+  videoUploadJobId?: string | null
+  providerVideoStatus?: string | null
+  uploadedAt?: Date | string | null
+  lastSyncedAt?: Date | string | null
   id?: string
   position: number
   title: string
@@ -813,10 +1020,12 @@ export type LessonUncheckedCreateWithoutModuleInput = {
   isUpdated?: boolean
   suspendReason?: string | null
   adminNote?: string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   files?: Prisma.LessonFileUncheckedCreateNestedManyWithoutLessonInput
   progressRecords?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutLessonInput
   discussions?: Prisma.LessonDiscussionUncheckedCreateNestedManyWithoutLessonInput
   quiz?: Prisma.QuizUncheckedCreateNestedOneWithoutLessonInput
+  assignmentSubmissions?: Prisma.AssignmentSubmissionUncheckedCreateNestedManyWithoutLessonInput
 }
 
 export type LessonCreateOrConnectWithoutModuleInput = {
@@ -849,6 +1058,13 @@ export type LessonScalarWhereInput = {
   AND?: Prisma.LessonScalarWhereInput | Prisma.LessonScalarWhereInput[]
   OR?: Prisma.LessonScalarWhereInput[]
   NOT?: Prisma.LessonScalarWhereInput | Prisma.LessonScalarWhereInput[]
+  hostingType?: Prisma.EnumVideoHostingTypeFilter<"Lesson"> | $Enums.VideoHostingType
+  videoProvider?: Prisma.EnumVideoProviderFilter<"Lesson"> | $Enums.VideoProvider
+  externalVideoId?: Prisma.StringNullableFilter<"Lesson"> | string | null
+  videoUploadJobId?: Prisma.StringNullableFilter<"Lesson"> | string | null
+  providerVideoStatus?: Prisma.StringNullableFilter<"Lesson"> | string | null
+  uploadedAt?: Prisma.DateTimeNullableFilter<"Lesson"> | Date | string | null
+  lastSyncedAt?: Prisma.DateTimeNullableFilter<"Lesson"> | Date | string | null
   id?: Prisma.StringFilter<"Lesson"> | string
   moduleId?: Prisma.StringFilter<"Lesson"> | string
   position?: Prisma.IntFilter<"Lesson"> | number
@@ -866,9 +1082,17 @@ export type LessonScalarWhereInput = {
   isUpdated?: Prisma.BoolFilter<"Lesson"> | boolean
   suspendReason?: Prisma.StringNullableFilter<"Lesson"> | string | null
   adminNote?: Prisma.StringNullableFilter<"Lesson"> | string | null
+  assignment?: Prisma.JsonNullableFilter<"Lesson">
 }
 
 export type LessonCreateWithoutFilesInput = {
+  hostingType?: $Enums.VideoHostingType
+  videoProvider?: $Enums.VideoProvider
+  externalVideoId?: string | null
+  videoUploadJobId?: string | null
+  providerVideoStatus?: string | null
+  uploadedAt?: Date | string | null
+  lastSyncedAt?: Date | string | null
   id?: string
   position: number
   title: string
@@ -885,13 +1109,22 @@ export type LessonCreateWithoutFilesInput = {
   isUpdated?: boolean
   suspendReason?: string | null
   adminNote?: string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   module: Prisma.ModuleCreateNestedOneWithoutLessonsInput
   progressRecords?: Prisma.LessonProgressCreateNestedManyWithoutLessonInput
   discussions?: Prisma.LessonDiscussionCreateNestedManyWithoutLessonInput
   quiz?: Prisma.QuizCreateNestedOneWithoutLessonInput
+  assignmentSubmissions?: Prisma.AssignmentSubmissionCreateNestedManyWithoutLessonInput
 }
 
 export type LessonUncheckedCreateWithoutFilesInput = {
+  hostingType?: $Enums.VideoHostingType
+  videoProvider?: $Enums.VideoProvider
+  externalVideoId?: string | null
+  videoUploadJobId?: string | null
+  providerVideoStatus?: string | null
+  uploadedAt?: Date | string | null
+  lastSyncedAt?: Date | string | null
   id?: string
   moduleId: string
   position: number
@@ -909,9 +1142,11 @@ export type LessonUncheckedCreateWithoutFilesInput = {
   isUpdated?: boolean
   suspendReason?: string | null
   adminNote?: string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   progressRecords?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutLessonInput
   discussions?: Prisma.LessonDiscussionUncheckedCreateNestedManyWithoutLessonInput
   quiz?: Prisma.QuizUncheckedCreateNestedOneWithoutLessonInput
+  assignmentSubmissions?: Prisma.AssignmentSubmissionUncheckedCreateNestedManyWithoutLessonInput
 }
 
 export type LessonCreateOrConnectWithoutFilesInput = {
@@ -931,6 +1166,13 @@ export type LessonUpdateToOneWithWhereWithoutFilesInput = {
 }
 
 export type LessonUpdateWithoutFilesInput = {
+  hostingType?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  videoProvider?: Prisma.EnumVideoProviderFieldUpdateOperationsInput | $Enums.VideoProvider
+  externalVideoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoUploadJobId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerVideoStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -947,13 +1189,22 @@ export type LessonUpdateWithoutFilesInput = {
   isUpdated?: Prisma.BoolFieldUpdateOperationsInput | boolean
   suspendReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   module?: Prisma.ModuleUpdateOneRequiredWithoutLessonsNestedInput
   progressRecords?: Prisma.LessonProgressUpdateManyWithoutLessonNestedInput
   discussions?: Prisma.LessonDiscussionUpdateManyWithoutLessonNestedInput
   quiz?: Prisma.QuizUpdateOneWithoutLessonNestedInput
+  assignmentSubmissions?: Prisma.AssignmentSubmissionUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonUncheckedUpdateWithoutFilesInput = {
+  hostingType?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  videoProvider?: Prisma.EnumVideoProviderFieldUpdateOperationsInput | $Enums.VideoProvider
+  externalVideoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoUploadJobId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerVideoStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   moduleId?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
@@ -971,12 +1222,21 @@ export type LessonUncheckedUpdateWithoutFilesInput = {
   isUpdated?: Prisma.BoolFieldUpdateOperationsInput | boolean
   suspendReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   progressRecords?: Prisma.LessonProgressUncheckedUpdateManyWithoutLessonNestedInput
   discussions?: Prisma.LessonDiscussionUncheckedUpdateManyWithoutLessonNestedInput
   quiz?: Prisma.QuizUncheckedUpdateOneWithoutLessonNestedInput
+  assignmentSubmissions?: Prisma.AssignmentSubmissionUncheckedUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonCreateWithoutDiscussionsInput = {
+  hostingType?: $Enums.VideoHostingType
+  videoProvider?: $Enums.VideoProvider
+  externalVideoId?: string | null
+  videoUploadJobId?: string | null
+  providerVideoStatus?: string | null
+  uploadedAt?: Date | string | null
+  lastSyncedAt?: Date | string | null
   id?: string
   position: number
   title: string
@@ -993,13 +1253,22 @@ export type LessonCreateWithoutDiscussionsInput = {
   isUpdated?: boolean
   suspendReason?: string | null
   adminNote?: string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   module: Prisma.ModuleCreateNestedOneWithoutLessonsInput
   files?: Prisma.LessonFileCreateNestedManyWithoutLessonInput
   progressRecords?: Prisma.LessonProgressCreateNestedManyWithoutLessonInput
   quiz?: Prisma.QuizCreateNestedOneWithoutLessonInput
+  assignmentSubmissions?: Prisma.AssignmentSubmissionCreateNestedManyWithoutLessonInput
 }
 
 export type LessonUncheckedCreateWithoutDiscussionsInput = {
+  hostingType?: $Enums.VideoHostingType
+  videoProvider?: $Enums.VideoProvider
+  externalVideoId?: string | null
+  videoUploadJobId?: string | null
+  providerVideoStatus?: string | null
+  uploadedAt?: Date | string | null
+  lastSyncedAt?: Date | string | null
   id?: string
   moduleId: string
   position: number
@@ -1017,9 +1286,11 @@ export type LessonUncheckedCreateWithoutDiscussionsInput = {
   isUpdated?: boolean
   suspendReason?: string | null
   adminNote?: string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   files?: Prisma.LessonFileUncheckedCreateNestedManyWithoutLessonInput
   progressRecords?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutLessonInput
   quiz?: Prisma.QuizUncheckedCreateNestedOneWithoutLessonInput
+  assignmentSubmissions?: Prisma.AssignmentSubmissionUncheckedCreateNestedManyWithoutLessonInput
 }
 
 export type LessonCreateOrConnectWithoutDiscussionsInput = {
@@ -1039,6 +1310,13 @@ export type LessonUpdateToOneWithWhereWithoutDiscussionsInput = {
 }
 
 export type LessonUpdateWithoutDiscussionsInput = {
+  hostingType?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  videoProvider?: Prisma.EnumVideoProviderFieldUpdateOperationsInput | $Enums.VideoProvider
+  externalVideoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoUploadJobId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerVideoStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1055,13 +1333,22 @@ export type LessonUpdateWithoutDiscussionsInput = {
   isUpdated?: Prisma.BoolFieldUpdateOperationsInput | boolean
   suspendReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   module?: Prisma.ModuleUpdateOneRequiredWithoutLessonsNestedInput
   files?: Prisma.LessonFileUpdateManyWithoutLessonNestedInput
   progressRecords?: Prisma.LessonProgressUpdateManyWithoutLessonNestedInput
   quiz?: Prisma.QuizUpdateOneWithoutLessonNestedInput
+  assignmentSubmissions?: Prisma.AssignmentSubmissionUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonUncheckedUpdateWithoutDiscussionsInput = {
+  hostingType?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  videoProvider?: Prisma.EnumVideoProviderFieldUpdateOperationsInput | $Enums.VideoProvider
+  externalVideoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoUploadJobId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerVideoStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   moduleId?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1079,12 +1366,21 @@ export type LessonUncheckedUpdateWithoutDiscussionsInput = {
   isUpdated?: Prisma.BoolFieldUpdateOperationsInput | boolean
   suspendReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   files?: Prisma.LessonFileUncheckedUpdateManyWithoutLessonNestedInput
   progressRecords?: Prisma.LessonProgressUncheckedUpdateManyWithoutLessonNestedInput
   quiz?: Prisma.QuizUncheckedUpdateOneWithoutLessonNestedInput
+  assignmentSubmissions?: Prisma.AssignmentSubmissionUncheckedUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonCreateWithoutProgressRecordsInput = {
+  hostingType?: $Enums.VideoHostingType
+  videoProvider?: $Enums.VideoProvider
+  externalVideoId?: string | null
+  videoUploadJobId?: string | null
+  providerVideoStatus?: string | null
+  uploadedAt?: Date | string | null
+  lastSyncedAt?: Date | string | null
   id?: string
   position: number
   title: string
@@ -1101,13 +1397,22 @@ export type LessonCreateWithoutProgressRecordsInput = {
   isUpdated?: boolean
   suspendReason?: string | null
   adminNote?: string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   module: Prisma.ModuleCreateNestedOneWithoutLessonsInput
   files?: Prisma.LessonFileCreateNestedManyWithoutLessonInput
   discussions?: Prisma.LessonDiscussionCreateNestedManyWithoutLessonInput
   quiz?: Prisma.QuizCreateNestedOneWithoutLessonInput
+  assignmentSubmissions?: Prisma.AssignmentSubmissionCreateNestedManyWithoutLessonInput
 }
 
 export type LessonUncheckedCreateWithoutProgressRecordsInput = {
+  hostingType?: $Enums.VideoHostingType
+  videoProvider?: $Enums.VideoProvider
+  externalVideoId?: string | null
+  videoUploadJobId?: string | null
+  providerVideoStatus?: string | null
+  uploadedAt?: Date | string | null
+  lastSyncedAt?: Date | string | null
   id?: string
   moduleId: string
   position: number
@@ -1125,9 +1430,11 @@ export type LessonUncheckedCreateWithoutProgressRecordsInput = {
   isUpdated?: boolean
   suspendReason?: string | null
   adminNote?: string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   files?: Prisma.LessonFileUncheckedCreateNestedManyWithoutLessonInput
   discussions?: Prisma.LessonDiscussionUncheckedCreateNestedManyWithoutLessonInput
   quiz?: Prisma.QuizUncheckedCreateNestedOneWithoutLessonInput
+  assignmentSubmissions?: Prisma.AssignmentSubmissionUncheckedCreateNestedManyWithoutLessonInput
 }
 
 export type LessonCreateOrConnectWithoutProgressRecordsInput = {
@@ -1147,6 +1454,13 @@ export type LessonUpdateToOneWithWhereWithoutProgressRecordsInput = {
 }
 
 export type LessonUpdateWithoutProgressRecordsInput = {
+  hostingType?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  videoProvider?: Prisma.EnumVideoProviderFieldUpdateOperationsInput | $Enums.VideoProvider
+  externalVideoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoUploadJobId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerVideoStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1163,13 +1477,22 @@ export type LessonUpdateWithoutProgressRecordsInput = {
   isUpdated?: Prisma.BoolFieldUpdateOperationsInput | boolean
   suspendReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   module?: Prisma.ModuleUpdateOneRequiredWithoutLessonsNestedInput
   files?: Prisma.LessonFileUpdateManyWithoutLessonNestedInput
   discussions?: Prisma.LessonDiscussionUpdateManyWithoutLessonNestedInput
   quiz?: Prisma.QuizUpdateOneWithoutLessonNestedInput
+  assignmentSubmissions?: Prisma.AssignmentSubmissionUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonUncheckedUpdateWithoutProgressRecordsInput = {
+  hostingType?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  videoProvider?: Prisma.EnumVideoProviderFieldUpdateOperationsInput | $Enums.VideoProvider
+  externalVideoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoUploadJobId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerVideoStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   moduleId?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1187,12 +1510,21 @@ export type LessonUncheckedUpdateWithoutProgressRecordsInput = {
   isUpdated?: Prisma.BoolFieldUpdateOperationsInput | boolean
   suspendReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   files?: Prisma.LessonFileUncheckedUpdateManyWithoutLessonNestedInput
   discussions?: Prisma.LessonDiscussionUncheckedUpdateManyWithoutLessonNestedInput
   quiz?: Prisma.QuizUncheckedUpdateOneWithoutLessonNestedInput
+  assignmentSubmissions?: Prisma.AssignmentSubmissionUncheckedUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonCreateWithoutQuizInput = {
+  hostingType?: $Enums.VideoHostingType
+  videoProvider?: $Enums.VideoProvider
+  externalVideoId?: string | null
+  videoUploadJobId?: string | null
+  providerVideoStatus?: string | null
+  uploadedAt?: Date | string | null
+  lastSyncedAt?: Date | string | null
   id?: string
   position: number
   title: string
@@ -1209,13 +1541,22 @@ export type LessonCreateWithoutQuizInput = {
   isUpdated?: boolean
   suspendReason?: string | null
   adminNote?: string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   module: Prisma.ModuleCreateNestedOneWithoutLessonsInput
   files?: Prisma.LessonFileCreateNestedManyWithoutLessonInput
   progressRecords?: Prisma.LessonProgressCreateNestedManyWithoutLessonInput
   discussions?: Prisma.LessonDiscussionCreateNestedManyWithoutLessonInput
+  assignmentSubmissions?: Prisma.AssignmentSubmissionCreateNestedManyWithoutLessonInput
 }
 
 export type LessonUncheckedCreateWithoutQuizInput = {
+  hostingType?: $Enums.VideoHostingType
+  videoProvider?: $Enums.VideoProvider
+  externalVideoId?: string | null
+  videoUploadJobId?: string | null
+  providerVideoStatus?: string | null
+  uploadedAt?: Date | string | null
+  lastSyncedAt?: Date | string | null
   id?: string
   moduleId: string
   position: number
@@ -1233,9 +1574,11 @@ export type LessonUncheckedCreateWithoutQuizInput = {
   isUpdated?: boolean
   suspendReason?: string | null
   adminNote?: string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   files?: Prisma.LessonFileUncheckedCreateNestedManyWithoutLessonInput
   progressRecords?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutLessonInput
   discussions?: Prisma.LessonDiscussionUncheckedCreateNestedManyWithoutLessonInput
+  assignmentSubmissions?: Prisma.AssignmentSubmissionUncheckedCreateNestedManyWithoutLessonInput
 }
 
 export type LessonCreateOrConnectWithoutQuizInput = {
@@ -1255,6 +1598,13 @@ export type LessonUpdateToOneWithWhereWithoutQuizInput = {
 }
 
 export type LessonUpdateWithoutQuizInput = {
+  hostingType?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  videoProvider?: Prisma.EnumVideoProviderFieldUpdateOperationsInput | $Enums.VideoProvider
+  externalVideoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoUploadJobId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerVideoStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1271,13 +1621,22 @@ export type LessonUpdateWithoutQuizInput = {
   isUpdated?: Prisma.BoolFieldUpdateOperationsInput | boolean
   suspendReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   module?: Prisma.ModuleUpdateOneRequiredWithoutLessonsNestedInput
   files?: Prisma.LessonFileUpdateManyWithoutLessonNestedInput
   progressRecords?: Prisma.LessonProgressUpdateManyWithoutLessonNestedInput
   discussions?: Prisma.LessonDiscussionUpdateManyWithoutLessonNestedInput
+  assignmentSubmissions?: Prisma.AssignmentSubmissionUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonUncheckedUpdateWithoutQuizInput = {
+  hostingType?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  videoProvider?: Prisma.EnumVideoProviderFieldUpdateOperationsInput | $Enums.VideoProvider
+  externalVideoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoUploadJobId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerVideoStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   moduleId?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1295,12 +1654,21 @@ export type LessonUncheckedUpdateWithoutQuizInput = {
   isUpdated?: Prisma.BoolFieldUpdateOperationsInput | boolean
   suspendReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   files?: Prisma.LessonFileUncheckedUpdateManyWithoutLessonNestedInput
   progressRecords?: Prisma.LessonProgressUncheckedUpdateManyWithoutLessonNestedInput
   discussions?: Prisma.LessonDiscussionUncheckedUpdateManyWithoutLessonNestedInput
+  assignmentSubmissions?: Prisma.AssignmentSubmissionUncheckedUpdateManyWithoutLessonNestedInput
 }
 
-export type LessonCreateManyModuleInput = {
+export type LessonCreateWithoutAssignmentSubmissionsInput = {
+  hostingType?: $Enums.VideoHostingType
+  videoProvider?: $Enums.VideoProvider
+  externalVideoId?: string | null
+  videoUploadJobId?: string | null
+  providerVideoStatus?: string | null
+  uploadedAt?: Date | string | null
+  lastSyncedAt?: Date | string | null
   id?: string
   position: number
   title: string
@@ -1317,9 +1685,70 @@ export type LessonCreateManyModuleInput = {
   isUpdated?: boolean
   suspendReason?: string | null
   adminNote?: string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  module: Prisma.ModuleCreateNestedOneWithoutLessonsInput
+  files?: Prisma.LessonFileCreateNestedManyWithoutLessonInput
+  progressRecords?: Prisma.LessonProgressCreateNestedManyWithoutLessonInput
+  discussions?: Prisma.LessonDiscussionCreateNestedManyWithoutLessonInput
+  quiz?: Prisma.QuizCreateNestedOneWithoutLessonInput
 }
 
-export type LessonUpdateWithoutModuleInput = {
+export type LessonUncheckedCreateWithoutAssignmentSubmissionsInput = {
+  hostingType?: $Enums.VideoHostingType
+  videoProvider?: $Enums.VideoProvider
+  externalVideoId?: string | null
+  videoUploadJobId?: string | null
+  providerVideoStatus?: string | null
+  uploadedAt?: Date | string | null
+  lastSyncedAt?: Date | string | null
+  id?: string
+  moduleId: string
+  position: number
+  title: string
+  description?: string | null
+  notes?: string | null
+  type: $Enums.LessonType
+  contentUrl?: string | null
+  contentName?: string | null
+  duration?: number | null
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isNew?: boolean
+  isUpdated?: boolean
+  suspendReason?: string | null
+  adminNote?: string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  files?: Prisma.LessonFileUncheckedCreateNestedManyWithoutLessonInput
+  progressRecords?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutLessonInput
+  discussions?: Prisma.LessonDiscussionUncheckedCreateNestedManyWithoutLessonInput
+  quiz?: Prisma.QuizUncheckedCreateNestedOneWithoutLessonInput
+}
+
+export type LessonCreateOrConnectWithoutAssignmentSubmissionsInput = {
+  where: Prisma.LessonWhereUniqueInput
+  create: Prisma.XOR<Prisma.LessonCreateWithoutAssignmentSubmissionsInput, Prisma.LessonUncheckedCreateWithoutAssignmentSubmissionsInput>
+}
+
+export type LessonUpsertWithoutAssignmentSubmissionsInput = {
+  update: Prisma.XOR<Prisma.LessonUpdateWithoutAssignmentSubmissionsInput, Prisma.LessonUncheckedUpdateWithoutAssignmentSubmissionsInput>
+  create: Prisma.XOR<Prisma.LessonCreateWithoutAssignmentSubmissionsInput, Prisma.LessonUncheckedCreateWithoutAssignmentSubmissionsInput>
+  where?: Prisma.LessonWhereInput
+}
+
+export type LessonUpdateToOneWithWhereWithoutAssignmentSubmissionsInput = {
+  where?: Prisma.LessonWhereInput
+  data: Prisma.XOR<Prisma.LessonUpdateWithoutAssignmentSubmissionsInput, Prisma.LessonUncheckedUpdateWithoutAssignmentSubmissionsInput>
+}
+
+export type LessonUpdateWithoutAssignmentSubmissionsInput = {
+  hostingType?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  videoProvider?: Prisma.EnumVideoProviderFieldUpdateOperationsInput | $Enums.VideoProvider
+  externalVideoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoUploadJobId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerVideoStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1336,14 +1765,24 @@ export type LessonUpdateWithoutModuleInput = {
   isUpdated?: Prisma.BoolFieldUpdateOperationsInput | boolean
   suspendReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  module?: Prisma.ModuleUpdateOneRequiredWithoutLessonsNestedInput
   files?: Prisma.LessonFileUpdateManyWithoutLessonNestedInput
   progressRecords?: Prisma.LessonProgressUpdateManyWithoutLessonNestedInput
   discussions?: Prisma.LessonDiscussionUpdateManyWithoutLessonNestedInput
   quiz?: Prisma.QuizUpdateOneWithoutLessonNestedInput
 }
 
-export type LessonUncheckedUpdateWithoutModuleInput = {
+export type LessonUncheckedUpdateWithoutAssignmentSubmissionsInput = {
+  hostingType?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  videoProvider?: Prisma.EnumVideoProviderFieldUpdateOperationsInput | $Enums.VideoProvider
+  externalVideoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoUploadJobId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerVideoStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  moduleId?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1359,13 +1798,48 @@ export type LessonUncheckedUpdateWithoutModuleInput = {
   isUpdated?: Prisma.BoolFieldUpdateOperationsInput | boolean
   suspendReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   files?: Prisma.LessonFileUncheckedUpdateManyWithoutLessonNestedInput
   progressRecords?: Prisma.LessonProgressUncheckedUpdateManyWithoutLessonNestedInput
   discussions?: Prisma.LessonDiscussionUncheckedUpdateManyWithoutLessonNestedInput
   quiz?: Prisma.QuizUncheckedUpdateOneWithoutLessonNestedInput
 }
 
-export type LessonUncheckedUpdateManyWithoutModuleInput = {
+export type LessonCreateManyModuleInput = {
+  hostingType?: $Enums.VideoHostingType
+  videoProvider?: $Enums.VideoProvider
+  externalVideoId?: string | null
+  videoUploadJobId?: string | null
+  providerVideoStatus?: string | null
+  uploadedAt?: Date | string | null
+  lastSyncedAt?: Date | string | null
+  id?: string
+  position: number
+  title: string
+  description?: string | null
+  notes?: string | null
+  type: $Enums.LessonType
+  contentUrl?: string | null
+  contentName?: string | null
+  duration?: number | null
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isNew?: boolean
+  isUpdated?: boolean
+  suspendReason?: string | null
+  adminNote?: string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+}
+
+export type LessonUpdateWithoutModuleInput = {
+  hostingType?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  videoProvider?: Prisma.EnumVideoProviderFieldUpdateOperationsInput | $Enums.VideoProvider
+  externalVideoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoUploadJobId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerVideoStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1382,6 +1856,71 @@ export type LessonUncheckedUpdateManyWithoutModuleInput = {
   isUpdated?: Prisma.BoolFieldUpdateOperationsInput | boolean
   suspendReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  files?: Prisma.LessonFileUpdateManyWithoutLessonNestedInput
+  progressRecords?: Prisma.LessonProgressUpdateManyWithoutLessonNestedInput
+  discussions?: Prisma.LessonDiscussionUpdateManyWithoutLessonNestedInput
+  quiz?: Prisma.QuizUpdateOneWithoutLessonNestedInput
+  assignmentSubmissions?: Prisma.AssignmentSubmissionUpdateManyWithoutLessonNestedInput
+}
+
+export type LessonUncheckedUpdateWithoutModuleInput = {
+  hostingType?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  videoProvider?: Prisma.EnumVideoProviderFieldUpdateOperationsInput | $Enums.VideoProvider
+  externalVideoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoUploadJobId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerVideoStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumLessonTypeFieldUpdateOperationsInput | $Enums.LessonType
+  contentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  duration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isUpdated?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  suspendReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  files?: Prisma.LessonFileUncheckedUpdateManyWithoutLessonNestedInput
+  progressRecords?: Prisma.LessonProgressUncheckedUpdateManyWithoutLessonNestedInput
+  discussions?: Prisma.LessonDiscussionUncheckedUpdateManyWithoutLessonNestedInput
+  quiz?: Prisma.QuizUncheckedUpdateOneWithoutLessonNestedInput
+  assignmentSubmissions?: Prisma.AssignmentSubmissionUncheckedUpdateManyWithoutLessonNestedInput
+}
+
+export type LessonUncheckedUpdateManyWithoutModuleInput = {
+  hostingType?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  videoProvider?: Prisma.EnumVideoProviderFieldUpdateOperationsInput | $Enums.VideoProvider
+  externalVideoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoUploadJobId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerVideoStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumLessonTypeFieldUpdateOperationsInput | $Enums.LessonType
+  contentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  duration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isUpdated?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  suspendReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 
@@ -1393,12 +1932,14 @@ export type LessonCountOutputType = {
   files: number
   progressRecords: number
   discussions: number
+  assignmentSubmissions: number
 }
 
 export type LessonCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   files?: boolean | LessonCountOutputTypeCountFilesArgs
   progressRecords?: boolean | LessonCountOutputTypeCountProgressRecordsArgs
   discussions?: boolean | LessonCountOutputTypeCountDiscussionsArgs
+  assignmentSubmissions?: boolean | LessonCountOutputTypeCountAssignmentSubmissionsArgs
 }
 
 /**
@@ -1432,8 +1973,22 @@ export type LessonCountOutputTypeCountDiscussionsArgs<ExtArgs extends runtime.Ty
   where?: Prisma.LessonDiscussionWhereInput
 }
 
+/**
+ * LessonCountOutputType without action
+ */
+export type LessonCountOutputTypeCountAssignmentSubmissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AssignmentSubmissionWhereInput
+}
+
 
 export type LessonSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  hostingType?: boolean
+  videoProvider?: boolean
+  externalVideoId?: boolean
+  videoUploadJobId?: boolean
+  providerVideoStatus?: boolean
+  uploadedAt?: boolean
+  lastSyncedAt?: boolean
   id?: boolean
   moduleId?: boolean
   position?: boolean
@@ -1451,15 +2006,24 @@ export type LessonSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   isUpdated?: boolean
   suspendReason?: boolean
   adminNote?: boolean
+  assignment?: boolean
   module?: boolean | Prisma.ModuleDefaultArgs<ExtArgs>
   files?: boolean | Prisma.Lesson$filesArgs<ExtArgs>
   progressRecords?: boolean | Prisma.Lesson$progressRecordsArgs<ExtArgs>
   discussions?: boolean | Prisma.Lesson$discussionsArgs<ExtArgs>
   quiz?: boolean | Prisma.Lesson$quizArgs<ExtArgs>
+  assignmentSubmissions?: boolean | Prisma.Lesson$assignmentSubmissionsArgs<ExtArgs>
   _count?: boolean | Prisma.LessonCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["lesson"]>
 
 export type LessonSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  hostingType?: boolean
+  videoProvider?: boolean
+  externalVideoId?: boolean
+  videoUploadJobId?: boolean
+  providerVideoStatus?: boolean
+  uploadedAt?: boolean
+  lastSyncedAt?: boolean
   id?: boolean
   moduleId?: boolean
   position?: boolean
@@ -1477,10 +2041,18 @@ export type LessonSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   isUpdated?: boolean
   suspendReason?: boolean
   adminNote?: boolean
+  assignment?: boolean
   module?: boolean | Prisma.ModuleDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["lesson"]>
 
 export type LessonSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  hostingType?: boolean
+  videoProvider?: boolean
+  externalVideoId?: boolean
+  videoUploadJobId?: boolean
+  providerVideoStatus?: boolean
+  uploadedAt?: boolean
+  lastSyncedAt?: boolean
   id?: boolean
   moduleId?: boolean
   position?: boolean
@@ -1498,10 +2070,18 @@ export type LessonSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   isUpdated?: boolean
   suspendReason?: boolean
   adminNote?: boolean
+  assignment?: boolean
   module?: boolean | Prisma.ModuleDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["lesson"]>
 
 export type LessonSelectScalar = {
+  hostingType?: boolean
+  videoProvider?: boolean
+  externalVideoId?: boolean
+  videoUploadJobId?: boolean
+  providerVideoStatus?: boolean
+  uploadedAt?: boolean
+  lastSyncedAt?: boolean
   id?: boolean
   moduleId?: boolean
   position?: boolean
@@ -1519,15 +2099,17 @@ export type LessonSelectScalar = {
   isUpdated?: boolean
   suspendReason?: boolean
   adminNote?: boolean
+  assignment?: boolean
 }
 
-export type LessonOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "moduleId" | "position" | "title" | "description" | "notes" | "type" | "contentUrl" | "contentName" | "duration" | "deletedAt" | "createdAt" | "updatedAt" | "isNew" | "isUpdated" | "suspendReason" | "adminNote", ExtArgs["result"]["lesson"]>
+export type LessonOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"hostingType" | "videoProvider" | "externalVideoId" | "videoUploadJobId" | "providerVideoStatus" | "uploadedAt" | "lastSyncedAt" | "id" | "moduleId" | "position" | "title" | "description" | "notes" | "type" | "contentUrl" | "contentName" | "duration" | "deletedAt" | "createdAt" | "updatedAt" | "isNew" | "isUpdated" | "suspendReason" | "adminNote" | "assignment", ExtArgs["result"]["lesson"]>
 export type LessonInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   module?: boolean | Prisma.ModuleDefaultArgs<ExtArgs>
   files?: boolean | Prisma.Lesson$filesArgs<ExtArgs>
   progressRecords?: boolean | Prisma.Lesson$progressRecordsArgs<ExtArgs>
   discussions?: boolean | Prisma.Lesson$discussionsArgs<ExtArgs>
   quiz?: boolean | Prisma.Lesson$quizArgs<ExtArgs>
+  assignmentSubmissions?: boolean | Prisma.Lesson$assignmentSubmissionsArgs<ExtArgs>
   _count?: boolean | Prisma.LessonCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type LessonIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1545,8 +2127,16 @@ export type $LessonPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     progressRecords: Prisma.$LessonProgressPayload<ExtArgs>[]
     discussions: Prisma.$LessonDiscussionPayload<ExtArgs>[]
     quiz: Prisma.$QuizPayload<ExtArgs> | null
+    assignmentSubmissions: Prisma.$AssignmentSubmissionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
+    hostingType: $Enums.VideoHostingType
+    videoProvider: $Enums.VideoProvider
+    externalVideoId: string | null
+    videoUploadJobId: string | null
+    providerVideoStatus: string | null
+    uploadedAt: Date | null
+    lastSyncedAt: Date | null
     id: string
     moduleId: string
     position: number
@@ -1564,6 +2154,7 @@ export type $LessonPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     isUpdated: boolean
     suspendReason: string | null
     adminNote: string | null
+    assignment: runtime.JsonValue | null
   }, ExtArgs["result"]["lesson"]>
   composites: {}
 }
@@ -1647,8 +2238,8 @@ export interface LessonDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    * // Get first 10 Lessons
    * const lessons = await prisma.lesson.findMany({ take: 10 })
    * 
-   * // Only select the `id`
-   * const lessonWithIdOnly = await prisma.lesson.findMany({ select: { id: true } })
+   * // Only select the `externalVideoId`
+   * const lessonWithExternalVideoIdOnly = await prisma.lesson.findMany({ select: { externalVideoId: true } })
    * 
    */
   findMany<T extends LessonFindManyArgs>(args?: Prisma.SelectSubset<T, LessonFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LessonPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -1692,9 +2283,9 @@ export interface LessonDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    *   ]
    * })
    * 
-   * // Create many Lessons and only return the `id`
-   * const lessonWithIdOnly = await prisma.lesson.createManyAndReturn({
-   *   select: { id: true },
+   * // Create many Lessons and only return the `externalVideoId`
+   * const lessonWithExternalVideoIdOnly = await prisma.lesson.createManyAndReturn({
+   *   select: { externalVideoId: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -1783,9 +2374,9 @@ export interface LessonDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    *   ]
    * })
    * 
-   * // Update zero or more Lessons and only return the `id`
-   * const lessonWithIdOnly = await prisma.lesson.updateManyAndReturn({
-   *   select: { id: true },
+   * // Update zero or more Lessons and only return the `externalVideoId`
+   * const lessonWithExternalVideoIdOnly = await prisma.lesson.updateManyAndReturn({
+   *   select: { externalVideoId: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -1963,6 +2554,7 @@ export interface Prisma__LessonClient<T, Null = never, ExtArgs extends runtime.T
   progressRecords<T extends Prisma.Lesson$progressRecordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$progressRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LessonProgressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   discussions<T extends Prisma.Lesson$discussionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$discussionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LessonDiscussionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   quiz<T extends Prisma.Lesson$quizArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$quizArgs<ExtArgs>>): Prisma.Prisma__QuizClient<runtime.Types.Result.GetResult<Prisma.$QuizPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  assignmentSubmissions<T extends Prisma.Lesson$assignmentSubmissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$assignmentSubmissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssignmentSubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1992,6 +2584,13 @@ export interface Prisma__LessonClient<T, Null = never, ExtArgs extends runtime.T
  * Fields of the Lesson model
  */
 export interface LessonFieldRefs {
+  readonly hostingType: Prisma.FieldRef<"Lesson", 'VideoHostingType'>
+  readonly videoProvider: Prisma.FieldRef<"Lesson", 'VideoProvider'>
+  readonly externalVideoId: Prisma.FieldRef<"Lesson", 'String'>
+  readonly videoUploadJobId: Prisma.FieldRef<"Lesson", 'String'>
+  readonly providerVideoStatus: Prisma.FieldRef<"Lesson", 'String'>
+  readonly uploadedAt: Prisma.FieldRef<"Lesson", 'DateTime'>
+  readonly lastSyncedAt: Prisma.FieldRef<"Lesson", 'DateTime'>
   readonly id: Prisma.FieldRef<"Lesson", 'String'>
   readonly moduleId: Prisma.FieldRef<"Lesson", 'String'>
   readonly position: Prisma.FieldRef<"Lesson", 'Int'>
@@ -2009,6 +2608,7 @@ export interface LessonFieldRefs {
   readonly isUpdated: Prisma.FieldRef<"Lesson", 'Boolean'>
   readonly suspendReason: Prisma.FieldRef<"Lesson", 'String'>
   readonly adminNote: Prisma.FieldRef<"Lesson", 'String'>
+  readonly assignment: Prisma.FieldRef<"Lesson", 'Json'>
 }
     
 
@@ -2493,6 +3093,30 @@ export type Lesson$quizArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    */
   include?: Prisma.QuizInclude<ExtArgs> | null
   where?: Prisma.QuizWhereInput
+}
+
+/**
+ * Lesson.assignmentSubmissions
+ */
+export type Lesson$assignmentSubmissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AssignmentSubmission
+   */
+  select?: Prisma.AssignmentSubmissionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AssignmentSubmission
+   */
+  omit?: Prisma.AssignmentSubmissionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssignmentSubmissionInclude<ExtArgs> | null
+  where?: Prisma.AssignmentSubmissionWhereInput
+  orderBy?: Prisma.AssignmentSubmissionOrderByWithRelationInput | Prisma.AssignmentSubmissionOrderByWithRelationInput[]
+  cursor?: Prisma.AssignmentSubmissionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AssignmentSubmissionScalarFieldEnum | Prisma.AssignmentSubmissionScalarFieldEnum[]
 }
 
 /**
