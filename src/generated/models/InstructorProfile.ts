@@ -536,6 +536,7 @@ export type InstructorProfileWhereInput = {
   deletionReason?: Prisma.StringNullableFilter<"InstructorProfile"> | string | null
   createdAt?: Prisma.DateTimeFilter<"InstructorProfile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"InstructorProfile"> | Date | string
+  badge?: Prisma.XOR<Prisma.InstructorBadgeNullableScalarRelationFilter, Prisma.InstructorBadgeWhereInput> | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   skills?: Prisma.InstructorSkillListRelationFilter
   socialAccount?: Prisma.SocialLinkListRelationFilter
@@ -585,6 +586,7 @@ export type InstructorProfileOrderByWithRelationInput = {
   deletionReason?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  badge?: Prisma.InstructorBadgeOrderByWithRelationInput
   user?: Prisma.UserOrderByWithRelationInput
   skills?: Prisma.InstructorSkillOrderByRelationAggregateInput
   socialAccount?: Prisma.SocialLinkOrderByRelationAggregateInput
@@ -637,6 +639,7 @@ export type InstructorProfileWhereUniqueInput = Prisma.AtLeast<{
   deletionReason?: Prisma.StringNullableFilter<"InstructorProfile"> | string | null
   createdAt?: Prisma.DateTimeFilter<"InstructorProfile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"InstructorProfile"> | Date | string
+  badge?: Prisma.XOR<Prisma.InstructorBadgeNullableScalarRelationFilter, Prisma.InstructorBadgeWhereInput> | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   skills?: Prisma.InstructorSkillListRelationFilter
   socialAccount?: Prisma.SocialLinkListRelationFilter
@@ -779,6 +782,7 @@ export type InstructorProfileCreateInput = {
   deletionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  badge?: Prisma.InstructorBadgeCreateNestedOneWithoutInstructorInput
   user: Prisma.UserCreateNestedOneWithoutInstructorProfileInput
   skills?: Prisma.InstructorSkillCreateNestedManyWithoutInstructorInput
   socialAccount?: Prisma.SocialLinkCreateNestedManyWithoutUserInput
@@ -828,6 +832,7 @@ export type InstructorProfileUncheckedCreateInput = {
   deletionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  badge?: Prisma.InstructorBadgeUncheckedCreateNestedOneWithoutInstructorInput
   skills?: Prisma.InstructorSkillUncheckedCreateNestedManyWithoutInstructorInput
   socialAccount?: Prisma.SocialLinkUncheckedCreateNestedManyWithoutUserInput
   ownedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput
@@ -875,6 +880,7 @@ export type InstructorProfileUpdateInput = {
   deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  badge?: Prisma.InstructorBadgeUpdateOneWithoutInstructorNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutInstructorProfileNestedInput
   skills?: Prisma.InstructorSkillUpdateManyWithoutInstructorNestedInput
   socialAccount?: Prisma.SocialLinkUpdateManyWithoutUserNestedInput
@@ -924,6 +930,7 @@ export type InstructorProfileUncheckedUpdateInput = {
   deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  badge?: Prisma.InstructorBadgeUncheckedUpdateOneWithoutInstructorNestedInput
   skills?: Prisma.InstructorSkillUncheckedUpdateManyWithoutInstructorNestedInput
   socialAccount?: Prisma.SocialLinkUncheckedUpdateManyWithoutUserNestedInput
   ownedCourses?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1372,6 +1379,20 @@ export type InstructorProfileUpdateOneWithoutAuthorProfileNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.InstructorProfileUpdateToOneWithWhereWithoutAuthorProfileInput, Prisma.InstructorProfileUpdateWithoutAuthorProfileInput>, Prisma.InstructorProfileUncheckedUpdateWithoutAuthorProfileInput>
 }
 
+export type InstructorProfileCreateNestedOneWithoutBadgeInput = {
+  create?: Prisma.XOR<Prisma.InstructorProfileCreateWithoutBadgeInput, Prisma.InstructorProfileUncheckedCreateWithoutBadgeInput>
+  connectOrCreate?: Prisma.InstructorProfileCreateOrConnectWithoutBadgeInput
+  connect?: Prisma.InstructorProfileWhereUniqueInput
+}
+
+export type InstructorProfileUpdateOneRequiredWithoutBadgeNestedInput = {
+  create?: Prisma.XOR<Prisma.InstructorProfileCreateWithoutBadgeInput, Prisma.InstructorProfileUncheckedCreateWithoutBadgeInput>
+  connectOrCreate?: Prisma.InstructorProfileCreateOrConnectWithoutBadgeInput
+  upsert?: Prisma.InstructorProfileUpsertWithoutBadgeInput
+  connect?: Prisma.InstructorProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.InstructorProfileUpdateToOneWithWhereWithoutBadgeInput, Prisma.InstructorProfileUpdateWithoutBadgeInput>, Prisma.InstructorProfileUncheckedUpdateWithoutBadgeInput>
+}
+
 export type InstructorProfileCreateWithoutUserInput = {
   id?: string
   bookCommissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1412,6 +1433,7 @@ export type InstructorProfileCreateWithoutUserInput = {
   deletionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  badge?: Prisma.InstructorBadgeCreateNestedOneWithoutInstructorInput
   skills?: Prisma.InstructorSkillCreateNestedManyWithoutInstructorInput
   socialAccount?: Prisma.SocialLinkCreateNestedManyWithoutUserInput
   ownedCourses?: Prisma.CourseCreateNestedManyWithoutCreatedByInput
@@ -1459,6 +1481,7 @@ export type InstructorProfileUncheckedCreateWithoutUserInput = {
   deletionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  badge?: Prisma.InstructorBadgeUncheckedCreateNestedOneWithoutInstructorInput
   skills?: Prisma.InstructorSkillUncheckedCreateNestedManyWithoutInstructorInput
   socialAccount?: Prisma.SocialLinkUncheckedCreateNestedManyWithoutUserInput
   ownedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1522,6 +1545,7 @@ export type InstructorProfileUpdateWithoutUserInput = {
   deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  badge?: Prisma.InstructorBadgeUpdateOneWithoutInstructorNestedInput
   skills?: Prisma.InstructorSkillUpdateManyWithoutInstructorNestedInput
   socialAccount?: Prisma.SocialLinkUpdateManyWithoutUserNestedInput
   ownedCourses?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput
@@ -1569,6 +1593,7 @@ export type InstructorProfileUncheckedUpdateWithoutUserInput = {
   deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  badge?: Prisma.InstructorBadgeUncheckedUpdateOneWithoutInstructorNestedInput
   skills?: Prisma.InstructorSkillUncheckedUpdateManyWithoutInstructorNestedInput
   socialAccount?: Prisma.SocialLinkUncheckedUpdateManyWithoutUserNestedInput
   ownedCourses?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1616,6 +1641,7 @@ export type InstructorProfileCreateWithoutSkillsInput = {
   deletionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  badge?: Prisma.InstructorBadgeCreateNestedOneWithoutInstructorInput
   user: Prisma.UserCreateNestedOneWithoutInstructorProfileInput
   socialAccount?: Prisma.SocialLinkCreateNestedManyWithoutUserInput
   ownedCourses?: Prisma.CourseCreateNestedManyWithoutCreatedByInput
@@ -1664,6 +1690,7 @@ export type InstructorProfileUncheckedCreateWithoutSkillsInput = {
   deletionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  badge?: Prisma.InstructorBadgeUncheckedCreateNestedOneWithoutInstructorInput
   socialAccount?: Prisma.SocialLinkUncheckedCreateNestedManyWithoutUserInput
   ownedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput
   courseInstructors?: Prisma.CourseInstructorUncheckedCreateNestedManyWithoutInstructorInput
@@ -1726,6 +1753,7 @@ export type InstructorProfileUpdateWithoutSkillsInput = {
   deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  badge?: Prisma.InstructorBadgeUpdateOneWithoutInstructorNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutInstructorProfileNestedInput
   socialAccount?: Prisma.SocialLinkUpdateManyWithoutUserNestedInput
   ownedCourses?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput
@@ -1774,6 +1802,7 @@ export type InstructorProfileUncheckedUpdateWithoutSkillsInput = {
   deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  badge?: Prisma.InstructorBadgeUncheckedUpdateOneWithoutInstructorNestedInput
   socialAccount?: Prisma.SocialLinkUncheckedUpdateManyWithoutUserNestedInput
   ownedCourses?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput
   courseInstructors?: Prisma.CourseInstructorUncheckedUpdateManyWithoutInstructorNestedInput
@@ -1820,6 +1849,7 @@ export type InstructorProfileCreateWithoutSocialAccountInput = {
   deletionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  badge?: Prisma.InstructorBadgeCreateNestedOneWithoutInstructorInput
   user: Prisma.UserCreateNestedOneWithoutInstructorProfileInput
   skills?: Prisma.InstructorSkillCreateNestedManyWithoutInstructorInput
   ownedCourses?: Prisma.CourseCreateNestedManyWithoutCreatedByInput
@@ -1868,6 +1898,7 @@ export type InstructorProfileUncheckedCreateWithoutSocialAccountInput = {
   deletionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  badge?: Prisma.InstructorBadgeUncheckedCreateNestedOneWithoutInstructorInput
   skills?: Prisma.InstructorSkillUncheckedCreateNestedManyWithoutInstructorInput
   ownedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput
   courseInstructors?: Prisma.CourseInstructorUncheckedCreateNestedManyWithoutInstructorInput
@@ -1930,6 +1961,7 @@ export type InstructorProfileUpdateWithoutSocialAccountInput = {
   deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  badge?: Prisma.InstructorBadgeUpdateOneWithoutInstructorNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutInstructorProfileNestedInput
   skills?: Prisma.InstructorSkillUpdateManyWithoutInstructorNestedInput
   ownedCourses?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput
@@ -1978,6 +2010,7 @@ export type InstructorProfileUncheckedUpdateWithoutSocialAccountInput = {
   deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  badge?: Prisma.InstructorBadgeUncheckedUpdateOneWithoutInstructorNestedInput
   skills?: Prisma.InstructorSkillUncheckedUpdateManyWithoutInstructorNestedInput
   ownedCourses?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput
   courseInstructors?: Prisma.CourseInstructorUncheckedUpdateManyWithoutInstructorNestedInput
@@ -2024,6 +2057,7 @@ export type InstructorProfileCreateWithoutOwnedCoursesInput = {
   deletionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  badge?: Prisma.InstructorBadgeCreateNestedOneWithoutInstructorInput
   user: Prisma.UserCreateNestedOneWithoutInstructorProfileInput
   skills?: Prisma.InstructorSkillCreateNestedManyWithoutInstructorInput
   socialAccount?: Prisma.SocialLinkCreateNestedManyWithoutUserInput
@@ -2072,6 +2106,7 @@ export type InstructorProfileUncheckedCreateWithoutOwnedCoursesInput = {
   deletionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  badge?: Prisma.InstructorBadgeUncheckedCreateNestedOneWithoutInstructorInput
   skills?: Prisma.InstructorSkillUncheckedCreateNestedManyWithoutInstructorInput
   socialAccount?: Prisma.SocialLinkUncheckedCreateNestedManyWithoutUserInput
   courseInstructors?: Prisma.CourseInstructorUncheckedCreateNestedManyWithoutInstructorInput
@@ -2134,6 +2169,7 @@ export type InstructorProfileUpdateWithoutOwnedCoursesInput = {
   deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  badge?: Prisma.InstructorBadgeUpdateOneWithoutInstructorNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutInstructorProfileNestedInput
   skills?: Prisma.InstructorSkillUpdateManyWithoutInstructorNestedInput
   socialAccount?: Prisma.SocialLinkUpdateManyWithoutUserNestedInput
@@ -2182,6 +2218,7 @@ export type InstructorProfileUncheckedUpdateWithoutOwnedCoursesInput = {
   deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  badge?: Prisma.InstructorBadgeUncheckedUpdateOneWithoutInstructorNestedInput
   skills?: Prisma.InstructorSkillUncheckedUpdateManyWithoutInstructorNestedInput
   socialAccount?: Prisma.SocialLinkUncheckedUpdateManyWithoutUserNestedInput
   courseInstructors?: Prisma.CourseInstructorUncheckedUpdateManyWithoutInstructorNestedInput
@@ -2228,6 +2265,7 @@ export type InstructorProfileCreateWithoutCourseInstructorsInput = {
   deletionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  badge?: Prisma.InstructorBadgeCreateNestedOneWithoutInstructorInput
   user: Prisma.UserCreateNestedOneWithoutInstructorProfileInput
   skills?: Prisma.InstructorSkillCreateNestedManyWithoutInstructorInput
   socialAccount?: Prisma.SocialLinkCreateNestedManyWithoutUserInput
@@ -2276,6 +2314,7 @@ export type InstructorProfileUncheckedCreateWithoutCourseInstructorsInput = {
   deletionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  badge?: Prisma.InstructorBadgeUncheckedCreateNestedOneWithoutInstructorInput
   skills?: Prisma.InstructorSkillUncheckedCreateNestedManyWithoutInstructorInput
   socialAccount?: Prisma.SocialLinkUncheckedCreateNestedManyWithoutUserInput
   ownedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2338,6 +2377,7 @@ export type InstructorProfileUpdateWithoutCourseInstructorsInput = {
   deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  badge?: Prisma.InstructorBadgeUpdateOneWithoutInstructorNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutInstructorProfileNestedInput
   skills?: Prisma.InstructorSkillUpdateManyWithoutInstructorNestedInput
   socialAccount?: Prisma.SocialLinkUpdateManyWithoutUserNestedInput
@@ -2386,6 +2426,7 @@ export type InstructorProfileUncheckedUpdateWithoutCourseInstructorsInput = {
   deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  badge?: Prisma.InstructorBadgeUncheckedUpdateOneWithoutInstructorNestedInput
   skills?: Prisma.InstructorSkillUncheckedUpdateManyWithoutInstructorNestedInput
   socialAccount?: Prisma.SocialLinkUncheckedUpdateManyWithoutUserNestedInput
   ownedCourses?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2432,6 +2473,7 @@ export type InstructorProfileCreateWithoutAuthorProfileInput = {
   deletionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  badge?: Prisma.InstructorBadgeCreateNestedOneWithoutInstructorInput
   user: Prisma.UserCreateNestedOneWithoutInstructorProfileInput
   skills?: Prisma.InstructorSkillCreateNestedManyWithoutInstructorInput
   socialAccount?: Prisma.SocialLinkCreateNestedManyWithoutUserInput
@@ -2480,6 +2522,7 @@ export type InstructorProfileUncheckedCreateWithoutAuthorProfileInput = {
   deletionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  badge?: Prisma.InstructorBadgeUncheckedCreateNestedOneWithoutInstructorInput
   skills?: Prisma.InstructorSkillUncheckedCreateNestedManyWithoutInstructorInput
   socialAccount?: Prisma.SocialLinkUncheckedCreateNestedManyWithoutUserInput
   ownedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2542,6 +2585,7 @@ export type InstructorProfileUpdateWithoutAuthorProfileInput = {
   deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  badge?: Prisma.InstructorBadgeUpdateOneWithoutInstructorNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutInstructorProfileNestedInput
   skills?: Prisma.InstructorSkillUpdateManyWithoutInstructorNestedInput
   socialAccount?: Prisma.SocialLinkUpdateManyWithoutUserNestedInput
@@ -2590,10 +2634,219 @@ export type InstructorProfileUncheckedUpdateWithoutAuthorProfileInput = {
   deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  badge?: Prisma.InstructorBadgeUncheckedUpdateOneWithoutInstructorNestedInput
   skills?: Prisma.InstructorSkillUncheckedUpdateManyWithoutInstructorNestedInput
   socialAccount?: Prisma.SocialLinkUncheckedUpdateManyWithoutUserNestedInput
   ownedCourses?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput
   courseInstructors?: Prisma.CourseInstructorUncheckedUpdateManyWithoutInstructorNestedInput
+}
+
+export type InstructorProfileCreateWithoutBadgeInput = {
+  id?: string
+  bookCommissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  courseCommissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  productCommissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  displayName: string
+  DOB: Date | string
+  gender: $Enums.Gender
+  nationality: string
+  encryptedPhone: string
+  phoneLastFour: string
+  address: string
+  city: string
+  qualifications: string
+  experience?: number
+  expertise?: string | null
+  currentOrg?: string | null
+  proposedCourseCategory: string
+  courseLevel: $Enums.CourseLevel
+  courseType: $Enums.CourseType
+  teachingExperience?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  prevTeachingApproach: $Enums.TeachingApproach
+  language: $Enums.TeachingLanguage
+  demoVideo?: string | null
+  bio: string
+  website?: string | null
+  paymentId?: string | null
+  status?: $Enums.ApplicationStatus
+  suspendReason?: string | null
+  adminNote?: string | null
+  ratingAverage?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  ratingCount?: number
+  totalStudents?: number
+  totalCourses?: number
+  totalRevenueAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalRefunds?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deletedAt?: Date | string | null
+  deletionReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutInstructorProfileInput
+  skills?: Prisma.InstructorSkillCreateNestedManyWithoutInstructorInput
+  socialAccount?: Prisma.SocialLinkCreateNestedManyWithoutUserInput
+  ownedCourses?: Prisma.CourseCreateNestedManyWithoutCreatedByInput
+  courseInstructors?: Prisma.CourseInstructorCreateNestedManyWithoutInstructorInput
+  authorProfile?: Prisma.BookAuthorCreateNestedOneWithoutInstructorProfileInput
+}
+
+export type InstructorProfileUncheckedCreateWithoutBadgeInput = {
+  id?: string
+  userId: string
+  bookCommissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  courseCommissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  productCommissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  displayName: string
+  DOB: Date | string
+  gender: $Enums.Gender
+  nationality: string
+  encryptedPhone: string
+  phoneLastFour: string
+  address: string
+  city: string
+  qualifications: string
+  experience?: number
+  expertise?: string | null
+  currentOrg?: string | null
+  proposedCourseCategory: string
+  courseLevel: $Enums.CourseLevel
+  courseType: $Enums.CourseType
+  teachingExperience?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  prevTeachingApproach: $Enums.TeachingApproach
+  language: $Enums.TeachingLanguage
+  demoVideo?: string | null
+  bio: string
+  website?: string | null
+  paymentId?: string | null
+  status?: $Enums.ApplicationStatus
+  suspendReason?: string | null
+  adminNote?: string | null
+  ratingAverage?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  ratingCount?: number
+  totalStudents?: number
+  totalCourses?: number
+  totalRevenueAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalRefunds?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deletedAt?: Date | string | null
+  deletionReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  skills?: Prisma.InstructorSkillUncheckedCreateNestedManyWithoutInstructorInput
+  socialAccount?: Prisma.SocialLinkUncheckedCreateNestedManyWithoutUserInput
+  ownedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput
+  courseInstructors?: Prisma.CourseInstructorUncheckedCreateNestedManyWithoutInstructorInput
+  authorProfile?: Prisma.BookAuthorUncheckedCreateNestedOneWithoutInstructorProfileInput
+}
+
+export type InstructorProfileCreateOrConnectWithoutBadgeInput = {
+  where: Prisma.InstructorProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.InstructorProfileCreateWithoutBadgeInput, Prisma.InstructorProfileUncheckedCreateWithoutBadgeInput>
+}
+
+export type InstructorProfileUpsertWithoutBadgeInput = {
+  update: Prisma.XOR<Prisma.InstructorProfileUpdateWithoutBadgeInput, Prisma.InstructorProfileUncheckedUpdateWithoutBadgeInput>
+  create: Prisma.XOR<Prisma.InstructorProfileCreateWithoutBadgeInput, Prisma.InstructorProfileUncheckedCreateWithoutBadgeInput>
+  where?: Prisma.InstructorProfileWhereInput
+}
+
+export type InstructorProfileUpdateToOneWithWhereWithoutBadgeInput = {
+  where?: Prisma.InstructorProfileWhereInput
+  data: Prisma.XOR<Prisma.InstructorProfileUpdateWithoutBadgeInput, Prisma.InstructorProfileUncheckedUpdateWithoutBadgeInput>
+}
+
+export type InstructorProfileUpdateWithoutBadgeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  bookCommissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  courseCommissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  productCommissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  DOB?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  nationality?: Prisma.StringFieldUpdateOperationsInput | string
+  encryptedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneLastFour?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  qualifications?: Prisma.StringFieldUpdateOperationsInput | string
+  experience?: Prisma.IntFieldUpdateOperationsInput | number
+  expertise?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentOrg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proposedCourseCategory?: Prisma.StringFieldUpdateOperationsInput | string
+  courseLevel?: Prisma.EnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel
+  courseType?: Prisma.EnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType
+  teachingExperience?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  prevTeachingApproach?: Prisma.EnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach
+  language?: Prisma.EnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage
+  demoVideo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
+  suspendReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ratingAverage?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  ratingCount?: Prisma.IntFieldUpdateOperationsInput | number
+  totalStudents?: Prisma.IntFieldUpdateOperationsInput | number
+  totalCourses?: Prisma.IntFieldUpdateOperationsInput | number
+  totalRevenueAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalRefunds?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutInstructorProfileNestedInput
+  skills?: Prisma.InstructorSkillUpdateManyWithoutInstructorNestedInput
+  socialAccount?: Prisma.SocialLinkUpdateManyWithoutUserNestedInput
+  ownedCourses?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput
+  courseInstructors?: Prisma.CourseInstructorUpdateManyWithoutInstructorNestedInput
+  authorProfile?: Prisma.BookAuthorUpdateOneWithoutInstructorProfileNestedInput
+}
+
+export type InstructorProfileUncheckedUpdateWithoutBadgeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  bookCommissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  courseCommissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  productCommissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  DOB?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  nationality?: Prisma.StringFieldUpdateOperationsInput | string
+  encryptedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneLastFour?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  qualifications?: Prisma.StringFieldUpdateOperationsInput | string
+  experience?: Prisma.IntFieldUpdateOperationsInput | number
+  expertise?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentOrg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proposedCourseCategory?: Prisma.StringFieldUpdateOperationsInput | string
+  courseLevel?: Prisma.EnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel
+  courseType?: Prisma.EnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType
+  teachingExperience?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  prevTeachingApproach?: Prisma.EnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach
+  language?: Prisma.EnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage
+  demoVideo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
+  suspendReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ratingAverage?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  ratingCount?: Prisma.IntFieldUpdateOperationsInput | number
+  totalStudents?: Prisma.IntFieldUpdateOperationsInput | number
+  totalCourses?: Prisma.IntFieldUpdateOperationsInput | number
+  totalRevenueAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalRefunds?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  skills?: Prisma.InstructorSkillUncheckedUpdateManyWithoutInstructorNestedInput
+  socialAccount?: Prisma.SocialLinkUncheckedUpdateManyWithoutUserNestedInput
+  ownedCourses?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput
+  courseInstructors?: Prisma.CourseInstructorUncheckedUpdateManyWithoutInstructorNestedInput
+  authorProfile?: Prisma.BookAuthorUncheckedUpdateOneWithoutInstructorProfileNestedInput
 }
 
 
@@ -2695,6 +2948,7 @@ export type InstructorProfileSelect<ExtArgs extends runtime.Types.Extensions.Int
   deletionReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  badge?: boolean | Prisma.InstructorProfile$badgeArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   skills?: boolean | Prisma.InstructorProfile$skillsArgs<ExtArgs>
   socialAccount?: boolean | Prisma.InstructorProfile$socialAccountArgs<ExtArgs>
@@ -2837,6 +3091,7 @@ export type InstructorProfileSelectScalar = {
 
 export type InstructorProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "bookCommissionRate" | "courseCommissionRate" | "productCommissionRate" | "displayName" | "DOB" | "gender" | "nationality" | "encryptedPhone" | "phoneLastFour" | "address" | "city" | "qualifications" | "experience" | "expertise" | "currentOrg" | "proposedCourseCategory" | "courseLevel" | "courseType" | "teachingExperience" | "prevTeachingApproach" | "language" | "demoVideo" | "bio" | "website" | "paymentId" | "status" | "suspendReason" | "adminNote" | "ratingAverage" | "ratingCount" | "totalStudents" | "totalCourses" | "totalRevenueAmount" | "totalRefunds" | "deletedAt" | "deletionReason" | "createdAt" | "updatedAt", ExtArgs["result"]["instructorProfile"]>
 export type InstructorProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  badge?: boolean | Prisma.InstructorProfile$badgeArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   skills?: boolean | Prisma.InstructorProfile$skillsArgs<ExtArgs>
   socialAccount?: boolean | Prisma.InstructorProfile$socialAccountArgs<ExtArgs>
@@ -2855,6 +3110,7 @@ export type InstructorProfileIncludeUpdateManyAndReturn<ExtArgs extends runtime.
 export type $InstructorProfilePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "InstructorProfile"
   objects: {
+    badge: Prisma.$InstructorBadgePayload<ExtArgs> | null
     user: Prisma.$UserPayload<ExtArgs>
     skills: Prisma.$InstructorSkillPayload<ExtArgs>[]
     socialAccount: Prisma.$SocialLinkPayload<ExtArgs>[]
@@ -3297,6 +3553,7 @@ readonly fields: InstructorProfileFieldRefs;
  */
 export interface Prisma__InstructorProfileClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  badge<T extends Prisma.InstructorProfile$badgeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InstructorProfile$badgeArgs<ExtArgs>>): Prisma.Prisma__InstructorBadgeClient<runtime.Types.Result.GetResult<Prisma.$InstructorBadgePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   skills<T extends Prisma.InstructorProfile$skillsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InstructorProfile$skillsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InstructorSkillPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   socialAccount<T extends Prisma.InstructorProfile$socialAccountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InstructorProfile$socialAccountArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SocialLinkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3765,6 +4022,25 @@ export type InstructorProfileDeleteManyArgs<ExtArgs extends runtime.Types.Extens
    * Limit how many InstructorProfiles to delete.
    */
   limit?: number
+}
+
+/**
+ * InstructorProfile.badge
+ */
+export type InstructorProfile$badgeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InstructorBadge
+   */
+  select?: Prisma.InstructorBadgeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InstructorBadge
+   */
+  omit?: Prisma.InstructorBadgeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InstructorBadgeInclude<ExtArgs> | null
+  where?: Prisma.InstructorBadgeWhereInput
 }
 
 /**

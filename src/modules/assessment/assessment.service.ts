@@ -1,3 +1,4 @@
+import { queueLearnerSync } from '../gamification/gamification.service.js';
 import type { Request } from 'express';
 import { getDatabaseClient as db } from '../../config/database.js';
 import type { Prisma } from '../../generated/client.js';
@@ -111,6 +112,7 @@ export async function writeAttempt(req: Request, submit: boolean, answers: Answe
     if (submit) return finalize(tx, attempt, data);
     return tx.quizResult.update({ where: { id: attempt.id }, data: { submissionData: data as unknown as Prisma.InputJsonValue } });
   });
+  if (row.submittedAt && row.isPassed) queueLearnerSync(userId);
   return { ...publicAttempt(row), serverTime: new Date().toISOString() };
 }
 

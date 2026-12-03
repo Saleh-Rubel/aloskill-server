@@ -2,6 +2,7 @@
 /* eslint-disable @typescript-eslint/no-base-to-string */
 /* eslint-disable @typescript-eslint/explicit-module-boundary-types */
 /* eslint-disable @typescript-eslint/explicit-function-return-type */
+import { queueLearnerSync } from '../gamification/gamification.service.js';
 import { Decimal } from '@prisma/client/runtime/client';
 import { type Request } from 'express';
 import { finalizeCommission } from '../finance/finance.service.js';
@@ -1145,6 +1146,7 @@ const submitBookReview = async (req: Request) => {
           where: { id: user.id },
           data: { reviewCount: { increment: 1 } },
         });
+        queueLearnerSync(user.id);
       }
 
       const aggregate = await tx.review.aggregate({

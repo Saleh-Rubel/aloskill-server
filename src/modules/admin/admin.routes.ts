@@ -4,11 +4,15 @@ import { generalLimiter } from '../../middleware/security.js';
 import { adminController } from './admin.controller.js';
 import { adminReviewsController } from './admin.reviews.js';
 import { adminSecurityController } from './admin.security.js';
+import { adminTeamController } from './admin.team.js';
 
 const router = express.Router({ caseSensitive: true });
 router.use(generalLimiter, requireAdmin);
 router.get('/nav-counts', adminController.navCounts);
 router.get('/dashboard', adminController.adminDashboard);
+router.get('/me/access', adminTeamController.myAccess);
+router.get('/team', adminTeamController.list);
+router.patch('/team/:userId', adminTeamController.update);
 router.get('/courses', adminController.adminCourses);
 router.patch('/courses/:courseId/action', adminController.adminCourseAction);
 router.get('/all-approvals', adminController.allApprovals);

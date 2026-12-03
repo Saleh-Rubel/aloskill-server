@@ -1177,6 +1177,40 @@ export type EnumBroadcastAudienceWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumBroadcastAudienceFilter<$PrismaModel>
 }
 
+export type EnumInstructorTierFilter<$PrismaModel = never> = {
+  equals?: $Enums.InstructorTier | Prisma.EnumInstructorTierFieldRefInput<$PrismaModel>
+  in?: $Enums.InstructorTier[] | Prisma.ListEnumInstructorTierFieldRefInput<$PrismaModel>
+  notIn?: $Enums.InstructorTier[] | Prisma.ListEnumInstructorTierFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumInstructorTierFilter<$PrismaModel> | $Enums.InstructorTier
+}
+
+export type EnumInstructorTierNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.InstructorTier | Prisma.EnumInstructorTierFieldRefInput<$PrismaModel> | null
+  in?: $Enums.InstructorTier[] | Prisma.ListEnumInstructorTierFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.InstructorTier[] | Prisma.ListEnumInstructorTierFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumInstructorTierNullableFilter<$PrismaModel> | $Enums.InstructorTier | null
+}
+
+export type EnumInstructorTierWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.InstructorTier | Prisma.EnumInstructorTierFieldRefInput<$PrismaModel>
+  in?: $Enums.InstructorTier[] | Prisma.ListEnumInstructorTierFieldRefInput<$PrismaModel>
+  notIn?: $Enums.InstructorTier[] | Prisma.ListEnumInstructorTierFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumInstructorTierWithAggregatesFilter<$PrismaModel> | $Enums.InstructorTier
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumInstructorTierFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumInstructorTierFilter<$PrismaModel>
+}
+
+export type EnumInstructorTierNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.InstructorTier | Prisma.EnumInstructorTierFieldRefInput<$PrismaModel> | null
+  in?: $Enums.InstructorTier[] | Prisma.ListEnumInstructorTierFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.InstructorTier[] | Prisma.ListEnumInstructorTierFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumInstructorTierNullableWithAggregatesFilter<$PrismaModel> | $Enums.InstructorTier | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumInstructorTierNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumInstructorTierNullableFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -2313,6 +2347,40 @@ export type NestedEnumBroadcastAudienceWithAggregatesFilter<$PrismaModel = never
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumBroadcastAudienceFilter<$PrismaModel>
   _max?: Prisma.NestedEnumBroadcastAudienceFilter<$PrismaModel>
+}
+
+export type NestedEnumInstructorTierFilter<$PrismaModel = never> = {
+  equals?: $Enums.InstructorTier | Prisma.EnumInstructorTierFieldRefInput<$PrismaModel>
+  in?: $Enums.InstructorTier[] | Prisma.ListEnumInstructorTierFieldRefInput<$PrismaModel>
+  notIn?: $Enums.InstructorTier[] | Prisma.ListEnumInstructorTierFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumInstructorTierFilter<$PrismaModel> | $Enums.InstructorTier
+}
+
+export type NestedEnumInstructorTierNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.InstructorTier | Prisma.EnumInstructorTierFieldRefInput<$PrismaModel> | null
+  in?: $Enums.InstructorTier[] | Prisma.ListEnumInstructorTierFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.InstructorTier[] | Prisma.ListEnumInstructorTierFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumInstructorTierNullableFilter<$PrismaModel> | $Enums.InstructorTier | null
+}
+
+export type NestedEnumInstructorTierWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.InstructorTier | Prisma.EnumInstructorTierFieldRefInput<$PrismaModel>
+  in?: $Enums.InstructorTier[] | Prisma.ListEnumInstructorTierFieldRefInput<$PrismaModel>
+  notIn?: $Enums.InstructorTier[] | Prisma.ListEnumInstructorTierFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumInstructorTierWithAggregatesFilter<$PrismaModel> | $Enums.InstructorTier
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumInstructorTierFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumInstructorTierFilter<$PrismaModel>
+}
+
+export type NestedEnumInstructorTierNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.InstructorTier | Prisma.EnumInstructorTierFieldRefInput<$PrismaModel> | null
+  in?: $Enums.InstructorTier[] | Prisma.ListEnumInstructorTierFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.InstructorTier[] | Prisma.ListEnumInstructorTierFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumInstructorTierNullableWithAggregatesFilter<$PrismaModel> | $Enums.InstructorTier | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumInstructorTierNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumInstructorTierNullableFilter<$PrismaModel>
 }
 
 

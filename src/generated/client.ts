@@ -367,3 +367,31 @@ export type Broadcast = Prisma.BroadcastModel
  * Editable site pages such as Terms, Privacy and Refund policy.
  */
 export type ContentPage = Prisma.ContentPageModel
+/**
+ * Model AdminAccess
+ * Limits what an admin can open. No row means full access, which is how
+ * every admin worked before; a row restricts the admin to its permissions.
+ */
+export type AdminAccess = Prisma.AdminAccessModel
+/**
+ * Model PointsEntry
+ * Every point a learner earns or loses, so totals can always be explained.
+ * The unique key makes each award happen once per source.
+ */
+export type PointsEntry = Prisma.PointsEntryModel
+/**
+ * Model UserAchievement
+ * 
+ */
+export type UserAchievement = Prisma.UserAchievementModel
+/**
+ * Model GamificationSettings
+ * Points per action and instructor tier thresholds; one row, edited by admins.
+ */
+export type GamificationSettings = Prisma.GamificationSettingsModel
+/**
+ * Model InstructorBadge
+ * Current instructor tier. computedTier comes from the rules; an admin
+ * override (manualTier) wins when set. PREMIUM is manual only.
+ */
+export type InstructorBadge = Prisma.InstructorBadgeModel

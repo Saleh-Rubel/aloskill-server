@@ -6,6 +6,7 @@ import jwt from 'jsonwebtoken';
 import { config } from '../config/env.js';
 import JwtService from '../utils/jwt.js';
 import ResponseHandler from '../utils/response.js';
+import { adminPermissionGuard } from './adminPermissions.js';
 import { InsufficientPermissionsError } from './errorHandler.js';
 
 type RoleCheck = (userRole: string[], requiredRoles: string[]) => boolean;
@@ -40,6 +41,9 @@ export const authenticate = (options: AuthOptions = {}): RequestHandler => {
     try {
       const authHeader = req.headers.authorization;
       if (!authHeader || !authHeader.startsWith('Bearer ')) {
+        if (allowPublic) {
+          return next();
+        }
         return ResponseHandler.unauthorized(res, 'Unauthorized: Missing or malformed token');
       }
 
@@ -52,8 +56,16 @@ export const authenticate = (options: AuthOptions = {}): RequestHandler => {
         return ResponseHandler.unauthorized(res, 'Unauthorized: Missing or malformed token');
       }
 
-      // Verify token
-      const decoded = JwtService.verifyToken(token, 'ACCESS');
+      // Verify token. On public routes a bad or expired token just means "anonymous".
+      let decoded;
+      try {
+        decoded = JwtService.verifyToken(token, 'ACCESS');
+      } catch (error) {
+        if (allowPublic) {
+          return next();
+        }
+        throw error;
+      }
       (req as any).user = decoded;
 
       // Role-based authorization
@@ -102,10 +114,21 @@ export const verifyAccessToken = (req: Request, res: Response, next: NextFunctio
 // Convenience middleware for common role patterns
 export const requireAuth = authenticate();
 
-export const requireAdmin = authenticate({
+const adminRole = authenticate({
   roles: ['ADMIN', 'SUPERADMIN'],
   strategy: 'any',
 });
+
+/** ADMIN role, then the admin's own permissions for this path (see adminPermissions.ts). */
+export const requireAdmin: RequestHandler = (req, res, next) => {
+  adminRole(req, res, error => {
+    if (error) {
+      next(error);
+      return;
+    }
+    adminPermissionGuard(req, res, next);
+  });
+};
 
 export const requireSuperAdmin = authenticate({
   roles: ['superadmin'],

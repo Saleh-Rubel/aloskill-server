@@ -456,3 +456,13 @@ export const BroadcastAudience = {
 } as const
 
 export type BroadcastAudience = (typeof BroadcastAudience)[keyof typeof BroadcastAudience]
+
+
+export const InstructorTier = {
+  NONE: 'NONE',
+  GOLD: 'GOLD',
+  PLATINUM: 'PLATINUM',
+  PREMIUM: 'PREMIUM'
+} as const
+
+export type InstructorTier = (typeof InstructorTier)[keyof typeof InstructorTier]

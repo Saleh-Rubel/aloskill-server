@@ -1,5 +1,6 @@
 import cron from 'node-cron';
 import { releaseMaturedEarnings } from '../modules/finance/finance.service.js';
+import { recomputeInstructorTiers } from '../modules/gamification/gamification.service.js';
 
 // Independent job: an EPS/courier failure must not prevent balance maturity.
 cron.schedule('* * * * *', () => {
@@ -134,10 +135,12 @@ cron.schedule('0 */6 * * *', () => {
   '';
 });
 
-// Daily at 3 AM
+// Daily at 3 AM: refresh instructor Gold/Platinum tiers from the latest numbers.
 cron.schedule('0 3 * * *', () => {
-  '';
-});
+  runCronDbOperation(prisma => recomputeInstructorTiers(prisma), 'Recompute instructor tiers')
+    .then(result => console.log(`Instructor tiers: ${result.changed} of ${result.instructors} changed.`))
+    .catch(error => console.error('Instructor tier job failed', error));
+}, { timezone: 'Asia/Dhaka' });
 
 // Every Sunday at 2 AM
 cron.schedule('0 2 * * 0', () => {

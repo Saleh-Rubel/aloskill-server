@@ -114,7 +114,12 @@ export const ModelName = {
   CourierSetting: 'CourierSetting',
   LessonNote: 'LessonNote',
   Broadcast: 'Broadcast',
-  ContentPage: 'ContentPage'
+  ContentPage: 'ContentPage',
+  AdminAccess: 'AdminAccess',
+  PointsEntry: 'PointsEntry',
+  UserAchievement: 'UserAchievement',
+  GamificationSettings: 'GamificationSettings',
+  InstructorBadge: 'InstructorBadge'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1302,6 +1307,74 @@ export const ContentPageScalarFieldEnum = {
 } as const
 
 export type ContentPageScalarFieldEnum = (typeof ContentPageScalarFieldEnum)[keyof typeof ContentPageScalarFieldEnum]
+
+
+export const AdminAccessScalarFieldEnum = {
+  userId: 'userId',
+  permissions: 'permissions',
+  updatedById: 'updatedById',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AdminAccessScalarFieldEnum = (typeof AdminAccessScalarFieldEnum)[keyof typeof AdminAccessScalarFieldEnum]
+
+
+export const PointsEntryScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  points: 'points',
+  reason: 'reason',
+  sourceId: 'sourceId',
+  note: 'note',
+  createdAt: 'createdAt'
+} as const
+
+export type PointsEntryScalarFieldEnum = (typeof PointsEntryScalarFieldEnum)[keyof typeof PointsEntryScalarFieldEnum]
+
+
+export const UserAchievementScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  code: 'code',
+  earnedAt: 'earnedAt'
+} as const
+
+export type UserAchievementScalarFieldEnum = (typeof UserAchievementScalarFieldEnum)[keyof typeof UserAchievementScalarFieldEnum]
+
+
+export const GamificationSettingsScalarFieldEnum = {
+  id: 'id',
+  isEnabled: 'isEnabled',
+  lessonPoints: 'lessonPoints',
+  coursePoints: 'coursePoints',
+  quizPoints: 'quizPoints',
+  reviewPoints: 'reviewPoints',
+  goldMinRating: 'goldMinRating',
+  goldMinStudents: 'goldMinStudents',
+  goldMinRevenue: 'goldMinRevenue',
+  goldMinCompletion: 'goldMinCompletion',
+  platinumMinRating: 'platinumMinRating',
+  platinumMinStudents: 'platinumMinStudents',
+  platinumMinRevenue: 'platinumMinRevenue',
+  platinumMinCompletion: 'platinumMinCompletion',
+  updatedById: 'updatedById',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GamificationSettingsScalarFieldEnum = (typeof GamificationSettingsScalarFieldEnum)[keyof typeof GamificationSettingsScalarFieldEnum]
+
+
+export const InstructorBadgeScalarFieldEnum = {
+  instructorId: 'instructorId',
+  computedTier: 'computedTier',
+  manualTier: 'manualTier',
+  metrics: 'metrics',
+  computedAt: 'computedAt',
+  updatedById: 'updatedById',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InstructorBadgeScalarFieldEnum = (typeof InstructorBadgeScalarFieldEnum)[keyof typeof InstructorBadgeScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -13,6 +13,7 @@ import { CouponRoutes } from '../modules/coupon/coupon.routes.js';
 import { BundleRoutes } from '../modules/bundle/bundle.routes.js';
 import { LearningRoutes } from '../modules/learning/learning.routes.js';
 import { PlatformRoutes } from '../modules/platform/platform.routes.js';
+import { GamificationRoutes } from '../modules/gamification/gamification.routes.js';
 import { VideoRoutes } from '../modules/course/video.routes.js';
 import { CourseRoutes } from '../modules/course/course.routes.js';
 import { NotificationRoutes } from '../modules/notification/notification.routes.js';
@@ -43,6 +44,7 @@ const moduleRoutes = [
   { path: '/bundle', route: BundleRoutes },
   { path: '/learning', route: LearningRoutes },
   { path: '/platform', route: PlatformRoutes },
+  { path: '/gamification', route: GamificationRoutes },
 ];
 
 moduleRoutes.forEach(route => router.use(route.path, route.route));

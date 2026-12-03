@@ -1,3 +1,4 @@
+import { queueLearnerSync } from '../gamification/gamification.service.js';
 import { effectiveCoursePrice } from '../order/checkout.pricing.js';
 /* eslint-disable require-await */
 import { AppError } from '../../middleware/errorHandler.js';
@@ -1546,6 +1547,7 @@ const submitCourseReview = async (req: Request) => {
           where: { id: userId },
           data: { reviewCount: { increment: 1 } },
         });
+        queueLearnerSync(userId);
       }
 
       const aggregate = await tx.review.aggregate({
@@ -2622,6 +2624,7 @@ const updateLessonProgress = async (req: Request) => {
   await executeDbOperation(prisma => syncEnrollmentProgress(prisma, userId, courseId)).catch(error =>
     console.error('Course progress sync failed', error)
   );
+  if (isFinished) {queueLearnerSync(userId);}
   return lessonId;
 };
 
