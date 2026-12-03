@@ -5,6 +5,7 @@ import { adminController } from './admin.controller.js';
 
 const router = express.Router({ caseSensitive: true });
 router.use(generalLimiter, requireAdmin);
+router.get('/nav-counts', adminController.navCounts);
 router.get('/dashboard', adminController.adminDashboard);
 router.get('/courses', adminController.adminCourses);
 router.patch('/courses/:courseId/action', adminController.adminCourseAction);

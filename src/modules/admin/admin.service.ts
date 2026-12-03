@@ -925,7 +925,33 @@ const adminCourseAction = async (req: Request) => {
   );
 };
 
+/**
+ * Small counts for the admin sidebar badges. Each number is something an
+ * admin should act on; zero hides the badge.
+ */
+const navCounts = async (req: Request) =>
+  executeDbOperation(async prisma => {
+    await requireAdmin(prisma, req.user.email);
+    const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+    const [newUsers, pendingInstructors, pendingCourses, pendingBooks, pendingProducts, flaggedReviews] =
+      await Promise.all([
+        prisma.user.count({ where: { createdAt: { gte: weekAgo }, deletedAt: null } }),
+        prisma.instructorProfile.count({ where: { status: 'PENDING', deletedAt: null } }),
+        prisma.course.count({ where: { status: 'PENDING', deletedAt: null } }),
+        prisma.book.count({ where: { status: 'PENDING', deletedAt: null } }),
+        prisma.product.count({ where: { status: 'PENDING' } }),
+        prisma.review.count({ where: { flagged: true, deletedAt: null } }),
+      ]);
+    return {
+      users: newUsers,
+      instructors: pendingInstructors,
+      reviews: flaggedReviews,
+      approvals: pendingInstructors + pendingCourses + pendingBooks + pendingProducts,
+    };
+  }, 'Fetch Admin Nav Counts');
+
 export const adminService = {
+  navCounts,
   allApprovals,
   approvalDetail,
   decideApproval,

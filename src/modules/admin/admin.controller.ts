@@ -20,7 +20,12 @@ const adminCourses = catchAsync(async (req, res): Promise<void> => {
 const adminCourseAction = catchAsync(async (req, res): Promise<void> => {
   ResponseHandler.ok(res, 'Course action completed', await adminService.adminCourseAction(req));
 });
+const navCounts = catchAsync(async (req, res): Promise<void> => {
+  res.set('Cache-Control', 'no-store');
+  ResponseHandler.ok(res, 'Admin nav counts retrieved', await adminService.navCounts(req));
+});
 export const adminController = {
+  navCounts,
   allApprovals,
   approvalDetail,
   decideApproval,
