@@ -261,6 +261,7 @@ const getQuestion = (req: Request) =>
       lesson,
       course: { id: course.id, title: course.title },
       canModerate: role !== 'student',
+      rootCommentId: comments[0]?.id ?? null,
       // The first comment is the question itself.
       replies: comments.slice(1).map(c => commentView(c, staff, user.id)),
     };
