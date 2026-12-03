@@ -48,6 +48,7 @@ const myAccess = catchAsync(async (req, res) => {
 
 const list = catchAsync(async (req, res) => {
   await assertFullAccess(req);
+  const { userId: myId } = await loadAdminAccess(actor(req));
   const admins = await executeDbOperation(prisma =>
     prisma.user.findMany({
       where: { deletedAt: null, assignedRole: { some: { role: 'ADMIN' } } },
@@ -70,6 +71,7 @@ const list = catchAsync(async (req, res) => {
       email: a.email,
       avatarUrl: a.avatarUrl,
       status: a.status,
+      isYou: a.id === myId,
       name: a.instructorProfile?.displayName ?? a.studentProfile?.displayName ?? a.email,
       fullAccess: !a.adminAccess,
       permissions: a.adminAccess?.permissions ?? permissionKeys,

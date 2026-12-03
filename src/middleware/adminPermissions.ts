@@ -8,7 +8,7 @@ import { ADMIN_PERMISSIONS, permissionForPath } from './adminPermissions.logic.j
 export { ADMIN_PERMISSIONS, permissionForPath, type AdminPermission } from './adminPermissions.logic.js';
 
 /** null = full access. */
-type Access = { permissions: string[] | null; at: number };
+type Access = { userId: string; permissions: string[] | null; at: number };
 const cache = new Map<string, Access>();
 const TTL = 30_000;
 
@@ -20,7 +20,7 @@ export const clearAdminAccessCache = (userId?: string) => {
 export async function loadAdminAccess(user: { id?: string; email?: string }): Promise<{ userId: string; permissions: string[] | null }> {
   const key = user.id ?? user.email ?? '';
   const hit = cache.get(key);
-  if (hit && Date.now() - hit.at < TTL) {return { userId: key, permissions: hit.permissions };}
+  if (hit && Date.now() - hit.at < TTL) {return { userId: hit.userId, permissions: hit.permissions };}
   const row = await executeDbOperation(prisma =>
     prisma.user.findFirst({
       where: user.id ? { id: user.id } : { email: user.email ?? '' },
@@ -29,7 +29,7 @@ export async function loadAdminAccess(user: { id?: string; email?: string }): Pr
   );
   if (!row) {throw new AppError('Admin access required.', 403);}
   const permissions = row.adminAccess?.permissions ?? null;
-  cache.set(key, { permissions, at: Date.now() });
+  cache.set(key, { userId: row.id, permissions, at: Date.now() });
   return { userId: row.id, permissions };
 }
 

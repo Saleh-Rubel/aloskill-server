@@ -312,13 +312,16 @@ const effectiveTier = (b: { computedTier: InstructorTier; manualTier: Instructor
   b ? b.manualTier ?? b.computedTier : 'NONE';
 
 async function publicInstructorTier(req: Request) {
-  const instructorId = String(req.params.instructorId);
+  // Accepts the instructor profile id or the instructor's user id (public profile URLs use the user id).
+  const id = String(req.params.instructorId);
+  if (!/^[0-9a-f-]{36}$/i.test(id)) {throw new AppError('Instructor not found.', 404);}
   return executeDbOperation(async prisma => {
-    const badge = await prisma.instructorBadge.findUnique({
-      where: { instructorId },
-      select: { computedTier: true, manualTier: true },
+    const profile = await prisma.instructorProfile.findFirst({
+      where: { OR: [{ id }, { userId: id }], deletedAt: null },
+      select: { id: true, badge: { select: { computedTier: true, manualTier: true } } },
     });
-    return { instructorId, tier: effectiveTier(badge) };
+    if (!profile) {throw new AppError('Instructor not found.', 404);}
+    return { instructorId: profile.id, tier: effectiveTier(profile.badge) };
   });
 }
 
