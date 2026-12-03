@@ -74,6 +74,13 @@ export const CreateOrderWithEPS = z.object({
     checkoutRequestId: z.string().uuid().optional(),
     expectedTotal: z.number().finite().nonnegative().multipleOf(0.01).optional(),
     paymentMethod: z.enum(['CASH_ON_DELIVERY', 'ONLINE_PAYMENT']),
+    // Mobile number for the payment gateway when the order has no shipping
+    // details and the buyer's profile has no phone yet (e.g. one-tap Google users).
+    contactPhone: z
+      .string()
+      .trim()
+      .regex(/^(?:\+?88)?01[3-9]\d{8}$/, 'Enter a valid Bangladeshi mobile number')
+      .optional(),
     shippingDetails: z
       .object({
         fullName: z.string().trim().min(1),

@@ -40,7 +40,7 @@ import {
   getSteadfastStatusByTrackingCode,
   type SteadfastDeliveryStatus,
 } from '../../services/steadfastCourier.service.js';
-import { decryptPhoneNumber } from '../../utils/phoneNumber.js';
+import { decryptPhoneNumber, encryptPhoneNumber } from '../../utils/phoneNumber.js';
 import { notificationService } from '../notification/notification.service.js';
 import type { EPSPayload, UddoktapayPayload } from './order.validation.js';
 
@@ -1170,7 +1170,24 @@ const getCheckoutQuote = async (req: Request) => {
           userId,
           data.orderSummary.items.courses.map(course => course.id)
         );
-        return buildCheckoutQuote(tx, data, userId);
+        const quote = await buildCheckoutQuote(tx, data, userId);
+        // Tell checkout to ask for a mobile number only when online payment
+        // needs one and we have none yet (no shipping phone, none on profile).
+        const profile = await tx.user.findUnique({
+          where: { id: userId },
+          select: {
+            studentProfile: { select: { encryptedPhone: true } },
+            instructorProfile: { select: { encryptedPhone: true } },
+          },
+        });
+        const needsContactPhone =
+          quote.paymentRequired &&
+          data.paymentMethod !== 'CASH_ON_DELIVERY' &&
+          !data.shippingDetails?.phoneNumber &&
+          !data.contactPhone &&
+          !profile?.studentProfile?.encryptedPhone &&
+          !profile?.instructorProfile?.encryptedPhone;
+        return { ...quote, needsContactPhone };
       }),
     'Calculate checkout total'
   );
@@ -1279,13 +1296,22 @@ const createOrderWithEPS = async (req: Request) => {
         total > 0 &&
         !isCashOnDelivery &&
         !shippingDetails?.phoneNumber &&
+        !data.contactPhone &&
         !userData.studentProfile?.encryptedPhone &&
         !userData.instructorProfile?.encryptedPhone
       ) {
-        throw new AppError(
-          'Add a phone number to your profile before proceeding to online payment.',
-          400
-        );
+        throw new AppError('Enter your mobile number to continue to online payment.', 400);
+      }
+      // Remember the first phone a student gives at checkout so we never ask again.
+      const phoneToRemember = data.contactPhone ?? shippingDetails?.phoneNumber;
+      if (phoneToRemember && userData.studentProfile && !userData.studentProfile.encryptedPhone) {
+        await tx.studentProfile.update({
+          where: { userId: userData.id },
+          data: {
+            encryptedPhone: encryptPhoneNumber(phoneToRemember),
+            phoneLastFour: phoneToRemember.slice(-4),
+          },
+        });
       }
       for (const item of quote.items.filter(item => item.format === 'PHYSICAL')) {
         const result = item.productId
@@ -1489,7 +1515,7 @@ const createOrderWithEPS = async (req: Request) => {
     : createOrder.instructorProfile?.encryptedPhone
       ? decryptPhoneNumber(createOrder.instructorProfile.encryptedPhone)
       : null;
-  const customerPhone = shippingDetails?.phoneNumber ?? profilePhone;
+  const customerPhone = shippingDetails?.phoneNumber ?? data.contactPhone ?? profilePhone;
   if (!customerPhone) {
     throw new Error('A customer phone number is required for EPS payment.');
   }
