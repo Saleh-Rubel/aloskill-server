@@ -2186,6 +2186,7 @@ const adminOrderSelect = {
   provider: true,
   paymentMethod: true,
   providerOrderId: true,
+  preferredCourier: true,
   courierName: true,
   courierConsignmentId: true,
   courierTrackingCode: true,
