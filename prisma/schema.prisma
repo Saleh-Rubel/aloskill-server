@@ -240,6 +240,18 @@ enum BookStatus {
   DRAFT
 }
 
+enum CouponDiscountType {
+  PERCENT
+  FIXED
+}
+
+enum CouponScope {
+  ALL
+  COURSES
+  BOOKS
+  PRODUCTS
+}
+
 enum PurchaseFormat {
   PHYSICAL
   DIGITAL
@@ -1089,6 +1101,11 @@ model Order {
   courierStatusUpdatedAt    DateTime?
   courierLastError          String?
   stockReservationExpiresAt DateTime?
+  couponId                  String?
+  coupon                    Coupon?              @relation(fields: [couponId], references: [id], onDelete: SetNull)
+  couponCode                String?
+  discountAmount            Decimal              @default(0) @db.Decimal(15, 2)
+  couponRedemption          CouponRedemption?
   paymentTransactions       PaymentTransaction[]
   orderItems                OrderItem[]
 
@@ -1122,6 +1139,8 @@ model OrderItem {
   format PurchaseFormat @default(DIGITAL)
 
   price          Decimal         @db.Decimal(15, 2)
+  /// Coupon discount on this line (price is the line total before it).
+  discountAmount Decimal         @default(0) @db.Decimal(15, 2)
   quantity       Int             @default(1)
   currency       String?         @default("BDT")
   status         OrderItemStatus @default(PENDING)
@@ -1765,4 +1784,58 @@ model PayoutItem {
   @@unique([payoutId, earningId])
   @@index([earningId])
   @@map("payout_items")
+}
+
+/// Discount codes applied at checkout. Admin coupons are paid for by the
+/// platform; instructor coupons by that instructor.
+model Coupon {
+  id             String             @id @default(uuid())
+  /// Stored upper-case; codes are matched case-insensitively.
+  code           String             @unique @db.VarChar(40)
+  description    String?
+  discountType   CouponDiscountType
+  /// Percent (1-100) or a fixed BDT amount.
+  discountValue  Decimal            @db.Decimal(15, 2)
+  /// Upper limit for percent coupons, in BDT.
+  maxDiscount    Decimal?           @db.Decimal(15, 2)
+  /// Eligible items must add up to at least this amount, in BDT.
+  minOrderAmount Decimal?           @db.Decimal(15, 2)
+  scope          CouponScope        @default(ALL)
+  startsAt       DateTime?
+  endsAt         DateTime?
+  /// Total uses across all buyers; null means unlimited.
+  usageLimit     Int?
+  perUserLimit   Int                @default(1)
+  isActive       Boolean            @default(true)
+  /// InstructorProfile id of the instructor who owns and pays for this
+  /// coupon; it applies only to their items. Null = platform coupon.
+  instructorId   String?
+  createdById    String?
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+  deletedAt      DateTime?
+
+  orders      Order[]
+  redemptions CouponRedemption[]
+
+  @@index([isActive, deletedAt])
+  @@index([instructorId])
+  @@map("coupons")
+}
+
+/// One row per order that used a coupon. Orders that fail or are cancelled
+/// do not count towards usage limits.
+model CouponRedemption {
+  id             String   @id @default(uuid())
+  couponId       String
+  coupon         Coupon   @relation(fields: [couponId], references: [id], onDelete: Cascade)
+  userId         String
+  orderId        String   @unique
+  order          Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  discountAmount Decimal  @db.Decimal(15, 2)
+  createdAt      DateTime @default(now())
+
+  @@index([couponId])
+  @@index([couponId, userId])
+  @@map("coupon_redemptions")
 }

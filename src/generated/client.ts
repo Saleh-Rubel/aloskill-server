@@ -321,3 +321,15 @@ export type FinancialEntry = Prisma.FinancialEntryModel
  * 
  */
 export type PayoutItem = Prisma.PayoutItemModel
+/**
+ * Model Coupon
+ * Discount codes applied at checkout. Admin coupons are paid for by the
+ * platform; instructor coupons by that instructor.
+ */
+export type Coupon = Prisma.CouponModel
+/**
+ * Model CouponRedemption
+ * One row per order that used a coupon. Orders that fail or are cancelled
+ * do not count towards usage limits.
+ */
+export type CouponRedemption = Prisma.CouponRedemptionModel

@@ -28,11 +28,13 @@ export type AggregateOrderItem = {
 
 export type OrderItemAvgAggregateOutputType = {
   price: runtime.Decimal | null
+  discountAmount: runtime.Decimal | null
   quantity: number | null
 }
 
 export type OrderItemSumAggregateOutputType = {
   price: runtime.Decimal | null
+  discountAmount: runtime.Decimal | null
   quantity: number | null
 }
 
@@ -44,6 +46,7 @@ export type OrderItemMinAggregateOutputType = {
   productId: string | null
   format: $Enums.PurchaseFormat | null
   price: runtime.Decimal | null
+  discountAmount: runtime.Decimal | null
   quantity: number | null
   currency: string | null
   status: $Enums.OrderItemStatus | null
@@ -62,6 +65,7 @@ export type OrderItemMaxAggregateOutputType = {
   productId: string | null
   format: $Enums.PurchaseFormat | null
   price: runtime.Decimal | null
+  discountAmount: runtime.Decimal | null
   quantity: number | null
   currency: string | null
   status: $Enums.OrderItemStatus | null
@@ -80,6 +84,7 @@ export type OrderItemCountAggregateOutputType = {
   productId: number
   format: number
   price: number
+  discountAmount: number
   quantity: number
   currency: number
   status: number
@@ -94,11 +99,13 @@ export type OrderItemCountAggregateOutputType = {
 
 export type OrderItemAvgAggregateInputType = {
   price?: true
+  discountAmount?: true
   quantity?: true
 }
 
 export type OrderItemSumAggregateInputType = {
   price?: true
+  discountAmount?: true
   quantity?: true
 }
 
@@ -110,6 +117,7 @@ export type OrderItemMinAggregateInputType = {
   productId?: true
   format?: true
   price?: true
+  discountAmount?: true
   quantity?: true
   currency?: true
   status?: true
@@ -128,6 +136,7 @@ export type OrderItemMaxAggregateInputType = {
   productId?: true
   format?: true
   price?: true
+  discountAmount?: true
   quantity?: true
   currency?: true
   status?: true
@@ -146,6 +155,7 @@ export type OrderItemCountAggregateInputType = {
   productId?: true
   format?: true
   price?: true
+  discountAmount?: true
   quantity?: true
   currency?: true
   status?: true
@@ -251,6 +261,7 @@ export type OrderItemGroupByOutputType = {
   productId: string | null
   format: $Enums.PurchaseFormat
   price: runtime.Decimal
+  discountAmount: runtime.Decimal
   quantity: number
   currency: string | null
   status: $Enums.OrderItemStatus
@@ -292,6 +303,7 @@ export type OrderItemWhereInput = {
   productId?: Prisma.StringNullableFilter<"OrderItem"> | string | null
   format?: Prisma.EnumPurchaseFormatFilter<"OrderItem"> | $Enums.PurchaseFormat
   price?: Prisma.DecimalFilter<"OrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFilter<"OrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFilter<"OrderItem"> | number
   currency?: Prisma.StringNullableFilter<"OrderItem"> | string | null
   status?: Prisma.EnumOrderItemStatusFilter<"OrderItem"> | $Enums.OrderItemStatus
@@ -315,6 +327,7 @@ export type OrderItemOrderByWithRelationInput = {
   productId?: Prisma.SortOrderInput | Prisma.SortOrder
   format?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  discountAmount?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   currency?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -341,6 +354,7 @@ export type OrderItemWhereUniqueInput = Prisma.AtLeast<{
   productId?: Prisma.StringNullableFilter<"OrderItem"> | string | null
   format?: Prisma.EnumPurchaseFormatFilter<"OrderItem"> | $Enums.PurchaseFormat
   price?: Prisma.DecimalFilter<"OrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFilter<"OrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFilter<"OrderItem"> | number
   currency?: Prisma.StringNullableFilter<"OrderItem"> | string | null
   status?: Prisma.EnumOrderItemStatusFilter<"OrderItem"> | $Enums.OrderItemStatus
@@ -364,6 +378,7 @@ export type OrderItemOrderByWithAggregationInput = {
   productId?: Prisma.SortOrderInput | Prisma.SortOrder
   format?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  discountAmount?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   currency?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -390,6 +405,7 @@ export type OrderItemScalarWhereWithAggregatesInput = {
   productId?: Prisma.StringNullableWithAggregatesFilter<"OrderItem"> | string | null
   format?: Prisma.EnumPurchaseFormatWithAggregatesFilter<"OrderItem"> | $Enums.PurchaseFormat
   price?: Prisma.DecimalWithAggregatesFilter<"OrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalWithAggregatesFilter<"OrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntWithAggregatesFilter<"OrderItem"> | number
   currency?: Prisma.StringNullableWithAggregatesFilter<"OrderItem"> | string | null
   status?: Prisma.EnumOrderItemStatusWithAggregatesFilter<"OrderItem"> | $Enums.OrderItemStatus
@@ -404,6 +420,7 @@ export type OrderItemCreateInput = {
   id?: string
   format?: $Enums.PurchaseFormat
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   currency?: string | null
   status?: $Enums.OrderItemStatus
@@ -427,6 +444,7 @@ export type OrderItemUncheckedCreateInput = {
   productId?: string | null
   format?: $Enums.PurchaseFormat
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   currency?: string | null
   status?: $Enums.OrderItemStatus
@@ -442,6 +460,7 @@ export type OrderItemUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   format?: Prisma.EnumPurchaseFormatFieldUpdateOperationsInput | $Enums.PurchaseFormat
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderItemStatusFieldUpdateOperationsInput | $Enums.OrderItemStatus
@@ -465,6 +484,7 @@ export type OrderItemUncheckedUpdateInput = {
   productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   format?: Prisma.EnumPurchaseFormatFieldUpdateOperationsInput | $Enums.PurchaseFormat
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderItemStatusFieldUpdateOperationsInput | $Enums.OrderItemStatus
@@ -484,6 +504,7 @@ export type OrderItemCreateManyInput = {
   productId?: string | null
   format?: $Enums.PurchaseFormat
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   currency?: string | null
   status?: $Enums.OrderItemStatus
@@ -498,6 +519,7 @@ export type OrderItemUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   format?: Prisma.EnumPurchaseFormatFieldUpdateOperationsInput | $Enums.PurchaseFormat
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderItemStatusFieldUpdateOperationsInput | $Enums.OrderItemStatus
@@ -516,6 +538,7 @@ export type OrderItemUncheckedUpdateManyInput = {
   productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   format?: Prisma.EnumPurchaseFormatFieldUpdateOperationsInput | $Enums.PurchaseFormat
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderItemStatusFieldUpdateOperationsInput | $Enums.OrderItemStatus
@@ -544,6 +567,7 @@ export type OrderItemCountOrderByAggregateInput = {
   productId?: Prisma.SortOrder
   format?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  discountAmount?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -556,6 +580,7 @@ export type OrderItemCountOrderByAggregateInput = {
 
 export type OrderItemAvgOrderByAggregateInput = {
   price?: Prisma.SortOrder
+  discountAmount?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
 }
 
@@ -567,6 +592,7 @@ export type OrderItemMaxOrderByAggregateInput = {
   productId?: Prisma.SortOrder
   format?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  discountAmount?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -585,6 +611,7 @@ export type OrderItemMinOrderByAggregateInput = {
   productId?: Prisma.SortOrder
   format?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  discountAmount?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -597,6 +624,7 @@ export type OrderItemMinOrderByAggregateInput = {
 
 export type OrderItemSumOrderByAggregateInput = {
   price?: Prisma.SortOrder
+  discountAmount?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
 }
 
@@ -799,6 +827,7 @@ export type OrderItemCreateWithoutCourseInput = {
   id?: string
   format?: $Enums.PurchaseFormat
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   currency?: string | null
   status?: $Enums.OrderItemStatus
@@ -820,6 +849,7 @@ export type OrderItemUncheckedCreateWithoutCourseInput = {
   productId?: string | null
   format?: $Enums.PurchaseFormat
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   currency?: string | null
   status?: $Enums.OrderItemStatus
@@ -868,6 +898,7 @@ export type OrderItemScalarWhereInput = {
   productId?: Prisma.StringNullableFilter<"OrderItem"> | string | null
   format?: Prisma.EnumPurchaseFormatFilter<"OrderItem"> | $Enums.PurchaseFormat
   price?: Prisma.DecimalFilter<"OrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFilter<"OrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFilter<"OrderItem"> | number
   currency?: Prisma.StringNullableFilter<"OrderItem"> | string | null
   status?: Prisma.EnumOrderItemStatusFilter<"OrderItem"> | $Enums.OrderItemStatus
@@ -882,6 +913,7 @@ export type OrderItemCreateWithoutBookInput = {
   id?: string
   format?: $Enums.PurchaseFormat
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   currency?: string | null
   status?: $Enums.OrderItemStatus
@@ -903,6 +935,7 @@ export type OrderItemUncheckedCreateWithoutBookInput = {
   productId?: string | null
   format?: $Enums.PurchaseFormat
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   currency?: string | null
   status?: $Enums.OrderItemStatus
@@ -944,6 +977,7 @@ export type OrderItemCreateWithoutOrderInput = {
   id?: string
   format?: $Enums.PurchaseFormat
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   currency?: string | null
   status?: $Enums.OrderItemStatus
@@ -965,6 +999,7 @@ export type OrderItemUncheckedCreateWithoutOrderInput = {
   productId?: string | null
   format?: $Enums.PurchaseFormat
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   currency?: string | null
   status?: $Enums.OrderItemStatus
@@ -1006,6 +1041,7 @@ export type OrderItemCreateWithoutProductInput = {
   id?: string
   format?: $Enums.PurchaseFormat
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   currency?: string | null
   status?: $Enums.OrderItemStatus
@@ -1027,6 +1063,7 @@ export type OrderItemUncheckedCreateWithoutProductInput = {
   bookId?: string | null
   format?: $Enums.PurchaseFormat
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   currency?: string | null
   status?: $Enums.OrderItemStatus
@@ -1068,6 +1105,7 @@ export type OrderItemCreateWithoutFinancialEntriesInput = {
   id?: string
   format?: $Enums.PurchaseFormat
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   currency?: string | null
   status?: $Enums.OrderItemStatus
@@ -1090,6 +1128,7 @@ export type OrderItemUncheckedCreateWithoutFinancialEntriesInput = {
   productId?: string | null
   format?: $Enums.PurchaseFormat
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   currency?: string | null
   status?: $Enums.OrderItemStatus
@@ -1120,6 +1159,7 @@ export type OrderItemUpdateWithoutFinancialEntriesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   format?: Prisma.EnumPurchaseFormatFieldUpdateOperationsInput | $Enums.PurchaseFormat
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderItemStatusFieldUpdateOperationsInput | $Enums.OrderItemStatus
@@ -1142,6 +1182,7 @@ export type OrderItemUncheckedUpdateWithoutFinancialEntriesInput = {
   productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   format?: Prisma.EnumPurchaseFormatFieldUpdateOperationsInput | $Enums.PurchaseFormat
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderItemStatusFieldUpdateOperationsInput | $Enums.OrderItemStatus
@@ -1159,6 +1200,7 @@ export type OrderItemCreateManyCourseInput = {
   productId?: string | null
   format?: $Enums.PurchaseFormat
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   currency?: string | null
   status?: $Enums.OrderItemStatus
@@ -1173,6 +1215,7 @@ export type OrderItemUpdateWithoutCourseInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   format?: Prisma.EnumPurchaseFormatFieldUpdateOperationsInput | $Enums.PurchaseFormat
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderItemStatusFieldUpdateOperationsInput | $Enums.OrderItemStatus
@@ -1194,6 +1237,7 @@ export type OrderItemUncheckedUpdateWithoutCourseInput = {
   productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   format?: Prisma.EnumPurchaseFormatFieldUpdateOperationsInput | $Enums.PurchaseFormat
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderItemStatusFieldUpdateOperationsInput | $Enums.OrderItemStatus
@@ -1212,6 +1256,7 @@ export type OrderItemUncheckedUpdateManyWithoutCourseInput = {
   productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   format?: Prisma.EnumPurchaseFormatFieldUpdateOperationsInput | $Enums.PurchaseFormat
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderItemStatusFieldUpdateOperationsInput | $Enums.OrderItemStatus
@@ -1229,6 +1274,7 @@ export type OrderItemCreateManyBookInput = {
   productId?: string | null
   format?: $Enums.PurchaseFormat
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   currency?: string | null
   status?: $Enums.OrderItemStatus
@@ -1243,6 +1289,7 @@ export type OrderItemUpdateWithoutBookInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   format?: Prisma.EnumPurchaseFormatFieldUpdateOperationsInput | $Enums.PurchaseFormat
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderItemStatusFieldUpdateOperationsInput | $Enums.OrderItemStatus
@@ -1264,6 +1311,7 @@ export type OrderItemUncheckedUpdateWithoutBookInput = {
   productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   format?: Prisma.EnumPurchaseFormatFieldUpdateOperationsInput | $Enums.PurchaseFormat
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderItemStatusFieldUpdateOperationsInput | $Enums.OrderItemStatus
@@ -1282,6 +1330,7 @@ export type OrderItemUncheckedUpdateManyWithoutBookInput = {
   productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   format?: Prisma.EnumPurchaseFormatFieldUpdateOperationsInput | $Enums.PurchaseFormat
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderItemStatusFieldUpdateOperationsInput | $Enums.OrderItemStatus
@@ -1299,6 +1348,7 @@ export type OrderItemCreateManyOrderInput = {
   productId?: string | null
   format?: $Enums.PurchaseFormat
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   currency?: string | null
   status?: $Enums.OrderItemStatus
@@ -1313,6 +1363,7 @@ export type OrderItemUpdateWithoutOrderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   format?: Prisma.EnumPurchaseFormatFieldUpdateOperationsInput | $Enums.PurchaseFormat
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderItemStatusFieldUpdateOperationsInput | $Enums.OrderItemStatus
@@ -1334,6 +1385,7 @@ export type OrderItemUncheckedUpdateWithoutOrderInput = {
   productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   format?: Prisma.EnumPurchaseFormatFieldUpdateOperationsInput | $Enums.PurchaseFormat
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderItemStatusFieldUpdateOperationsInput | $Enums.OrderItemStatus
@@ -1352,6 +1404,7 @@ export type OrderItemUncheckedUpdateManyWithoutOrderInput = {
   productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   format?: Prisma.EnumPurchaseFormatFieldUpdateOperationsInput | $Enums.PurchaseFormat
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderItemStatusFieldUpdateOperationsInput | $Enums.OrderItemStatus
@@ -1369,6 +1422,7 @@ export type OrderItemCreateManyProductInput = {
   bookId?: string | null
   format?: $Enums.PurchaseFormat
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   currency?: string | null
   status?: $Enums.OrderItemStatus
@@ -1383,6 +1437,7 @@ export type OrderItemUpdateWithoutProductInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   format?: Prisma.EnumPurchaseFormatFieldUpdateOperationsInput | $Enums.PurchaseFormat
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderItemStatusFieldUpdateOperationsInput | $Enums.OrderItemStatus
@@ -1404,6 +1459,7 @@ export type OrderItemUncheckedUpdateWithoutProductInput = {
   bookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   format?: Prisma.EnumPurchaseFormatFieldUpdateOperationsInput | $Enums.PurchaseFormat
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderItemStatusFieldUpdateOperationsInput | $Enums.OrderItemStatus
@@ -1422,6 +1478,7 @@ export type OrderItemUncheckedUpdateManyWithoutProductInput = {
   bookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   format?: Prisma.EnumPurchaseFormatFieldUpdateOperationsInput | $Enums.PurchaseFormat
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderItemStatusFieldUpdateOperationsInput | $Enums.OrderItemStatus
@@ -1471,6 +1528,7 @@ export type OrderItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   productId?: boolean
   format?: boolean
   price?: boolean
+  discountAmount?: boolean
   quantity?: boolean
   currency?: boolean
   status?: boolean
@@ -1495,6 +1553,7 @@ export type OrderItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   productId?: boolean
   format?: boolean
   price?: boolean
+  discountAmount?: boolean
   quantity?: boolean
   currency?: boolean
   status?: boolean
@@ -1517,6 +1576,7 @@ export type OrderItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   productId?: boolean
   format?: boolean
   price?: boolean
+  discountAmount?: boolean
   quantity?: boolean
   currency?: boolean
   status?: boolean
@@ -1539,6 +1599,7 @@ export type OrderItemSelectScalar = {
   productId?: boolean
   format?: boolean
   price?: boolean
+  discountAmount?: boolean
   quantity?: boolean
   currency?: boolean
   status?: boolean
@@ -1549,7 +1610,7 @@ export type OrderItemSelectScalar = {
   createdAt?: boolean
 }
 
-export type OrderItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orderId" | "courseId" | "bookId" | "productId" | "format" | "price" | "quantity" | "currency" | "status" | "courierName" | "trackingNumber" | "shippedAt" | "deliveredAt" | "createdAt", ExtArgs["result"]["orderItem"]>
+export type OrderItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orderId" | "courseId" | "bookId" | "productId" | "format" | "price" | "discountAmount" | "quantity" | "currency" | "status" | "courierName" | "trackingNumber" | "shippedAt" | "deliveredAt" | "createdAt", ExtArgs["result"]["orderItem"]>
 export type OrderItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   financialEntries?: boolean | Prisma.OrderItem$financialEntriesArgs<ExtArgs>
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
@@ -1588,6 +1649,10 @@ export type $OrderItemPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     productId: string | null
     format: $Enums.PurchaseFormat
     price: runtime.Decimal
+    /**
+     * Coupon discount on this line (price is the line total before it).
+     */
+    discountAmount: runtime.Decimal
     quantity: number
     currency: string | null
     status: $Enums.OrderItemStatus
@@ -2031,6 +2096,7 @@ export interface OrderItemFieldRefs {
   readonly productId: Prisma.FieldRef<"OrderItem", 'String'>
   readonly format: Prisma.FieldRef<"OrderItem", 'PurchaseFormat'>
   readonly price: Prisma.FieldRef<"OrderItem", 'Decimal'>
+  readonly discountAmount: Prisma.FieldRef<"OrderItem", 'Decimal'>
   readonly quantity: Prisma.FieldRef<"OrderItem", 'Int'>
   readonly currency: Prisma.FieldRef<"OrderItem", 'String'>
   readonly status: Prisma.FieldRef<"OrderItem", 'OrderItemStatus'>

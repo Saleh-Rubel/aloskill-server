@@ -336,6 +336,24 @@ export const BookStatus = {
 export type BookStatus = (typeof BookStatus)[keyof typeof BookStatus]
 
 
+export const CouponDiscountType = {
+  PERCENT: 'PERCENT',
+  FIXED: 'FIXED'
+} as const
+
+export type CouponDiscountType = (typeof CouponDiscountType)[keyof typeof CouponDiscountType]
+
+
+export const CouponScope = {
+  ALL: 'ALL',
+  COURSES: 'COURSES',
+  BOOKS: 'BOOKS',
+  PRODUCTS: 'PRODUCTS'
+} as const
+
+export type CouponScope = (typeof CouponScope)[keyof typeof CouponScope]
+
+
 export const PurchaseFormat = {
   PHYSICAL: 'PHYSICAL',
   DIGITAL: 'DIGITAL'
