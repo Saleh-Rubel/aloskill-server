@@ -61,7 +61,29 @@ const retrySteadfastConsignment = catchAsync(async (req, res): Promise<void> => 
   ResponseHandler.ok(res, 'Steadfast submission processed.', result);
 });
 
+const listAdminOrders = catchAsync(async (req, res): Promise<void> => {
+  res.set('Cache-Control', 'no-store');
+  ResponseHandler.ok(res, 'Orders retrieved', await orderService.listAdminOrders(req));
+});
+const getAdminOrder = catchAsync(async (req, res): Promise<void> => {
+  res.set('Cache-Control', 'no-store');
+  ResponseHandler.ok(res, 'Order retrieved', await orderService.getAdminOrder(req));
+});
+const adminRefreshOrderTracking = catchAsync(async (req, res): Promise<void> => {
+  ResponseHandler.ok(res, 'Tracking refreshed', await orderService.adminRefreshOrderTracking(req));
+});
+const adminSendToCourier = catchAsync(async (req, res): Promise<void> => {
+  ResponseHandler.ok(res, 'Courier request processed', await orderService.adminSendToCourier(req));
+});
+const adminUpdateOrderStatus = catchAsync(async (req, res): Promise<void> => {
+  ResponseHandler.ok(res, 'Order status updated', await orderService.adminUpdateOrderStatus(req));
+});
 export const orderController = {
+  listAdminOrders,
+  getAdminOrder,
+  adminRefreshOrderTracking,
+  adminSendToCourier,
+  adminUpdateOrderStatus,
   getCheckoutQuote,
   createPayment,
   validateIPN,

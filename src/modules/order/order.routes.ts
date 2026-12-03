@@ -58,6 +58,13 @@ router.post(
   orderController.retrySteadfastConsignment
 );
 
+// Admin order management
+router.get('/admin/orders', requireAdmin, orderController.listAdminOrders);
+router.get('/admin/orders/:orderId', requireAdmin, orderController.getAdminOrder);
+router.post('/admin/orders/:orderId/send-to-courier', requireAdmin, orderController.adminSendToCourier);
+router.post('/admin/orders/:orderId/refresh-tracking', requireAdmin, orderController.adminRefreshOrderTracking);
+router.patch('/admin/orders/:orderId/status', requireAdmin, orderController.adminUpdateOrderStatus);
+
 router.get('/my-orders', requireAuth, orderController.getMyOrders);
 
 router.get('/shipping-quote', requireAuth, orderController.getShippingQuote);
