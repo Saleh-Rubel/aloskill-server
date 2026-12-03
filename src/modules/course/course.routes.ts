@@ -12,6 +12,11 @@ import { courseController } from './course.controller.js';
 import { downloadCourseAttachment } from './course.attachments.js';
 import catchAsync from '../../utils/asyncHandler.js';
 import {
+  signupImageUpload,
+  signupUploadLimiter,
+  uploadSignupImage,
+} from './course.signupUpload.js';
+import {
   recordSecurityEvent,
   SecurityEventSchema,
   securityEventLimiter,
@@ -133,12 +138,22 @@ router.post(
   courseController.createFileToBunny
 );
 
+// Authenticated uploads for instructors and admins (books, products, settings).
 router.post(
   '/instructor-file-upload',
+  requireInstructor,
   (req, res, next) => {
     upload.single('file')(req, res, next);
   },
   courseController.createFileToBunny
+);
+
+// Public, image-only upload for the instructor sign-up form (no account yet).
+router.post(
+  '/signup-file-upload',
+  signupUploadLimiter,
+  signupImageUpload,
+  catchAsync(uploadSignupImage)
 );
 
 router.get(

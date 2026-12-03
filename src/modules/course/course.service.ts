@@ -2705,10 +2705,18 @@ const getBunnySignature = async (
   return await createVideoBuffer(data.guid);
 };
 
-const createFileToBunny = async (req: Request) => {
-  const { folder } = req.query as { folder: string };
+/**
+ * Uploads req.file to Bunny Storage and returns its public pull-zone URL.
+ * `folderOverride` lets public routes (instructor sign-up) pick the folder
+ * server-side instead of trusting the `folder` query parameter.
+ */
+const createFileToBunny = async (req: Request, folderOverride?: string) => {
+  const folder = folderOverride ?? (req.query as { folder?: string }).folder;
   if (!folder) {
     return null;
+  }
+  if (folder.split('/').some(segment => segment === '..' || segment === '.')) {
+    throw new AppError('Invalid upload folder.', 400);
   }
   const REGION = 'sg';
   const BASE_HOSTNAME = 'storage.bunnycdn.com';
@@ -2716,7 +2724,9 @@ const createFileToBunny = async (req: Request) => {
 
   const uniqueId = Math.random().toString(36).substring(2, 8);
   const timestamp = Date.now();
-  const fileName = `${timestamp}-${uniqueId}-${req.file?.originalname}`;
+  // Keep the original name readable but strip anything that could alter the storage path.
+  const originalName = (req.file?.originalname ?? 'file').replace(/[^\w.-]+/g, '-').slice(-100);
+  const fileName = `${timestamp}-${uniqueId}-${originalName}`;
   const storageZone = config.BUNNY_STORAGE_ZONE_USERNAME;
   const accessKey = config.BUNNY_STORAGE_ZONE_PASSWORD;
   const safePath = encodeURI(folder.replace(/^\/+|\/+$/g, '').replace(/\/+/g, '/'));
