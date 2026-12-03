@@ -1275,9 +1275,11 @@ const logoutAllDevices = async (req: Request) => {
   const [revokedTokens, updatedSessions] = await executeDbOperation(async prisma => {
     return await prisma.$transaction([
       prisma.refreshToken.updateMany({
+        // Only this user's tokens. Without the session filter this revoked
+        // every refresh token on the platform and logged out all users.
         where: {
-          // sessionId: session.id,
           revoked: false,
+          session: { userId: session.userId },
         },
         data: {
           revoked: true,
