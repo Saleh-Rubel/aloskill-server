@@ -3,6 +3,7 @@ import express from 'express';
 import { AssessmentRoutes } from '../modules/assessment/assessment.routes.js';
 import { FinanceRoutes } from '../modules/finance/finance.routes.js';
 import { AdminRoutes } from '../modules/admin/admin.routes.js';
+import { AppearanceRoutes } from '../modules/appearance/appearance.routes.js';
 import { AuthRoutes } from '../modules/auth/auth.routes.js';
 import { BookRoutes } from '../modules/book/book.routes.js';
 import { CartRoutes } from '../modules/cart/cart.routes.js';
@@ -27,6 +28,7 @@ const moduleRoutes = [
   { path: '/order', route: OrderRoutes },
   { path: '/book', route: BookRoutes },
   { path: '/admin', route: AdminRoutes },
+  { path: '/appearance', route: AppearanceRoutes },
   { path: '/cart', route: CartRoutes },
   { path: '/chat', route: ChatRoutes },
   { path: '/notifications', route: NotificationRoutes },
