@@ -1096,6 +1096,9 @@ model Order {
   status                    OrderStatus          @default(PENDING)
   provider                  PaymentProviders?
   providerOrderId           String?
+  /// Courier the buyer chose at checkout; dispatch falls back to another
+  /// available courier if this one is paused when the parcel is sent.
+  preferredCourier          Courier?
   courierName               Courier?
   courierConsignmentId      String?              @unique
   courierTrackingCode       String?              @unique
@@ -1891,4 +1894,17 @@ model BundleItem {
   @@index([courseId])
   @@index([bookId])
   @@map("bundle_items")
+}
+
+/// Admin switches per courier. A courier gets parcels only when it is
+/// integrated in code, has credentials, is enabled and is not paused.
+model CourierSetting {
+  courier     Courier  @id
+  isEnabled   Boolean  @default(false)
+  isPaused    Boolean  @default(false)
+  pauseReason String?
+  updatedById String?
+  updatedAt   DateTime @updatedAt
+
+  @@map("courier_settings")
 }

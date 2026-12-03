@@ -35,11 +35,8 @@ import {
   type Prisma,
 } from '../../generated/client.js';
 import { calculateShippingCost, getDeliveryArea } from '../../services/shipping.service.js';
-import {
-  createSteadfastConsignment,
-  getSteadfastStatusByTrackingCode,
-  type SteadfastDeliveryStatus,
-} from '../../services/steadfastCourier.service.js';
+import { COURIERS, type CourierProgress, courierAdapter } from '../../services/couriers/courierRegistry.js';
+import { assertCourierAvailable, chooseCourier } from './courier.settings.js';
 import { decryptPhoneNumber, encryptPhoneNumber } from '../../utils/phoneNumber.js';
 import { notificationService } from '../notification/notification.service.js';
 import type { EPSPayload, UddoktapayPayload } from './order.validation.js';
@@ -136,16 +133,12 @@ const assertInstructorCanPurchaseCourses = async (
   }
 };
 
-const courierOrderStatus: Partial<Record<SteadfastDeliveryStatus, OrderStatus>> = {
-  in_review: OrderStatus.PROCESSING,
-  pending: OrderStatus.SHIPPED,
-  delivered_approval_pending: OrderStatus.OUT_FOR_DELIVERY,
-  partial_delivered_approval_pending: OrderStatus.OUT_FOR_DELIVERY,
-  cancelled_approval_pending: OrderStatus.CANCELLED,
+const progressToOrderStatus: Partial<Record<CourierProgress, OrderStatus>> = {
+  processing: OrderStatus.PROCESSING,
+  shipped: OrderStatus.SHIPPED,
+  out_for_delivery: OrderStatus.OUT_FOR_DELIVERY,
   delivered: OrderStatus.DELIVERED,
-  partial_delivered: OrderStatus.DELIVERED,
   cancelled: OrderStatus.CANCELLED,
-  hold: OrderStatus.PROCESSING,
 };
 
 type EPSInitializeResponse = {
@@ -287,6 +280,22 @@ const createCourierConsignmentForOrder = async (orderId: string) => {
     return null;
   }
 
+  // Buyer's courier if it is taking parcels, else the next available one.
+  const chosen = await executeDbOperation(prisma => chooseCourier(prisma, order.preferredCourier));
+  if (!chosen) {
+    await executeDbOperation(prisma =>
+      prisma.order.updateMany({
+        where: { id: order.id, courierTrackingCode: null, NOT: { courierStatus: 'creating' } },
+        data: {
+          courierStatus: 'awaiting_courier',
+          courierLastError: 'No courier is taking parcels right now. Turn one on in Admin → Orders → Couriers, then send it again.',
+        },
+      })
+    );
+    return null;
+  }
+  const adapter = COURIERS[chosen];
+
   const claim = await executeDbOperation(prisma =>
     prisma.order.updateMany({
       where: {
@@ -306,7 +315,7 @@ const createCourierConsignmentForOrder = async (orderId: string) => {
       .map(item => `${item.book?.title ?? item.product?.title ?? 'Product'} x${item.quantity}`)
       .join(', ');
     const address = order.shippingAddress;
-    const consignment = await createSteadfastConsignment({
+    const consignment = await adapter.createConsignment({
       invoice: order.id,
       recipientName: address.fullName,
       recipientPhone: address.phone,
@@ -323,29 +332,29 @@ const createCourierConsignmentForOrder = async (orderId: string) => {
         prisma.order.update({
           where: { id: order.id },
           data: {
-            courierName: Courier.STEADFAST,
-            courierConsignmentId: String(consignment.consignment_id),
-            courierTrackingCode: consignment.tracking_code,
+            courierName: chosen as Courier,
+            courierConsignmentId: consignment.consignmentId,
+            courierTrackingCode: consignment.trackingCode,
             courierStatus: consignment.status,
             courierStatusUpdatedAt: new Date(),
             courierLastError: null,
-            status: courierOrderStatus[consignment.status] ?? OrderStatus.PROCESSING,
+            status: progressToOrderStatus[adapter.progress(consignment.status)] ?? OrderStatus.PROCESSING,
           },
         }),
         prisma.orderItem.updateMany({
           where: { orderId: order.id, format: PurchaseFormat.PHYSICAL },
           data: {
-            courierName: Courier.STEADFAST,
-            trackingNumber: consignment.tracking_code,
+            courierName: chosen as Courier,
+            trackingNumber: consignment.trackingCode,
             status: OrderItemStatus.SHIPPED,
             shippedAt: new Date(),
           },
         }),
       ])
     );
-    return consignment.tracking_code;
+    return consignment.trackingCode;
   } catch (error) {
-    const message = error instanceof Error ? error.message : 'Unknown Steadfast error';
+    const message = error instanceof Error ? `${adapter.label}: ${error.message}` : `Unknown ${adapter.label} error`;
     await executeDbOperation(prisma =>
       prisma.order.update({
         where: { id: order.id },
@@ -1284,6 +1293,9 @@ const createOrderWithEPS = async (req: Request) => {
       const quote = await buildCheckoutQuote(tx, data, userData.id, { lockCoupon: true });
       assertCheckoutTotal(quote, data.expectedTotal);
       const { total, shippingCost, totalWeight, hasPhysicalItems, deliveryArea } = quote;
+      if (hasPhysicalItems && data.courier) {
+        await assertCourierAvailable(tx, data.courier);
+      }
       if (quote.needsShipping) {
         throw new AppError('Shipping details are required for physical items.', 400);
       }
@@ -1377,6 +1389,7 @@ const createOrderWithEPS = async (req: Request) => {
           : PaymentMethod.ONLINE_PAYMENT,
         shippingCost,
         totalWeight,
+        ...(hasPhysicalItems && data.courier ? { preferredCourier: data.courier } : {}),
         ...(quote.coupon
           ? { couponId: quote.coupon.id, couponCode: quote.coupon.code, discountAmount: quote.discount }
           : {}),
@@ -1937,20 +1950,22 @@ const refreshOrderTracking = async (orderId: string, where: Prisma.OrderWhereInp
   const order = await executeDbOperation(prisma =>
     prisma.order.findFirst({
       where: { id: orderId, ...where },
-      select: { id: true, courierTrackingCode: true, courierStatus: true },
+      select: { id: true, courierTrackingCode: true, courierStatus: true, courierName: true },
     })
   );
   if (!order) {
     throw new Error('Order not found');
   }
+  const adapter = courierAdapter(order.courierName);
   if (!order.courierTrackingCode) {
     return { trackingAvailable: false, courierStatus: null };
   }
 
-  const courierStatus = await getSteadfastStatusByTrackingCode(order.courierTrackingCode);
-  const mappedOrderStatus = courierOrderStatus[courierStatus];
-  const delivered = courierStatus === 'delivered' || courierStatus === 'partial_delivered';
-  const cancelled = courierStatus === 'cancelled' || courierStatus === 'cancelled_approval_pending';
+  const courierStatus = await adapter.getStatus(order.courierTrackingCode);
+  const progress = adapter.progress(courierStatus);
+  const mappedOrderStatus = progressToOrderStatus[progress];
+  const delivered = progress === 'delivered';
+  const cancelled = progress === 'cancelled';
 
   await executeDbOperation(prisma =>
     prisma.$transaction([

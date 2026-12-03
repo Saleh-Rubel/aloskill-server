@@ -42,6 +42,7 @@ export function checkoutFingerprint(data: CheckoutInput): string {
         paymentMethod: data.paymentMethod,
         coupon: data.couponCode ?? null,
         bundles: [...(data.bundleIds ?? [])].sort(),
+        courier: data.courier ?? null,
         shipping: data.shippingDetails,
         expectedTotal: data.expectedTotal,
       })

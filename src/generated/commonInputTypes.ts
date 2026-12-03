@@ -1143,6 +1143,23 @@ export type EnumCouponScopeWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumCouponScopeFilter<$PrismaModel>
 }
 
+export type EnumCourierFilter<$PrismaModel = never> = {
+  equals?: $Enums.Courier | Prisma.EnumCourierFieldRefInput<$PrismaModel>
+  in?: $Enums.Courier[] | Prisma.ListEnumCourierFieldRefInput<$PrismaModel>
+  notIn?: $Enums.Courier[] | Prisma.ListEnumCourierFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCourierFilter<$PrismaModel> | $Enums.Courier
+}
+
+export type EnumCourierWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.Courier | Prisma.EnumCourierFieldRefInput<$PrismaModel>
+  in?: $Enums.Courier[] | Prisma.ListEnumCourierFieldRefInput<$PrismaModel>
+  notIn?: $Enums.Courier[] | Prisma.ListEnumCourierFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCourierWithAggregatesFilter<$PrismaModel> | $Enums.Courier
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCourierFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCourierFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -2245,6 +2262,23 @@ export type NestedEnumCouponScopeWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumCouponScopeFilter<$PrismaModel>
   _max?: Prisma.NestedEnumCouponScopeFilter<$PrismaModel>
+}
+
+export type NestedEnumCourierFilter<$PrismaModel = never> = {
+  equals?: $Enums.Courier | Prisma.EnumCourierFieldRefInput<$PrismaModel>
+  in?: $Enums.Courier[] | Prisma.ListEnumCourierFieldRefInput<$PrismaModel>
+  notIn?: $Enums.Courier[] | Prisma.ListEnumCourierFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCourierFilter<$PrismaModel> | $Enums.Courier
+}
+
+export type NestedEnumCourierWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.Courier | Prisma.EnumCourierFieldRefInput<$PrismaModel>
+  in?: $Enums.Courier[] | Prisma.ListEnumCourierFieldRefInput<$PrismaModel>
+  notIn?: $Enums.Courier[] | Prisma.ListEnumCourierFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCourierWithAggregatesFilter<$PrismaModel> | $Enums.Courier
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCourierFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCourierFilter<$PrismaModel>
 }
 
 

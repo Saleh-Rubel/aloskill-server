@@ -54,6 +54,7 @@ export type OrderMinAggregateOutputType = {
   status: $Enums.OrderStatus | null
   provider: $Enums.PaymentProviders | null
   providerOrderId: string | null
+  preferredCourier: $Enums.Courier | null
   courierName: $Enums.Courier | null
   courierConsignmentId: string | null
   courierTrackingCode: string | null
@@ -83,6 +84,7 @@ export type OrderMaxAggregateOutputType = {
   status: $Enums.OrderStatus | null
   provider: $Enums.PaymentProviders | null
   providerOrderId: string | null
+  preferredCourier: $Enums.Courier | null
   courierName: $Enums.Courier | null
   courierConsignmentId: string | null
   courierTrackingCode: string | null
@@ -113,6 +115,7 @@ export type OrderCountAggregateOutputType = {
   status: number
   provider: number
   providerOrderId: number
+  preferredCourier: number
   courierName: number
   courierConsignmentId: number
   courierTrackingCode: number
@@ -158,6 +161,7 @@ export type OrderMinAggregateInputType = {
   status?: true
   provider?: true
   providerOrderId?: true
+  preferredCourier?: true
   courierName?: true
   courierConsignmentId?: true
   courierTrackingCode?: true
@@ -187,6 +191,7 @@ export type OrderMaxAggregateInputType = {
   status?: true
   provider?: true
   providerOrderId?: true
+  preferredCourier?: true
   courierName?: true
   courierConsignmentId?: true
   courierTrackingCode?: true
@@ -217,6 +222,7 @@ export type OrderCountAggregateInputType = {
   status?: true
   provider?: true
   providerOrderId?: true
+  preferredCourier?: true
   courierName?: true
   courierConsignmentId?: true
   courierTrackingCode?: true
@@ -334,6 +340,7 @@ export type OrderGroupByOutputType = {
   status: $Enums.OrderStatus
   provider: $Enums.PaymentProviders | null
   providerOrderId: string | null
+  preferredCourier: $Enums.Courier | null
   courierName: $Enums.Courier | null
   courierConsignmentId: string | null
   courierTrackingCode: string | null
@@ -387,6 +394,7 @@ export type OrderWhereInput = {
   status?: Prisma.EnumOrderStatusFilter<"Order"> | $Enums.OrderStatus
   provider?: Prisma.EnumPaymentProvidersNullableFilter<"Order"> | $Enums.PaymentProviders | null
   providerOrderId?: Prisma.StringNullableFilter<"Order"> | string | null
+  preferredCourier?: Prisma.EnumCourierNullableFilter<"Order"> | $Enums.Courier | null
   courierName?: Prisma.EnumCourierNullableFilter<"Order"> | $Enums.Courier | null
   courierConsignmentId?: Prisma.StringNullableFilter<"Order"> | string | null
   courierTrackingCode?: Prisma.StringNullableFilter<"Order"> | string | null
@@ -424,6 +432,7 @@ export type OrderOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   provider?: Prisma.SortOrderInput | Prisma.SortOrder
   providerOrderId?: Prisma.SortOrderInput | Prisma.SortOrder
+  preferredCourier?: Prisma.SortOrderInput | Prisma.SortOrder
   courierName?: Prisma.SortOrderInput | Prisma.SortOrder
   courierConsignmentId?: Prisma.SortOrderInput | Prisma.SortOrder
   courierTrackingCode?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -466,6 +475,7 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumOrderStatusFilter<"Order"> | $Enums.OrderStatus
   provider?: Prisma.EnumPaymentProvidersNullableFilter<"Order"> | $Enums.PaymentProviders | null
   providerOrderId?: Prisma.StringNullableFilter<"Order"> | string | null
+  preferredCourier?: Prisma.EnumCourierNullableFilter<"Order"> | $Enums.Courier | null
   courierName?: Prisma.EnumCourierNullableFilter<"Order"> | $Enums.Courier | null
   courierStatus?: Prisma.StringNullableFilter<"Order"> | string | null
   courierStatusUpdatedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
@@ -501,6 +511,7 @@ export type OrderOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   provider?: Prisma.SortOrderInput | Prisma.SortOrder
   providerOrderId?: Prisma.SortOrderInput | Prisma.SortOrder
+  preferredCourier?: Prisma.SortOrderInput | Prisma.SortOrder
   courierName?: Prisma.SortOrderInput | Prisma.SortOrder
   courierConsignmentId?: Prisma.SortOrderInput | Prisma.SortOrder
   courierTrackingCode?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -539,6 +550,7 @@ export type OrderScalarWhereWithAggregatesInput = {
   status?: Prisma.EnumOrderStatusWithAggregatesFilter<"Order"> | $Enums.OrderStatus
   provider?: Prisma.EnumPaymentProvidersNullableWithAggregatesFilter<"Order"> | $Enums.PaymentProviders | null
   providerOrderId?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
+  preferredCourier?: Prisma.EnumCourierNullableWithAggregatesFilter<"Order"> | $Enums.Courier | null
   courierName?: Prisma.EnumCourierNullableWithAggregatesFilter<"Order"> | $Enums.Courier | null
   courierConsignmentId?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
   courierTrackingCode?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
@@ -568,6 +580,7 @@ export type OrderCreateInput = {
   status?: $Enums.OrderStatus
   provider?: $Enums.PaymentProviders | null
   providerOrderId?: string | null
+  preferredCourier?: $Enums.Courier | null
   courierName?: $Enums.Courier | null
   courierConsignmentId?: string | null
   courierTrackingCode?: string | null
@@ -603,6 +616,7 @@ export type OrderUncheckedCreateInput = {
   status?: $Enums.OrderStatus
   provider?: $Enums.PaymentProviders | null
   providerOrderId?: string | null
+  preferredCourier?: $Enums.Courier | null
   courierName?: $Enums.Courier | null
   courierConsignmentId?: string | null
   courierTrackingCode?: string | null
@@ -636,6 +650,7 @@ export type OrderUpdateInput = {
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   provider?: Prisma.NullableEnumPaymentProvidersFieldUpdateOperationsInput | $Enums.PaymentProviders | null
   providerOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredCourier?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierName?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierConsignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   courierTrackingCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -671,6 +686,7 @@ export type OrderUncheckedUpdateInput = {
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   provider?: Prisma.NullableEnumPaymentProvidersFieldUpdateOperationsInput | $Enums.PaymentProviders | null
   providerOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredCourier?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierName?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierConsignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   courierTrackingCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -705,6 +721,7 @@ export type OrderCreateManyInput = {
   status?: $Enums.OrderStatus
   provider?: $Enums.PaymentProviders | null
   providerOrderId?: string | null
+  preferredCourier?: $Enums.Courier | null
   courierName?: $Enums.Courier | null
   courierConsignmentId?: string | null
   courierTrackingCode?: string | null
@@ -734,6 +751,7 @@ export type OrderUpdateManyMutationInput = {
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   provider?: Prisma.NullableEnumPaymentProvidersFieldUpdateOperationsInput | $Enums.PaymentProviders | null
   providerOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredCourier?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierName?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierConsignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   courierTrackingCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -762,6 +780,7 @@ export type OrderUncheckedUpdateManyInput = {
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   provider?: Prisma.NullableEnumPaymentProvidersFieldUpdateOperationsInput | $Enums.PaymentProviders | null
   providerOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredCourier?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierName?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierConsignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   courierTrackingCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -802,6 +821,7 @@ export type OrderCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   provider?: Prisma.SortOrder
   providerOrderId?: Prisma.SortOrder
+  preferredCourier?: Prisma.SortOrder
   courierName?: Prisma.SortOrder
   courierConsignmentId?: Prisma.SortOrder
   courierTrackingCode?: Prisma.SortOrder
@@ -838,6 +858,7 @@ export type OrderMaxOrderByAggregateInput = {
   status?: Prisma.SortOrder
   provider?: Prisma.SortOrder
   providerOrderId?: Prisma.SortOrder
+  preferredCourier?: Prisma.SortOrder
   courierName?: Prisma.SortOrder
   courierConsignmentId?: Prisma.SortOrder
   courierTrackingCode?: Prisma.SortOrder
@@ -867,6 +888,7 @@ export type OrderMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   provider?: Prisma.SortOrder
   providerOrderId?: Prisma.SortOrder
+  preferredCourier?: Prisma.SortOrder
   courierName?: Prisma.SortOrder
   courierConsignmentId?: Prisma.SortOrder
   courierTrackingCode?: Prisma.SortOrder
@@ -1113,6 +1135,7 @@ export type OrderCreateWithoutUserInput = {
   status?: $Enums.OrderStatus
   provider?: $Enums.PaymentProviders | null
   providerOrderId?: string | null
+  preferredCourier?: $Enums.Courier | null
   courierName?: $Enums.Courier | null
   courierConsignmentId?: string | null
   courierTrackingCode?: string | null
@@ -1146,6 +1169,7 @@ export type OrderUncheckedCreateWithoutUserInput = {
   status?: $Enums.OrderStatus
   provider?: $Enums.PaymentProviders | null
   providerOrderId?: string | null
+  preferredCourier?: $Enums.Courier | null
   courierName?: $Enums.Courier | null
   courierConsignmentId?: string | null
   courierTrackingCode?: string | null
@@ -1209,6 +1233,7 @@ export type OrderScalarWhereInput = {
   status?: Prisma.EnumOrderStatusFilter<"Order"> | $Enums.OrderStatus
   provider?: Prisma.EnumPaymentProvidersNullableFilter<"Order"> | $Enums.PaymentProviders | null
   providerOrderId?: Prisma.StringNullableFilter<"Order"> | string | null
+  preferredCourier?: Prisma.EnumCourierNullableFilter<"Order"> | $Enums.Courier | null
   courierName?: Prisma.EnumCourierNullableFilter<"Order"> | $Enums.Courier | null
   courierConsignmentId?: Prisma.StringNullableFilter<"Order"> | string | null
   courierTrackingCode?: Prisma.StringNullableFilter<"Order"> | string | null
@@ -1238,6 +1263,7 @@ export type OrderCreateWithoutOrderItemsInput = {
   status?: $Enums.OrderStatus
   provider?: $Enums.PaymentProviders | null
   providerOrderId?: string | null
+  preferredCourier?: $Enums.Courier | null
   courierName?: $Enums.Courier | null
   courierConsignmentId?: string | null
   courierTrackingCode?: string | null
@@ -1272,6 +1298,7 @@ export type OrderUncheckedCreateWithoutOrderItemsInput = {
   status?: $Enums.OrderStatus
   provider?: $Enums.PaymentProviders | null
   providerOrderId?: string | null
+  preferredCourier?: $Enums.Courier | null
   courierName?: $Enums.Courier | null
   courierConsignmentId?: string | null
   courierTrackingCode?: string | null
@@ -1320,6 +1347,7 @@ export type OrderUpdateWithoutOrderItemsInput = {
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   provider?: Prisma.NullableEnumPaymentProvidersFieldUpdateOperationsInput | $Enums.PaymentProviders | null
   providerOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredCourier?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierName?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierConsignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   courierTrackingCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1354,6 +1382,7 @@ export type OrderUncheckedUpdateWithoutOrderItemsInput = {
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   provider?: Prisma.NullableEnumPaymentProvidersFieldUpdateOperationsInput | $Enums.PaymentProviders | null
   providerOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredCourier?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierName?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierConsignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   courierTrackingCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1386,6 +1415,7 @@ export type OrderCreateWithoutShippingAddressInput = {
   status?: $Enums.OrderStatus
   provider?: $Enums.PaymentProviders | null
   providerOrderId?: string | null
+  preferredCourier?: $Enums.Courier | null
   courierName?: $Enums.Courier | null
   courierConsignmentId?: string | null
   courierTrackingCode?: string | null
@@ -1420,6 +1450,7 @@ export type OrderUncheckedCreateWithoutShippingAddressInput = {
   status?: $Enums.OrderStatus
   provider?: $Enums.PaymentProviders | null
   providerOrderId?: string | null
+  preferredCourier?: $Enums.Courier | null
   courierName?: $Enums.Courier | null
   courierConsignmentId?: string | null
   courierTrackingCode?: string | null
@@ -1478,6 +1509,7 @@ export type OrderCreateWithoutPaymentTransactionsInput = {
   status?: $Enums.OrderStatus
   provider?: $Enums.PaymentProviders | null
   providerOrderId?: string | null
+  preferredCourier?: $Enums.Courier | null
   courierName?: $Enums.Courier | null
   courierConsignmentId?: string | null
   courierTrackingCode?: string | null
@@ -1512,6 +1544,7 @@ export type OrderUncheckedCreateWithoutPaymentTransactionsInput = {
   status?: $Enums.OrderStatus
   provider?: $Enums.PaymentProviders | null
   providerOrderId?: string | null
+  preferredCourier?: $Enums.Courier | null
   courierName?: $Enums.Courier | null
   courierConsignmentId?: string | null
   courierTrackingCode?: string | null
@@ -1560,6 +1593,7 @@ export type OrderUpdateWithoutPaymentTransactionsInput = {
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   provider?: Prisma.NullableEnumPaymentProvidersFieldUpdateOperationsInput | $Enums.PaymentProviders | null
   providerOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredCourier?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierName?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierConsignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   courierTrackingCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1594,6 +1628,7 @@ export type OrderUncheckedUpdateWithoutPaymentTransactionsInput = {
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   provider?: Prisma.NullableEnumPaymentProvidersFieldUpdateOperationsInput | $Enums.PaymentProviders | null
   providerOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredCourier?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierName?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierConsignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   courierTrackingCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1626,6 +1661,7 @@ export type OrderCreateWithoutFinancialEntriesInput = {
   status?: $Enums.OrderStatus
   provider?: $Enums.PaymentProviders | null
   providerOrderId?: string | null
+  preferredCourier?: $Enums.Courier | null
   courierName?: $Enums.Courier | null
   courierConsignmentId?: string | null
   courierTrackingCode?: string | null
@@ -1660,6 +1696,7 @@ export type OrderUncheckedCreateWithoutFinancialEntriesInput = {
   status?: $Enums.OrderStatus
   provider?: $Enums.PaymentProviders | null
   providerOrderId?: string | null
+  preferredCourier?: $Enums.Courier | null
   courierName?: $Enums.Courier | null
   courierConsignmentId?: string | null
   courierTrackingCode?: string | null
@@ -1708,6 +1745,7 @@ export type OrderUpdateWithoutFinancialEntriesInput = {
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   provider?: Prisma.NullableEnumPaymentProvidersFieldUpdateOperationsInput | $Enums.PaymentProviders | null
   providerOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredCourier?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierName?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierConsignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   courierTrackingCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1742,6 +1780,7 @@ export type OrderUncheckedUpdateWithoutFinancialEntriesInput = {
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   provider?: Prisma.NullableEnumPaymentProvidersFieldUpdateOperationsInput | $Enums.PaymentProviders | null
   providerOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredCourier?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierName?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierConsignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   courierTrackingCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1774,6 +1813,7 @@ export type OrderCreateWithoutCouponInput = {
   status?: $Enums.OrderStatus
   provider?: $Enums.PaymentProviders | null
   providerOrderId?: string | null
+  preferredCourier?: $Enums.Courier | null
   courierName?: $Enums.Courier | null
   courierConsignmentId?: string | null
   courierTrackingCode?: string | null
@@ -1808,6 +1848,7 @@ export type OrderUncheckedCreateWithoutCouponInput = {
   status?: $Enums.OrderStatus
   provider?: $Enums.PaymentProviders | null
   providerOrderId?: string | null
+  preferredCourier?: $Enums.Courier | null
   courierName?: $Enums.Courier | null
   courierConsignmentId?: string | null
   courierTrackingCode?: string | null
@@ -1866,6 +1907,7 @@ export type OrderCreateWithoutCouponRedemptionInput = {
   status?: $Enums.OrderStatus
   provider?: $Enums.PaymentProviders | null
   providerOrderId?: string | null
+  preferredCourier?: $Enums.Courier | null
   courierName?: $Enums.Courier | null
   courierConsignmentId?: string | null
   courierTrackingCode?: string | null
@@ -1900,6 +1942,7 @@ export type OrderUncheckedCreateWithoutCouponRedemptionInput = {
   status?: $Enums.OrderStatus
   provider?: $Enums.PaymentProviders | null
   providerOrderId?: string | null
+  preferredCourier?: $Enums.Courier | null
   courierName?: $Enums.Courier | null
   courierConsignmentId?: string | null
   courierTrackingCode?: string | null
@@ -1948,6 +1991,7 @@ export type OrderUpdateWithoutCouponRedemptionInput = {
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   provider?: Prisma.NullableEnumPaymentProvidersFieldUpdateOperationsInput | $Enums.PaymentProviders | null
   providerOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredCourier?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierName?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierConsignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   courierTrackingCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1982,6 +2026,7 @@ export type OrderUncheckedUpdateWithoutCouponRedemptionInput = {
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   provider?: Prisma.NullableEnumPaymentProvidersFieldUpdateOperationsInput | $Enums.PaymentProviders | null
   providerOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredCourier?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierName?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierConsignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   courierTrackingCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2014,6 +2059,7 @@ export type OrderCreateManyUserInput = {
   status?: $Enums.OrderStatus
   provider?: $Enums.PaymentProviders | null
   providerOrderId?: string | null
+  preferredCourier?: $Enums.Courier | null
   courierName?: $Enums.Courier | null
   courierConsignmentId?: string | null
   courierTrackingCode?: string | null
@@ -2043,6 +2089,7 @@ export type OrderUpdateWithoutUserInput = {
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   provider?: Prisma.NullableEnumPaymentProvidersFieldUpdateOperationsInput | $Enums.PaymentProviders | null
   providerOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredCourier?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierName?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierConsignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   courierTrackingCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2076,6 +2123,7 @@ export type OrderUncheckedUpdateWithoutUserInput = {
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   provider?: Prisma.NullableEnumPaymentProvidersFieldUpdateOperationsInput | $Enums.PaymentProviders | null
   providerOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredCourier?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierName?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierConsignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   courierTrackingCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2109,6 +2157,7 @@ export type OrderUncheckedUpdateManyWithoutUserInput = {
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   provider?: Prisma.NullableEnumPaymentProvidersFieldUpdateOperationsInput | $Enums.PaymentProviders | null
   providerOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredCourier?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierName?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierConsignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   courierTrackingCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2139,6 +2188,7 @@ export type OrderCreateManyShippingAddressInput = {
   status?: $Enums.OrderStatus
   provider?: $Enums.PaymentProviders | null
   providerOrderId?: string | null
+  preferredCourier?: $Enums.Courier | null
   courierName?: $Enums.Courier | null
   courierConsignmentId?: string | null
   courierTrackingCode?: string | null
@@ -2167,6 +2217,7 @@ export type OrderUpdateWithoutShippingAddressInput = {
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   provider?: Prisma.NullableEnumPaymentProvidersFieldUpdateOperationsInput | $Enums.PaymentProviders | null
   providerOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredCourier?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierName?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierConsignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   courierTrackingCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2201,6 +2252,7 @@ export type OrderUncheckedUpdateWithoutShippingAddressInput = {
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   provider?: Prisma.NullableEnumPaymentProvidersFieldUpdateOperationsInput | $Enums.PaymentProviders | null
   providerOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredCourier?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierName?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierConsignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   courierTrackingCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2234,6 +2286,7 @@ export type OrderUncheckedUpdateManyWithoutShippingAddressInput = {
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   provider?: Prisma.NullableEnumPaymentProvidersFieldUpdateOperationsInput | $Enums.PaymentProviders | null
   providerOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredCourier?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierName?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierConsignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   courierTrackingCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2263,6 +2316,7 @@ export type OrderCreateManyCouponInput = {
   status?: $Enums.OrderStatus
   provider?: $Enums.PaymentProviders | null
   providerOrderId?: string | null
+  preferredCourier?: $Enums.Courier | null
   courierName?: $Enums.Courier | null
   courierConsignmentId?: string | null
   courierTrackingCode?: string | null
@@ -2291,6 +2345,7 @@ export type OrderUpdateWithoutCouponInput = {
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   provider?: Prisma.NullableEnumPaymentProvidersFieldUpdateOperationsInput | $Enums.PaymentProviders | null
   providerOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredCourier?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierName?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierConsignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   courierTrackingCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2325,6 +2380,7 @@ export type OrderUncheckedUpdateWithoutCouponInput = {
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   provider?: Prisma.NullableEnumPaymentProvidersFieldUpdateOperationsInput | $Enums.PaymentProviders | null
   providerOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredCourier?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierName?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierConsignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   courierTrackingCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2358,6 +2414,7 @@ export type OrderUncheckedUpdateManyWithoutCouponInput = {
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   provider?: Prisma.NullableEnumPaymentProvidersFieldUpdateOperationsInput | $Enums.PaymentProviders | null
   providerOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredCourier?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierName?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
   courierConsignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   courierTrackingCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2436,6 +2493,7 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   status?: boolean
   provider?: boolean
   providerOrderId?: boolean
+  preferredCourier?: boolean
   courierName?: boolean
   courierConsignmentId?: boolean
   courierTrackingCode?: boolean
@@ -2474,6 +2532,7 @@ export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   status?: boolean
   provider?: boolean
   providerOrderId?: boolean
+  preferredCourier?: boolean
   courierName?: boolean
   courierConsignmentId?: boolean
   courierTrackingCode?: boolean
@@ -2507,6 +2566,7 @@ export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   status?: boolean
   provider?: boolean
   providerOrderId?: boolean
+  preferredCourier?: boolean
   courierName?: boolean
   courierConsignmentId?: boolean
   courierTrackingCode?: boolean
@@ -2540,6 +2600,7 @@ export type OrderSelectScalar = {
   status?: boolean
   provider?: boolean
   providerOrderId?: boolean
+  preferredCourier?: boolean
   courierName?: boolean
   courierConsignmentId?: boolean
   courierTrackingCode?: boolean
@@ -2555,7 +2616,7 @@ export type OrderSelectScalar = {
   updatedAt?: boolean
 }
 
-export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"checkoutKey" | "checkoutFingerprint" | "checkoutResult" | "financeSettledAt" | "id" | "userId" | "totalAmount" | "shippingCost" | "totalWeight" | "paymentMethod" | "currency" | "status" | "provider" | "providerOrderId" | "courierName" | "courierConsignmentId" | "courierTrackingCode" | "courierStatus" | "courierStatusUpdatedAt" | "courierLastError" | "stockReservationExpiresAt" | "couponId" | "couponCode" | "discountAmount" | "shippingAddressId" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
+export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"checkoutKey" | "checkoutFingerprint" | "checkoutResult" | "financeSettledAt" | "id" | "userId" | "totalAmount" | "shippingCost" | "totalWeight" | "paymentMethod" | "currency" | "status" | "provider" | "providerOrderId" | "preferredCourier" | "courierName" | "courierConsignmentId" | "courierTrackingCode" | "courierStatus" | "courierStatusUpdatedAt" | "courierLastError" | "stockReservationExpiresAt" | "couponId" | "couponCode" | "discountAmount" | "shippingAddressId" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
 export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   financialEntries?: boolean | Prisma.Order$financialEntriesArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -2603,6 +2664,11 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     status: $Enums.OrderStatus
     provider: $Enums.PaymentProviders | null
     providerOrderId: string | null
+    /**
+     * Courier the buyer chose at checkout; dispatch falls back to another
+     * available courier if this one is paused when the parcel is sent.
+     */
+    preferredCourier: $Enums.Courier | null
     courierName: $Enums.Courier | null
     courierConsignmentId: string | null
     courierTrackingCode: string | null
@@ -3060,6 +3126,7 @@ export interface OrderFieldRefs {
   readonly status: Prisma.FieldRef<"Order", 'OrderStatus'>
   readonly provider: Prisma.FieldRef<"Order", 'PaymentProviders'>
   readonly providerOrderId: Prisma.FieldRef<"Order", 'String'>
+  readonly preferredCourier: Prisma.FieldRef<"Order", 'Courier'>
   readonly courierName: Prisma.FieldRef<"Order", 'Courier'>
   readonly courierConsignmentId: Prisma.FieldRef<"Order", 'String'>
   readonly courierTrackingCode: Prisma.FieldRef<"Order", 'String'>

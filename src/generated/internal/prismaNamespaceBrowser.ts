@@ -110,7 +110,8 @@ export const ModelName = {
   Coupon: 'Coupon',
   CouponRedemption: 'CouponRedemption',
   Bundle: 'Bundle',
-  BundleItem: 'BundleItem'
+  BundleItem: 'BundleItem',
+  CourierSetting: 'CourierSetting'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -680,6 +681,7 @@ export const OrderScalarFieldEnum = {
   status: 'status',
   provider: 'provider',
   providerOrderId: 'providerOrderId',
+  preferredCourier: 'preferredCourier',
   courierName: 'courierName',
   courierConsignmentId: 'courierConsignmentId',
   courierTrackingCode: 'courierTrackingCode',
@@ -1238,6 +1240,18 @@ export const BundleItemScalarFieldEnum = {
 } as const
 
 export type BundleItemScalarFieldEnum = (typeof BundleItemScalarFieldEnum)[keyof typeof BundleItemScalarFieldEnum]
+
+
+export const CourierSettingScalarFieldEnum = {
+  courier: 'courier',
+  isEnabled: 'isEnabled',
+  isPaused: 'isPaused',
+  pauseReason: 'pauseReason',
+  updatedById: 'updatedById',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CourierSettingScalarFieldEnum = (typeof CourierSettingScalarFieldEnum)[keyof typeof CourierSettingScalarFieldEnum]
 
 
 export const SortOrder = {

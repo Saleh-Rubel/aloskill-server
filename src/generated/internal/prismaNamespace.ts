@@ -443,7 +443,8 @@ export const ModelName = {
   Coupon: 'Coupon',
   CouponRedemption: 'CouponRedemption',
   Bundle: 'Bundle',
-  BundleItem: 'BundleItem'
+  BundleItem: 'BundleItem',
+  CourierSetting: 'CourierSetting'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -459,7 +460,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "userSession" | "refreshToken" | "userRoleAssignment" | "permission" | "rolePermission" | "studentProfile" | "instructorProfile" | "instructorSkill" | "socialLink" | "videoUploadJob" | "videoHostingSettings" | "course" | "courseInstructor" | "module" | "lesson" | "lessonFile" | "lessonDiscussion" | "lessonComment" | "enrollment" | "lessonProgress" | "review" | "book" | "bookAuthor" | "bookFile" | "viewLog" | "wishlist" | "order" | "orderItem" | "shippingAddress" | "paymentTransaction" | "payout" | "payoutMethod" | "bankName" | "category" | "bookCategory" | "tag" | "courseTag" | "certificate" | "notification" | "conversation" | "conversationParticipant" | "message" | "quiz" | "quizQuestion" | "questionOption" | "quizResult" | "assignmentSubmission" | "assignmentFile" | "auditLog" | "platformSettings" | "siteAppearance" | "product" | "productReceipt" | "financialEntry" | "payoutItem" | "coupon" | "couponRedemption" | "bundle" | "bundleItem"
+    modelProps: "user" | "userSession" | "refreshToken" | "userRoleAssignment" | "permission" | "rolePermission" | "studentProfile" | "instructorProfile" | "instructorSkill" | "socialLink" | "videoUploadJob" | "videoHostingSettings" | "course" | "courseInstructor" | "module" | "lesson" | "lessonFile" | "lessonDiscussion" | "lessonComment" | "enrollment" | "lessonProgress" | "review" | "book" | "bookAuthor" | "bookFile" | "viewLog" | "wishlist" | "order" | "orderItem" | "shippingAddress" | "paymentTransaction" | "payout" | "payoutMethod" | "bankName" | "category" | "bookCategory" | "tag" | "courseTag" | "certificate" | "notification" | "conversation" | "conversationParticipant" | "message" | "quiz" | "quizQuestion" | "questionOption" | "quizResult" | "assignmentSubmission" | "assignmentFile" | "auditLog" | "platformSettings" | "siteAppearance" | "product" | "productReceipt" | "financialEntry" | "payoutItem" | "coupon" | "couponRedemption" | "bundle" | "bundleItem" | "courierSetting"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -4903,6 +4904,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CourierSetting: {
+      payload: Prisma.$CourierSettingPayload<ExtArgs>
+      fields: Prisma.CourierSettingFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CourierSettingFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourierSettingPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CourierSettingFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourierSettingPayload>
+        }
+        findFirst: {
+          args: Prisma.CourierSettingFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourierSettingPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CourierSettingFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourierSettingPayload>
+        }
+        findMany: {
+          args: Prisma.CourierSettingFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourierSettingPayload>[]
+        }
+        create: {
+          args: Prisma.CourierSettingCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourierSettingPayload>
+        }
+        createMany: {
+          args: Prisma.CourierSettingCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CourierSettingCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourierSettingPayload>[]
+        }
+        delete: {
+          args: Prisma.CourierSettingDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourierSettingPayload>
+        }
+        update: {
+          args: Prisma.CourierSettingUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourierSettingPayload>
+        }
+        deleteMany: {
+          args: Prisma.CourierSettingDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CourierSettingUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CourierSettingUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourierSettingPayload>[]
+        }
+        upsert: {
+          args: Prisma.CourierSettingUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourierSettingPayload>
+        }
+        aggregate: {
+          args: Prisma.CourierSettingAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCourierSetting>
+        }
+        groupBy: {
+          args: Prisma.CourierSettingGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CourierSettingGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CourierSettingCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CourierSettingCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -5493,6 +5568,7 @@ export const OrderScalarFieldEnum = {
   status: 'status',
   provider: 'provider',
   providerOrderId: 'providerOrderId',
+  preferredCourier: 'preferredCourier',
   courierName: 'courierName',
   courierConsignmentId: 'courierConsignmentId',
   courierTrackingCode: 'courierTrackingCode',
@@ -6051,6 +6127,18 @@ export const BundleItemScalarFieldEnum = {
 } as const
 
 export type BundleItemScalarFieldEnum = (typeof BundleItemScalarFieldEnum)[keyof typeof BundleItemScalarFieldEnum]
+
+
+export const CourierSettingScalarFieldEnum = {
+  courier: 'courier',
+  isEnabled: 'isEnabled',
+  isPaused: 'isPaused',
+  pauseReason: 'pauseReason',
+  updatedById: 'updatedById',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CourierSettingScalarFieldEnum = (typeof CourierSettingScalarFieldEnum)[keyof typeof CourierSettingScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -6975,6 +7063,7 @@ export type GlobalOmitConfig = {
   couponRedemption?: Prisma.CouponRedemptionOmit
   bundle?: Prisma.BundleOmit
   bundleItem?: Prisma.BundleItemOmit
+  courierSetting?: Prisma.CourierSettingOmit
 }
 
 /* Types for Logging */

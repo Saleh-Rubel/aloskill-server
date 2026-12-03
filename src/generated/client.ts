@@ -345,3 +345,9 @@ export type Bundle = Prisma.BundleModel
  * A course or an e-book in a bundle (exactly one of courseId and bookId).
  */
 export type BundleItem = Prisma.BundleItemModel
+/**
+ * Model CourierSetting
+ * Admin switches per courier. A courier gets parcels only when it is
+ * integrated in code, has credentials, is enabled and is not paused.
+ */
+export type CourierSetting = Prisma.CourierSettingModel
