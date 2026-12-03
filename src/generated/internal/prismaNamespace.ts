@@ -5566,11 +5566,13 @@ export const PlatformSettingsScalarFieldEnum = {
   favicon: 'favicon',
   contactEmail: 'contactEmail',
   supportPhone: 'supportPhone',
-  smtpHost: 'smtpHost',
-  smtpPort: 'smtpPort',
-  smtpUser: 'smtpUser',
-  smtpPassword: 'smtpPassword',
+  seoTitle: 'seoTitle',
+  seoDescription: 'seoDescription',
+  ogImage: 'ogImage',
+  whatsappNumber: 'whatsappNumber',
+  whatsappMessage: 'whatsappMessage',
   maintenanceMode: 'maintenanceMode',
+  maintenanceMessage: 'maintenanceMessage',
   registrationOpen: 'registrationOpen'
 } as const
 

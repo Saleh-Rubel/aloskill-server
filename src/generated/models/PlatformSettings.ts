@@ -33,7 +33,6 @@ export type PlatformSettingsAvgAggregateOutputType = {
   coursePlatformFeeValue: runtime.Decimal | null
   holdingPeriodDays: number | null
   minimumPayout: runtime.Decimal | null
-  smtpPort: number | null
 }
 
 export type PlatformSettingsSumAggregateOutputType = {
@@ -43,7 +42,6 @@ export type PlatformSettingsSumAggregateOutputType = {
   coursePlatformFeeValue: runtime.Decimal | null
   holdingPeriodDays: number | null
   minimumPayout: runtime.Decimal | null
-  smtpPort: number | null
 }
 
 export type PlatformSettingsMinAggregateOutputType = {
@@ -63,11 +61,13 @@ export type PlatformSettingsMinAggregateOutputType = {
   favicon: string | null
   contactEmail: string | null
   supportPhone: string | null
-  smtpHost: string | null
-  smtpPort: number | null
-  smtpUser: string | null
-  smtpPassword: string | null
+  seoTitle: string | null
+  seoDescription: string | null
+  ogImage: string | null
+  whatsappNumber: string | null
+  whatsappMessage: string | null
   maintenanceMode: boolean | null
+  maintenanceMessage: string | null
   registrationOpen: boolean | null
 }
 
@@ -88,11 +88,13 @@ export type PlatformSettingsMaxAggregateOutputType = {
   favicon: string | null
   contactEmail: string | null
   supportPhone: string | null
-  smtpHost: string | null
-  smtpPort: number | null
-  smtpUser: string | null
-  smtpPassword: string | null
+  seoTitle: string | null
+  seoDescription: string | null
+  ogImage: string | null
+  whatsappNumber: string | null
+  whatsappMessage: string | null
   maintenanceMode: boolean | null
+  maintenanceMessage: string | null
   registrationOpen: boolean | null
 }
 
@@ -113,11 +115,13 @@ export type PlatformSettingsCountAggregateOutputType = {
   favicon: number
   contactEmail: number
   supportPhone: number
-  smtpHost: number
-  smtpPort: number
-  smtpUser: number
-  smtpPassword: number
+  seoTitle: number
+  seoDescription: number
+  ogImage: number
+  whatsappNumber: number
+  whatsappMessage: number
   maintenanceMode: number
+  maintenanceMessage: number
   registrationOpen: number
   _all: number
 }
@@ -130,7 +134,6 @@ export type PlatformSettingsAvgAggregateInputType = {
   coursePlatformFeeValue?: true
   holdingPeriodDays?: true
   minimumPayout?: true
-  smtpPort?: true
 }
 
 export type PlatformSettingsSumAggregateInputType = {
@@ -140,7 +143,6 @@ export type PlatformSettingsSumAggregateInputType = {
   coursePlatformFeeValue?: true
   holdingPeriodDays?: true
   minimumPayout?: true
-  smtpPort?: true
 }
 
 export type PlatformSettingsMinAggregateInputType = {
@@ -160,11 +162,13 @@ export type PlatformSettingsMinAggregateInputType = {
   favicon?: true
   contactEmail?: true
   supportPhone?: true
-  smtpHost?: true
-  smtpPort?: true
-  smtpUser?: true
-  smtpPassword?: true
+  seoTitle?: true
+  seoDescription?: true
+  ogImage?: true
+  whatsappNumber?: true
+  whatsappMessage?: true
   maintenanceMode?: true
+  maintenanceMessage?: true
   registrationOpen?: true
 }
 
@@ -185,11 +189,13 @@ export type PlatformSettingsMaxAggregateInputType = {
   favicon?: true
   contactEmail?: true
   supportPhone?: true
-  smtpHost?: true
-  smtpPort?: true
-  smtpUser?: true
-  smtpPassword?: true
+  seoTitle?: true
+  seoDescription?: true
+  ogImage?: true
+  whatsappNumber?: true
+  whatsappMessage?: true
   maintenanceMode?: true
+  maintenanceMessage?: true
   registrationOpen?: true
 }
 
@@ -210,11 +216,13 @@ export type PlatformSettingsCountAggregateInputType = {
   favicon?: true
   contactEmail?: true
   supportPhone?: true
-  smtpHost?: true
-  smtpPort?: true
-  smtpUser?: true
-  smtpPassword?: true
+  seoTitle?: true
+  seoDescription?: true
+  ogImage?: true
+  whatsappNumber?: true
+  whatsappMessage?: true
   maintenanceMode?: true
+  maintenanceMessage?: true
   registrationOpen?: true
   _all?: true
 }
@@ -322,11 +330,13 @@ export type PlatformSettingsGroupByOutputType = {
   favicon: string | null
   contactEmail: string | null
   supportPhone: string | null
-  smtpHost: string | null
-  smtpPort: number | null
-  smtpUser: string | null
-  smtpPassword: string | null
+  seoTitle: string | null
+  seoDescription: string | null
+  ogImage: string | null
+  whatsappNumber: string | null
+  whatsappMessage: string | null
   maintenanceMode: boolean
+  maintenanceMessage: string | null
   registrationOpen: boolean
   _count: PlatformSettingsCountAggregateOutputType | null
   _avg: PlatformSettingsAvgAggregateOutputType | null
@@ -370,11 +380,13 @@ export type PlatformSettingsWhereInput = {
   favicon?: Prisma.StringNullableFilter<"PlatformSettings"> | string | null
   contactEmail?: Prisma.StringNullableFilter<"PlatformSettings"> | string | null
   supportPhone?: Prisma.StringNullableFilter<"PlatformSettings"> | string | null
-  smtpHost?: Prisma.StringNullableFilter<"PlatformSettings"> | string | null
-  smtpPort?: Prisma.IntNullableFilter<"PlatformSettings"> | number | null
-  smtpUser?: Prisma.StringNullableFilter<"PlatformSettings"> | string | null
-  smtpPassword?: Prisma.StringNullableFilter<"PlatformSettings"> | string | null
+  seoTitle?: Prisma.StringNullableFilter<"PlatformSettings"> | string | null
+  seoDescription?: Prisma.StringNullableFilter<"PlatformSettings"> | string | null
+  ogImage?: Prisma.StringNullableFilter<"PlatformSettings"> | string | null
+  whatsappNumber?: Prisma.StringNullableFilter<"PlatformSettings"> | string | null
+  whatsappMessage?: Prisma.StringNullableFilter<"PlatformSettings"> | string | null
   maintenanceMode?: Prisma.BoolFilter<"PlatformSettings"> | boolean
+  maintenanceMessage?: Prisma.StringNullableFilter<"PlatformSettings"> | string | null
   registrationOpen?: Prisma.BoolFilter<"PlatformSettings"> | boolean
 }
 
@@ -395,11 +407,13 @@ export type PlatformSettingsOrderByWithRelationInput = {
   favicon?: Prisma.SortOrderInput | Prisma.SortOrder
   contactEmail?: Prisma.SortOrderInput | Prisma.SortOrder
   supportPhone?: Prisma.SortOrderInput | Prisma.SortOrder
-  smtpHost?: Prisma.SortOrderInput | Prisma.SortOrder
-  smtpPort?: Prisma.SortOrderInput | Prisma.SortOrder
-  smtpUser?: Prisma.SortOrderInput | Prisma.SortOrder
-  smtpPassword?: Prisma.SortOrderInput | Prisma.SortOrder
+  seoTitle?: Prisma.SortOrderInput | Prisma.SortOrder
+  seoDescription?: Prisma.SortOrderInput | Prisma.SortOrder
+  ogImage?: Prisma.SortOrderInput | Prisma.SortOrder
+  whatsappNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  whatsappMessage?: Prisma.SortOrderInput | Prisma.SortOrder
   maintenanceMode?: Prisma.SortOrder
+  maintenanceMessage?: Prisma.SortOrderInput | Prisma.SortOrder
   registrationOpen?: Prisma.SortOrder
 }
 
@@ -423,11 +437,13 @@ export type PlatformSettingsWhereUniqueInput = Prisma.AtLeast<{
   favicon?: Prisma.StringNullableFilter<"PlatformSettings"> | string | null
   contactEmail?: Prisma.StringNullableFilter<"PlatformSettings"> | string | null
   supportPhone?: Prisma.StringNullableFilter<"PlatformSettings"> | string | null
-  smtpHost?: Prisma.StringNullableFilter<"PlatformSettings"> | string | null
-  smtpPort?: Prisma.IntNullableFilter<"PlatformSettings"> | number | null
-  smtpUser?: Prisma.StringNullableFilter<"PlatformSettings"> | string | null
-  smtpPassword?: Prisma.StringNullableFilter<"PlatformSettings"> | string | null
+  seoTitle?: Prisma.StringNullableFilter<"PlatformSettings"> | string | null
+  seoDescription?: Prisma.StringNullableFilter<"PlatformSettings"> | string | null
+  ogImage?: Prisma.StringNullableFilter<"PlatformSettings"> | string | null
+  whatsappNumber?: Prisma.StringNullableFilter<"PlatformSettings"> | string | null
+  whatsappMessage?: Prisma.StringNullableFilter<"PlatformSettings"> | string | null
   maintenanceMode?: Prisma.BoolFilter<"PlatformSettings"> | boolean
+  maintenanceMessage?: Prisma.StringNullableFilter<"PlatformSettings"> | string | null
   registrationOpen?: Prisma.BoolFilter<"PlatformSettings"> | boolean
 }, "id">
 
@@ -448,11 +464,13 @@ export type PlatformSettingsOrderByWithAggregationInput = {
   favicon?: Prisma.SortOrderInput | Prisma.SortOrder
   contactEmail?: Prisma.SortOrderInput | Prisma.SortOrder
   supportPhone?: Prisma.SortOrderInput | Prisma.SortOrder
-  smtpHost?: Prisma.SortOrderInput | Prisma.SortOrder
-  smtpPort?: Prisma.SortOrderInput | Prisma.SortOrder
-  smtpUser?: Prisma.SortOrderInput | Prisma.SortOrder
-  smtpPassword?: Prisma.SortOrderInput | Prisma.SortOrder
+  seoTitle?: Prisma.SortOrderInput | Prisma.SortOrder
+  seoDescription?: Prisma.SortOrderInput | Prisma.SortOrder
+  ogImage?: Prisma.SortOrderInput | Prisma.SortOrder
+  whatsappNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  whatsappMessage?: Prisma.SortOrderInput | Prisma.SortOrder
   maintenanceMode?: Prisma.SortOrder
+  maintenanceMessage?: Prisma.SortOrderInput | Prisma.SortOrder
   registrationOpen?: Prisma.SortOrder
   _count?: Prisma.PlatformSettingsCountOrderByAggregateInput
   _avg?: Prisma.PlatformSettingsAvgOrderByAggregateInput
@@ -481,11 +499,13 @@ export type PlatformSettingsScalarWhereWithAggregatesInput = {
   favicon?: Prisma.StringNullableWithAggregatesFilter<"PlatformSettings"> | string | null
   contactEmail?: Prisma.StringNullableWithAggregatesFilter<"PlatformSettings"> | string | null
   supportPhone?: Prisma.StringNullableWithAggregatesFilter<"PlatformSettings"> | string | null
-  smtpHost?: Prisma.StringNullableWithAggregatesFilter<"PlatformSettings"> | string | null
-  smtpPort?: Prisma.IntNullableWithAggregatesFilter<"PlatformSettings"> | number | null
-  smtpUser?: Prisma.StringNullableWithAggregatesFilter<"PlatformSettings"> | string | null
-  smtpPassword?: Prisma.StringNullableWithAggregatesFilter<"PlatformSettings"> | string | null
+  seoTitle?: Prisma.StringNullableWithAggregatesFilter<"PlatformSettings"> | string | null
+  seoDescription?: Prisma.StringNullableWithAggregatesFilter<"PlatformSettings"> | string | null
+  ogImage?: Prisma.StringNullableWithAggregatesFilter<"PlatformSettings"> | string | null
+  whatsappNumber?: Prisma.StringNullableWithAggregatesFilter<"PlatformSettings"> | string | null
+  whatsappMessage?: Prisma.StringNullableWithAggregatesFilter<"PlatformSettings"> | string | null
   maintenanceMode?: Prisma.BoolWithAggregatesFilter<"PlatformSettings"> | boolean
+  maintenanceMessage?: Prisma.StringNullableWithAggregatesFilter<"PlatformSettings"> | string | null
   registrationOpen?: Prisma.BoolWithAggregatesFilter<"PlatformSettings"> | boolean
 }
 
@@ -506,11 +526,13 @@ export type PlatformSettingsCreateInput = {
   favicon?: string | null
   contactEmail?: string | null
   supportPhone?: string | null
-  smtpHost?: string | null
-  smtpPort?: number | null
-  smtpUser?: string | null
-  smtpPassword?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
+  ogImage?: string | null
+  whatsappNumber?: string | null
+  whatsappMessage?: string | null
   maintenanceMode?: boolean
+  maintenanceMessage?: string | null
   registrationOpen?: boolean
 }
 
@@ -531,11 +553,13 @@ export type PlatformSettingsUncheckedCreateInput = {
   favicon?: string | null
   contactEmail?: string | null
   supportPhone?: string | null
-  smtpHost?: string | null
-  smtpPort?: number | null
-  smtpUser?: string | null
-  smtpPassword?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
+  ogImage?: string | null
+  whatsappNumber?: string | null
+  whatsappMessage?: string | null
   maintenanceMode?: boolean
+  maintenanceMessage?: string | null
   registrationOpen?: boolean
 }
 
@@ -556,11 +580,13 @@ export type PlatformSettingsUpdateInput = {
   favicon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   supportPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  smtpHost?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  smtpPort?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  smtpUser?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  smtpPassword?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ogImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maintenanceMode?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maintenanceMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registrationOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
@@ -581,11 +607,13 @@ export type PlatformSettingsUncheckedUpdateInput = {
   favicon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   supportPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  smtpHost?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  smtpPort?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  smtpUser?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  smtpPassword?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ogImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maintenanceMode?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maintenanceMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registrationOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
@@ -606,11 +634,13 @@ export type PlatformSettingsCreateManyInput = {
   favicon?: string | null
   contactEmail?: string | null
   supportPhone?: string | null
-  smtpHost?: string | null
-  smtpPort?: number | null
-  smtpUser?: string | null
-  smtpPassword?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
+  ogImage?: string | null
+  whatsappNumber?: string | null
+  whatsappMessage?: string | null
   maintenanceMode?: boolean
+  maintenanceMessage?: string | null
   registrationOpen?: boolean
 }
 
@@ -631,11 +661,13 @@ export type PlatformSettingsUpdateManyMutationInput = {
   favicon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   supportPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  smtpHost?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  smtpPort?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  smtpUser?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  smtpPassword?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ogImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maintenanceMode?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maintenanceMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registrationOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
@@ -656,11 +688,13 @@ export type PlatformSettingsUncheckedUpdateManyInput = {
   favicon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   supportPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  smtpHost?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  smtpPort?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  smtpUser?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  smtpPassword?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ogImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maintenanceMode?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maintenanceMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registrationOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
@@ -681,11 +715,13 @@ export type PlatformSettingsCountOrderByAggregateInput = {
   favicon?: Prisma.SortOrder
   contactEmail?: Prisma.SortOrder
   supportPhone?: Prisma.SortOrder
-  smtpHost?: Prisma.SortOrder
-  smtpPort?: Prisma.SortOrder
-  smtpUser?: Prisma.SortOrder
-  smtpPassword?: Prisma.SortOrder
+  seoTitle?: Prisma.SortOrder
+  seoDescription?: Prisma.SortOrder
+  ogImage?: Prisma.SortOrder
+  whatsappNumber?: Prisma.SortOrder
+  whatsappMessage?: Prisma.SortOrder
   maintenanceMode?: Prisma.SortOrder
+  maintenanceMessage?: Prisma.SortOrder
   registrationOpen?: Prisma.SortOrder
 }
 
@@ -696,7 +732,6 @@ export type PlatformSettingsAvgOrderByAggregateInput = {
   coursePlatformFeeValue?: Prisma.SortOrder
   holdingPeriodDays?: Prisma.SortOrder
   minimumPayout?: Prisma.SortOrder
-  smtpPort?: Prisma.SortOrder
 }
 
 export type PlatformSettingsMaxOrderByAggregateInput = {
@@ -716,11 +751,13 @@ export type PlatformSettingsMaxOrderByAggregateInput = {
   favicon?: Prisma.SortOrder
   contactEmail?: Prisma.SortOrder
   supportPhone?: Prisma.SortOrder
-  smtpHost?: Prisma.SortOrder
-  smtpPort?: Prisma.SortOrder
-  smtpUser?: Prisma.SortOrder
-  smtpPassword?: Prisma.SortOrder
+  seoTitle?: Prisma.SortOrder
+  seoDescription?: Prisma.SortOrder
+  ogImage?: Prisma.SortOrder
+  whatsappNumber?: Prisma.SortOrder
+  whatsappMessage?: Prisma.SortOrder
   maintenanceMode?: Prisma.SortOrder
+  maintenanceMessage?: Prisma.SortOrder
   registrationOpen?: Prisma.SortOrder
 }
 
@@ -741,11 +778,13 @@ export type PlatformSettingsMinOrderByAggregateInput = {
   favicon?: Prisma.SortOrder
   contactEmail?: Prisma.SortOrder
   supportPhone?: Prisma.SortOrder
-  smtpHost?: Prisma.SortOrder
-  smtpPort?: Prisma.SortOrder
-  smtpUser?: Prisma.SortOrder
-  smtpPassword?: Prisma.SortOrder
+  seoTitle?: Prisma.SortOrder
+  seoDescription?: Prisma.SortOrder
+  ogImage?: Prisma.SortOrder
+  whatsappNumber?: Prisma.SortOrder
+  whatsappMessage?: Prisma.SortOrder
   maintenanceMode?: Prisma.SortOrder
+  maintenanceMessage?: Prisma.SortOrder
   registrationOpen?: Prisma.SortOrder
 }
 
@@ -756,7 +795,6 @@ export type PlatformSettingsSumOrderByAggregateInput = {
   coursePlatformFeeValue?: Prisma.SortOrder
   holdingPeriodDays?: Prisma.SortOrder
   minimumPayout?: Prisma.SortOrder
-  smtpPort?: Prisma.SortOrder
 }
 
 export type EnumPlatformFeeTypeFieldUpdateOperationsInput = {
@@ -782,11 +820,13 @@ export type PlatformSettingsSelect<ExtArgs extends runtime.Types.Extensions.Inte
   favicon?: boolean
   contactEmail?: boolean
   supportPhone?: boolean
-  smtpHost?: boolean
-  smtpPort?: boolean
-  smtpUser?: boolean
-  smtpPassword?: boolean
+  seoTitle?: boolean
+  seoDescription?: boolean
+  ogImage?: boolean
+  whatsappNumber?: boolean
+  whatsappMessage?: boolean
   maintenanceMode?: boolean
+  maintenanceMessage?: boolean
   registrationOpen?: boolean
 }, ExtArgs["result"]["platformSettings"]>
 
@@ -807,11 +847,13 @@ export type PlatformSettingsSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   favicon?: boolean
   contactEmail?: boolean
   supportPhone?: boolean
-  smtpHost?: boolean
-  smtpPort?: boolean
-  smtpUser?: boolean
-  smtpPassword?: boolean
+  seoTitle?: boolean
+  seoDescription?: boolean
+  ogImage?: boolean
+  whatsappNumber?: boolean
+  whatsappMessage?: boolean
   maintenanceMode?: boolean
+  maintenanceMessage?: boolean
   registrationOpen?: boolean
 }, ExtArgs["result"]["platformSettings"]>
 
@@ -832,11 +874,13 @@ export type PlatformSettingsSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   favicon?: boolean
   contactEmail?: boolean
   supportPhone?: boolean
-  smtpHost?: boolean
-  smtpPort?: boolean
-  smtpUser?: boolean
-  smtpPassword?: boolean
+  seoTitle?: boolean
+  seoDescription?: boolean
+  ogImage?: boolean
+  whatsappNumber?: boolean
+  whatsappMessage?: boolean
   maintenanceMode?: boolean
+  maintenanceMessage?: boolean
   registrationOpen?: boolean
 }, ExtArgs["result"]["platformSettings"]>
 
@@ -857,15 +901,17 @@ export type PlatformSettingsSelectScalar = {
   favicon?: boolean
   contactEmail?: boolean
   supportPhone?: boolean
-  smtpHost?: boolean
-  smtpPort?: boolean
-  smtpUser?: boolean
-  smtpPassword?: boolean
+  seoTitle?: boolean
+  seoDescription?: boolean
+  ogImage?: boolean
+  whatsappNumber?: boolean
+  whatsappMessage?: boolean
   maintenanceMode?: boolean
+  maintenanceMessage?: boolean
   registrationOpen?: boolean
 }
 
-export type PlatformSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"globalProductCommission" | "globalBookCommission" | "globalCourseCommission" | "coursePlatformFeeType" | "coursePlatformFeeValue" | "holdingPeriodDays" | "minimumPayout" | "financeActivatedAt" | "id" | "createdAt" | "updatedAt" | "platformName" | "logo" | "favicon" | "contactEmail" | "supportPhone" | "smtpHost" | "smtpPort" | "smtpUser" | "smtpPassword" | "maintenanceMode" | "registrationOpen", ExtArgs["result"]["platformSettings"]>
+export type PlatformSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"globalProductCommission" | "globalBookCommission" | "globalCourseCommission" | "coursePlatformFeeType" | "coursePlatformFeeValue" | "holdingPeriodDays" | "minimumPayout" | "financeActivatedAt" | "id" | "createdAt" | "updatedAt" | "platformName" | "logo" | "favicon" | "contactEmail" | "supportPhone" | "seoTitle" | "seoDescription" | "ogImage" | "whatsappNumber" | "whatsappMessage" | "maintenanceMode" | "maintenanceMessage" | "registrationOpen", ExtArgs["result"]["platformSettings"]>
 
 export type $PlatformSettingsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "PlatformSettings"
@@ -887,11 +933,13 @@ export type $PlatformSettingsPayload<ExtArgs extends runtime.Types.Extensions.In
     favicon: string | null
     contactEmail: string | null
     supportPhone: string | null
-    smtpHost: string | null
-    smtpPort: number | null
-    smtpUser: string | null
-    smtpPassword: string | null
+    seoTitle: string | null
+    seoDescription: string | null
+    ogImage: string | null
+    whatsappNumber: string | null
+    whatsappMessage: string | null
     maintenanceMode: boolean
+    maintenanceMessage: string | null
     registrationOpen: boolean
   }, ExtArgs["result"]["platformSettings"]>
   composites: {}
@@ -1332,11 +1380,13 @@ export interface PlatformSettingsFieldRefs {
   readonly favicon: Prisma.FieldRef<"PlatformSettings", 'String'>
   readonly contactEmail: Prisma.FieldRef<"PlatformSettings", 'String'>
   readonly supportPhone: Prisma.FieldRef<"PlatformSettings", 'String'>
-  readonly smtpHost: Prisma.FieldRef<"PlatformSettings", 'String'>
-  readonly smtpPort: Prisma.FieldRef<"PlatformSettings", 'Int'>
-  readonly smtpUser: Prisma.FieldRef<"PlatformSettings", 'String'>
-  readonly smtpPassword: Prisma.FieldRef<"PlatformSettings", 'String'>
+  readonly seoTitle: Prisma.FieldRef<"PlatformSettings", 'String'>
+  readonly seoDescription: Prisma.FieldRef<"PlatformSettings", 'String'>
+  readonly ogImage: Prisma.FieldRef<"PlatformSettings", 'String'>
+  readonly whatsappNumber: Prisma.FieldRef<"PlatformSettings", 'String'>
+  readonly whatsappMessage: Prisma.FieldRef<"PlatformSettings", 'String'>
   readonly maintenanceMode: Prisma.FieldRef<"PlatformSettings", 'Boolean'>
+  readonly maintenanceMessage: Prisma.FieldRef<"PlatformSettings", 'String'>
   readonly registrationOpen: Prisma.FieldRef<"PlatformSettings", 'Boolean'>
 }
     

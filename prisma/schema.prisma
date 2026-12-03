@@ -1592,15 +1592,19 @@ model PlatformSettings {
   contactEmail String?
   supportPhone String?
 
-  // === EMAIL SETTINGS (for verification/reset emails) ===
-  smtpHost     String?
-  smtpPort     Int?
-  smtpUser     String?
-  smtpPassword String?
+  // === SEO (default site metadata) ===
+  seoTitle       String?
+  seoDescription String?
+  ogImage        String?
+
+  // === WHATSAPP QUICK CONTACT (wa.me link, no WhatsApp API) ===
+  whatsappNumber  String?
+  whatsappMessage String?
 
   // === BASIC SETTINGS ===
-  maintenanceMode  Boolean @default(false)
-  registrationOpen Boolean @default(true)
+  maintenanceMode    Boolean @default(false)
+  maintenanceMessage String?
+  registrationOpen   Boolean @default(true)
 
   @@map("platform_settings")
 }

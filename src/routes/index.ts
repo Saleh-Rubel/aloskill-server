@@ -13,6 +13,7 @@ import { VideoRoutes } from '../modules/course/video.routes.js';
 import { CourseRoutes } from '../modules/course/course.routes.js';
 import { NotificationRoutes } from '../modules/notification/notification.routes.js';
 import { OrderRoutes } from '../modules/order/order.routes.js';
+import { SettingsRoutes } from '../modules/settings/settings.routes.js';
 import { UserRoutes } from '../modules/user/user.routes.js';
 
 const router = express.Router({ caseSensitive: true });
@@ -29,6 +30,7 @@ const moduleRoutes = [
   { path: '/book', route: BookRoutes },
   { path: '/admin', route: AdminRoutes },
   { path: '/appearance', route: AppearanceRoutes },
+  { path: '/settings', route: SettingsRoutes },
   { path: '/cart', route: CartRoutes },
   { path: '/chat', route: ChatRoutes },
   { path: '/notifications', route: NotificationRoutes },
