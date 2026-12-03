@@ -29,6 +29,7 @@ export type LessonDiscussionMinAggregateOutputType = {
   lessonId: string | null
   createdById: string | null
   title: string | null
+  answeredAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
   deletedAt: Date | null
@@ -39,6 +40,7 @@ export type LessonDiscussionMaxAggregateOutputType = {
   lessonId: string | null
   createdById: string | null
   title: string | null
+  answeredAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
   deletedAt: Date | null
@@ -49,6 +51,7 @@ export type LessonDiscussionCountAggregateOutputType = {
   lessonId: number
   createdById: number
   title: number
+  answeredAt: number
   createdAt: number
   updatedAt: number
   deletedAt: number
@@ -61,6 +64,7 @@ export type LessonDiscussionMinAggregateInputType = {
   lessonId?: true
   createdById?: true
   title?: true
+  answeredAt?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -71,6 +75,7 @@ export type LessonDiscussionMaxAggregateInputType = {
   lessonId?: true
   createdById?: true
   title?: true
+  answeredAt?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -81,6 +86,7 @@ export type LessonDiscussionCountAggregateInputType = {
   lessonId?: true
   createdById?: true
   title?: true
+  answeredAt?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -164,6 +170,7 @@ export type LessonDiscussionGroupByOutputType = {
   lessonId: string
   createdById: string
   title: string | null
+  answeredAt: Date | null
   createdAt: Date
   updatedAt: Date
   deletedAt: Date | null
@@ -195,6 +202,7 @@ export type LessonDiscussionWhereInput = {
   lessonId?: Prisma.StringFilter<"LessonDiscussion"> | string
   createdById?: Prisma.StringFilter<"LessonDiscussion"> | string
   title?: Prisma.StringNullableFilter<"LessonDiscussion"> | string | null
+  answeredAt?: Prisma.DateTimeNullableFilter<"LessonDiscussion"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"LessonDiscussion"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"LessonDiscussion"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"LessonDiscussion"> | Date | string | null
@@ -208,6 +216,7 @@ export type LessonDiscussionOrderByWithRelationInput = {
   lessonId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   title?: Prisma.SortOrderInput | Prisma.SortOrder
+  answeredAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -224,6 +233,7 @@ export type LessonDiscussionWhereUniqueInput = Prisma.AtLeast<{
   lessonId?: Prisma.StringFilter<"LessonDiscussion"> | string
   createdById?: Prisma.StringFilter<"LessonDiscussion"> | string
   title?: Prisma.StringNullableFilter<"LessonDiscussion"> | string | null
+  answeredAt?: Prisma.DateTimeNullableFilter<"LessonDiscussion"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"LessonDiscussion"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"LessonDiscussion"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"LessonDiscussion"> | Date | string | null
@@ -237,6 +247,7 @@ export type LessonDiscussionOrderByWithAggregationInput = {
   lessonId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   title?: Prisma.SortOrderInput | Prisma.SortOrder
+  answeredAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -253,6 +264,7 @@ export type LessonDiscussionScalarWhereWithAggregatesInput = {
   lessonId?: Prisma.StringWithAggregatesFilter<"LessonDiscussion"> | string
   createdById?: Prisma.StringWithAggregatesFilter<"LessonDiscussion"> | string
   title?: Prisma.StringNullableWithAggregatesFilter<"LessonDiscussion"> | string | null
+  answeredAt?: Prisma.DateTimeNullableWithAggregatesFilter<"LessonDiscussion"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"LessonDiscussion"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"LessonDiscussion"> | Date | string
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"LessonDiscussion"> | Date | string | null
@@ -261,6 +273,7 @@ export type LessonDiscussionScalarWhereWithAggregatesInput = {
 export type LessonDiscussionCreateInput = {
   id?: string
   title?: string | null
+  answeredAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -274,6 +287,7 @@ export type LessonDiscussionUncheckedCreateInput = {
   lessonId: string
   createdById: string
   title?: string | null
+  answeredAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -283,6 +297,7 @@ export type LessonDiscussionUncheckedCreateInput = {
 export type LessonDiscussionUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  answeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -296,6 +311,7 @@ export type LessonDiscussionUncheckedUpdateInput = {
   lessonId?: Prisma.StringFieldUpdateOperationsInput | string
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  answeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -307,6 +323,7 @@ export type LessonDiscussionCreateManyInput = {
   lessonId: string
   createdById: string
   title?: string | null
+  answeredAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -315,6 +332,7 @@ export type LessonDiscussionCreateManyInput = {
 export type LessonDiscussionUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  answeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -325,6 +343,7 @@ export type LessonDiscussionUncheckedUpdateManyInput = {
   lessonId?: Prisma.StringFieldUpdateOperationsInput | string
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  answeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -345,6 +364,7 @@ export type LessonDiscussionCountOrderByAggregateInput = {
   lessonId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  answeredAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -355,6 +375,7 @@ export type LessonDiscussionMaxOrderByAggregateInput = {
   lessonId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  answeredAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -365,6 +386,7 @@ export type LessonDiscussionMinOrderByAggregateInput = {
   lessonId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  answeredAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -476,6 +498,7 @@ export type LessonDiscussionUpdateOneRequiredWithoutCommentsNestedInput = {
 export type LessonDiscussionCreateWithoutCreatedByInput = {
   id?: string
   title?: string | null
+  answeredAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -487,6 +510,7 @@ export type LessonDiscussionUncheckedCreateWithoutCreatedByInput = {
   id?: string
   lessonId: string
   title?: string | null
+  answeredAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -527,6 +551,7 @@ export type LessonDiscussionScalarWhereInput = {
   lessonId?: Prisma.StringFilter<"LessonDiscussion"> | string
   createdById?: Prisma.StringFilter<"LessonDiscussion"> | string
   title?: Prisma.StringNullableFilter<"LessonDiscussion"> | string | null
+  answeredAt?: Prisma.DateTimeNullableFilter<"LessonDiscussion"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"LessonDiscussion"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"LessonDiscussion"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"LessonDiscussion"> | Date | string | null
@@ -535,6 +560,7 @@ export type LessonDiscussionScalarWhereInput = {
 export type LessonDiscussionCreateWithoutLessonInput = {
   id?: string
   title?: string | null
+  answeredAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -546,6 +572,7 @@ export type LessonDiscussionUncheckedCreateWithoutLessonInput = {
   id?: string
   createdById: string
   title?: string | null
+  answeredAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -581,6 +608,7 @@ export type LessonDiscussionUpdateManyWithWhereWithoutLessonInput = {
 export type LessonDiscussionCreateWithoutCommentsInput = {
   id?: string
   title?: string | null
+  answeredAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -593,6 +621,7 @@ export type LessonDiscussionUncheckedCreateWithoutCommentsInput = {
   lessonId: string
   createdById: string
   title?: string | null
+  answeredAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -617,6 +646,7 @@ export type LessonDiscussionUpdateToOneWithWhereWithoutCommentsInput = {
 export type LessonDiscussionUpdateWithoutCommentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  answeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -629,6 +659,7 @@ export type LessonDiscussionUncheckedUpdateWithoutCommentsInput = {
   lessonId?: Prisma.StringFieldUpdateOperationsInput | string
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  answeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -638,6 +669,7 @@ export type LessonDiscussionCreateManyCreatedByInput = {
   id?: string
   lessonId: string
   title?: string | null
+  answeredAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -646,6 +678,7 @@ export type LessonDiscussionCreateManyCreatedByInput = {
 export type LessonDiscussionUpdateWithoutCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  answeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -657,6 +690,7 @@ export type LessonDiscussionUncheckedUpdateWithoutCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   lessonId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  answeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -667,6 +701,7 @@ export type LessonDiscussionUncheckedUpdateManyWithoutCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   lessonId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  answeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -676,6 +711,7 @@ export type LessonDiscussionCreateManyLessonInput = {
   id?: string
   createdById: string
   title?: string | null
+  answeredAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -684,6 +720,7 @@ export type LessonDiscussionCreateManyLessonInput = {
 export type LessonDiscussionUpdateWithoutLessonInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  answeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -695,6 +732,7 @@ export type LessonDiscussionUncheckedUpdateWithoutLessonInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  answeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -705,6 +743,7 @@ export type LessonDiscussionUncheckedUpdateManyWithoutLessonInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  answeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -746,6 +785,7 @@ export type LessonDiscussionSelect<ExtArgs extends runtime.Types.Extensions.Inte
   lessonId?: boolean
   createdById?: boolean
   title?: boolean
+  answeredAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
@@ -760,6 +800,7 @@ export type LessonDiscussionSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   lessonId?: boolean
   createdById?: boolean
   title?: boolean
+  answeredAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
@@ -772,6 +813,7 @@ export type LessonDiscussionSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   lessonId?: boolean
   createdById?: boolean
   title?: boolean
+  answeredAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
@@ -784,12 +826,13 @@ export type LessonDiscussionSelectScalar = {
   lessonId?: boolean
   createdById?: boolean
   title?: boolean
+  answeredAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
 }
 
-export type LessonDiscussionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "lessonId" | "createdById" | "title" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["lessonDiscussion"]>
+export type LessonDiscussionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "lessonId" | "createdById" | "title" | "answeredAt" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["lessonDiscussion"]>
 export type LessonDiscussionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   lesson?: boolean | Prisma.LessonDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -817,6 +860,10 @@ export type $LessonDiscussionPayload<ExtArgs extends runtime.Types.Extensions.In
     lessonId: string
     createdById: string
     title: string | null
+    /**
+     * Set when an instructor of the course has replied.
+     */
+    answeredAt: Date | null
     createdAt: Date
     updatedAt: Date
     deletedAt: Date | null
@@ -1250,6 +1297,7 @@ export interface LessonDiscussionFieldRefs {
   readonly lessonId: Prisma.FieldRef<"LessonDiscussion", 'String'>
   readonly createdById: Prisma.FieldRef<"LessonDiscussion", 'String'>
   readonly title: Prisma.FieldRef<"LessonDiscussion", 'String'>
+  readonly answeredAt: Prisma.FieldRef<"LessonDiscussion", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"LessonDiscussion", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"LessonDiscussion", 'DateTime'>
   readonly deletedAt: Prisma.FieldRef<"LessonDiscussion", 'DateTime'>

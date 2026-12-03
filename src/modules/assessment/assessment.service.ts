@@ -4,6 +4,7 @@ import type { Prisma } from '../../generated/client.js';
 import { AppError } from '../../middleware/errorHandler.js';
 import { assertCourseEditor, identity } from '../course/video.service.js';
 import { deadline, expired, grade, publicQuestions, validateAnswers, type Answers, type AttemptData } from './assessment.logic.js';
+import { syncEnrollmentProgress } from '../learning/learning.progress.js';
 
 type Tx = Prisma.TransactionClient;
 const lessonInclude = { module: { include: { course: true } }, quiz: { include: { questions: { orderBy: { position: 'asc' as const }, include: { options: { orderBy: { position: 'asc' as const } } } } } } };
@@ -50,6 +51,7 @@ async function completeStandalone(tx: Tx, userId: string, lessonId: string, cour
   await tx.lessonProgress.upsert({ where: { userId_lessonId: { userId, lessonId } },
     create: { userId, lessonId, courseId, completed: true, progressValue: 100, lastPosition: 0, completedAt: new Date() },
     update: { completed: true, progressValue: 100, completedAt: new Date() } });
+  await syncEnrollmentProgress(tx, userId, courseId);
 }
 
 export async function overview(req: Request) {

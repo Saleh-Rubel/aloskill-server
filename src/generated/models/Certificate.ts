@@ -29,6 +29,9 @@ export type CertificateMinAggregateOutputType = {
   enrollmentId: string | null
   certificateUrl: string | null
   certificateHash: string | null
+  studentName: string | null
+  courseTitle: string | null
+  instructorName: string | null
   issuedAt: Date | null
   expiresAt: Date | null
   verified: boolean | null
@@ -44,6 +47,9 @@ export type CertificateMaxAggregateOutputType = {
   enrollmentId: string | null
   certificateUrl: string | null
   certificateHash: string | null
+  studentName: string | null
+  courseTitle: string | null
+  instructorName: string | null
   issuedAt: Date | null
   expiresAt: Date | null
   verified: boolean | null
@@ -59,6 +65,9 @@ export type CertificateCountAggregateOutputType = {
   enrollmentId: number
   certificateUrl: number
   certificateHash: number
+  studentName: number
+  courseTitle: number
+  instructorName: number
   issuedAt: number
   expiresAt: number
   verified: number
@@ -76,6 +85,9 @@ export type CertificateMinAggregateInputType = {
   enrollmentId?: true
   certificateUrl?: true
   certificateHash?: true
+  studentName?: true
+  courseTitle?: true
+  instructorName?: true
   issuedAt?: true
   expiresAt?: true
   verified?: true
@@ -91,6 +103,9 @@ export type CertificateMaxAggregateInputType = {
   enrollmentId?: true
   certificateUrl?: true
   certificateHash?: true
+  studentName?: true
+  courseTitle?: true
+  instructorName?: true
   issuedAt?: true
   expiresAt?: true
   verified?: true
@@ -106,6 +121,9 @@ export type CertificateCountAggregateInputType = {
   enrollmentId?: true
   certificateUrl?: true
   certificateHash?: true
+  studentName?: true
+  courseTitle?: true
+  instructorName?: true
   issuedAt?: true
   expiresAt?: true
   verified?: true
@@ -194,6 +212,9 @@ export type CertificateGroupByOutputType = {
   enrollmentId: string
   certificateUrl: string
   certificateHash: string
+  studentName: string | null
+  courseTitle: string | null
+  instructorName: string | null
   issuedAt: Date
   expiresAt: Date | null
   verified: boolean
@@ -230,6 +251,9 @@ export type CertificateWhereInput = {
   enrollmentId?: Prisma.StringFilter<"Certificate"> | string
   certificateUrl?: Prisma.StringFilter<"Certificate"> | string
   certificateHash?: Prisma.StringFilter<"Certificate"> | string
+  studentName?: Prisma.StringNullableFilter<"Certificate"> | string | null
+  courseTitle?: Prisma.StringNullableFilter<"Certificate"> | string | null
+  instructorName?: Prisma.StringNullableFilter<"Certificate"> | string | null
   issuedAt?: Prisma.DateTimeFilter<"Certificate"> | Date | string
   expiresAt?: Prisma.DateTimeNullableFilter<"Certificate"> | Date | string | null
   verified?: Prisma.BoolFilter<"Certificate"> | boolean
@@ -246,6 +270,9 @@ export type CertificateOrderByWithRelationInput = {
   enrollmentId?: Prisma.SortOrder
   certificateUrl?: Prisma.SortOrder
   certificateHash?: Prisma.SortOrder
+  studentName?: Prisma.SortOrderInput | Prisma.SortOrder
+  courseTitle?: Prisma.SortOrderInput | Prisma.SortOrder
+  instructorName?: Prisma.SortOrderInput | Prisma.SortOrder
   issuedAt?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   verified?: Prisma.SortOrder
@@ -265,6 +292,9 @@ export type CertificateWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.CertificateWhereInput[]
   NOT?: Prisma.CertificateWhereInput | Prisma.CertificateWhereInput[]
   certificateUrl?: Prisma.StringFilter<"Certificate"> | string
+  studentName?: Prisma.StringNullableFilter<"Certificate"> | string | null
+  courseTitle?: Prisma.StringNullableFilter<"Certificate"> | string | null
+  instructorName?: Prisma.StringNullableFilter<"Certificate"> | string | null
   issuedAt?: Prisma.DateTimeFilter<"Certificate"> | Date | string
   expiresAt?: Prisma.DateTimeNullableFilter<"Certificate"> | Date | string | null
   verified?: Prisma.BoolFilter<"Certificate"> | boolean
@@ -281,6 +311,9 @@ export type CertificateOrderByWithAggregationInput = {
   enrollmentId?: Prisma.SortOrder
   certificateUrl?: Prisma.SortOrder
   certificateHash?: Prisma.SortOrder
+  studentName?: Prisma.SortOrderInput | Prisma.SortOrder
+  courseTitle?: Prisma.SortOrderInput | Prisma.SortOrder
+  instructorName?: Prisma.SortOrderInput | Prisma.SortOrder
   issuedAt?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   verified?: Prisma.SortOrder
@@ -302,6 +335,9 @@ export type CertificateScalarWhereWithAggregatesInput = {
   enrollmentId?: Prisma.StringWithAggregatesFilter<"Certificate"> | string
   certificateUrl?: Prisma.StringWithAggregatesFilter<"Certificate"> | string
   certificateHash?: Prisma.StringWithAggregatesFilter<"Certificate"> | string
+  studentName?: Prisma.StringNullableWithAggregatesFilter<"Certificate"> | string | null
+  courseTitle?: Prisma.StringNullableWithAggregatesFilter<"Certificate"> | string | null
+  instructorName?: Prisma.StringNullableWithAggregatesFilter<"Certificate"> | string | null
   issuedAt?: Prisma.DateTimeWithAggregatesFilter<"Certificate"> | Date | string
   expiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Certificate"> | Date | string | null
   verified?: Prisma.BoolWithAggregatesFilter<"Certificate"> | boolean
@@ -316,6 +352,9 @@ export type CertificateCreateInput = {
   id?: string
   certificateUrl: string
   certificateHash: string
+  studentName?: string | null
+  courseTitle?: string | null
+  instructorName?: string | null
   issuedAt?: Date | string
   expiresAt?: Date | string | null
   verified?: boolean
@@ -332,6 +371,9 @@ export type CertificateUncheckedCreateInput = {
   enrollmentId: string
   certificateUrl: string
   certificateHash: string
+  studentName?: string | null
+  courseTitle?: string | null
+  instructorName?: string | null
   issuedAt?: Date | string
   expiresAt?: Date | string | null
   verified?: boolean
@@ -346,6 +388,9 @@ export type CertificateUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   certificateUrl?: Prisma.StringFieldUpdateOperationsInput | string
   certificateHash?: Prisma.StringFieldUpdateOperationsInput | string
+  studentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instructorName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -362,6 +407,9 @@ export type CertificateUncheckedUpdateInput = {
   enrollmentId?: Prisma.StringFieldUpdateOperationsInput | string
   certificateUrl?: Prisma.StringFieldUpdateOperationsInput | string
   certificateHash?: Prisma.StringFieldUpdateOperationsInput | string
+  studentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instructorName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -377,6 +425,9 @@ export type CertificateCreateManyInput = {
   enrollmentId: string
   certificateUrl: string
   certificateHash: string
+  studentName?: string | null
+  courseTitle?: string | null
+  instructorName?: string | null
   issuedAt?: Date | string
   expiresAt?: Date | string | null
   verified?: boolean
@@ -391,6 +442,9 @@ export type CertificateUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   certificateUrl?: Prisma.StringFieldUpdateOperationsInput | string
   certificateHash?: Prisma.StringFieldUpdateOperationsInput | string
+  studentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instructorName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -406,6 +460,9 @@ export type CertificateUncheckedUpdateManyInput = {
   enrollmentId?: Prisma.StringFieldUpdateOperationsInput | string
   certificateUrl?: Prisma.StringFieldUpdateOperationsInput | string
   certificateHash?: Prisma.StringFieldUpdateOperationsInput | string
+  studentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instructorName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -426,6 +483,9 @@ export type CertificateCountOrderByAggregateInput = {
   enrollmentId?: Prisma.SortOrder
   certificateUrl?: Prisma.SortOrder
   certificateHash?: Prisma.SortOrder
+  studentName?: Prisma.SortOrder
+  courseTitle?: Prisma.SortOrder
+  instructorName?: Prisma.SortOrder
   issuedAt?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   verified?: Prisma.SortOrder
@@ -441,6 +501,9 @@ export type CertificateMaxOrderByAggregateInput = {
   enrollmentId?: Prisma.SortOrder
   certificateUrl?: Prisma.SortOrder
   certificateHash?: Prisma.SortOrder
+  studentName?: Prisma.SortOrder
+  courseTitle?: Prisma.SortOrder
+  instructorName?: Prisma.SortOrder
   issuedAt?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   verified?: Prisma.SortOrder
@@ -456,6 +519,9 @@ export type CertificateMinOrderByAggregateInput = {
   enrollmentId?: Prisma.SortOrder
   certificateUrl?: Prisma.SortOrder
   certificateHash?: Prisma.SortOrder
+  studentName?: Prisma.SortOrder
+  courseTitle?: Prisma.SortOrder
+  instructorName?: Prisma.SortOrder
   issuedAt?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   verified?: Prisma.SortOrder
@@ -502,6 +568,9 @@ export type CertificateCreateWithoutEnrollmentInput = {
   id?: string
   certificateUrl: string
   certificateHash: string
+  studentName?: string | null
+  courseTitle?: string | null
+  instructorName?: string | null
   issuedAt?: Date | string
   expiresAt?: Date | string | null
   verified?: boolean
@@ -516,6 +585,9 @@ export type CertificateUncheckedCreateWithoutEnrollmentInput = {
   id?: string
   certificateUrl: string
   certificateHash: string
+  studentName?: string | null
+  courseTitle?: string | null
+  instructorName?: string | null
   issuedAt?: Date | string
   expiresAt?: Date | string | null
   verified?: boolean
@@ -546,6 +618,9 @@ export type CertificateUpdateWithoutEnrollmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   certificateUrl?: Prisma.StringFieldUpdateOperationsInput | string
   certificateHash?: Prisma.StringFieldUpdateOperationsInput | string
+  studentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instructorName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -560,6 +635,9 @@ export type CertificateUncheckedUpdateWithoutEnrollmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   certificateUrl?: Prisma.StringFieldUpdateOperationsInput | string
   certificateHash?: Prisma.StringFieldUpdateOperationsInput | string
+  studentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instructorName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -577,6 +655,9 @@ export type CertificateSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   enrollmentId?: boolean
   certificateUrl?: boolean
   certificateHash?: boolean
+  studentName?: boolean
+  courseTitle?: boolean
+  instructorName?: boolean
   issuedAt?: boolean
   expiresAt?: boolean
   verified?: boolean
@@ -593,6 +674,9 @@ export type CertificateSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   enrollmentId?: boolean
   certificateUrl?: boolean
   certificateHash?: boolean
+  studentName?: boolean
+  courseTitle?: boolean
+  instructorName?: boolean
   issuedAt?: boolean
   expiresAt?: boolean
   verified?: boolean
@@ -609,6 +693,9 @@ export type CertificateSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   enrollmentId?: boolean
   certificateUrl?: boolean
   certificateHash?: boolean
+  studentName?: boolean
+  courseTitle?: boolean
+  instructorName?: boolean
   issuedAt?: boolean
   expiresAt?: boolean
   verified?: boolean
@@ -625,6 +712,9 @@ export type CertificateSelectScalar = {
   enrollmentId?: boolean
   certificateUrl?: boolean
   certificateHash?: boolean
+  studentName?: boolean
+  courseTitle?: boolean
+  instructorName?: boolean
   issuedAt?: boolean
   expiresAt?: boolean
   verified?: boolean
@@ -635,7 +725,7 @@ export type CertificateSelectScalar = {
   revokedAt?: boolean
 }
 
-export type CertificateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "enrollmentId" | "certificateUrl" | "certificateHash" | "issuedAt" | "expiresAt" | "verified" | "verifiedBy" | "verifiedAt" | "revoked" | "revokedReason" | "revokedAt", ExtArgs["result"]["certificate"]>
+export type CertificateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "enrollmentId" | "certificateUrl" | "certificateHash" | "studentName" | "courseTitle" | "instructorName" | "issuedAt" | "expiresAt" | "verified" | "verifiedBy" | "verifiedAt" | "revoked" | "revokedReason" | "revokedAt", ExtArgs["result"]["certificate"]>
 export type CertificateInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   enrollment?: boolean | Prisma.EnrollmentDefaultArgs<ExtArgs>
 }
@@ -655,7 +745,16 @@ export type $CertificatePayload<ExtArgs extends runtime.Types.Extensions.Interna
     id: string
     enrollmentId: string
     certificateUrl: string
+    /**
+     * Public verification code shown on the certificate (/certificates/<code>).
+     */
     certificateHash: string
+    /**
+     * Names as they were when the certificate was issued.
+     */
+    studentName: string | null
+    courseTitle: string | null
+    instructorName: string | null
     issuedAt: Date
     expiresAt: Date | null
     verified: boolean
@@ -1092,6 +1191,9 @@ export interface CertificateFieldRefs {
   readonly enrollmentId: Prisma.FieldRef<"Certificate", 'String'>
   readonly certificateUrl: Prisma.FieldRef<"Certificate", 'String'>
   readonly certificateHash: Prisma.FieldRef<"Certificate", 'String'>
+  readonly studentName: Prisma.FieldRef<"Certificate", 'String'>
+  readonly courseTitle: Prisma.FieldRef<"Certificate", 'String'>
+  readonly instructorName: Prisma.FieldRef<"Certificate", 'String'>
   readonly issuedAt: Prisma.FieldRef<"Certificate", 'DateTime'>
   readonly expiresAt: Prisma.FieldRef<"Certificate", 'DateTime'>
   readonly verified: Prisma.FieldRef<"Certificate", 'Boolean'>

@@ -327,6 +327,7 @@ model User {
   books                    Book[]
   products                 Product[]
   LessonDiscussion         LessonDiscussion[]
+  lessonNotes              LessonNote[]
   LessonComment            LessonComment[]
   QuizResult               QuizResult[]
   assignmentSubmissions    AssignmentSubmission[]
@@ -782,6 +783,7 @@ model Lesson {
   adminNote     String?
 
   progressRecords LessonProgress[]
+  learnerNotes    LessonNote[]
   discussions     LessonDiscussion[]
   quiz            Quiz?
   assignment      Json?
@@ -813,6 +815,8 @@ model LessonDiscussion {
   createdById String
 
   title     String?
+  /// Set when an instructor of the course has replied.
+  answeredAt DateTime?
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
   deletedAt DateTime?
@@ -1362,7 +1366,12 @@ model Certificate {
   enrollment      Enrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
   enrollmentId    String     @unique
   certificateUrl  String
+  /// Public verification code shown on the certificate (/certificates/<code>).
   certificateHash String     @unique
+  /// Names as they were when the certificate was issued.
+  studentName     String?
+  courseTitle     String?
+  instructorName  String?
 
   issuedAt  DateTime  @default(now())
   expiresAt DateTime?
@@ -1907,4 +1916,22 @@ model CourierSetting {
   updatedAt   DateTime @updatedAt
 
   @@map("courier_settings")
+}
+
+/// A learner's private note on a lesson, optionally pinned to a video time.
+model LessonNote {
+  id              String   @id @default(uuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lessonId        String
+  lesson          Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  courseId        String
+  content         String   @db.VarChar(5000)
+  positionSeconds Int?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([userId, lessonId])
+  @@index([userId, courseId])
+  @@map("lesson_notes")
 }

@@ -30,6 +30,7 @@ import {
   Prisma,
 } from '../../generated/client.js';
 import type { CreateCoursePayload } from './course.validation.js';
+import { syncEnrollmentProgress } from '../learning/learning.progress.js';
 
 /**
  * Access tokens created by older auth code contain email + role but no user id.
@@ -2617,6 +2618,10 @@ const updateLessonProgress = async (req: Request) => {
   if (!updateData.id) {
     throw new Error('Failed to update lesson for lessonProgress');
   }
+  // Keep the enrollment's course progress (and completion) in step.
+  await executeDbOperation(prisma => syncEnrollmentProgress(prisma, userId, courseId)).catch(error =>
+    console.error('Course progress sync failed', error)
+  );
   return lessonId;
 };
 

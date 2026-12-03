@@ -444,7 +444,8 @@ export const ModelName = {
   CouponRedemption: 'CouponRedemption',
   Bundle: 'Bundle',
   BundleItem: 'BundleItem',
-  CourierSetting: 'CourierSetting'
+  CourierSetting: 'CourierSetting',
+  LessonNote: 'LessonNote'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -460,7 +461,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "userSession" | "refreshToken" | "userRoleAssignment" | "permission" | "rolePermission" | "studentProfile" | "instructorProfile" | "instructorSkill" | "socialLink" | "videoUploadJob" | "videoHostingSettings" | "course" | "courseInstructor" | "module" | "lesson" | "lessonFile" | "lessonDiscussion" | "lessonComment" | "enrollment" | "lessonProgress" | "review" | "book" | "bookAuthor" | "bookFile" | "viewLog" | "wishlist" | "order" | "orderItem" | "shippingAddress" | "paymentTransaction" | "payout" | "payoutMethod" | "bankName" | "category" | "bookCategory" | "tag" | "courseTag" | "certificate" | "notification" | "conversation" | "conversationParticipant" | "message" | "quiz" | "quizQuestion" | "questionOption" | "quizResult" | "assignmentSubmission" | "assignmentFile" | "auditLog" | "platformSettings" | "siteAppearance" | "product" | "productReceipt" | "financialEntry" | "payoutItem" | "coupon" | "couponRedemption" | "bundle" | "bundleItem" | "courierSetting"
+    modelProps: "user" | "userSession" | "refreshToken" | "userRoleAssignment" | "permission" | "rolePermission" | "studentProfile" | "instructorProfile" | "instructorSkill" | "socialLink" | "videoUploadJob" | "videoHostingSettings" | "course" | "courseInstructor" | "module" | "lesson" | "lessonFile" | "lessonDiscussion" | "lessonComment" | "enrollment" | "lessonProgress" | "review" | "book" | "bookAuthor" | "bookFile" | "viewLog" | "wishlist" | "order" | "orderItem" | "shippingAddress" | "paymentTransaction" | "payout" | "payoutMethod" | "bankName" | "category" | "bookCategory" | "tag" | "courseTag" | "certificate" | "notification" | "conversation" | "conversationParticipant" | "message" | "quiz" | "quizQuestion" | "questionOption" | "quizResult" | "assignmentSubmission" | "assignmentFile" | "auditLog" | "platformSettings" | "siteAppearance" | "product" | "productReceipt" | "financialEntry" | "payoutItem" | "coupon" | "couponRedemption" | "bundle" | "bundleItem" | "courierSetting" | "lessonNote"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -4978,6 +4979,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    LessonNote: {
+      payload: Prisma.$LessonNotePayload<ExtArgs>
+      fields: Prisma.LessonNoteFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LessonNoteFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonNotePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LessonNoteFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonNotePayload>
+        }
+        findFirst: {
+          args: Prisma.LessonNoteFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonNotePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LessonNoteFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonNotePayload>
+        }
+        findMany: {
+          args: Prisma.LessonNoteFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonNotePayload>[]
+        }
+        create: {
+          args: Prisma.LessonNoteCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonNotePayload>
+        }
+        createMany: {
+          args: Prisma.LessonNoteCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LessonNoteCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonNotePayload>[]
+        }
+        delete: {
+          args: Prisma.LessonNoteDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonNotePayload>
+        }
+        update: {
+          args: Prisma.LessonNoteUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonNotePayload>
+        }
+        deleteMany: {
+          args: Prisma.LessonNoteDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LessonNoteUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LessonNoteUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonNotePayload>[]
+        }
+        upsert: {
+          args: Prisma.LessonNoteUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonNotePayload>
+        }
+        aggregate: {
+          args: Prisma.LessonNoteAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLessonNote>
+        }
+        groupBy: {
+          args: Prisma.LessonNoteGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LessonNoteGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LessonNoteCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LessonNoteCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -5376,6 +5451,7 @@ export const LessonDiscussionScalarFieldEnum = {
   lessonId: 'lessonId',
   createdById: 'createdById',
   title: 'title',
+  answeredAt: 'answeredAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -5751,6 +5827,9 @@ export const CertificateScalarFieldEnum = {
   enrollmentId: 'enrollmentId',
   certificateUrl: 'certificateUrl',
   certificateHash: 'certificateHash',
+  studentName: 'studentName',
+  courseTitle: 'courseTitle',
+  instructorName: 'instructorName',
   issuedAt: 'issuedAt',
   expiresAt: 'expiresAt',
   verified: 'verified',
@@ -6139,6 +6218,20 @@ export const CourierSettingScalarFieldEnum = {
 } as const
 
 export type CourierSettingScalarFieldEnum = (typeof CourierSettingScalarFieldEnum)[keyof typeof CourierSettingScalarFieldEnum]
+
+
+export const LessonNoteScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  lessonId: 'lessonId',
+  courseId: 'courseId',
+  content: 'content',
+  positionSeconds: 'positionSeconds',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LessonNoteScalarFieldEnum = (typeof LessonNoteScalarFieldEnum)[keyof typeof LessonNoteScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -7064,6 +7157,7 @@ export type GlobalOmitConfig = {
   bundle?: Prisma.BundleOmit
   bundleItem?: Prisma.BundleItemOmit
   courierSetting?: Prisma.CourierSettingOmit
+  lessonNote?: Prisma.LessonNoteOmit
 }
 
 /* Types for Logging */

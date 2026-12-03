@@ -379,6 +379,7 @@ export type LessonWhereInput = {
   module?: Prisma.XOR<Prisma.ModuleScalarRelationFilter, Prisma.ModuleWhereInput>
   files?: Prisma.LessonFileListRelationFilter
   progressRecords?: Prisma.LessonProgressListRelationFilter
+  learnerNotes?: Prisma.LessonNoteListRelationFilter
   discussions?: Prisma.LessonDiscussionListRelationFilter
   quiz?: Prisma.XOR<Prisma.QuizNullableScalarRelationFilter, Prisma.QuizWhereInput> | null
   assignmentSubmissions?: Prisma.AssignmentSubmissionListRelationFilter
@@ -413,6 +414,7 @@ export type LessonOrderByWithRelationInput = {
   module?: Prisma.ModuleOrderByWithRelationInput
   files?: Prisma.LessonFileOrderByRelationAggregateInput
   progressRecords?: Prisma.LessonProgressOrderByRelationAggregateInput
+  learnerNotes?: Prisma.LessonNoteOrderByRelationAggregateInput
   discussions?: Prisma.LessonDiscussionOrderByRelationAggregateInput
   quiz?: Prisma.QuizOrderByWithRelationInput
   assignmentSubmissions?: Prisma.AssignmentSubmissionOrderByRelationAggregateInput
@@ -450,6 +452,7 @@ export type LessonWhereUniqueInput = Prisma.AtLeast<{
   module?: Prisma.XOR<Prisma.ModuleScalarRelationFilter, Prisma.ModuleWhereInput>
   files?: Prisma.LessonFileListRelationFilter
   progressRecords?: Prisma.LessonProgressListRelationFilter
+  learnerNotes?: Prisma.LessonNoteListRelationFilter
   discussions?: Prisma.LessonDiscussionListRelationFilter
   quiz?: Prisma.XOR<Prisma.QuizNullableScalarRelationFilter, Prisma.QuizWhereInput> | null
   assignmentSubmissions?: Prisma.AssignmentSubmissionListRelationFilter
@@ -547,6 +550,7 @@ export type LessonCreateInput = {
   module: Prisma.ModuleCreateNestedOneWithoutLessonsInput
   files?: Prisma.LessonFileCreateNestedManyWithoutLessonInput
   progressRecords?: Prisma.LessonProgressCreateNestedManyWithoutLessonInput
+  learnerNotes?: Prisma.LessonNoteCreateNestedManyWithoutLessonInput
   discussions?: Prisma.LessonDiscussionCreateNestedManyWithoutLessonInput
   quiz?: Prisma.QuizCreateNestedOneWithoutLessonInput
   assignmentSubmissions?: Prisma.AssignmentSubmissionCreateNestedManyWithoutLessonInput
@@ -580,6 +584,7 @@ export type LessonUncheckedCreateInput = {
   assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   files?: Prisma.LessonFileUncheckedCreateNestedManyWithoutLessonInput
   progressRecords?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutLessonInput
+  learnerNotes?: Prisma.LessonNoteUncheckedCreateNestedManyWithoutLessonInput
   discussions?: Prisma.LessonDiscussionUncheckedCreateNestedManyWithoutLessonInput
   quiz?: Prisma.QuizUncheckedCreateNestedOneWithoutLessonInput
   assignmentSubmissions?: Prisma.AssignmentSubmissionUncheckedCreateNestedManyWithoutLessonInput
@@ -613,6 +618,7 @@ export type LessonUpdateInput = {
   module?: Prisma.ModuleUpdateOneRequiredWithoutLessonsNestedInput
   files?: Prisma.LessonFileUpdateManyWithoutLessonNestedInput
   progressRecords?: Prisma.LessonProgressUpdateManyWithoutLessonNestedInput
+  learnerNotes?: Prisma.LessonNoteUpdateManyWithoutLessonNestedInput
   discussions?: Prisma.LessonDiscussionUpdateManyWithoutLessonNestedInput
   quiz?: Prisma.QuizUpdateOneWithoutLessonNestedInput
   assignmentSubmissions?: Prisma.AssignmentSubmissionUpdateManyWithoutLessonNestedInput
@@ -646,6 +652,7 @@ export type LessonUncheckedUpdateInput = {
   assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   files?: Prisma.LessonFileUncheckedUpdateManyWithoutLessonNestedInput
   progressRecords?: Prisma.LessonProgressUncheckedUpdateManyWithoutLessonNestedInput
+  learnerNotes?: Prisma.LessonNoteUncheckedUpdateManyWithoutLessonNestedInput
   discussions?: Prisma.LessonDiscussionUncheckedUpdateManyWithoutLessonNestedInput
   quiz?: Prisma.QuizUncheckedUpdateOneWithoutLessonNestedInput
   assignmentSubmissions?: Prisma.AssignmentSubmissionUncheckedUpdateManyWithoutLessonNestedInput
@@ -964,6 +971,20 @@ export type LessonUpdateOneRequiredWithoutAssignmentSubmissionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.LessonUpdateToOneWithWhereWithoutAssignmentSubmissionsInput, Prisma.LessonUpdateWithoutAssignmentSubmissionsInput>, Prisma.LessonUncheckedUpdateWithoutAssignmentSubmissionsInput>
 }
 
+export type LessonCreateNestedOneWithoutLearnerNotesInput = {
+  create?: Prisma.XOR<Prisma.LessonCreateWithoutLearnerNotesInput, Prisma.LessonUncheckedCreateWithoutLearnerNotesInput>
+  connectOrCreate?: Prisma.LessonCreateOrConnectWithoutLearnerNotesInput
+  connect?: Prisma.LessonWhereUniqueInput
+}
+
+export type LessonUpdateOneRequiredWithoutLearnerNotesNestedInput = {
+  create?: Prisma.XOR<Prisma.LessonCreateWithoutLearnerNotesInput, Prisma.LessonUncheckedCreateWithoutLearnerNotesInput>
+  connectOrCreate?: Prisma.LessonCreateOrConnectWithoutLearnerNotesInput
+  upsert?: Prisma.LessonUpsertWithoutLearnerNotesInput
+  connect?: Prisma.LessonWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LessonUpdateToOneWithWhereWithoutLearnerNotesInput, Prisma.LessonUpdateWithoutLearnerNotesInput>, Prisma.LessonUncheckedUpdateWithoutLearnerNotesInput>
+}
+
 export type LessonCreateWithoutModuleInput = {
   hostingType?: $Enums.VideoHostingType
   videoProvider?: $Enums.VideoProvider
@@ -991,6 +1012,7 @@ export type LessonCreateWithoutModuleInput = {
   assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   files?: Prisma.LessonFileCreateNestedManyWithoutLessonInput
   progressRecords?: Prisma.LessonProgressCreateNestedManyWithoutLessonInput
+  learnerNotes?: Prisma.LessonNoteCreateNestedManyWithoutLessonInput
   discussions?: Prisma.LessonDiscussionCreateNestedManyWithoutLessonInput
   quiz?: Prisma.QuizCreateNestedOneWithoutLessonInput
   assignmentSubmissions?: Prisma.AssignmentSubmissionCreateNestedManyWithoutLessonInput
@@ -1023,6 +1045,7 @@ export type LessonUncheckedCreateWithoutModuleInput = {
   assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   files?: Prisma.LessonFileUncheckedCreateNestedManyWithoutLessonInput
   progressRecords?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutLessonInput
+  learnerNotes?: Prisma.LessonNoteUncheckedCreateNestedManyWithoutLessonInput
   discussions?: Prisma.LessonDiscussionUncheckedCreateNestedManyWithoutLessonInput
   quiz?: Prisma.QuizUncheckedCreateNestedOneWithoutLessonInput
   assignmentSubmissions?: Prisma.AssignmentSubmissionUncheckedCreateNestedManyWithoutLessonInput
@@ -1112,6 +1135,7 @@ export type LessonCreateWithoutFilesInput = {
   assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   module: Prisma.ModuleCreateNestedOneWithoutLessonsInput
   progressRecords?: Prisma.LessonProgressCreateNestedManyWithoutLessonInput
+  learnerNotes?: Prisma.LessonNoteCreateNestedManyWithoutLessonInput
   discussions?: Prisma.LessonDiscussionCreateNestedManyWithoutLessonInput
   quiz?: Prisma.QuizCreateNestedOneWithoutLessonInput
   assignmentSubmissions?: Prisma.AssignmentSubmissionCreateNestedManyWithoutLessonInput
@@ -1144,6 +1168,7 @@ export type LessonUncheckedCreateWithoutFilesInput = {
   adminNote?: string | null
   assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   progressRecords?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutLessonInput
+  learnerNotes?: Prisma.LessonNoteUncheckedCreateNestedManyWithoutLessonInput
   discussions?: Prisma.LessonDiscussionUncheckedCreateNestedManyWithoutLessonInput
   quiz?: Prisma.QuizUncheckedCreateNestedOneWithoutLessonInput
   assignmentSubmissions?: Prisma.AssignmentSubmissionUncheckedCreateNestedManyWithoutLessonInput
@@ -1192,6 +1217,7 @@ export type LessonUpdateWithoutFilesInput = {
   assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   module?: Prisma.ModuleUpdateOneRequiredWithoutLessonsNestedInput
   progressRecords?: Prisma.LessonProgressUpdateManyWithoutLessonNestedInput
+  learnerNotes?: Prisma.LessonNoteUpdateManyWithoutLessonNestedInput
   discussions?: Prisma.LessonDiscussionUpdateManyWithoutLessonNestedInput
   quiz?: Prisma.QuizUpdateOneWithoutLessonNestedInput
   assignmentSubmissions?: Prisma.AssignmentSubmissionUpdateManyWithoutLessonNestedInput
@@ -1224,6 +1250,7 @@ export type LessonUncheckedUpdateWithoutFilesInput = {
   adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   progressRecords?: Prisma.LessonProgressUncheckedUpdateManyWithoutLessonNestedInput
+  learnerNotes?: Prisma.LessonNoteUncheckedUpdateManyWithoutLessonNestedInput
   discussions?: Prisma.LessonDiscussionUncheckedUpdateManyWithoutLessonNestedInput
   quiz?: Prisma.QuizUncheckedUpdateOneWithoutLessonNestedInput
   assignmentSubmissions?: Prisma.AssignmentSubmissionUncheckedUpdateManyWithoutLessonNestedInput
@@ -1257,6 +1284,7 @@ export type LessonCreateWithoutDiscussionsInput = {
   module: Prisma.ModuleCreateNestedOneWithoutLessonsInput
   files?: Prisma.LessonFileCreateNestedManyWithoutLessonInput
   progressRecords?: Prisma.LessonProgressCreateNestedManyWithoutLessonInput
+  learnerNotes?: Prisma.LessonNoteCreateNestedManyWithoutLessonInput
   quiz?: Prisma.QuizCreateNestedOneWithoutLessonInput
   assignmentSubmissions?: Prisma.AssignmentSubmissionCreateNestedManyWithoutLessonInput
 }
@@ -1289,6 +1317,7 @@ export type LessonUncheckedCreateWithoutDiscussionsInput = {
   assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   files?: Prisma.LessonFileUncheckedCreateNestedManyWithoutLessonInput
   progressRecords?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutLessonInput
+  learnerNotes?: Prisma.LessonNoteUncheckedCreateNestedManyWithoutLessonInput
   quiz?: Prisma.QuizUncheckedCreateNestedOneWithoutLessonInput
   assignmentSubmissions?: Prisma.AssignmentSubmissionUncheckedCreateNestedManyWithoutLessonInput
 }
@@ -1337,6 +1366,7 @@ export type LessonUpdateWithoutDiscussionsInput = {
   module?: Prisma.ModuleUpdateOneRequiredWithoutLessonsNestedInput
   files?: Prisma.LessonFileUpdateManyWithoutLessonNestedInput
   progressRecords?: Prisma.LessonProgressUpdateManyWithoutLessonNestedInput
+  learnerNotes?: Prisma.LessonNoteUpdateManyWithoutLessonNestedInput
   quiz?: Prisma.QuizUpdateOneWithoutLessonNestedInput
   assignmentSubmissions?: Prisma.AssignmentSubmissionUpdateManyWithoutLessonNestedInput
 }
@@ -1369,6 +1399,7 @@ export type LessonUncheckedUpdateWithoutDiscussionsInput = {
   assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   files?: Prisma.LessonFileUncheckedUpdateManyWithoutLessonNestedInput
   progressRecords?: Prisma.LessonProgressUncheckedUpdateManyWithoutLessonNestedInput
+  learnerNotes?: Prisma.LessonNoteUncheckedUpdateManyWithoutLessonNestedInput
   quiz?: Prisma.QuizUncheckedUpdateOneWithoutLessonNestedInput
   assignmentSubmissions?: Prisma.AssignmentSubmissionUncheckedUpdateManyWithoutLessonNestedInput
 }
@@ -1400,6 +1431,7 @@ export type LessonCreateWithoutProgressRecordsInput = {
   assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   module: Prisma.ModuleCreateNestedOneWithoutLessonsInput
   files?: Prisma.LessonFileCreateNestedManyWithoutLessonInput
+  learnerNotes?: Prisma.LessonNoteCreateNestedManyWithoutLessonInput
   discussions?: Prisma.LessonDiscussionCreateNestedManyWithoutLessonInput
   quiz?: Prisma.QuizCreateNestedOneWithoutLessonInput
   assignmentSubmissions?: Prisma.AssignmentSubmissionCreateNestedManyWithoutLessonInput
@@ -1432,6 +1464,7 @@ export type LessonUncheckedCreateWithoutProgressRecordsInput = {
   adminNote?: string | null
   assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   files?: Prisma.LessonFileUncheckedCreateNestedManyWithoutLessonInput
+  learnerNotes?: Prisma.LessonNoteUncheckedCreateNestedManyWithoutLessonInput
   discussions?: Prisma.LessonDiscussionUncheckedCreateNestedManyWithoutLessonInput
   quiz?: Prisma.QuizUncheckedCreateNestedOneWithoutLessonInput
   assignmentSubmissions?: Prisma.AssignmentSubmissionUncheckedCreateNestedManyWithoutLessonInput
@@ -1480,6 +1513,7 @@ export type LessonUpdateWithoutProgressRecordsInput = {
   assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   module?: Prisma.ModuleUpdateOneRequiredWithoutLessonsNestedInput
   files?: Prisma.LessonFileUpdateManyWithoutLessonNestedInput
+  learnerNotes?: Prisma.LessonNoteUpdateManyWithoutLessonNestedInput
   discussions?: Prisma.LessonDiscussionUpdateManyWithoutLessonNestedInput
   quiz?: Prisma.QuizUpdateOneWithoutLessonNestedInput
   assignmentSubmissions?: Prisma.AssignmentSubmissionUpdateManyWithoutLessonNestedInput
@@ -1512,6 +1546,7 @@ export type LessonUncheckedUpdateWithoutProgressRecordsInput = {
   adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   files?: Prisma.LessonFileUncheckedUpdateManyWithoutLessonNestedInput
+  learnerNotes?: Prisma.LessonNoteUncheckedUpdateManyWithoutLessonNestedInput
   discussions?: Prisma.LessonDiscussionUncheckedUpdateManyWithoutLessonNestedInput
   quiz?: Prisma.QuizUncheckedUpdateOneWithoutLessonNestedInput
   assignmentSubmissions?: Prisma.AssignmentSubmissionUncheckedUpdateManyWithoutLessonNestedInput
@@ -1545,6 +1580,7 @@ export type LessonCreateWithoutQuizInput = {
   module: Prisma.ModuleCreateNestedOneWithoutLessonsInput
   files?: Prisma.LessonFileCreateNestedManyWithoutLessonInput
   progressRecords?: Prisma.LessonProgressCreateNestedManyWithoutLessonInput
+  learnerNotes?: Prisma.LessonNoteCreateNestedManyWithoutLessonInput
   discussions?: Prisma.LessonDiscussionCreateNestedManyWithoutLessonInput
   assignmentSubmissions?: Prisma.AssignmentSubmissionCreateNestedManyWithoutLessonInput
 }
@@ -1577,6 +1613,7 @@ export type LessonUncheckedCreateWithoutQuizInput = {
   assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   files?: Prisma.LessonFileUncheckedCreateNestedManyWithoutLessonInput
   progressRecords?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutLessonInput
+  learnerNotes?: Prisma.LessonNoteUncheckedCreateNestedManyWithoutLessonInput
   discussions?: Prisma.LessonDiscussionUncheckedCreateNestedManyWithoutLessonInput
   assignmentSubmissions?: Prisma.AssignmentSubmissionUncheckedCreateNestedManyWithoutLessonInput
 }
@@ -1625,6 +1662,7 @@ export type LessonUpdateWithoutQuizInput = {
   module?: Prisma.ModuleUpdateOneRequiredWithoutLessonsNestedInput
   files?: Prisma.LessonFileUpdateManyWithoutLessonNestedInput
   progressRecords?: Prisma.LessonProgressUpdateManyWithoutLessonNestedInput
+  learnerNotes?: Prisma.LessonNoteUpdateManyWithoutLessonNestedInput
   discussions?: Prisma.LessonDiscussionUpdateManyWithoutLessonNestedInput
   assignmentSubmissions?: Prisma.AssignmentSubmissionUpdateManyWithoutLessonNestedInput
 }
@@ -1657,6 +1695,7 @@ export type LessonUncheckedUpdateWithoutQuizInput = {
   assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   files?: Prisma.LessonFileUncheckedUpdateManyWithoutLessonNestedInput
   progressRecords?: Prisma.LessonProgressUncheckedUpdateManyWithoutLessonNestedInput
+  learnerNotes?: Prisma.LessonNoteUncheckedUpdateManyWithoutLessonNestedInput
   discussions?: Prisma.LessonDiscussionUncheckedUpdateManyWithoutLessonNestedInput
   assignmentSubmissions?: Prisma.AssignmentSubmissionUncheckedUpdateManyWithoutLessonNestedInput
 }
@@ -1689,6 +1728,7 @@ export type LessonCreateWithoutAssignmentSubmissionsInput = {
   module: Prisma.ModuleCreateNestedOneWithoutLessonsInput
   files?: Prisma.LessonFileCreateNestedManyWithoutLessonInput
   progressRecords?: Prisma.LessonProgressCreateNestedManyWithoutLessonInput
+  learnerNotes?: Prisma.LessonNoteCreateNestedManyWithoutLessonInput
   discussions?: Prisma.LessonDiscussionCreateNestedManyWithoutLessonInput
   quiz?: Prisma.QuizCreateNestedOneWithoutLessonInput
 }
@@ -1721,6 +1761,7 @@ export type LessonUncheckedCreateWithoutAssignmentSubmissionsInput = {
   assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   files?: Prisma.LessonFileUncheckedCreateNestedManyWithoutLessonInput
   progressRecords?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutLessonInput
+  learnerNotes?: Prisma.LessonNoteUncheckedCreateNestedManyWithoutLessonInput
   discussions?: Prisma.LessonDiscussionUncheckedCreateNestedManyWithoutLessonInput
   quiz?: Prisma.QuizUncheckedCreateNestedOneWithoutLessonInput
 }
@@ -1769,6 +1810,7 @@ export type LessonUpdateWithoutAssignmentSubmissionsInput = {
   module?: Prisma.ModuleUpdateOneRequiredWithoutLessonsNestedInput
   files?: Prisma.LessonFileUpdateManyWithoutLessonNestedInput
   progressRecords?: Prisma.LessonProgressUpdateManyWithoutLessonNestedInput
+  learnerNotes?: Prisma.LessonNoteUpdateManyWithoutLessonNestedInput
   discussions?: Prisma.LessonDiscussionUpdateManyWithoutLessonNestedInput
   quiz?: Prisma.QuizUpdateOneWithoutLessonNestedInput
 }
@@ -1801,8 +1843,157 @@ export type LessonUncheckedUpdateWithoutAssignmentSubmissionsInput = {
   assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   files?: Prisma.LessonFileUncheckedUpdateManyWithoutLessonNestedInput
   progressRecords?: Prisma.LessonProgressUncheckedUpdateManyWithoutLessonNestedInput
+  learnerNotes?: Prisma.LessonNoteUncheckedUpdateManyWithoutLessonNestedInput
   discussions?: Prisma.LessonDiscussionUncheckedUpdateManyWithoutLessonNestedInput
   quiz?: Prisma.QuizUncheckedUpdateOneWithoutLessonNestedInput
+}
+
+export type LessonCreateWithoutLearnerNotesInput = {
+  hostingType?: $Enums.VideoHostingType
+  videoProvider?: $Enums.VideoProvider
+  externalVideoId?: string | null
+  videoUploadJobId?: string | null
+  providerVideoStatus?: string | null
+  uploadedAt?: Date | string | null
+  lastSyncedAt?: Date | string | null
+  id?: string
+  position: number
+  title: string
+  description?: string | null
+  notes?: string | null
+  type: $Enums.LessonType
+  contentUrl?: string | null
+  contentName?: string | null
+  duration?: number | null
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isNew?: boolean
+  isUpdated?: boolean
+  suspendReason?: string | null
+  adminNote?: string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  module: Prisma.ModuleCreateNestedOneWithoutLessonsInput
+  files?: Prisma.LessonFileCreateNestedManyWithoutLessonInput
+  progressRecords?: Prisma.LessonProgressCreateNestedManyWithoutLessonInput
+  discussions?: Prisma.LessonDiscussionCreateNestedManyWithoutLessonInput
+  quiz?: Prisma.QuizCreateNestedOneWithoutLessonInput
+  assignmentSubmissions?: Prisma.AssignmentSubmissionCreateNestedManyWithoutLessonInput
+}
+
+export type LessonUncheckedCreateWithoutLearnerNotesInput = {
+  hostingType?: $Enums.VideoHostingType
+  videoProvider?: $Enums.VideoProvider
+  externalVideoId?: string | null
+  videoUploadJobId?: string | null
+  providerVideoStatus?: string | null
+  uploadedAt?: Date | string | null
+  lastSyncedAt?: Date | string | null
+  id?: string
+  moduleId: string
+  position: number
+  title: string
+  description?: string | null
+  notes?: string | null
+  type: $Enums.LessonType
+  contentUrl?: string | null
+  contentName?: string | null
+  duration?: number | null
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isNew?: boolean
+  isUpdated?: boolean
+  suspendReason?: string | null
+  adminNote?: string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  files?: Prisma.LessonFileUncheckedCreateNestedManyWithoutLessonInput
+  progressRecords?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutLessonInput
+  discussions?: Prisma.LessonDiscussionUncheckedCreateNestedManyWithoutLessonInput
+  quiz?: Prisma.QuizUncheckedCreateNestedOneWithoutLessonInput
+  assignmentSubmissions?: Prisma.AssignmentSubmissionUncheckedCreateNestedManyWithoutLessonInput
+}
+
+export type LessonCreateOrConnectWithoutLearnerNotesInput = {
+  where: Prisma.LessonWhereUniqueInput
+  create: Prisma.XOR<Prisma.LessonCreateWithoutLearnerNotesInput, Prisma.LessonUncheckedCreateWithoutLearnerNotesInput>
+}
+
+export type LessonUpsertWithoutLearnerNotesInput = {
+  update: Prisma.XOR<Prisma.LessonUpdateWithoutLearnerNotesInput, Prisma.LessonUncheckedUpdateWithoutLearnerNotesInput>
+  create: Prisma.XOR<Prisma.LessonCreateWithoutLearnerNotesInput, Prisma.LessonUncheckedCreateWithoutLearnerNotesInput>
+  where?: Prisma.LessonWhereInput
+}
+
+export type LessonUpdateToOneWithWhereWithoutLearnerNotesInput = {
+  where?: Prisma.LessonWhereInput
+  data: Prisma.XOR<Prisma.LessonUpdateWithoutLearnerNotesInput, Prisma.LessonUncheckedUpdateWithoutLearnerNotesInput>
+}
+
+export type LessonUpdateWithoutLearnerNotesInput = {
+  hostingType?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  videoProvider?: Prisma.EnumVideoProviderFieldUpdateOperationsInput | $Enums.VideoProvider
+  externalVideoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoUploadJobId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerVideoStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumLessonTypeFieldUpdateOperationsInput | $Enums.LessonType
+  contentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  duration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isUpdated?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  suspendReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  module?: Prisma.ModuleUpdateOneRequiredWithoutLessonsNestedInput
+  files?: Prisma.LessonFileUpdateManyWithoutLessonNestedInput
+  progressRecords?: Prisma.LessonProgressUpdateManyWithoutLessonNestedInput
+  discussions?: Prisma.LessonDiscussionUpdateManyWithoutLessonNestedInput
+  quiz?: Prisma.QuizUpdateOneWithoutLessonNestedInput
+  assignmentSubmissions?: Prisma.AssignmentSubmissionUpdateManyWithoutLessonNestedInput
+}
+
+export type LessonUncheckedUpdateWithoutLearnerNotesInput = {
+  hostingType?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  videoProvider?: Prisma.EnumVideoProviderFieldUpdateOperationsInput | $Enums.VideoProvider
+  externalVideoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoUploadJobId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerVideoStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  moduleId?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumLessonTypeFieldUpdateOperationsInput | $Enums.LessonType
+  contentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  duration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isNew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isUpdated?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  suspendReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  files?: Prisma.LessonFileUncheckedUpdateManyWithoutLessonNestedInput
+  progressRecords?: Prisma.LessonProgressUncheckedUpdateManyWithoutLessonNestedInput
+  discussions?: Prisma.LessonDiscussionUncheckedUpdateManyWithoutLessonNestedInput
+  quiz?: Prisma.QuizUncheckedUpdateOneWithoutLessonNestedInput
+  assignmentSubmissions?: Prisma.AssignmentSubmissionUncheckedUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonCreateManyModuleInput = {
@@ -1859,6 +2050,7 @@ export type LessonUpdateWithoutModuleInput = {
   assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   files?: Prisma.LessonFileUpdateManyWithoutLessonNestedInput
   progressRecords?: Prisma.LessonProgressUpdateManyWithoutLessonNestedInput
+  learnerNotes?: Prisma.LessonNoteUpdateManyWithoutLessonNestedInput
   discussions?: Prisma.LessonDiscussionUpdateManyWithoutLessonNestedInput
   quiz?: Prisma.QuizUpdateOneWithoutLessonNestedInput
   assignmentSubmissions?: Prisma.AssignmentSubmissionUpdateManyWithoutLessonNestedInput
@@ -1891,6 +2083,7 @@ export type LessonUncheckedUpdateWithoutModuleInput = {
   assignment?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   files?: Prisma.LessonFileUncheckedUpdateManyWithoutLessonNestedInput
   progressRecords?: Prisma.LessonProgressUncheckedUpdateManyWithoutLessonNestedInput
+  learnerNotes?: Prisma.LessonNoteUncheckedUpdateManyWithoutLessonNestedInput
   discussions?: Prisma.LessonDiscussionUncheckedUpdateManyWithoutLessonNestedInput
   quiz?: Prisma.QuizUncheckedUpdateOneWithoutLessonNestedInput
   assignmentSubmissions?: Prisma.AssignmentSubmissionUncheckedUpdateManyWithoutLessonNestedInput
@@ -1931,6 +2124,7 @@ export type LessonUncheckedUpdateManyWithoutModuleInput = {
 export type LessonCountOutputType = {
   files: number
   progressRecords: number
+  learnerNotes: number
   discussions: number
   assignmentSubmissions: number
 }
@@ -1938,6 +2132,7 @@ export type LessonCountOutputType = {
 export type LessonCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   files?: boolean | LessonCountOutputTypeCountFilesArgs
   progressRecords?: boolean | LessonCountOutputTypeCountProgressRecordsArgs
+  learnerNotes?: boolean | LessonCountOutputTypeCountLearnerNotesArgs
   discussions?: boolean | LessonCountOutputTypeCountDiscussionsArgs
   assignmentSubmissions?: boolean | LessonCountOutputTypeCountAssignmentSubmissionsArgs
 }
@@ -1964,6 +2159,13 @@ export type LessonCountOutputTypeCountFilesArgs<ExtArgs extends runtime.Types.Ex
  */
 export type LessonCountOutputTypeCountProgressRecordsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.LessonProgressWhereInput
+}
+
+/**
+ * LessonCountOutputType without action
+ */
+export type LessonCountOutputTypeCountLearnerNotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LessonNoteWhereInput
 }
 
 /**
@@ -2010,6 +2212,7 @@ export type LessonSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   module?: boolean | Prisma.ModuleDefaultArgs<ExtArgs>
   files?: boolean | Prisma.Lesson$filesArgs<ExtArgs>
   progressRecords?: boolean | Prisma.Lesson$progressRecordsArgs<ExtArgs>
+  learnerNotes?: boolean | Prisma.Lesson$learnerNotesArgs<ExtArgs>
   discussions?: boolean | Prisma.Lesson$discussionsArgs<ExtArgs>
   quiz?: boolean | Prisma.Lesson$quizArgs<ExtArgs>
   assignmentSubmissions?: boolean | Prisma.Lesson$assignmentSubmissionsArgs<ExtArgs>
@@ -2107,6 +2310,7 @@ export type LessonInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   module?: boolean | Prisma.ModuleDefaultArgs<ExtArgs>
   files?: boolean | Prisma.Lesson$filesArgs<ExtArgs>
   progressRecords?: boolean | Prisma.Lesson$progressRecordsArgs<ExtArgs>
+  learnerNotes?: boolean | Prisma.Lesson$learnerNotesArgs<ExtArgs>
   discussions?: boolean | Prisma.Lesson$discussionsArgs<ExtArgs>
   quiz?: boolean | Prisma.Lesson$quizArgs<ExtArgs>
   assignmentSubmissions?: boolean | Prisma.Lesson$assignmentSubmissionsArgs<ExtArgs>
@@ -2125,6 +2329,7 @@ export type $LessonPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     module: Prisma.$ModulePayload<ExtArgs>
     files: Prisma.$LessonFilePayload<ExtArgs>[]
     progressRecords: Prisma.$LessonProgressPayload<ExtArgs>[]
+    learnerNotes: Prisma.$LessonNotePayload<ExtArgs>[]
     discussions: Prisma.$LessonDiscussionPayload<ExtArgs>[]
     quiz: Prisma.$QuizPayload<ExtArgs> | null
     assignmentSubmissions: Prisma.$AssignmentSubmissionPayload<ExtArgs>[]
@@ -2552,6 +2757,7 @@ export interface Prisma__LessonClient<T, Null = never, ExtArgs extends runtime.T
   module<T extends Prisma.ModuleDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ModuleDefaultArgs<ExtArgs>>): Prisma.Prisma__ModuleClient<runtime.Types.Result.GetResult<Prisma.$ModulePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   files<T extends Prisma.Lesson$filesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$filesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LessonFilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   progressRecords<T extends Prisma.Lesson$progressRecordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$progressRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LessonProgressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  learnerNotes<T extends Prisma.Lesson$learnerNotesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$learnerNotesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LessonNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   discussions<T extends Prisma.Lesson$discussionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$discussionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LessonDiscussionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   quiz<T extends Prisma.Lesson$quizArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$quizArgs<ExtArgs>>): Prisma.Prisma__QuizClient<runtime.Types.Result.GetResult<Prisma.$QuizPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   assignmentSubmissions<T extends Prisma.Lesson$assignmentSubmissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$assignmentSubmissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssignmentSubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3050,6 +3256,30 @@ export type Lesson$progressRecordsArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.LessonProgressScalarFieldEnum | Prisma.LessonProgressScalarFieldEnum[]
+}
+
+/**
+ * Lesson.learnerNotes
+ */
+export type Lesson$learnerNotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LessonNote
+   */
+  select?: Prisma.LessonNoteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LessonNote
+   */
+  omit?: Prisma.LessonNoteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LessonNoteInclude<ExtArgs> | null
+  where?: Prisma.LessonNoteWhereInput
+  orderBy?: Prisma.LessonNoteOrderByWithRelationInput | Prisma.LessonNoteOrderByWithRelationInput[]
+  cursor?: Prisma.LessonNoteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LessonNoteScalarFieldEnum | Prisma.LessonNoteScalarFieldEnum[]
 }
 
 /**

@@ -329,3 +329,8 @@ export type BundleItem = Prisma.BundleItemModel
  * integrated in code, has credentials, is enabled and is not paused.
  */
 export type CourierSetting = Prisma.CourierSettingModel
+/**
+ * Model LessonNote
+ * A learner's private note on a lesson, optionally pinned to a video time.
+ */
+export type LessonNote = Prisma.LessonNoteModel

@@ -111,7 +111,8 @@ export const ModelName = {
   CouponRedemption: 'CouponRedemption',
   Bundle: 'Bundle',
   BundleItem: 'BundleItem',
-  CourierSetting: 'CourierSetting'
+  CourierSetting: 'CourierSetting',
+  LessonNote: 'LessonNote'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -489,6 +490,7 @@ export const LessonDiscussionScalarFieldEnum = {
   lessonId: 'lessonId',
   createdById: 'createdById',
   title: 'title',
+  answeredAt: 'answeredAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -864,6 +866,9 @@ export const CertificateScalarFieldEnum = {
   enrollmentId: 'enrollmentId',
   certificateUrl: 'certificateUrl',
   certificateHash: 'certificateHash',
+  studentName: 'studentName',
+  courseTitle: 'courseTitle',
+  instructorName: 'instructorName',
   issuedAt: 'issuedAt',
   expiresAt: 'expiresAt',
   verified: 'verified',
@@ -1252,6 +1257,20 @@ export const CourierSettingScalarFieldEnum = {
 } as const
 
 export type CourierSettingScalarFieldEnum = (typeof CourierSettingScalarFieldEnum)[keyof typeof CourierSettingScalarFieldEnum]
+
+
+export const LessonNoteScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  lessonId: 'lessonId',
+  courseId: 'courseId',
+  content: 'content',
+  positionSeconds: 'positionSeconds',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LessonNoteScalarFieldEnum = (typeof LessonNoteScalarFieldEnum)[keyof typeof LessonNoteScalarFieldEnum]
 
 
 export const SortOrder = {
