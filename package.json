@@ -23,6 +23,7 @@
     "worker:prod": "node dist/emails/worker.js",
     "start": "run-p server:prod worker:prod worker:video:prod",
     "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"src/**/*.test.ts\"",
     "lint:check": "eslint --ext .js,.ts src .",
     "lint:fix": "eslint --ext .js,.ts src --fix",
     "prettier:check": "prettier --check \"src/**/*.{ts,js,json,css}\"",
