@@ -5,6 +5,8 @@ export const loginSchema = z.object({
     email: z.email('Invalid email address'),
     password: z.string().optional(),
     googleId: z.string().optional(),
+    // Google-signed ID token; required whenever googleId is sent (see verifyGoogleIdentity).
+    googleIdToken: z.string().max(4096).optional(),
   }),
 });
 
@@ -27,6 +29,7 @@ export const registerSchema = z.object({
       .regex(/[0-9]/, 'Password must contain at least one number')
       .optional(),
     googleId: z.string().optional(),
+    googleIdToken: z.string().max(4096).optional(),
     gender: z.enum(['MALE', 'FEMALE']),
     avatarUrl: z.string().optional(),
     bio: z.string().max(150, 'Bio must be less than 150 characters').optional(),

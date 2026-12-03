@@ -55,6 +55,7 @@
     "express-rate-limit": "^8.1.0",
     "express-slow-down": "^3.0.0",
     "geoip-lite": "^1.4.10",
+    "google-auth-library": "^11.3.4",
     "helmet": "^8.1.0",
     "hpp": "^0.2.3",
     "ioredis": "^5.8.0",

@@ -85,6 +85,9 @@ const envSchema = z.object({
   SHIPPING_EXTRA_PER_KG: z.coerce.number().nonnegative().default(20),
 
   GOOGLE_CLIENT_ID: z.string().default(''),
+  // OAuth client ID(s) the frontend uses for "Sign in with Google" (comma-separated).
+  // ID tokens are only accepted when their audience is one of these. Falls back to GOOGLE_CLIENT_ID.
+  GOOGLE_LOGIN_CLIENT_IDS: z.string().default(''),
   GOOGLE_CLIENT_SECRET: z.string().default(''),
   GOOGLE_REDIRECT_URI: z.string().default(''),
   YOUTUBE_CHANNEL_ID: z.string().default(''),

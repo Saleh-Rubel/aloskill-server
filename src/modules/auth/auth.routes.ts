@@ -1,4 +1,5 @@
 import express from 'express';
+import { verifyGoogleIdentity } from '../../middleware/googleIdentity.js';
 import { authLimiter } from '../../middleware/security.js';
 import { validate } from '../../middleware/validation.js';
 import {
@@ -19,9 +20,14 @@ const router = express.Router({ caseSensitive: true });
 router.use(authLimiter);
 
 //routes
-router.post('/login', validate(loginSchema), authController.loginUser);
+router.post('/login', validate(loginSchema), verifyGoogleIdentity, authController.loginUser);
 router.post('/admin-login', validate(loginAdminSchema), authController.loginAdmin);
-router.post('/register', validate(registerSchema), authController.registerStudent);
+router.post(
+  '/register',
+  validate(registerSchema),
+  verifyGoogleIdentity,
+  authController.registerStudent
+);
 router.post(
   '/register-instructor',
   validate(InstructorProfileSchema),
