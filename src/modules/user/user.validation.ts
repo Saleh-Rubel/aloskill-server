@@ -145,3 +145,43 @@ export const updateInstructorSettingsSchema = z.object({
       .optional(),
   }),
 });
+
+// ─── Student self-service ────────────────────────────────────────────────────
+
+export const toggleWishlistSchema = z.object({
+  body: z
+    .object({
+      courseId: z.uuid().optional(),
+      bookId: z.uuid().optional(),
+    })
+    .refine(body => Boolean(body.courseId) !== Boolean(body.bookId), {
+      message: 'Provide exactly one of courseId or bookId.',
+    }),
+});
+
+export const wishlistItemIdSchema = z.object({
+  params: z.object({ id: z.uuid() }),
+});
+
+export const updateStudentSettingsSchema = z.object({
+  body: z.object({
+    displayName: z.string().trim().min(3).max(60).optional(),
+    phoneNumber: z
+      .string()
+      .trim()
+      .min(11)
+      .max(14)
+      .regex(/^[0-9+]+$/)
+      .optional(),
+    gender: z.enum(['MALE', 'FEMALE']).optional(),
+    bio: z.string().max(1000).nullable().optional(),
+    avatarUrl: z.url().nullable().optional(),
+  }),
+});
+
+export const changePasswordSchema = z.object({
+  body: z.object({
+    currentPassword: z.string().min(1).max(128),
+    newPassword: z.string().min(8).max(128),
+  }),
+});

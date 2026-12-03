@@ -1,5 +1,6 @@
 import catchAsync from '../../utils/asyncHandler.js';
 import ResponseHandler from '../../utils/response.js';
+import { studentService } from './student.service.js';
 import { userService } from './user.service.js';
 
 const getUserByEmail = catchAsync(async (req, res): Promise<void> => {
@@ -84,7 +85,47 @@ const updateInstructorSettings = catchAsync(async (req, res): Promise<void> => {
   ResponseHandler.ok(res, 'Instructor profile updated successfully', result);
 });
 
+const getMyWishlist = catchAsync(async (req, res): Promise<void> => {
+  const result = await studentService.getMyWishlist(req);
+  ResponseHandler.ok(res, 'Wishlist retrieved successfully', result);
+});
+
+const toggleWishlist = catchAsync(async (req, res): Promise<void> => {
+  const result = await studentService.toggleWishlist(req);
+  ResponseHandler.ok(
+    res,
+    result.wishlisted ? 'Added to wishlist' : 'Removed from wishlist',
+    result
+  );
+});
+
+const removeWishlistItem = catchAsync(async (req, res): Promise<void> => {
+  const result = await studentService.removeWishlistItem(req);
+  ResponseHandler.ok(res, 'Removed from wishlist', result);
+});
+
+const getStudentSettings = catchAsync(async (req, res): Promise<void> => {
+  const result = await studentService.getStudentSettings(req);
+  ResponseHandler.ok(res, 'Student settings retrieved successfully', result);
+});
+
+const updateStudentSettings = catchAsync(async (req, res): Promise<void> => {
+  const result = await studentService.updateStudentSettings(req);
+  ResponseHandler.ok(res, 'Student settings updated successfully', result);
+});
+
+const changePassword = catchAsync(async (req, res): Promise<void> => {
+  const result = await studentService.changePassword(req);
+  ResponseHandler.ok(res, 'Password changed successfully', result);
+});
+
 export const userController = {
+  getMyWishlist,
+  toggleWishlist,
+  removeWishlistItem,
+  getStudentSettings,
+  updateStudentSettings,
+  changePassword,
   getUserByEmail,
   getAllInstructors,
   getSingleInstructor,

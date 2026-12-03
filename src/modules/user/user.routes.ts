@@ -5,6 +5,10 @@ import { validate } from '../../middleware/validation.js';
 import { userController } from './user.controller.js';
 import {
   adminCreateUserSchema,
+  changePasswordSchema,
+  toggleWishlistSchema,
+  updateStudentSettingsSchema,
+  wishlistItemIdSchema,
   adminInstructorActionSchema,
   adminInstructorIdSchema,
   adminUserActionSchema,
@@ -23,6 +27,33 @@ router.get(
   '/student/me/instructors',
   requireStudent,
   userController.getStudentPurchasedCourseInstructors
+);
+
+router.get('/student/me/wishlist', requireStudent, userController.getMyWishlist);
+router.post(
+  '/student/me/wishlist',
+  requireStudent,
+  validate(toggleWishlistSchema),
+  userController.toggleWishlist
+);
+router.delete(
+  '/student/me/wishlist/:id',
+  requireStudent,
+  validate(wishlistItemIdSchema),
+  userController.removeWishlistItem
+);
+router.get('/student/me/settings', requireStudent, userController.getStudentSettings);
+router.patch(
+  '/student/me/settings',
+  requireStudent,
+  validate(updateStudentSettingsSchema),
+  userController.updateStudentSettings
+);
+router.patch(
+  '/student/me/password',
+  requireStudent,
+  validate(changePasswordSchema),
+  userController.changePassword
 );
 
 router.get('/:email', validate(getSingleUserSchema), userController.getUserByEmail);
