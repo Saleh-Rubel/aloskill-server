@@ -1,3 +1,4 @@
+import { registrationGuard } from '../settings/siteGuards.js';
 import express from 'express';
 import { verifyGoogleIdentity } from '../../middleware/googleIdentity.js';
 import { authLimiter } from '../../middleware/security.js';
@@ -24,12 +25,14 @@ router.post('/login', validate(loginSchema), verifyGoogleIdentity, authControlle
 router.post('/admin-login', validate(loginAdminSchema), authController.loginAdmin);
 router.post(
   '/register',
+  registrationGuard,
   validate(registerSchema),
   verifyGoogleIdentity,
   authController.registerStudent
 );
 router.post(
   '/register-instructor',
+  registrationGuard,
   validate(InstructorProfileSchema),
   authController.registerInstructor
 );

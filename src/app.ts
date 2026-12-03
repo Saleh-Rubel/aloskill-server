@@ -6,6 +6,7 @@ import { sanitizeInput } from './middleware/validation.js';
 import router from './routes/index.js';
 import { logger } from './utils/logger.js';
 import { trackDevice } from './middleware/deviceTracker.js';
+import { maintenanceGuard } from './modules/settings/siteGuards.js';
 // import { trackActivity } from './middleware/activityTracker.js';
 
 // Initialize the Express application
@@ -44,6 +45,8 @@ app.use('/api/v1/', generalLimiter);
 app.use('/api/v1/', speedLimiter);
 
 // All routes
+// Maintenance mode (Admin → Settings) answers 503 to non-admins.
+app.use('/api/v1', maintenanceGuard);
 app.use('/api/v1', router);
 
 // 404 handler
