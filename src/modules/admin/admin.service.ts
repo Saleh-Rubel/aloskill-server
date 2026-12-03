@@ -8,7 +8,7 @@ import { finalizeCommission } from '../finance/finance.service.js';
 import { notificationService } from '../notification/notification.service.js';
 import { AdminCourseActionSchema, AdminCoursesQuerySchema } from './admin.validation.js';
 
-const requireAdmin = async (tx: any, email: string | undefined) => {
+export const requireAdmin = async (tx: any, email: string | undefined) => {
   if (!email) {
     throw new Error('Admin access required.');
   }
@@ -933,7 +933,7 @@ const navCounts = async (req: Request) =>
   executeDbOperation(async prisma => {
     await requireAdmin(prisma, req.user.email);
     const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
-    const [newUsers, pendingInstructors, pendingCourses, pendingBooks, pendingProducts, flaggedReviews] =
+    const [newUsers, pendingInstructors, pendingCourses, pendingBooks, pendingProducts, flaggedReviews, ordersToDispatch] =
       await Promise.all([
         prisma.user.count({ where: { createdAt: { gte: weekAgo }, deletedAt: null } }),
         prisma.instructorProfile.count({ where: { status: 'PENDING', deletedAt: null } }),
@@ -941,11 +941,15 @@ const navCounts = async (req: Request) =>
         prisma.book.count({ where: { status: 'PENDING', deletedAt: null } }),
         prisma.product.count({ where: { status: 'PENDING' } }),
         prisma.review.count({ where: { flagged: true, deletedAt: null } }),
+        prisma.order.count({
+          where: { status: 'PAID', courierTrackingCode: null, orderItems: { some: { format: 'PHYSICAL' } } },
+        }),
       ]);
     return {
       users: newUsers,
       instructors: pendingInstructors,
       reviews: flaggedReviews,
+      orders: ordersToDispatch,
       approvals: pendingInstructors + pendingCourses + pendingBooks + pendingProducts,
     };
   }, 'Fetch Admin Nav Counts');

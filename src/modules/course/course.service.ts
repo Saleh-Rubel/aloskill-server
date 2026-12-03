@@ -1289,7 +1289,7 @@ const formatCourseReview = (review: CourseReviewRow) => ({
   verifiedEnrollment: true,
 });
 
-const refreshInstructorCourseRatings = async (
+export const refreshInstructorCourseRatings = async (
   tx: Prisma.TransactionClient,
   instructorIds: string[]
 ) => {
