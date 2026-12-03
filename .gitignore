@@ -63,3 +63,7 @@ uploads/
 .pnpm-debug.log*
 /prisma/generated
 
+
+# Local backups and one-off copies
+* - Copy.*
+*.before-*
