@@ -7,6 +7,8 @@ import { calculateShippingCost, getDeliveryArea } from '../../services/shipping.
 import { money, scaled } from '../finance/finance.math.js';
 import type { EPSPayload } from './order.validation.js';
 import { applyCoupon } from '../coupon/coupon.service.js';
+import { applyBundles, BundleRuleError, bundleKey } from '../bundle/bundle.logic.js';
+import { loadBundleRules } from '../bundle/bundle.service.js';
 
 type CheckoutInput = EPSPayload['body'];
 export function effectiveCoursePrice(
@@ -39,6 +41,7 @@ export function checkoutFingerprint(data: CheckoutInput): string {
           .sort(),
         paymentMethod: data.paymentMethod,
         coupon: data.couponCode ?? null,
+        bundles: [...(data.bundleIds ?? [])].sort(),
         shipping: data.shippingDetails,
         expectedTotal: data.expectedTotal,
       })
@@ -171,6 +174,7 @@ export async function buildCheckoutQuote(
     quantity: number;
     originalPrice?: string;
     discountAmount?: string;
+    bundleId?: string;
   }[] = [];
   // InstructorProfile id that owns each line (same order as items); used to
   // limit instructor coupons to that instructor's own items.
@@ -244,6 +248,40 @@ export async function buildCheckoutQuote(
       quantity: entry.quantity,
     });
   }
+  // Bundles: the lines a bundle covers are re-priced to their share of the
+  // bundle price, before any coupon, so commission follows the bundle price.
+  let bundles: { id: string; title: string; savings: number }[] = [];
+  let bundleSavings = 0n;
+  if (data.bundleIds?.length) {
+    const rules = await loadBundleRules(tx, data.bundleIds);
+    let applied;
+    try {
+      applied = applyBundles(
+        items.map(item => ({
+          key: item.courseId
+            ? bundleKey('course', item.courseId)
+            : item.bookId && item.format === 'DIGITAL' && item.quantity === 1
+              ? bundleKey('ebook', item.bookId)
+              : null,
+          amount: scaled(item.price),
+        })),
+        rules
+      );
+    } catch (error) {
+      if (error instanceof BundleRuleError) {throw new AppError(error.message, error.statusCode);}
+      throw error;
+    }
+    applied.amounts.forEach((amount, i) => {
+      if (applied.bundleIds[i]) {
+        items[i].price = money(amount);
+        items[i].bundleId = applied.bundleIds[i]!;
+      }
+    });
+    bundleSavings = applied.bundles.reduce((sum, b) => sum + b.savings, 0n);
+    subtotal -= bundleSavings;
+    bundles = applied.bundles.map(b => ({ id: b.id, title: b.title, savings: Number(money(b.savings)) }));
+  }
+
   const hasPhysicalItems = items.some(i => i.format === 'PHYSICAL');
   const deliveryArea =
     hasPhysicalItems && data.shippingDetails
@@ -283,6 +321,8 @@ export async function buildCheckoutQuote(
     subtotal: Number(money(subtotal)),
     discount: Number(money(discount)),
     coupon,
+    bundles,
+    bundleSavings: Number(money(bundleSavings)),
     shippingCost,
     total: Number(money(total)),
     totalWeight,

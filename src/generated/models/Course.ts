@@ -524,6 +524,7 @@ export type CourseWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Course"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Course"> | Date | string
   updatedContent?: Prisma.JsonNullableFilter<"Course">
+  bundleItems?: Prisma.BundleItemListRelationFilter
   category?: Prisma.XOR<Prisma.CategoryNullableScalarRelationFilter, Prisma.CategoryWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.InstructorProfileNullableScalarRelationFilter, Prisma.InstructorProfileWhereInput> | null
   courseInstructors?: Prisma.CourseInstructorListRelationFilter
@@ -577,6 +578,7 @@ export type CourseOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   updatedContent?: Prisma.SortOrderInput | Prisma.SortOrder
+  bundleItems?: Prisma.BundleItemOrderByRelationAggregateInput
   category?: Prisma.CategoryOrderByWithRelationInput
   createdBy?: Prisma.InstructorProfileOrderByWithRelationInput
   courseInstructors?: Prisma.CourseInstructorOrderByRelationAggregateInput
@@ -633,6 +635,7 @@ export type CourseWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Course"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Course"> | Date | string
   updatedContent?: Prisma.JsonNullableFilter<"Course">
+  bundleItems?: Prisma.BundleItemListRelationFilter
   category?: Prisma.XOR<Prisma.CategoryNullableScalarRelationFilter, Prisma.CategoryWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.InstructorProfileNullableScalarRelationFilter, Prisma.InstructorProfileWhereInput> | null
   courseInstructors?: Prisma.CourseInstructorListRelationFilter
@@ -776,6 +779,7 @@ export type CourseCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemCreateNestedManyWithoutCourseInput
   category?: Prisma.CategoryCreateNestedOneWithoutCoursesInput
   createdBy?: Prisma.InstructorProfileCreateNestedOneWithoutOwnedCoursesInput
   courseInstructors?: Prisma.CourseInstructorCreateNestedManyWithoutCourseInput
@@ -829,6 +833,7 @@ export type CourseUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUncheckedCreateNestedManyWithoutCourseInput
   courseInstructors?: Prisma.CourseInstructorUncheckedCreateNestedManyWithoutCourseInput
   LessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutCourseInput
   PaymentTransaction?: Prisma.PaymentTransactionUncheckedCreateNestedManyWithoutCourseInput
@@ -878,6 +883,7 @@ export type CourseUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUpdateManyWithoutCourseNestedInput
   category?: Prisma.CategoryUpdateOneWithoutCoursesNestedInput
   createdBy?: Prisma.InstructorProfileUpdateOneWithoutOwnedCoursesNestedInput
   courseInstructors?: Prisma.CourseInstructorUpdateManyWithoutCourseNestedInput
@@ -931,6 +937,7 @@ export type CourseUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUncheckedUpdateManyWithoutCourseNestedInput
   courseInstructors?: Prisma.CourseInstructorUncheckedUpdateManyWithoutCourseNestedInput
   LessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutCourseNestedInput
   PaymentTransaction?: Prisma.PaymentTransactionUncheckedUpdateManyWithoutCourseNestedInput
@@ -1464,6 +1471,22 @@ export type CourseUpdateOneRequiredWithoutTagsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CourseUpdateToOneWithWhereWithoutTagsInput, Prisma.CourseUpdateWithoutTagsInput>, Prisma.CourseUncheckedUpdateWithoutTagsInput>
 }
 
+export type CourseCreateNestedOneWithoutBundleItemsInput = {
+  create?: Prisma.XOR<Prisma.CourseCreateWithoutBundleItemsInput, Prisma.CourseUncheckedCreateWithoutBundleItemsInput>
+  connectOrCreate?: Prisma.CourseCreateOrConnectWithoutBundleItemsInput
+  connect?: Prisma.CourseWhereUniqueInput
+}
+
+export type CourseUpdateOneWithoutBundleItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.CourseCreateWithoutBundleItemsInput, Prisma.CourseUncheckedCreateWithoutBundleItemsInput>
+  connectOrCreate?: Prisma.CourseCreateOrConnectWithoutBundleItemsInput
+  upsert?: Prisma.CourseUpsertWithoutBundleItemsInput
+  disconnect?: Prisma.CourseWhereInput | boolean
+  delete?: Prisma.CourseWhereInput | boolean
+  connect?: Prisma.CourseWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CourseUpdateToOneWithWhereWithoutBundleItemsInput, Prisma.CourseUpdateWithoutBundleItemsInput>, Prisma.CourseUncheckedUpdateWithoutBundleItemsInput>
+}
+
 export type CourseCreateWithoutCreatedByInput = {
   defaultHosting?: $Enums.VideoHostingType
   youtubePlaylistId?: string | null
@@ -1502,6 +1525,7 @@ export type CourseCreateWithoutCreatedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemCreateNestedManyWithoutCourseInput
   category?: Prisma.CategoryCreateNestedOneWithoutCoursesInput
   courseInstructors?: Prisma.CourseInstructorCreateNestedManyWithoutCourseInput
   LessonProgress?: Prisma.LessonProgressCreateNestedManyWithoutCourseInput
@@ -1553,6 +1577,7 @@ export type CourseUncheckedCreateWithoutCreatedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUncheckedCreateNestedManyWithoutCourseInput
   courseInstructors?: Prisma.CourseInstructorUncheckedCreateNestedManyWithoutCourseInput
   LessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutCourseInput
   PaymentTransaction?: Prisma.PaymentTransactionUncheckedCreateNestedManyWithoutCourseInput
@@ -1673,6 +1698,7 @@ export type CourseCreateWithoutCourseInstructorsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemCreateNestedManyWithoutCourseInput
   category?: Prisma.CategoryCreateNestedOneWithoutCoursesInput
   createdBy?: Prisma.InstructorProfileCreateNestedOneWithoutOwnedCoursesInput
   LessonProgress?: Prisma.LessonProgressCreateNestedManyWithoutCourseInput
@@ -1725,6 +1751,7 @@ export type CourseUncheckedCreateWithoutCourseInstructorsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUncheckedCreateNestedManyWithoutCourseInput
   LessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutCourseInput
   PaymentTransaction?: Prisma.PaymentTransactionUncheckedCreateNestedManyWithoutCourseInput
   OrderItem?: Prisma.OrderItemUncheckedCreateNestedManyWithoutCourseInput
@@ -1789,6 +1816,7 @@ export type CourseUpdateWithoutCourseInstructorsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUpdateManyWithoutCourseNestedInput
   category?: Prisma.CategoryUpdateOneWithoutCoursesNestedInput
   createdBy?: Prisma.InstructorProfileUpdateOneWithoutOwnedCoursesNestedInput
   LessonProgress?: Prisma.LessonProgressUpdateManyWithoutCourseNestedInput
@@ -1841,6 +1869,7 @@ export type CourseUncheckedUpdateWithoutCourseInstructorsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUncheckedUpdateManyWithoutCourseNestedInput
   LessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutCourseNestedInput
   PaymentTransaction?: Prisma.PaymentTransactionUncheckedUpdateManyWithoutCourseNestedInput
   OrderItem?: Prisma.OrderItemUncheckedUpdateManyWithoutCourseNestedInput
@@ -1889,6 +1918,7 @@ export type CourseCreateWithoutModulesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemCreateNestedManyWithoutCourseInput
   category?: Prisma.CategoryCreateNestedOneWithoutCoursesInput
   createdBy?: Prisma.InstructorProfileCreateNestedOneWithoutOwnedCoursesInput
   courseInstructors?: Prisma.CourseInstructorCreateNestedManyWithoutCourseInput
@@ -1941,6 +1971,7 @@ export type CourseUncheckedCreateWithoutModulesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUncheckedCreateNestedManyWithoutCourseInput
   courseInstructors?: Prisma.CourseInstructorUncheckedCreateNestedManyWithoutCourseInput
   LessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutCourseInput
   PaymentTransaction?: Prisma.PaymentTransactionUncheckedCreateNestedManyWithoutCourseInput
@@ -2005,6 +2036,7 @@ export type CourseUpdateWithoutModulesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUpdateManyWithoutCourseNestedInput
   category?: Prisma.CategoryUpdateOneWithoutCoursesNestedInput
   createdBy?: Prisma.InstructorProfileUpdateOneWithoutOwnedCoursesNestedInput
   courseInstructors?: Prisma.CourseInstructorUpdateManyWithoutCourseNestedInput
@@ -2057,6 +2089,7 @@ export type CourseUncheckedUpdateWithoutModulesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUncheckedUpdateManyWithoutCourseNestedInput
   courseInstructors?: Prisma.CourseInstructorUncheckedUpdateManyWithoutCourseNestedInput
   LessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutCourseNestedInput
   PaymentTransaction?: Prisma.PaymentTransactionUncheckedUpdateManyWithoutCourseNestedInput
@@ -2105,6 +2138,7 @@ export type CourseCreateWithoutEnrollmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemCreateNestedManyWithoutCourseInput
   category?: Prisma.CategoryCreateNestedOneWithoutCoursesInput
   createdBy?: Prisma.InstructorProfileCreateNestedOneWithoutOwnedCoursesInput
   courseInstructors?: Prisma.CourseInstructorCreateNestedManyWithoutCourseInput
@@ -2157,6 +2191,7 @@ export type CourseUncheckedCreateWithoutEnrollmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUncheckedCreateNestedManyWithoutCourseInput
   courseInstructors?: Prisma.CourseInstructorUncheckedCreateNestedManyWithoutCourseInput
   LessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutCourseInput
   PaymentTransaction?: Prisma.PaymentTransactionUncheckedCreateNestedManyWithoutCourseInput
@@ -2221,6 +2256,7 @@ export type CourseUpdateWithoutEnrollmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUpdateManyWithoutCourseNestedInput
   category?: Prisma.CategoryUpdateOneWithoutCoursesNestedInput
   createdBy?: Prisma.InstructorProfileUpdateOneWithoutOwnedCoursesNestedInput
   courseInstructors?: Prisma.CourseInstructorUpdateManyWithoutCourseNestedInput
@@ -2273,6 +2309,7 @@ export type CourseUncheckedUpdateWithoutEnrollmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUncheckedUpdateManyWithoutCourseNestedInput
   courseInstructors?: Prisma.CourseInstructorUncheckedUpdateManyWithoutCourseNestedInput
   LessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutCourseNestedInput
   PaymentTransaction?: Prisma.PaymentTransactionUncheckedUpdateManyWithoutCourseNestedInput
@@ -2321,6 +2358,7 @@ export type CourseCreateWithoutLessonProgressInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemCreateNestedManyWithoutCourseInput
   category?: Prisma.CategoryCreateNestedOneWithoutCoursesInput
   createdBy?: Prisma.InstructorProfileCreateNestedOneWithoutOwnedCoursesInput
   courseInstructors?: Prisma.CourseInstructorCreateNestedManyWithoutCourseInput
@@ -2373,6 +2411,7 @@ export type CourseUncheckedCreateWithoutLessonProgressInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUncheckedCreateNestedManyWithoutCourseInput
   courseInstructors?: Prisma.CourseInstructorUncheckedCreateNestedManyWithoutCourseInput
   PaymentTransaction?: Prisma.PaymentTransactionUncheckedCreateNestedManyWithoutCourseInput
   OrderItem?: Prisma.OrderItemUncheckedCreateNestedManyWithoutCourseInput
@@ -2437,6 +2476,7 @@ export type CourseUpdateWithoutLessonProgressInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUpdateManyWithoutCourseNestedInput
   category?: Prisma.CategoryUpdateOneWithoutCoursesNestedInput
   createdBy?: Prisma.InstructorProfileUpdateOneWithoutOwnedCoursesNestedInput
   courseInstructors?: Prisma.CourseInstructorUpdateManyWithoutCourseNestedInput
@@ -2489,6 +2529,7 @@ export type CourseUncheckedUpdateWithoutLessonProgressInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUncheckedUpdateManyWithoutCourseNestedInput
   courseInstructors?: Prisma.CourseInstructorUncheckedUpdateManyWithoutCourseNestedInput
   PaymentTransaction?: Prisma.PaymentTransactionUncheckedUpdateManyWithoutCourseNestedInput
   OrderItem?: Prisma.OrderItemUncheckedUpdateManyWithoutCourseNestedInput
@@ -2537,6 +2578,7 @@ export type CourseCreateWithoutReviewsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemCreateNestedManyWithoutCourseInput
   category?: Prisma.CategoryCreateNestedOneWithoutCoursesInput
   createdBy?: Prisma.InstructorProfileCreateNestedOneWithoutOwnedCoursesInput
   courseInstructors?: Prisma.CourseInstructorCreateNestedManyWithoutCourseInput
@@ -2589,6 +2631,7 @@ export type CourseUncheckedCreateWithoutReviewsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUncheckedCreateNestedManyWithoutCourseInput
   courseInstructors?: Prisma.CourseInstructorUncheckedCreateNestedManyWithoutCourseInput
   LessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutCourseInput
   PaymentTransaction?: Prisma.PaymentTransactionUncheckedCreateNestedManyWithoutCourseInput
@@ -2653,6 +2696,7 @@ export type CourseUpdateWithoutReviewsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUpdateManyWithoutCourseNestedInput
   category?: Prisma.CategoryUpdateOneWithoutCoursesNestedInput
   createdBy?: Prisma.InstructorProfileUpdateOneWithoutOwnedCoursesNestedInput
   courseInstructors?: Prisma.CourseInstructorUpdateManyWithoutCourseNestedInput
@@ -2705,6 +2749,7 @@ export type CourseUncheckedUpdateWithoutReviewsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUncheckedUpdateManyWithoutCourseNestedInput
   courseInstructors?: Prisma.CourseInstructorUncheckedUpdateManyWithoutCourseNestedInput
   LessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutCourseNestedInput
   PaymentTransaction?: Prisma.PaymentTransactionUncheckedUpdateManyWithoutCourseNestedInput
@@ -2753,6 +2798,7 @@ export type CourseCreateWithoutWishlistedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemCreateNestedManyWithoutCourseInput
   category?: Prisma.CategoryCreateNestedOneWithoutCoursesInput
   createdBy?: Prisma.InstructorProfileCreateNestedOneWithoutOwnedCoursesInput
   courseInstructors?: Prisma.CourseInstructorCreateNestedManyWithoutCourseInput
@@ -2805,6 +2851,7 @@ export type CourseUncheckedCreateWithoutWishlistedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUncheckedCreateNestedManyWithoutCourseInput
   courseInstructors?: Prisma.CourseInstructorUncheckedCreateNestedManyWithoutCourseInput
   LessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutCourseInput
   PaymentTransaction?: Prisma.PaymentTransactionUncheckedCreateNestedManyWithoutCourseInput
@@ -2869,6 +2916,7 @@ export type CourseUpdateWithoutWishlistedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUpdateManyWithoutCourseNestedInput
   category?: Prisma.CategoryUpdateOneWithoutCoursesNestedInput
   createdBy?: Prisma.InstructorProfileUpdateOneWithoutOwnedCoursesNestedInput
   courseInstructors?: Prisma.CourseInstructorUpdateManyWithoutCourseNestedInput
@@ -2921,6 +2969,7 @@ export type CourseUncheckedUpdateWithoutWishlistedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUncheckedUpdateManyWithoutCourseNestedInput
   courseInstructors?: Prisma.CourseInstructorUncheckedUpdateManyWithoutCourseNestedInput
   LessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutCourseNestedInput
   PaymentTransaction?: Prisma.PaymentTransactionUncheckedUpdateManyWithoutCourseNestedInput
@@ -2969,6 +3018,7 @@ export type CourseCreateWithoutOrderItemInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemCreateNestedManyWithoutCourseInput
   category?: Prisma.CategoryCreateNestedOneWithoutCoursesInput
   createdBy?: Prisma.InstructorProfileCreateNestedOneWithoutOwnedCoursesInput
   courseInstructors?: Prisma.CourseInstructorCreateNestedManyWithoutCourseInput
@@ -3021,6 +3071,7 @@ export type CourseUncheckedCreateWithoutOrderItemInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUncheckedCreateNestedManyWithoutCourseInput
   courseInstructors?: Prisma.CourseInstructorUncheckedCreateNestedManyWithoutCourseInput
   LessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutCourseInput
   PaymentTransaction?: Prisma.PaymentTransactionUncheckedCreateNestedManyWithoutCourseInput
@@ -3085,6 +3136,7 @@ export type CourseUpdateWithoutOrderItemInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUpdateManyWithoutCourseNestedInput
   category?: Prisma.CategoryUpdateOneWithoutCoursesNestedInput
   createdBy?: Prisma.InstructorProfileUpdateOneWithoutOwnedCoursesNestedInput
   courseInstructors?: Prisma.CourseInstructorUpdateManyWithoutCourseNestedInput
@@ -3137,6 +3189,7 @@ export type CourseUncheckedUpdateWithoutOrderItemInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUncheckedUpdateManyWithoutCourseNestedInput
   courseInstructors?: Prisma.CourseInstructorUncheckedUpdateManyWithoutCourseNestedInput
   LessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutCourseNestedInput
   PaymentTransaction?: Prisma.PaymentTransactionUncheckedUpdateManyWithoutCourseNestedInput
@@ -3185,6 +3238,7 @@ export type CourseCreateWithoutPaymentTransactionInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemCreateNestedManyWithoutCourseInput
   category?: Prisma.CategoryCreateNestedOneWithoutCoursesInput
   createdBy?: Prisma.InstructorProfileCreateNestedOneWithoutOwnedCoursesInput
   courseInstructors?: Prisma.CourseInstructorCreateNestedManyWithoutCourseInput
@@ -3237,6 +3291,7 @@ export type CourseUncheckedCreateWithoutPaymentTransactionInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUncheckedCreateNestedManyWithoutCourseInput
   courseInstructors?: Prisma.CourseInstructorUncheckedCreateNestedManyWithoutCourseInput
   LessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutCourseInput
   OrderItem?: Prisma.OrderItemUncheckedCreateNestedManyWithoutCourseInput
@@ -3301,6 +3356,7 @@ export type CourseUpdateWithoutPaymentTransactionInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUpdateManyWithoutCourseNestedInput
   category?: Prisma.CategoryUpdateOneWithoutCoursesNestedInput
   createdBy?: Prisma.InstructorProfileUpdateOneWithoutOwnedCoursesNestedInput
   courseInstructors?: Prisma.CourseInstructorUpdateManyWithoutCourseNestedInput
@@ -3353,6 +3409,7 @@ export type CourseUncheckedUpdateWithoutPaymentTransactionInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUncheckedUpdateManyWithoutCourseNestedInput
   courseInstructors?: Prisma.CourseInstructorUncheckedUpdateManyWithoutCourseNestedInput
   LessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutCourseNestedInput
   OrderItem?: Prisma.OrderItemUncheckedUpdateManyWithoutCourseNestedInput
@@ -3401,6 +3458,7 @@ export type CourseCreateWithoutCategoryInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemCreateNestedManyWithoutCourseInput
   createdBy?: Prisma.InstructorProfileCreateNestedOneWithoutOwnedCoursesInput
   courseInstructors?: Prisma.CourseInstructorCreateNestedManyWithoutCourseInput
   LessonProgress?: Prisma.LessonProgressCreateNestedManyWithoutCourseInput
@@ -3452,6 +3510,7 @@ export type CourseUncheckedCreateWithoutCategoryInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUncheckedCreateNestedManyWithoutCourseInput
   courseInstructors?: Prisma.CourseInstructorUncheckedCreateNestedManyWithoutCourseInput
   LessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutCourseInput
   PaymentTransaction?: Prisma.PaymentTransactionUncheckedCreateNestedManyWithoutCourseInput
@@ -3527,6 +3586,7 @@ export type CourseCreateWithoutTagsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemCreateNestedManyWithoutCourseInput
   category?: Prisma.CategoryCreateNestedOneWithoutCoursesInput
   createdBy?: Prisma.InstructorProfileCreateNestedOneWithoutOwnedCoursesInput
   courseInstructors?: Prisma.CourseInstructorCreateNestedManyWithoutCourseInput
@@ -3579,6 +3639,7 @@ export type CourseUncheckedCreateWithoutTagsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUncheckedCreateNestedManyWithoutCourseInput
   courseInstructors?: Prisma.CourseInstructorUncheckedCreateNestedManyWithoutCourseInput
   LessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutCourseInput
   PaymentTransaction?: Prisma.PaymentTransactionUncheckedCreateNestedManyWithoutCourseInput
@@ -3643,6 +3704,7 @@ export type CourseUpdateWithoutTagsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUpdateManyWithoutCourseNestedInput
   category?: Prisma.CategoryUpdateOneWithoutCoursesNestedInput
   createdBy?: Prisma.InstructorProfileUpdateOneWithoutOwnedCoursesNestedInput
   courseInstructors?: Prisma.CourseInstructorUpdateManyWithoutCourseNestedInput
@@ -3695,6 +3757,7 @@ export type CourseUncheckedUpdateWithoutTagsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUncheckedUpdateManyWithoutCourseNestedInput
   courseInstructors?: Prisma.CourseInstructorUncheckedUpdateManyWithoutCourseNestedInput
   LessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutCourseNestedInput
   PaymentTransaction?: Prisma.PaymentTransactionUncheckedUpdateManyWithoutCourseNestedInput
@@ -3702,6 +3765,226 @@ export type CourseUncheckedUpdateWithoutTagsInput = {
   modules?: Prisma.ModuleUncheckedUpdateManyWithoutCourseNestedInput
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutCourseNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutCourseNestedInput
+  wishlistedBy?: Prisma.WishlistUncheckedUpdateManyWithoutCourseNestedInput
+}
+
+export type CourseCreateWithoutBundleItemsInput = {
+  defaultHosting?: $Enums.VideoHostingType
+  youtubePlaylistId?: string | null
+  playlistSyncError?: string | null
+  playlistSyncedAt?: Date | string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
+  id?: string
+  title: string
+  slug: string
+  description: string
+  welcomeMessage?: string | null
+  congratulationsMessage?: string | null
+  originalPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercent?: number | null
+  discountPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  discountEndDate?: Date | string | null
+  isDiscountActive?: boolean
+  currency?: string | null
+  enrollmentCount?: number
+  reviewCount?: number
+  totalRevenueAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  moduleCount?: number
+  status?: $Enums.CourseStatus
+  suspendReason?: string | null
+  adminNote?: string | null
+  language?: $Enums.Language
+  level?: $Enums.CourseLevel
+  thumbnailUrl?: string | null
+  trailerUrl?: string | null
+  ratingAverage?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  ratingCount?: number
+  views?: number
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  category?: Prisma.CategoryCreateNestedOneWithoutCoursesInput
+  createdBy?: Prisma.InstructorProfileCreateNestedOneWithoutOwnedCoursesInput
+  courseInstructors?: Prisma.CourseInstructorCreateNestedManyWithoutCourseInput
+  LessonProgress?: Prisma.LessonProgressCreateNestedManyWithoutCourseInput
+  PaymentTransaction?: Prisma.PaymentTransactionCreateNestedManyWithoutCourseInput
+  OrderItem?: Prisma.OrderItemCreateNestedManyWithoutCourseInput
+  modules?: Prisma.ModuleCreateNestedManyWithoutCourseInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutCourseInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutCourseInput
+  tags?: Prisma.CourseTagCreateNestedManyWithoutCourseInput
+  wishlistedBy?: Prisma.WishlistCreateNestedManyWithoutCourseInput
+}
+
+export type CourseUncheckedCreateWithoutBundleItemsInput = {
+  defaultHosting?: $Enums.VideoHostingType
+  youtubePlaylistId?: string | null
+  playlistSyncError?: string | null
+  playlistSyncedAt?: Date | string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
+  id?: string
+  title: string
+  slug: string
+  description: string
+  welcomeMessage?: string | null
+  congratulationsMessage?: string | null
+  originalPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercent?: number | null
+  discountPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  discountEndDate?: Date | string | null
+  isDiscountActive?: boolean
+  currency?: string | null
+  enrollmentCount?: number
+  reviewCount?: number
+  totalRevenueAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  moduleCount?: number
+  status?: $Enums.CourseStatus
+  suspendReason?: string | null
+  adminNote?: string | null
+  language?: $Enums.Language
+  level?: $Enums.CourseLevel
+  thumbnailUrl?: string | null
+  trailerUrl?: string | null
+  categoryId?: string | null
+  createdById?: string | null
+  ratingAverage?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  ratingCount?: number
+  views?: number
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  courseInstructors?: Prisma.CourseInstructorUncheckedCreateNestedManyWithoutCourseInput
+  LessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutCourseInput
+  PaymentTransaction?: Prisma.PaymentTransactionUncheckedCreateNestedManyWithoutCourseInput
+  OrderItem?: Prisma.OrderItemUncheckedCreateNestedManyWithoutCourseInput
+  modules?: Prisma.ModuleUncheckedCreateNestedManyWithoutCourseInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCourseInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutCourseInput
+  tags?: Prisma.CourseTagUncheckedCreateNestedManyWithoutCourseInput
+  wishlistedBy?: Prisma.WishlistUncheckedCreateNestedManyWithoutCourseInput
+}
+
+export type CourseCreateOrConnectWithoutBundleItemsInput = {
+  where: Prisma.CourseWhereUniqueInput
+  create: Prisma.XOR<Prisma.CourseCreateWithoutBundleItemsInput, Prisma.CourseUncheckedCreateWithoutBundleItemsInput>
+}
+
+export type CourseUpsertWithoutBundleItemsInput = {
+  update: Prisma.XOR<Prisma.CourseUpdateWithoutBundleItemsInput, Prisma.CourseUncheckedUpdateWithoutBundleItemsInput>
+  create: Prisma.XOR<Prisma.CourseCreateWithoutBundleItemsInput, Prisma.CourseUncheckedCreateWithoutBundleItemsInput>
+  where?: Prisma.CourseWhereInput
+}
+
+export type CourseUpdateToOneWithWhereWithoutBundleItemsInput = {
+  where?: Prisma.CourseWhereInput
+  data: Prisma.XOR<Prisma.CourseUpdateWithoutBundleItemsInput, Prisma.CourseUncheckedUpdateWithoutBundleItemsInput>
+}
+
+export type CourseUpdateWithoutBundleItemsInput = {
+  defaultHosting?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  youtubePlaylistId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  welcomeMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  congratulationsMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  discountPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  discountEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isDiscountActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enrollmentCount?: Prisma.IntFieldUpdateOperationsInput | number
+  reviewCount?: Prisma.IntFieldUpdateOperationsInput | number
+  totalRevenueAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  moduleCount?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
+  suspendReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  language?: Prisma.EnumLanguageFieldUpdateOperationsInput | $Enums.Language
+  level?: Prisma.EnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel
+  thumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trailerUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ratingAverage?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  ratingCount?: Prisma.IntFieldUpdateOperationsInput | number
+  views?: Prisma.IntFieldUpdateOperationsInput | number
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  category?: Prisma.CategoryUpdateOneWithoutCoursesNestedInput
+  createdBy?: Prisma.InstructorProfileUpdateOneWithoutOwnedCoursesNestedInput
+  courseInstructors?: Prisma.CourseInstructorUpdateManyWithoutCourseNestedInput
+  LessonProgress?: Prisma.LessonProgressUpdateManyWithoutCourseNestedInput
+  PaymentTransaction?: Prisma.PaymentTransactionUpdateManyWithoutCourseNestedInput
+  OrderItem?: Prisma.OrderItemUpdateManyWithoutCourseNestedInput
+  modules?: Prisma.ModuleUpdateManyWithoutCourseNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutCourseNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutCourseNestedInput
+  tags?: Prisma.CourseTagUpdateManyWithoutCourseNestedInput
+  wishlistedBy?: Prisma.WishlistUpdateManyWithoutCourseNestedInput
+}
+
+export type CourseUncheckedUpdateWithoutBundleItemsInput = {
+  defaultHosting?: Prisma.EnumVideoHostingTypeFieldUpdateOperationsInput | $Enums.VideoHostingType
+  youtubePlaylistId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playlistSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  welcomeMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  congratulationsMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  discountPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  discountEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isDiscountActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enrollmentCount?: Prisma.IntFieldUpdateOperationsInput | number
+  reviewCount?: Prisma.IntFieldUpdateOperationsInput | number
+  totalRevenueAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  moduleCount?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
+  suspendReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  language?: Prisma.EnumLanguageFieldUpdateOperationsInput | $Enums.Language
+  level?: Prisma.EnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel
+  thumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trailerUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ratingAverage?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  ratingCount?: Prisma.IntFieldUpdateOperationsInput | number
+  views?: Prisma.IntFieldUpdateOperationsInput | number
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  courseInstructors?: Prisma.CourseInstructorUncheckedUpdateManyWithoutCourseNestedInput
+  LessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutCourseNestedInput
+  PaymentTransaction?: Prisma.PaymentTransactionUncheckedUpdateManyWithoutCourseNestedInput
+  OrderItem?: Prisma.OrderItemUncheckedUpdateManyWithoutCourseNestedInput
+  modules?: Prisma.ModuleUncheckedUpdateManyWithoutCourseNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutCourseNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutCourseNestedInput
+  tags?: Prisma.CourseTagUncheckedUpdateManyWithoutCourseNestedInput
   wishlistedBy?: Prisma.WishlistUncheckedUpdateManyWithoutCourseNestedInput
 }
 
@@ -3784,6 +4067,7 @@ export type CourseUpdateWithoutCreatedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUpdateManyWithoutCourseNestedInput
   category?: Prisma.CategoryUpdateOneWithoutCoursesNestedInput
   courseInstructors?: Prisma.CourseInstructorUpdateManyWithoutCourseNestedInput
   LessonProgress?: Prisma.LessonProgressUpdateManyWithoutCourseNestedInput
@@ -3835,6 +4119,7 @@ export type CourseUncheckedUpdateWithoutCreatedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUncheckedUpdateManyWithoutCourseNestedInput
   courseInstructors?: Prisma.CourseInstructorUncheckedUpdateManyWithoutCourseNestedInput
   LessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutCourseNestedInput
   PaymentTransaction?: Prisma.PaymentTransactionUncheckedUpdateManyWithoutCourseNestedInput
@@ -3966,6 +4251,7 @@ export type CourseUpdateWithoutCategoryInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUpdateManyWithoutCourseNestedInput
   createdBy?: Prisma.InstructorProfileUpdateOneWithoutOwnedCoursesNestedInput
   courseInstructors?: Prisma.CourseInstructorUpdateManyWithoutCourseNestedInput
   LessonProgress?: Prisma.LessonProgressUpdateManyWithoutCourseNestedInput
@@ -4017,6 +4303,7 @@ export type CourseUncheckedUpdateWithoutCategoryInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bundleItems?: Prisma.BundleItemUncheckedUpdateManyWithoutCourseNestedInput
   courseInstructors?: Prisma.CourseInstructorUncheckedUpdateManyWithoutCourseNestedInput
   LessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutCourseNestedInput
   PaymentTransaction?: Prisma.PaymentTransactionUncheckedUpdateManyWithoutCourseNestedInput
@@ -4075,6 +4362,7 @@ export type CourseUncheckedUpdateManyWithoutCategoryInput = {
  */
 
 export type CourseCountOutputType = {
+  bundleItems: number
   courseInstructors: number
   LessonProgress: number
   PaymentTransaction: number
@@ -4087,6 +4375,7 @@ export type CourseCountOutputType = {
 }
 
 export type CourseCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  bundleItems?: boolean | CourseCountOutputTypeCountBundleItemsArgs
   courseInstructors?: boolean | CourseCountOutputTypeCountCourseInstructorsArgs
   LessonProgress?: boolean | CourseCountOutputTypeCountLessonProgressArgs
   PaymentTransaction?: boolean | CourseCountOutputTypeCountPaymentTransactionArgs
@@ -4106,6 +4395,13 @@ export type CourseCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exten
    * Select specific fields to fetch from the CourseCountOutputType
    */
   select?: Prisma.CourseCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * CourseCountOutputType without action
+ */
+export type CourseCountOutputTypeCountBundleItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BundleItemWhereInput
 }
 
 /**
@@ -4212,6 +4508,7 @@ export type CourseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   createdAt?: boolean
   updatedAt?: boolean
   updatedContent?: boolean
+  bundleItems?: boolean | Prisma.Course$bundleItemsArgs<ExtArgs>
   category?: boolean | Prisma.Course$categoryArgs<ExtArgs>
   createdBy?: boolean | Prisma.Course$createdByArgs<ExtArgs>
   courseInstructors?: boolean | Prisma.Course$courseInstructorsArgs<ExtArgs>
@@ -4358,6 +4655,7 @@ export type CourseSelectScalar = {
 
 export type CourseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"defaultHosting" | "youtubePlaylistId" | "playlistSyncError" | "playlistSyncedAt" | "commissionRate" | "commissionSource" | "commissionApprovedAt" | "id" | "title" | "slug" | "description" | "welcomeMessage" | "congratulationsMessage" | "originalPrice" | "discountPercent" | "discountPrice" | "discountEndDate" | "isDiscountActive" | "currency" | "enrollmentCount" | "reviewCount" | "totalRevenueAmount" | "moduleCount" | "status" | "suspendReason" | "adminNote" | "language" | "level" | "thumbnailUrl" | "trailerUrl" | "categoryId" | "createdById" | "ratingAverage" | "ratingCount" | "views" | "deletedAt" | "createdAt" | "updatedAt" | "updatedContent", ExtArgs["result"]["course"]>
 export type CourseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  bundleItems?: boolean | Prisma.Course$bundleItemsArgs<ExtArgs>
   category?: boolean | Prisma.Course$categoryArgs<ExtArgs>
   createdBy?: boolean | Prisma.Course$createdByArgs<ExtArgs>
   courseInstructors?: boolean | Prisma.Course$courseInstructorsArgs<ExtArgs>
@@ -4383,6 +4681,7 @@ export type CourseIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
 export type $CoursePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Course"
   objects: {
+    bundleItems: Prisma.$BundleItemPayload<ExtArgs>[]
     category: Prisma.$CategoryPayload<ExtArgs> | null
     createdBy: Prisma.$InstructorProfilePayload<ExtArgs> | null
     courseInstructors: Prisma.$CourseInstructorPayload<ExtArgs>[]
@@ -4829,6 +5128,7 @@ readonly fields: CourseFieldRefs;
  */
 export interface Prisma__CourseClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  bundleItems<T extends Prisma.Course$bundleItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$bundleItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BundleItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   category<T extends Prisma.Course$categoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$categoryArgs<ExtArgs>>): Prisma.Prisma__CategoryClient<runtime.Types.Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   createdBy<T extends Prisma.Course$createdByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$createdByArgs<ExtArgs>>): Prisma.Prisma__InstructorProfileClient<runtime.Types.Result.GetResult<Prisma.$InstructorProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   courseInstructors<T extends Prisma.Course$courseInstructorsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$courseInstructorsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CourseInstructorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -5301,6 +5601,30 @@ export type CourseDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Limit how many Courses to delete.
    */
   limit?: number
+}
+
+/**
+ * Course.bundleItems
+ */
+export type Course$bundleItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BundleItem
+   */
+  select?: Prisma.BundleItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BundleItem
+   */
+  omit?: Prisma.BundleItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BundleItemInclude<ExtArgs> | null
+  where?: Prisma.BundleItemWhereInput
+  orderBy?: Prisma.BundleItemOrderByWithRelationInput | Prisma.BundleItemOrderByWithRelationInput[]
+  cursor?: Prisma.BundleItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BundleItemScalarFieldEnum | Prisma.BundleItemScalarFieldEnum[]
 }
 
 /**

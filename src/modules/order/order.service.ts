@@ -1334,8 +1334,9 @@ const createOrderWithEPS = async (req: Request) => {
         }
       }
       const orderItemsData = quote.items.map(
-        ({ productId, courseId, bookId, format, price, quantity, discountAmount }) => ({
+        ({ productId, courseId, bookId, format, price, quantity, discountAmount, bundleId }) => ({
           productId,
+          bundleId,
           courseId,
           bookId,
           format,

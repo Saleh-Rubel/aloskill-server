@@ -651,6 +651,7 @@ model VideoHostingSettings {
 }
 
 model Course {
+  bundleItems BundleItem[]
   defaultHosting VideoHostingType @default(PREMIUM)
   youtubePlaylistId String?
   playlistSyncError String?
@@ -943,6 +944,7 @@ model Review {
 }
 
 model Book {
+  bundleItems BundleItem[]
   commissionRate Decimal? @db.Decimal(5, 2)
   commissionSource String?
   commissionApprovedAt DateTime?
@@ -1141,6 +1143,10 @@ model OrderItem {
   price          Decimal         @db.Decimal(15, 2)
   /// Coupon discount on this line (price is the line total before it).
   discountAmount Decimal         @default(0) @db.Decimal(15, 2)
+  /// Set when the line was bought as part of an instructor bundle; price is
+  /// then this line's share of the bundle price.
+  bundleId       String?
+  bundle         Bundle?         @relation(fields: [bundleId], references: [id], onDelete: SetNull)
   quantity       Int             @default(1)
   currency       String?         @default("BDT")
   status         OrderItemStatus @default(PENDING)
@@ -1153,6 +1159,7 @@ model OrderItem {
   @@index([orderId])
   @@index([courseId])
   @@index([productId])
+  @@index([bundleId])
   @@map("order_items")
 }
 
@@ -1838,4 +1845,50 @@ model CouponRedemption {
   @@index([couponId])
   @@index([couponId, userId])
   @@map("coupon_redemptions")
+}
+
+/// An instructor's offer of several of their own courses and e-books for one
+/// price. At checkout the bundle price is split across its lines in proportion
+/// to their normal prices, so earnings and commission follow the bundle price.
+model Bundle {
+  id           String    @id @default(uuid())
+  /// InstructorProfile id of the instructor who owns the bundle.
+  instructorId String
+  title        String    @db.VarChar(120)
+  slug         String    @unique @db.VarChar(140)
+  description  String?
+  thumbnailUrl String?
+  price        Decimal   @db.Decimal(15, 2)
+  isActive     Boolean   @default(true)
+  /// Set when an admin turns the bundle off; the instructor cannot re-enable it.
+  disabledByAdminAt DateTime?
+  disabledReason    String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  deletedAt    DateTime?
+
+  items      BundleItem[]
+  orderItems OrderItem[]
+
+  @@index([instructorId, deletedAt])
+  @@index([isActive, deletedAt])
+  @@map("bundles")
+}
+
+/// A course or an e-book in a bundle (exactly one of courseId and bookId).
+model BundleItem {
+  id       String  @id @default(uuid())
+  bundleId String
+  bundle   Bundle  @relation(fields: [bundleId], references: [id], onDelete: Cascade)
+  courseId String?
+  course   Course? @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  bookId   String?
+  book     Book?   @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  position Int     @default(0)
+
+  @@unique([bundleId, courseId])
+  @@unique([bundleId, bookId])
+  @@index([courseId])
+  @@index([bookId])
+  @@map("bundle_items")
 }

@@ -10,6 +10,7 @@ import { CartRoutes } from '../modules/cart/cart.routes.js';
 import { ChatRoutes } from '../modules/chat/chat.routes.js';
 import { ContactRoutes } from '../modules/contact/contact.routes.js';
 import { CouponRoutes } from '../modules/coupon/coupon.routes.js';
+import { BundleRoutes } from '../modules/bundle/bundle.routes.js';
 import { VideoRoutes } from '../modules/course/video.routes.js';
 import { CourseRoutes } from '../modules/course/course.routes.js';
 import { NotificationRoutes } from '../modules/notification/notification.routes.js';
@@ -37,6 +38,7 @@ const moduleRoutes = [
   { path: '/notifications', route: NotificationRoutes },
   { path: '/contact', route: ContactRoutes },
   { path: '/coupon', route: CouponRoutes },
+  { path: '/bundle', route: BundleRoutes },
 ];
 
 moduleRoutes.forEach(route => router.use(route.path, route.route));

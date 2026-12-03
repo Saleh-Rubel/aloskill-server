@@ -108,7 +108,9 @@ export const ModelName = {
   FinancialEntry: 'FinancialEntry',
   PayoutItem: 'PayoutItem',
   Coupon: 'Coupon',
-  CouponRedemption: 'CouponRedemption'
+  CouponRedemption: 'CouponRedemption',
+  Bundle: 'Bundle',
+  BundleItem: 'BundleItem'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -705,6 +707,7 @@ export const OrderItemScalarFieldEnum = {
   format: 'format',
   price: 'price',
   discountAmount: 'discountAmount',
+  bundleId: 'bundleId',
   quantity: 'quantity',
   currency: 'currency',
   status: 'status',
@@ -1205,6 +1208,36 @@ export const CouponRedemptionScalarFieldEnum = {
 } as const
 
 export type CouponRedemptionScalarFieldEnum = (typeof CouponRedemptionScalarFieldEnum)[keyof typeof CouponRedemptionScalarFieldEnum]
+
+
+export const BundleScalarFieldEnum = {
+  id: 'id',
+  instructorId: 'instructorId',
+  title: 'title',
+  slug: 'slug',
+  description: 'description',
+  thumbnailUrl: 'thumbnailUrl',
+  price: 'price',
+  isActive: 'isActive',
+  disabledByAdminAt: 'disabledByAdminAt',
+  disabledReason: 'disabledReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type BundleScalarFieldEnum = (typeof BundleScalarFieldEnum)[keyof typeof BundleScalarFieldEnum]
+
+
+export const BundleItemScalarFieldEnum = {
+  id: 'id',
+  bundleId: 'bundleId',
+  courseId: 'courseId',
+  bookId: 'bookId',
+  position: 'position'
+} as const
+
+export type BundleItemScalarFieldEnum = (typeof BundleItemScalarFieldEnum)[keyof typeof BundleItemScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -82,6 +82,8 @@ export const CreateOrderWithEPS = z.object({
       .transform(value => value.toUpperCase())
       .optional()
       .transform(value => (value ? value : undefined)),
+    // Instructor bundles in this checkout; every item of each must be in orderSummary.
+    bundleIds: z.array(z.string().uuid()).max(10).optional(),
     // Mobile number for the payment gateway when the order has no shipping
     // details and the buyer's profile has no phone yet (e.g. one-tap Google users).
     contactPhone: z

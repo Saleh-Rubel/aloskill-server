@@ -47,6 +47,7 @@ export type OrderItemMinAggregateOutputType = {
   format: $Enums.PurchaseFormat | null
   price: runtime.Decimal | null
   discountAmount: runtime.Decimal | null
+  bundleId: string | null
   quantity: number | null
   currency: string | null
   status: $Enums.OrderItemStatus | null
@@ -66,6 +67,7 @@ export type OrderItemMaxAggregateOutputType = {
   format: $Enums.PurchaseFormat | null
   price: runtime.Decimal | null
   discountAmount: runtime.Decimal | null
+  bundleId: string | null
   quantity: number | null
   currency: string | null
   status: $Enums.OrderItemStatus | null
@@ -85,6 +87,7 @@ export type OrderItemCountAggregateOutputType = {
   format: number
   price: number
   discountAmount: number
+  bundleId: number
   quantity: number
   currency: number
   status: number
@@ -118,6 +121,7 @@ export type OrderItemMinAggregateInputType = {
   format?: true
   price?: true
   discountAmount?: true
+  bundleId?: true
   quantity?: true
   currency?: true
   status?: true
@@ -137,6 +141,7 @@ export type OrderItemMaxAggregateInputType = {
   format?: true
   price?: true
   discountAmount?: true
+  bundleId?: true
   quantity?: true
   currency?: true
   status?: true
@@ -156,6 +161,7 @@ export type OrderItemCountAggregateInputType = {
   format?: true
   price?: true
   discountAmount?: true
+  bundleId?: true
   quantity?: true
   currency?: true
   status?: true
@@ -262,6 +268,7 @@ export type OrderItemGroupByOutputType = {
   format: $Enums.PurchaseFormat
   price: runtime.Decimal
   discountAmount: runtime.Decimal
+  bundleId: string | null
   quantity: number
   currency: string | null
   status: $Enums.OrderItemStatus
@@ -304,6 +311,7 @@ export type OrderItemWhereInput = {
   format?: Prisma.EnumPurchaseFormatFilter<"OrderItem"> | $Enums.PurchaseFormat
   price?: Prisma.DecimalFilter<"OrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountAmount?: Prisma.DecimalFilter<"OrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  bundleId?: Prisma.StringNullableFilter<"OrderItem"> | string | null
   quantity?: Prisma.IntFilter<"OrderItem"> | number
   currency?: Prisma.StringNullableFilter<"OrderItem"> | string | null
   status?: Prisma.EnumOrderItemStatusFilter<"OrderItem"> | $Enums.OrderItemStatus
@@ -317,6 +325,7 @@ export type OrderItemWhereInput = {
   course?: Prisma.XOR<Prisma.CourseNullableScalarRelationFilter, Prisma.CourseWhereInput> | null
   book?: Prisma.XOR<Prisma.BookNullableScalarRelationFilter, Prisma.BookWhereInput> | null
   product?: Prisma.XOR<Prisma.ProductNullableScalarRelationFilter, Prisma.ProductWhereInput> | null
+  bundle?: Prisma.XOR<Prisma.BundleNullableScalarRelationFilter, Prisma.BundleWhereInput> | null
 }
 
 export type OrderItemOrderByWithRelationInput = {
@@ -328,6 +337,7 @@ export type OrderItemOrderByWithRelationInput = {
   format?: Prisma.SortOrder
   price?: Prisma.SortOrder
   discountAmount?: Prisma.SortOrder
+  bundleId?: Prisma.SortOrderInput | Prisma.SortOrder
   quantity?: Prisma.SortOrder
   currency?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -341,6 +351,7 @@ export type OrderItemOrderByWithRelationInput = {
   course?: Prisma.CourseOrderByWithRelationInput
   book?: Prisma.BookOrderByWithRelationInput
   product?: Prisma.ProductOrderByWithRelationInput
+  bundle?: Prisma.BundleOrderByWithRelationInput
 }
 
 export type OrderItemWhereUniqueInput = Prisma.AtLeast<{
@@ -355,6 +366,7 @@ export type OrderItemWhereUniqueInput = Prisma.AtLeast<{
   format?: Prisma.EnumPurchaseFormatFilter<"OrderItem"> | $Enums.PurchaseFormat
   price?: Prisma.DecimalFilter<"OrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountAmount?: Prisma.DecimalFilter<"OrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  bundleId?: Prisma.StringNullableFilter<"OrderItem"> | string | null
   quantity?: Prisma.IntFilter<"OrderItem"> | number
   currency?: Prisma.StringNullableFilter<"OrderItem"> | string | null
   status?: Prisma.EnumOrderItemStatusFilter<"OrderItem"> | $Enums.OrderItemStatus
@@ -368,6 +380,7 @@ export type OrderItemWhereUniqueInput = Prisma.AtLeast<{
   course?: Prisma.XOR<Prisma.CourseNullableScalarRelationFilter, Prisma.CourseWhereInput> | null
   book?: Prisma.XOR<Prisma.BookNullableScalarRelationFilter, Prisma.BookWhereInput> | null
   product?: Prisma.XOR<Prisma.ProductNullableScalarRelationFilter, Prisma.ProductWhereInput> | null
+  bundle?: Prisma.XOR<Prisma.BundleNullableScalarRelationFilter, Prisma.BundleWhereInput> | null
 }, "id">
 
 export type OrderItemOrderByWithAggregationInput = {
@@ -379,6 +392,7 @@ export type OrderItemOrderByWithAggregationInput = {
   format?: Prisma.SortOrder
   price?: Prisma.SortOrder
   discountAmount?: Prisma.SortOrder
+  bundleId?: Prisma.SortOrderInput | Prisma.SortOrder
   quantity?: Prisma.SortOrder
   currency?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -406,6 +420,7 @@ export type OrderItemScalarWhereWithAggregatesInput = {
   format?: Prisma.EnumPurchaseFormatWithAggregatesFilter<"OrderItem"> | $Enums.PurchaseFormat
   price?: Prisma.DecimalWithAggregatesFilter<"OrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountAmount?: Prisma.DecimalWithAggregatesFilter<"OrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  bundleId?: Prisma.StringNullableWithAggregatesFilter<"OrderItem"> | string | null
   quantity?: Prisma.IntWithAggregatesFilter<"OrderItem"> | number
   currency?: Prisma.StringNullableWithAggregatesFilter<"OrderItem"> | string | null
   status?: Prisma.EnumOrderItemStatusWithAggregatesFilter<"OrderItem"> | $Enums.OrderItemStatus
@@ -434,6 +449,7 @@ export type OrderItemCreateInput = {
   course?: Prisma.CourseCreateNestedOneWithoutOrderItemInput
   book?: Prisma.BookCreateNestedOneWithoutOrderItemInput
   product?: Prisma.ProductCreateNestedOneWithoutOrderItemsInput
+  bundle?: Prisma.BundleCreateNestedOneWithoutOrderItemsInput
 }
 
 export type OrderItemUncheckedCreateInput = {
@@ -445,6 +461,7 @@ export type OrderItemUncheckedCreateInput = {
   format?: $Enums.PurchaseFormat
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  bundleId?: string | null
   quantity?: number
   currency?: string | null
   status?: $Enums.OrderItemStatus
@@ -474,6 +491,7 @@ export type OrderItemUpdateInput = {
   course?: Prisma.CourseUpdateOneWithoutOrderItemNestedInput
   book?: Prisma.BookUpdateOneWithoutOrderItemNestedInput
   product?: Prisma.ProductUpdateOneWithoutOrderItemsNestedInput
+  bundle?: Prisma.BundleUpdateOneWithoutOrderItemsNestedInput
 }
 
 export type OrderItemUncheckedUpdateInput = {
@@ -485,6 +503,7 @@ export type OrderItemUncheckedUpdateInput = {
   format?: Prisma.EnumPurchaseFormatFieldUpdateOperationsInput | $Enums.PurchaseFormat
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  bundleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderItemStatusFieldUpdateOperationsInput | $Enums.OrderItemStatus
@@ -505,6 +524,7 @@ export type OrderItemCreateManyInput = {
   format?: $Enums.PurchaseFormat
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  bundleId?: string | null
   quantity?: number
   currency?: string | null
   status?: $Enums.OrderItemStatus
@@ -539,6 +559,7 @@ export type OrderItemUncheckedUpdateManyInput = {
   format?: Prisma.EnumPurchaseFormatFieldUpdateOperationsInput | $Enums.PurchaseFormat
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  bundleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderItemStatusFieldUpdateOperationsInput | $Enums.OrderItemStatus
@@ -568,6 +589,7 @@ export type OrderItemCountOrderByAggregateInput = {
   format?: Prisma.SortOrder
   price?: Prisma.SortOrder
   discountAmount?: Prisma.SortOrder
+  bundleId?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -593,6 +615,7 @@ export type OrderItemMaxOrderByAggregateInput = {
   format?: Prisma.SortOrder
   price?: Prisma.SortOrder
   discountAmount?: Prisma.SortOrder
+  bundleId?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -612,6 +635,7 @@ export type OrderItemMinOrderByAggregateInput = {
   format?: Prisma.SortOrder
   price?: Prisma.SortOrder
   discountAmount?: Prisma.SortOrder
+  bundleId?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -823,6 +847,48 @@ export type OrderItemUpdateOneRequiredWithoutFinancialEntriesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrderItemUpdateToOneWithWhereWithoutFinancialEntriesInput, Prisma.OrderItemUpdateWithoutFinancialEntriesInput>, Prisma.OrderItemUncheckedUpdateWithoutFinancialEntriesInput>
 }
 
+export type OrderItemCreateNestedManyWithoutBundleInput = {
+  create?: Prisma.XOR<Prisma.OrderItemCreateWithoutBundleInput, Prisma.OrderItemUncheckedCreateWithoutBundleInput> | Prisma.OrderItemCreateWithoutBundleInput[] | Prisma.OrderItemUncheckedCreateWithoutBundleInput[]
+  connectOrCreate?: Prisma.OrderItemCreateOrConnectWithoutBundleInput | Prisma.OrderItemCreateOrConnectWithoutBundleInput[]
+  createMany?: Prisma.OrderItemCreateManyBundleInputEnvelope
+  connect?: Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[]
+}
+
+export type OrderItemUncheckedCreateNestedManyWithoutBundleInput = {
+  create?: Prisma.XOR<Prisma.OrderItemCreateWithoutBundleInput, Prisma.OrderItemUncheckedCreateWithoutBundleInput> | Prisma.OrderItemCreateWithoutBundleInput[] | Prisma.OrderItemUncheckedCreateWithoutBundleInput[]
+  connectOrCreate?: Prisma.OrderItemCreateOrConnectWithoutBundleInput | Prisma.OrderItemCreateOrConnectWithoutBundleInput[]
+  createMany?: Prisma.OrderItemCreateManyBundleInputEnvelope
+  connect?: Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[]
+}
+
+export type OrderItemUpdateManyWithoutBundleNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderItemCreateWithoutBundleInput, Prisma.OrderItemUncheckedCreateWithoutBundleInput> | Prisma.OrderItemCreateWithoutBundleInput[] | Prisma.OrderItemUncheckedCreateWithoutBundleInput[]
+  connectOrCreate?: Prisma.OrderItemCreateOrConnectWithoutBundleInput | Prisma.OrderItemCreateOrConnectWithoutBundleInput[]
+  upsert?: Prisma.OrderItemUpsertWithWhereUniqueWithoutBundleInput | Prisma.OrderItemUpsertWithWhereUniqueWithoutBundleInput[]
+  createMany?: Prisma.OrderItemCreateManyBundleInputEnvelope
+  set?: Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[]
+  disconnect?: Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[]
+  delete?: Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[]
+  connect?: Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[]
+  update?: Prisma.OrderItemUpdateWithWhereUniqueWithoutBundleInput | Prisma.OrderItemUpdateWithWhereUniqueWithoutBundleInput[]
+  updateMany?: Prisma.OrderItemUpdateManyWithWhereWithoutBundleInput | Prisma.OrderItemUpdateManyWithWhereWithoutBundleInput[]
+  deleteMany?: Prisma.OrderItemScalarWhereInput | Prisma.OrderItemScalarWhereInput[]
+}
+
+export type OrderItemUncheckedUpdateManyWithoutBundleNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderItemCreateWithoutBundleInput, Prisma.OrderItemUncheckedCreateWithoutBundleInput> | Prisma.OrderItemCreateWithoutBundleInput[] | Prisma.OrderItemUncheckedCreateWithoutBundleInput[]
+  connectOrCreate?: Prisma.OrderItemCreateOrConnectWithoutBundleInput | Prisma.OrderItemCreateOrConnectWithoutBundleInput[]
+  upsert?: Prisma.OrderItemUpsertWithWhereUniqueWithoutBundleInput | Prisma.OrderItemUpsertWithWhereUniqueWithoutBundleInput[]
+  createMany?: Prisma.OrderItemCreateManyBundleInputEnvelope
+  set?: Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[]
+  disconnect?: Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[]
+  delete?: Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[]
+  connect?: Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[]
+  update?: Prisma.OrderItemUpdateWithWhereUniqueWithoutBundleInput | Prisma.OrderItemUpdateWithWhereUniqueWithoutBundleInput[]
+  updateMany?: Prisma.OrderItemUpdateManyWithWhereWithoutBundleInput | Prisma.OrderItemUpdateManyWithWhereWithoutBundleInput[]
+  deleteMany?: Prisma.OrderItemScalarWhereInput | Prisma.OrderItemScalarWhereInput[]
+}
+
 export type OrderItemCreateWithoutCourseInput = {
   id?: string
   format?: $Enums.PurchaseFormat
@@ -840,6 +906,7 @@ export type OrderItemCreateWithoutCourseInput = {
   order: Prisma.OrderCreateNestedOneWithoutOrderItemsInput
   book?: Prisma.BookCreateNestedOneWithoutOrderItemInput
   product?: Prisma.ProductCreateNestedOneWithoutOrderItemsInput
+  bundle?: Prisma.BundleCreateNestedOneWithoutOrderItemsInput
 }
 
 export type OrderItemUncheckedCreateWithoutCourseInput = {
@@ -850,6 +917,7 @@ export type OrderItemUncheckedCreateWithoutCourseInput = {
   format?: $Enums.PurchaseFormat
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  bundleId?: string | null
   quantity?: number
   currency?: string | null
   status?: $Enums.OrderItemStatus
@@ -899,6 +967,7 @@ export type OrderItemScalarWhereInput = {
   format?: Prisma.EnumPurchaseFormatFilter<"OrderItem"> | $Enums.PurchaseFormat
   price?: Prisma.DecimalFilter<"OrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountAmount?: Prisma.DecimalFilter<"OrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  bundleId?: Prisma.StringNullableFilter<"OrderItem"> | string | null
   quantity?: Prisma.IntFilter<"OrderItem"> | number
   currency?: Prisma.StringNullableFilter<"OrderItem"> | string | null
   status?: Prisma.EnumOrderItemStatusFilter<"OrderItem"> | $Enums.OrderItemStatus
@@ -926,6 +995,7 @@ export type OrderItemCreateWithoutBookInput = {
   order: Prisma.OrderCreateNestedOneWithoutOrderItemsInput
   course?: Prisma.CourseCreateNestedOneWithoutOrderItemInput
   product?: Prisma.ProductCreateNestedOneWithoutOrderItemsInput
+  bundle?: Prisma.BundleCreateNestedOneWithoutOrderItemsInput
 }
 
 export type OrderItemUncheckedCreateWithoutBookInput = {
@@ -936,6 +1006,7 @@ export type OrderItemUncheckedCreateWithoutBookInput = {
   format?: $Enums.PurchaseFormat
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  bundleId?: string | null
   quantity?: number
   currency?: string | null
   status?: $Enums.OrderItemStatus
@@ -990,6 +1061,7 @@ export type OrderItemCreateWithoutOrderInput = {
   course?: Prisma.CourseCreateNestedOneWithoutOrderItemInput
   book?: Prisma.BookCreateNestedOneWithoutOrderItemInput
   product?: Prisma.ProductCreateNestedOneWithoutOrderItemsInput
+  bundle?: Prisma.BundleCreateNestedOneWithoutOrderItemsInput
 }
 
 export type OrderItemUncheckedCreateWithoutOrderInput = {
@@ -1000,6 +1072,7 @@ export type OrderItemUncheckedCreateWithoutOrderInput = {
   format?: $Enums.PurchaseFormat
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  bundleId?: string | null
   quantity?: number
   currency?: string | null
   status?: $Enums.OrderItemStatus
@@ -1054,6 +1127,7 @@ export type OrderItemCreateWithoutProductInput = {
   order: Prisma.OrderCreateNestedOneWithoutOrderItemsInput
   course?: Prisma.CourseCreateNestedOneWithoutOrderItemInput
   book?: Prisma.BookCreateNestedOneWithoutOrderItemInput
+  bundle?: Prisma.BundleCreateNestedOneWithoutOrderItemsInput
 }
 
 export type OrderItemUncheckedCreateWithoutProductInput = {
@@ -1064,6 +1138,7 @@ export type OrderItemUncheckedCreateWithoutProductInput = {
   format?: $Enums.PurchaseFormat
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  bundleId?: string | null
   quantity?: number
   currency?: string | null
   status?: $Enums.OrderItemStatus
@@ -1118,6 +1193,7 @@ export type OrderItemCreateWithoutFinancialEntriesInput = {
   course?: Prisma.CourseCreateNestedOneWithoutOrderItemInput
   book?: Prisma.BookCreateNestedOneWithoutOrderItemInput
   product?: Prisma.ProductCreateNestedOneWithoutOrderItemsInput
+  bundle?: Prisma.BundleCreateNestedOneWithoutOrderItemsInput
 }
 
 export type OrderItemUncheckedCreateWithoutFinancialEntriesInput = {
@@ -1129,6 +1205,7 @@ export type OrderItemUncheckedCreateWithoutFinancialEntriesInput = {
   format?: $Enums.PurchaseFormat
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  bundleId?: string | null
   quantity?: number
   currency?: string | null
   status?: $Enums.OrderItemStatus
@@ -1172,6 +1249,7 @@ export type OrderItemUpdateWithoutFinancialEntriesInput = {
   course?: Prisma.CourseUpdateOneWithoutOrderItemNestedInput
   book?: Prisma.BookUpdateOneWithoutOrderItemNestedInput
   product?: Prisma.ProductUpdateOneWithoutOrderItemsNestedInput
+  bundle?: Prisma.BundleUpdateOneWithoutOrderItemsNestedInput
 }
 
 export type OrderItemUncheckedUpdateWithoutFinancialEntriesInput = {
@@ -1183,6 +1261,7 @@ export type OrderItemUncheckedUpdateWithoutFinancialEntriesInput = {
   format?: Prisma.EnumPurchaseFormatFieldUpdateOperationsInput | $Enums.PurchaseFormat
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  bundleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderItemStatusFieldUpdateOperationsInput | $Enums.OrderItemStatus
@@ -1193,6 +1272,72 @@ export type OrderItemUncheckedUpdateWithoutFinancialEntriesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type OrderItemCreateWithoutBundleInput = {
+  id?: string
+  format?: $Enums.PurchaseFormat
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  quantity?: number
+  currency?: string | null
+  status?: $Enums.OrderItemStatus
+  courierName?: $Enums.Courier | null
+  trackingNumber?: string | null
+  shippedAt?: Date | string | null
+  deliveredAt?: Date | string | null
+  createdAt?: Date | string
+  financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutOrderItemInput
+  order: Prisma.OrderCreateNestedOneWithoutOrderItemsInput
+  course?: Prisma.CourseCreateNestedOneWithoutOrderItemInput
+  book?: Prisma.BookCreateNestedOneWithoutOrderItemInput
+  product?: Prisma.ProductCreateNestedOneWithoutOrderItemsInput
+}
+
+export type OrderItemUncheckedCreateWithoutBundleInput = {
+  id?: string
+  orderId: string
+  courseId?: string | null
+  bookId?: string | null
+  productId?: string | null
+  format?: $Enums.PurchaseFormat
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  quantity?: number
+  currency?: string | null
+  status?: $Enums.OrderItemStatus
+  courierName?: $Enums.Courier | null
+  trackingNumber?: string | null
+  shippedAt?: Date | string | null
+  deliveredAt?: Date | string | null
+  createdAt?: Date | string
+  financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutOrderItemInput
+}
+
+export type OrderItemCreateOrConnectWithoutBundleInput = {
+  where: Prisma.OrderItemWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrderItemCreateWithoutBundleInput, Prisma.OrderItemUncheckedCreateWithoutBundleInput>
+}
+
+export type OrderItemCreateManyBundleInputEnvelope = {
+  data: Prisma.OrderItemCreateManyBundleInput | Prisma.OrderItemCreateManyBundleInput[]
+  skipDuplicates?: boolean
+}
+
+export type OrderItemUpsertWithWhereUniqueWithoutBundleInput = {
+  where: Prisma.OrderItemWhereUniqueInput
+  update: Prisma.XOR<Prisma.OrderItemUpdateWithoutBundleInput, Prisma.OrderItemUncheckedUpdateWithoutBundleInput>
+  create: Prisma.XOR<Prisma.OrderItemCreateWithoutBundleInput, Prisma.OrderItemUncheckedCreateWithoutBundleInput>
+}
+
+export type OrderItemUpdateWithWhereUniqueWithoutBundleInput = {
+  where: Prisma.OrderItemWhereUniqueInput
+  data: Prisma.XOR<Prisma.OrderItemUpdateWithoutBundleInput, Prisma.OrderItemUncheckedUpdateWithoutBundleInput>
+}
+
+export type OrderItemUpdateManyWithWhereWithoutBundleInput = {
+  where: Prisma.OrderItemScalarWhereInput
+  data: Prisma.XOR<Prisma.OrderItemUpdateManyMutationInput, Prisma.OrderItemUncheckedUpdateManyWithoutBundleInput>
+}
+
 export type OrderItemCreateManyCourseInput = {
   id?: string
   orderId: string
@@ -1201,6 +1346,7 @@ export type OrderItemCreateManyCourseInput = {
   format?: $Enums.PurchaseFormat
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  bundleId?: string | null
   quantity?: number
   currency?: string | null
   status?: $Enums.OrderItemStatus
@@ -1228,6 +1374,7 @@ export type OrderItemUpdateWithoutCourseInput = {
   order?: Prisma.OrderUpdateOneRequiredWithoutOrderItemsNestedInput
   book?: Prisma.BookUpdateOneWithoutOrderItemNestedInput
   product?: Prisma.ProductUpdateOneWithoutOrderItemsNestedInput
+  bundle?: Prisma.BundleUpdateOneWithoutOrderItemsNestedInput
 }
 
 export type OrderItemUncheckedUpdateWithoutCourseInput = {
@@ -1238,6 +1385,7 @@ export type OrderItemUncheckedUpdateWithoutCourseInput = {
   format?: Prisma.EnumPurchaseFormatFieldUpdateOperationsInput | $Enums.PurchaseFormat
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  bundleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderItemStatusFieldUpdateOperationsInput | $Enums.OrderItemStatus
@@ -1257,6 +1405,7 @@ export type OrderItemUncheckedUpdateManyWithoutCourseInput = {
   format?: Prisma.EnumPurchaseFormatFieldUpdateOperationsInput | $Enums.PurchaseFormat
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  bundleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderItemStatusFieldUpdateOperationsInput | $Enums.OrderItemStatus
@@ -1275,6 +1424,7 @@ export type OrderItemCreateManyBookInput = {
   format?: $Enums.PurchaseFormat
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  bundleId?: string | null
   quantity?: number
   currency?: string | null
   status?: $Enums.OrderItemStatus
@@ -1302,6 +1452,7 @@ export type OrderItemUpdateWithoutBookInput = {
   order?: Prisma.OrderUpdateOneRequiredWithoutOrderItemsNestedInput
   course?: Prisma.CourseUpdateOneWithoutOrderItemNestedInput
   product?: Prisma.ProductUpdateOneWithoutOrderItemsNestedInput
+  bundle?: Prisma.BundleUpdateOneWithoutOrderItemsNestedInput
 }
 
 export type OrderItemUncheckedUpdateWithoutBookInput = {
@@ -1312,6 +1463,7 @@ export type OrderItemUncheckedUpdateWithoutBookInput = {
   format?: Prisma.EnumPurchaseFormatFieldUpdateOperationsInput | $Enums.PurchaseFormat
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  bundleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderItemStatusFieldUpdateOperationsInput | $Enums.OrderItemStatus
@@ -1331,6 +1483,7 @@ export type OrderItemUncheckedUpdateManyWithoutBookInput = {
   format?: Prisma.EnumPurchaseFormatFieldUpdateOperationsInput | $Enums.PurchaseFormat
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  bundleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderItemStatusFieldUpdateOperationsInput | $Enums.OrderItemStatus
@@ -1349,6 +1502,7 @@ export type OrderItemCreateManyOrderInput = {
   format?: $Enums.PurchaseFormat
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  bundleId?: string | null
   quantity?: number
   currency?: string | null
   status?: $Enums.OrderItemStatus
@@ -1376,6 +1530,7 @@ export type OrderItemUpdateWithoutOrderInput = {
   course?: Prisma.CourseUpdateOneWithoutOrderItemNestedInput
   book?: Prisma.BookUpdateOneWithoutOrderItemNestedInput
   product?: Prisma.ProductUpdateOneWithoutOrderItemsNestedInput
+  bundle?: Prisma.BundleUpdateOneWithoutOrderItemsNestedInput
 }
 
 export type OrderItemUncheckedUpdateWithoutOrderInput = {
@@ -1386,6 +1541,7 @@ export type OrderItemUncheckedUpdateWithoutOrderInput = {
   format?: Prisma.EnumPurchaseFormatFieldUpdateOperationsInput | $Enums.PurchaseFormat
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  bundleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderItemStatusFieldUpdateOperationsInput | $Enums.OrderItemStatus
@@ -1405,6 +1561,7 @@ export type OrderItemUncheckedUpdateManyWithoutOrderInput = {
   format?: Prisma.EnumPurchaseFormatFieldUpdateOperationsInput | $Enums.PurchaseFormat
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  bundleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderItemStatusFieldUpdateOperationsInput | $Enums.OrderItemStatus
@@ -1423,6 +1580,7 @@ export type OrderItemCreateManyProductInput = {
   format?: $Enums.PurchaseFormat
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  bundleId?: string | null
   quantity?: number
   currency?: string | null
   status?: $Enums.OrderItemStatus
@@ -1450,6 +1608,7 @@ export type OrderItemUpdateWithoutProductInput = {
   order?: Prisma.OrderUpdateOneRequiredWithoutOrderItemsNestedInput
   course?: Prisma.CourseUpdateOneWithoutOrderItemNestedInput
   book?: Prisma.BookUpdateOneWithoutOrderItemNestedInput
+  bundle?: Prisma.BundleUpdateOneWithoutOrderItemsNestedInput
 }
 
 export type OrderItemUncheckedUpdateWithoutProductInput = {
@@ -1460,6 +1619,7 @@ export type OrderItemUncheckedUpdateWithoutProductInput = {
   format?: Prisma.EnumPurchaseFormatFieldUpdateOperationsInput | $Enums.PurchaseFormat
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  bundleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderItemStatusFieldUpdateOperationsInput | $Enums.OrderItemStatus
@@ -1476,6 +1636,85 @@ export type OrderItemUncheckedUpdateManyWithoutProductInput = {
   orderId?: Prisma.StringFieldUpdateOperationsInput | string
   courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  format?: Prisma.EnumPurchaseFormatFieldUpdateOperationsInput | $Enums.PurchaseFormat
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  bundleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumOrderItemStatusFieldUpdateOperationsInput | $Enums.OrderItemStatus
+  courierName?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
+  trackingNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type OrderItemCreateManyBundleInput = {
+  id?: string
+  orderId: string
+  courseId?: string | null
+  bookId?: string | null
+  productId?: string | null
+  format?: $Enums.PurchaseFormat
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  quantity?: number
+  currency?: string | null
+  status?: $Enums.OrderItemStatus
+  courierName?: $Enums.Courier | null
+  trackingNumber?: string | null
+  shippedAt?: Date | string | null
+  deliveredAt?: Date | string | null
+  createdAt?: Date | string
+}
+
+export type OrderItemUpdateWithoutBundleInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  format?: Prisma.EnumPurchaseFormatFieldUpdateOperationsInput | $Enums.PurchaseFormat
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumOrderItemStatusFieldUpdateOperationsInput | $Enums.OrderItemStatus
+  courierName?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
+  trackingNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  financialEntries?: Prisma.FinancialEntryUpdateManyWithoutOrderItemNestedInput
+  order?: Prisma.OrderUpdateOneRequiredWithoutOrderItemsNestedInput
+  course?: Prisma.CourseUpdateOneWithoutOrderItemNestedInput
+  book?: Prisma.BookUpdateOneWithoutOrderItemNestedInput
+  product?: Prisma.ProductUpdateOneWithoutOrderItemsNestedInput
+}
+
+export type OrderItemUncheckedUpdateWithoutBundleInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderId?: Prisma.StringFieldUpdateOperationsInput | string
+  courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  format?: Prisma.EnumPurchaseFormatFieldUpdateOperationsInput | $Enums.PurchaseFormat
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumOrderItemStatusFieldUpdateOperationsInput | $Enums.OrderItemStatus
+  courierName?: Prisma.NullableEnumCourierFieldUpdateOperationsInput | $Enums.Courier | null
+  trackingNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutOrderItemNestedInput
+}
+
+export type OrderItemUncheckedUpdateManyWithoutBundleInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderId?: Prisma.StringFieldUpdateOperationsInput | string
+  courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   format?: Prisma.EnumPurchaseFormatFieldUpdateOperationsInput | $Enums.PurchaseFormat
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1529,6 +1768,7 @@ export type OrderItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   format?: boolean
   price?: boolean
   discountAmount?: boolean
+  bundleId?: boolean
   quantity?: boolean
   currency?: boolean
   status?: boolean
@@ -1542,6 +1782,7 @@ export type OrderItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   course?: boolean | Prisma.OrderItem$courseArgs<ExtArgs>
   book?: boolean | Prisma.OrderItem$bookArgs<ExtArgs>
   product?: boolean | Prisma.OrderItem$productArgs<ExtArgs>
+  bundle?: boolean | Prisma.OrderItem$bundleArgs<ExtArgs>
   _count?: boolean | Prisma.OrderItemCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["orderItem"]>
 
@@ -1554,6 +1795,7 @@ export type OrderItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   format?: boolean
   price?: boolean
   discountAmount?: boolean
+  bundleId?: boolean
   quantity?: boolean
   currency?: boolean
   status?: boolean
@@ -1566,6 +1808,7 @@ export type OrderItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   course?: boolean | Prisma.OrderItem$courseArgs<ExtArgs>
   book?: boolean | Prisma.OrderItem$bookArgs<ExtArgs>
   product?: boolean | Prisma.OrderItem$productArgs<ExtArgs>
+  bundle?: boolean | Prisma.OrderItem$bundleArgs<ExtArgs>
 }, ExtArgs["result"]["orderItem"]>
 
 export type OrderItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1577,6 +1820,7 @@ export type OrderItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   format?: boolean
   price?: boolean
   discountAmount?: boolean
+  bundleId?: boolean
   quantity?: boolean
   currency?: boolean
   status?: boolean
@@ -1589,6 +1833,7 @@ export type OrderItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   course?: boolean | Prisma.OrderItem$courseArgs<ExtArgs>
   book?: boolean | Prisma.OrderItem$bookArgs<ExtArgs>
   product?: boolean | Prisma.OrderItem$productArgs<ExtArgs>
+  bundle?: boolean | Prisma.OrderItem$bundleArgs<ExtArgs>
 }, ExtArgs["result"]["orderItem"]>
 
 export type OrderItemSelectScalar = {
@@ -1600,6 +1845,7 @@ export type OrderItemSelectScalar = {
   format?: boolean
   price?: boolean
   discountAmount?: boolean
+  bundleId?: boolean
   quantity?: boolean
   currency?: boolean
   status?: boolean
@@ -1610,13 +1856,14 @@ export type OrderItemSelectScalar = {
   createdAt?: boolean
 }
 
-export type OrderItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orderId" | "courseId" | "bookId" | "productId" | "format" | "price" | "discountAmount" | "quantity" | "currency" | "status" | "courierName" | "trackingNumber" | "shippedAt" | "deliveredAt" | "createdAt", ExtArgs["result"]["orderItem"]>
+export type OrderItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orderId" | "courseId" | "bookId" | "productId" | "format" | "price" | "discountAmount" | "bundleId" | "quantity" | "currency" | "status" | "courierName" | "trackingNumber" | "shippedAt" | "deliveredAt" | "createdAt", ExtArgs["result"]["orderItem"]>
 export type OrderItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   financialEntries?: boolean | Prisma.OrderItem$financialEntriesArgs<ExtArgs>
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
   course?: boolean | Prisma.OrderItem$courseArgs<ExtArgs>
   book?: boolean | Prisma.OrderItem$bookArgs<ExtArgs>
   product?: boolean | Prisma.OrderItem$productArgs<ExtArgs>
+  bundle?: boolean | Prisma.OrderItem$bundleArgs<ExtArgs>
   _count?: boolean | Prisma.OrderItemCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OrderItemIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1624,12 +1871,14 @@ export type OrderItemIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   course?: boolean | Prisma.OrderItem$courseArgs<ExtArgs>
   book?: boolean | Prisma.OrderItem$bookArgs<ExtArgs>
   product?: boolean | Prisma.OrderItem$productArgs<ExtArgs>
+  bundle?: boolean | Prisma.OrderItem$bundleArgs<ExtArgs>
 }
 export type OrderItemIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
   course?: boolean | Prisma.OrderItem$courseArgs<ExtArgs>
   book?: boolean | Prisma.OrderItem$bookArgs<ExtArgs>
   product?: boolean | Prisma.OrderItem$productArgs<ExtArgs>
+  bundle?: boolean | Prisma.OrderItem$bundleArgs<ExtArgs>
 }
 
 export type $OrderItemPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1640,6 +1889,7 @@ export type $OrderItemPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     course: Prisma.$CoursePayload<ExtArgs> | null
     book: Prisma.$BookPayload<ExtArgs> | null
     product: Prisma.$ProductPayload<ExtArgs> | null
+    bundle: Prisma.$BundlePayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1653,6 +1903,11 @@ export type $OrderItemPayload<ExtArgs extends runtime.Types.Extensions.InternalA
      * Coupon discount on this line (price is the line total before it).
      */
     discountAmount: runtime.Decimal
+    /**
+     * Set when the line was bought as part of an instructor bundle; price is
+     * then this line's share of the bundle price.
+     */
+    bundleId: string | null
     quantity: number
     currency: string | null
     status: $Enums.OrderItemStatus
@@ -2060,6 +2315,7 @@ export interface Prisma__OrderItemClient<T, Null = never, ExtArgs extends runtim
   course<T extends Prisma.OrderItem$courseArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrderItem$courseArgs<ExtArgs>>): Prisma.Prisma__CourseClient<runtime.Types.Result.GetResult<Prisma.$CoursePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   book<T extends Prisma.OrderItem$bookArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrderItem$bookArgs<ExtArgs>>): Prisma.Prisma__BookClient<runtime.Types.Result.GetResult<Prisma.$BookPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   product<T extends Prisma.OrderItem$productArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrderItem$productArgs<ExtArgs>>): Prisma.Prisma__ProductClient<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  bundle<T extends Prisma.OrderItem$bundleArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrderItem$bundleArgs<ExtArgs>>): Prisma.Prisma__BundleClient<runtime.Types.Result.GetResult<Prisma.$BundlePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2097,6 +2353,7 @@ export interface OrderItemFieldRefs {
   readonly format: Prisma.FieldRef<"OrderItem", 'PurchaseFormat'>
   readonly price: Prisma.FieldRef<"OrderItem", 'Decimal'>
   readonly discountAmount: Prisma.FieldRef<"OrderItem", 'Decimal'>
+  readonly bundleId: Prisma.FieldRef<"OrderItem", 'String'>
   readonly quantity: Prisma.FieldRef<"OrderItem", 'Int'>
   readonly currency: Prisma.FieldRef<"OrderItem", 'String'>
   readonly status: Prisma.FieldRef<"OrderItem", 'OrderItemStatus'>
@@ -2579,6 +2836,25 @@ export type OrderItem$productArgs<ExtArgs extends runtime.Types.Extensions.Inter
    */
   include?: Prisma.ProductInclude<ExtArgs> | null
   where?: Prisma.ProductWhereInput
+}
+
+/**
+ * OrderItem.bundle
+ */
+export type OrderItem$bundleArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Bundle
+   */
+  select?: Prisma.BundleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Bundle
+   */
+  omit?: Prisma.BundleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BundleInclude<ExtArgs> | null
+  where?: Prisma.BundleWhereInput
 }
 
 /**

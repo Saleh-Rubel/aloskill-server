@@ -311,3 +311,15 @@ export type Coupon = Prisma.CouponModel
  * do not count towards usage limits.
  */
 export type CouponRedemption = Prisma.CouponRedemptionModel
+/**
+ * Model Bundle
+ * An instructor's offer of several of their own courses and e-books for one
+ * price. At checkout the bundle price is split across its lines in proportion
+ * to their normal prices, so earnings and commission follow the bundle price.
+ */
+export type Bundle = Prisma.BundleModel
+/**
+ * Model BundleItem
+ * A course or an e-book in a bundle (exactly one of courseId and bookId).
+ */
+export type BundleItem = Prisma.BundleItemModel

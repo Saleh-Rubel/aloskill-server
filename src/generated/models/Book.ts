@@ -528,6 +528,7 @@ export type BookWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Book"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Book"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Book"> | Date | string | null
+  bundleItems?: Prisma.BundleItemListRelationFilter
   authorProfile?: Prisma.XOR<Prisma.BookAuthorNullableScalarRelationFilter, Prisma.BookAuthorWhereInput> | null
   files?: Prisma.BookFileListRelationFilter
   owner?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -578,6 +579,7 @@ export type BookOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  bundleItems?: Prisma.BundleItemOrderByRelationAggregateInput
   authorProfile?: Prisma.BookAuthorOrderByWithRelationInput
   files?: Prisma.BookFileOrderByRelationAggregateInput
   owner?: Prisma.UserOrderByWithRelationInput
@@ -631,6 +633,7 @@ export type BookWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Book"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Book"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Book"> | Date | string | null
+  bundleItems?: Prisma.BundleItemListRelationFilter
   authorProfile?: Prisma.XOR<Prisma.BookAuthorNullableScalarRelationFilter, Prisma.BookAuthorWhereInput> | null
   files?: Prisma.BookFileListRelationFilter
   owner?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -770,6 +773,7 @@ export type BookCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  bundleItems?: Prisma.BundleItemCreateNestedManyWithoutBookInput
   authorProfile?: Prisma.BookAuthorCreateNestedOneWithoutBooksInput
   files?: Prisma.BookFileCreateNestedManyWithoutBookInput
   owner: Prisma.UserCreateNestedOneWithoutBooksInput
@@ -820,6 +824,7 @@ export type BookUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  bundleItems?: Prisma.BundleItemUncheckedCreateNestedManyWithoutBookInput
   files?: Prisma.BookFileUncheckedCreateNestedManyWithoutBookInput
   orderItem?: Prisma.OrderItemUncheckedCreateNestedManyWithoutBookInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutBookInput
@@ -864,6 +869,7 @@ export type BookUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bundleItems?: Prisma.BundleItemUpdateManyWithoutBookNestedInput
   authorProfile?: Prisma.BookAuthorUpdateOneWithoutBooksNestedInput
   files?: Prisma.BookFileUpdateManyWithoutBookNestedInput
   owner?: Prisma.UserUpdateOneRequiredWithoutBooksNestedInput
@@ -914,6 +920,7 @@ export type BookUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bundleItems?: Prisma.BundleItemUncheckedUpdateManyWithoutBookNestedInput
   files?: Prisma.BookFileUncheckedUpdateManyWithoutBookNestedInput
   orderItem?: Prisma.OrderItemUncheckedUpdateManyWithoutBookNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutBookNestedInput
@@ -1443,6 +1450,22 @@ export type BookUncheckedUpdateManyWithoutCategoryNestedInput = {
   deleteMany?: Prisma.BookScalarWhereInput | Prisma.BookScalarWhereInput[]
 }
 
+export type BookCreateNestedOneWithoutBundleItemsInput = {
+  create?: Prisma.XOR<Prisma.BookCreateWithoutBundleItemsInput, Prisma.BookUncheckedCreateWithoutBundleItemsInput>
+  connectOrCreate?: Prisma.BookCreateOrConnectWithoutBundleItemsInput
+  connect?: Prisma.BookWhereUniqueInput
+}
+
+export type BookUpdateOneWithoutBundleItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.BookCreateWithoutBundleItemsInput, Prisma.BookUncheckedCreateWithoutBundleItemsInput>
+  connectOrCreate?: Prisma.BookCreateOrConnectWithoutBundleItemsInput
+  upsert?: Prisma.BookUpsertWithoutBundleItemsInput
+  disconnect?: Prisma.BookWhereInput | boolean
+  delete?: Prisma.BookWhereInput | boolean
+  connect?: Prisma.BookWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BookUpdateToOneWithWhereWithoutBundleItemsInput, Prisma.BookUpdateWithoutBundleItemsInput>, Prisma.BookUncheckedUpdateWithoutBundleItemsInput>
+}
+
 export type BookCreateWithoutOwnerInput = {
   commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   commissionSource?: string | null
@@ -1480,6 +1503,7 @@ export type BookCreateWithoutOwnerInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  bundleItems?: Prisma.BundleItemCreateNestedManyWithoutBookInput
   authorProfile?: Prisma.BookAuthorCreateNestedOneWithoutBooksInput
   files?: Prisma.BookFileCreateNestedManyWithoutBookInput
   category?: Prisma.BookCategoryCreateNestedOneWithoutBookInput
@@ -1528,6 +1552,7 @@ export type BookUncheckedCreateWithoutOwnerInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  bundleItems?: Prisma.BundleItemUncheckedCreateNestedManyWithoutBookInput
   files?: Prisma.BookFileUncheckedCreateNestedManyWithoutBookInput
   orderItem?: Prisma.OrderItemUncheckedCreateNestedManyWithoutBookInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutBookInput
@@ -1643,6 +1668,7 @@ export type BookCreateWithoutReviewsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  bundleItems?: Prisma.BundleItemCreateNestedManyWithoutBookInput
   authorProfile?: Prisma.BookAuthorCreateNestedOneWithoutBooksInput
   files?: Prisma.BookFileCreateNestedManyWithoutBookInput
   owner: Prisma.UserCreateNestedOneWithoutBooksInput
@@ -1692,6 +1718,7 @@ export type BookUncheckedCreateWithoutReviewsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  bundleItems?: Prisma.BundleItemUncheckedCreateNestedManyWithoutBookInput
   files?: Prisma.BookFileUncheckedCreateNestedManyWithoutBookInput
   orderItem?: Prisma.OrderItemUncheckedCreateNestedManyWithoutBookInput
   PaymentTransaction?: Prisma.PaymentTransactionUncheckedCreateNestedManyWithoutBookInput
@@ -1751,6 +1778,7 @@ export type BookUpdateWithoutReviewsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bundleItems?: Prisma.BundleItemUpdateManyWithoutBookNestedInput
   authorProfile?: Prisma.BookAuthorUpdateOneWithoutBooksNestedInput
   files?: Prisma.BookFileUpdateManyWithoutBookNestedInput
   owner?: Prisma.UserUpdateOneRequiredWithoutBooksNestedInput
@@ -1800,6 +1828,7 @@ export type BookUncheckedUpdateWithoutReviewsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bundleItems?: Prisma.BundleItemUncheckedUpdateManyWithoutBookNestedInput
   files?: Prisma.BookFileUncheckedUpdateManyWithoutBookNestedInput
   orderItem?: Prisma.OrderItemUncheckedUpdateManyWithoutBookNestedInput
   PaymentTransaction?: Prisma.PaymentTransactionUncheckedUpdateManyWithoutBookNestedInput
@@ -1843,6 +1872,7 @@ export type BookCreateWithoutAuthorProfileInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  bundleItems?: Prisma.BundleItemCreateNestedManyWithoutBookInput
   files?: Prisma.BookFileCreateNestedManyWithoutBookInput
   owner: Prisma.UserCreateNestedOneWithoutBooksInput
   category?: Prisma.BookCategoryCreateNestedOneWithoutBookInput
@@ -1891,6 +1921,7 @@ export type BookUncheckedCreateWithoutAuthorProfileInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  bundleItems?: Prisma.BundleItemUncheckedCreateNestedManyWithoutBookInput
   files?: Prisma.BookFileUncheckedCreateNestedManyWithoutBookInput
   orderItem?: Prisma.OrderItemUncheckedCreateNestedManyWithoutBookInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutBookInput
@@ -1961,6 +1992,7 @@ export type BookCreateWithoutFilesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  bundleItems?: Prisma.BundleItemCreateNestedManyWithoutBookInput
   authorProfile?: Prisma.BookAuthorCreateNestedOneWithoutBooksInput
   owner: Prisma.UserCreateNestedOneWithoutBooksInput
   category?: Prisma.BookCategoryCreateNestedOneWithoutBookInput
@@ -2010,6 +2042,7 @@ export type BookUncheckedCreateWithoutFilesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  bundleItems?: Prisma.BundleItemUncheckedCreateNestedManyWithoutBookInput
   orderItem?: Prisma.OrderItemUncheckedCreateNestedManyWithoutBookInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutBookInput
   PaymentTransaction?: Prisma.PaymentTransactionUncheckedCreateNestedManyWithoutBookInput
@@ -2069,6 +2102,7 @@ export type BookUpdateWithoutFilesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bundleItems?: Prisma.BundleItemUpdateManyWithoutBookNestedInput
   authorProfile?: Prisma.BookAuthorUpdateOneWithoutBooksNestedInput
   owner?: Prisma.UserUpdateOneRequiredWithoutBooksNestedInput
   category?: Prisma.BookCategoryUpdateOneWithoutBookNestedInput
@@ -2118,6 +2152,7 @@ export type BookUncheckedUpdateWithoutFilesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bundleItems?: Prisma.BundleItemUncheckedUpdateManyWithoutBookNestedInput
   orderItem?: Prisma.OrderItemUncheckedUpdateManyWithoutBookNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutBookNestedInput
   PaymentTransaction?: Prisma.PaymentTransactionUncheckedUpdateManyWithoutBookNestedInput
@@ -2161,6 +2196,7 @@ export type BookCreateWithoutWishlistedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  bundleItems?: Prisma.BundleItemCreateNestedManyWithoutBookInput
   authorProfile?: Prisma.BookAuthorCreateNestedOneWithoutBooksInput
   files?: Prisma.BookFileCreateNestedManyWithoutBookInput
   owner: Prisma.UserCreateNestedOneWithoutBooksInput
@@ -2210,6 +2246,7 @@ export type BookUncheckedCreateWithoutWishlistedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  bundleItems?: Prisma.BundleItemUncheckedCreateNestedManyWithoutBookInput
   files?: Prisma.BookFileUncheckedCreateNestedManyWithoutBookInput
   orderItem?: Prisma.OrderItemUncheckedCreateNestedManyWithoutBookInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutBookInput
@@ -2269,6 +2306,7 @@ export type BookUpdateWithoutWishlistedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bundleItems?: Prisma.BundleItemUpdateManyWithoutBookNestedInput
   authorProfile?: Prisma.BookAuthorUpdateOneWithoutBooksNestedInput
   files?: Prisma.BookFileUpdateManyWithoutBookNestedInput
   owner?: Prisma.UserUpdateOneRequiredWithoutBooksNestedInput
@@ -2318,6 +2356,7 @@ export type BookUncheckedUpdateWithoutWishlistedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bundleItems?: Prisma.BundleItemUncheckedUpdateManyWithoutBookNestedInput
   files?: Prisma.BookFileUncheckedUpdateManyWithoutBookNestedInput
   orderItem?: Prisma.OrderItemUncheckedUpdateManyWithoutBookNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutBookNestedInput
@@ -2361,6 +2400,7 @@ export type BookCreateWithoutOrderItemInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  bundleItems?: Prisma.BundleItemCreateNestedManyWithoutBookInput
   authorProfile?: Prisma.BookAuthorCreateNestedOneWithoutBooksInput
   files?: Prisma.BookFileCreateNestedManyWithoutBookInput
   owner: Prisma.UserCreateNestedOneWithoutBooksInput
@@ -2410,6 +2450,7 @@ export type BookUncheckedCreateWithoutOrderItemInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  bundleItems?: Prisma.BundleItemUncheckedCreateNestedManyWithoutBookInput
   files?: Prisma.BookFileUncheckedCreateNestedManyWithoutBookInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutBookInput
   PaymentTransaction?: Prisma.PaymentTransactionUncheckedCreateNestedManyWithoutBookInput
@@ -2469,6 +2510,7 @@ export type BookUpdateWithoutOrderItemInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bundleItems?: Prisma.BundleItemUpdateManyWithoutBookNestedInput
   authorProfile?: Prisma.BookAuthorUpdateOneWithoutBooksNestedInput
   files?: Prisma.BookFileUpdateManyWithoutBookNestedInput
   owner?: Prisma.UserUpdateOneRequiredWithoutBooksNestedInput
@@ -2518,6 +2560,7 @@ export type BookUncheckedUpdateWithoutOrderItemInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bundleItems?: Prisma.BundleItemUncheckedUpdateManyWithoutBookNestedInput
   files?: Prisma.BookFileUncheckedUpdateManyWithoutBookNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutBookNestedInput
   PaymentTransaction?: Prisma.PaymentTransactionUncheckedUpdateManyWithoutBookNestedInput
@@ -2561,6 +2604,7 @@ export type BookCreateWithoutPaymentTransactionInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  bundleItems?: Prisma.BundleItemCreateNestedManyWithoutBookInput
   authorProfile?: Prisma.BookAuthorCreateNestedOneWithoutBooksInput
   files?: Prisma.BookFileCreateNestedManyWithoutBookInput
   owner: Prisma.UserCreateNestedOneWithoutBooksInput
@@ -2610,6 +2654,7 @@ export type BookUncheckedCreateWithoutPaymentTransactionInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  bundleItems?: Prisma.BundleItemUncheckedCreateNestedManyWithoutBookInput
   files?: Prisma.BookFileUncheckedCreateNestedManyWithoutBookInput
   orderItem?: Prisma.OrderItemUncheckedCreateNestedManyWithoutBookInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutBookInput
@@ -2669,6 +2714,7 @@ export type BookUpdateWithoutPaymentTransactionInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bundleItems?: Prisma.BundleItemUpdateManyWithoutBookNestedInput
   authorProfile?: Prisma.BookAuthorUpdateOneWithoutBooksNestedInput
   files?: Prisma.BookFileUpdateManyWithoutBookNestedInput
   owner?: Prisma.UserUpdateOneRequiredWithoutBooksNestedInput
@@ -2718,6 +2764,7 @@ export type BookUncheckedUpdateWithoutPaymentTransactionInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bundleItems?: Prisma.BundleItemUncheckedUpdateManyWithoutBookNestedInput
   files?: Prisma.BookFileUncheckedUpdateManyWithoutBookNestedInput
   orderItem?: Prisma.OrderItemUncheckedUpdateManyWithoutBookNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutBookNestedInput
@@ -2761,6 +2808,7 @@ export type BookCreateWithoutCategoryInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  bundleItems?: Prisma.BundleItemCreateNestedManyWithoutBookInput
   authorProfile?: Prisma.BookAuthorCreateNestedOneWithoutBooksInput
   files?: Prisma.BookFileCreateNestedManyWithoutBookInput
   owner: Prisma.UserCreateNestedOneWithoutBooksInput
@@ -2809,6 +2857,7 @@ export type BookUncheckedCreateWithoutCategoryInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  bundleItems?: Prisma.BundleItemUncheckedCreateNestedManyWithoutBookInput
   files?: Prisma.BookFileUncheckedCreateNestedManyWithoutBookInput
   orderItem?: Prisma.OrderItemUncheckedCreateNestedManyWithoutBookInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutBookInput
@@ -2840,6 +2889,210 @@ export type BookUpdateWithWhereUniqueWithoutCategoryInput = {
 export type BookUpdateManyWithWhereWithoutCategoryInput = {
   where: Prisma.BookScalarWhereInput
   data: Prisma.XOR<Prisma.BookUpdateManyMutationInput, Prisma.BookUncheckedUpdateManyWithoutCategoryInput>
+}
+
+export type BookCreateWithoutBundleItemsInput = {
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
+  id?: string
+  title: string
+  author: string
+  translator?: string | null
+  editor?: string | null
+  publisher: string
+  publishYear?: number
+  ratings?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  description: string
+  purchaseCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  physicalRegularPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  physicalSalePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  digitalRegularPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  digitalSalePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  stock?: number
+  isbn?: string | null
+  edition?: string | null
+  pages?: number | null
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  language: string
+  formats?: Prisma.BookCreateformatsInput | $Enums.BookFormat[]
+  totalEarning?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  viewCount?: number
+  status?: $Enums.BookStatus
+  suspendReason?: string | null
+  adminNote?: string | null
+  updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  metaKeywords?: string | null
+  metaDescription?: string | null
+  coverImage: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  authorProfile?: Prisma.BookAuthorCreateNestedOneWithoutBooksInput
+  files?: Prisma.BookFileCreateNestedManyWithoutBookInput
+  owner: Prisma.UserCreateNestedOneWithoutBooksInput
+  category?: Prisma.BookCategoryCreateNestedOneWithoutBookInput
+  orderItem?: Prisma.OrderItemCreateNestedManyWithoutBookInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutBookInput
+  PaymentTransaction?: Prisma.PaymentTransactionCreateNestedManyWithoutBookInput
+  wishlistedBy?: Prisma.WishlistCreateNestedManyWithoutBookInput
+}
+
+export type BookUncheckedCreateWithoutBundleItemsInput = {
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
+  id?: string
+  title: string
+  author: string
+  authorProfileId?: string | null
+  translator?: string | null
+  editor?: string | null
+  publisher: string
+  publishYear?: number
+  ratings?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  description: string
+  purchaseCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  physicalRegularPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  physicalSalePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  digitalRegularPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  digitalSalePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  stock?: number
+  isbn?: string | null
+  edition?: string | null
+  pages?: number | null
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  language: string
+  formats?: Prisma.BookCreateformatsInput | $Enums.BookFormat[]
+  totalEarning?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  viewCount?: number
+  status?: $Enums.BookStatus
+  suspendReason?: string | null
+  adminNote?: string | null
+  updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  metaKeywords?: string | null
+  metaDescription?: string | null
+  coverImage: string
+  ownerId: string
+  categoryId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  files?: Prisma.BookFileUncheckedCreateNestedManyWithoutBookInput
+  orderItem?: Prisma.OrderItemUncheckedCreateNestedManyWithoutBookInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutBookInput
+  PaymentTransaction?: Prisma.PaymentTransactionUncheckedCreateNestedManyWithoutBookInput
+  wishlistedBy?: Prisma.WishlistUncheckedCreateNestedManyWithoutBookInput
+}
+
+export type BookCreateOrConnectWithoutBundleItemsInput = {
+  where: Prisma.BookWhereUniqueInput
+  create: Prisma.XOR<Prisma.BookCreateWithoutBundleItemsInput, Prisma.BookUncheckedCreateWithoutBundleItemsInput>
+}
+
+export type BookUpsertWithoutBundleItemsInput = {
+  update: Prisma.XOR<Prisma.BookUpdateWithoutBundleItemsInput, Prisma.BookUncheckedUpdateWithoutBundleItemsInput>
+  create: Prisma.XOR<Prisma.BookCreateWithoutBundleItemsInput, Prisma.BookUncheckedCreateWithoutBundleItemsInput>
+  where?: Prisma.BookWhereInput
+}
+
+export type BookUpdateToOneWithWhereWithoutBundleItemsInput = {
+  where?: Prisma.BookWhereInput
+  data: Prisma.XOR<Prisma.BookUpdateWithoutBundleItemsInput, Prisma.BookUncheckedUpdateWithoutBundleItemsInput>
+}
+
+export type BookUpdateWithoutBundleItemsInput = {
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.StringFieldUpdateOperationsInput | string
+  translator?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  editor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publisher?: Prisma.StringFieldUpdateOperationsInput | string
+  publishYear?: Prisma.IntFieldUpdateOperationsInput | number
+  ratings?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  purchaseCost?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  physicalRegularPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  physicalSalePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  digitalRegularPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  digitalSalePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  stock?: Prisma.IntFieldUpdateOperationsInput | number
+  isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  edition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pages?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  weight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  formats?: Prisma.BookUpdateformatsInput | $Enums.BookFormat[]
+  totalEarning?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  viewCount?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumBookStatusFieldUpdateOperationsInput | $Enums.BookStatus
+  suspendReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  metaKeywords?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metaDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImage?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  authorProfile?: Prisma.BookAuthorUpdateOneWithoutBooksNestedInput
+  files?: Prisma.BookFileUpdateManyWithoutBookNestedInput
+  owner?: Prisma.UserUpdateOneRequiredWithoutBooksNestedInput
+  category?: Prisma.BookCategoryUpdateOneWithoutBookNestedInput
+  orderItem?: Prisma.OrderItemUpdateManyWithoutBookNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutBookNestedInput
+  PaymentTransaction?: Prisma.PaymentTransactionUpdateManyWithoutBookNestedInput
+  wishlistedBy?: Prisma.WishlistUpdateManyWithoutBookNestedInput
+}
+
+export type BookUncheckedUpdateWithoutBundleItemsInput = {
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.StringFieldUpdateOperationsInput | string
+  authorProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  translator?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  editor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publisher?: Prisma.StringFieldUpdateOperationsInput | string
+  publishYear?: Prisma.IntFieldUpdateOperationsInput | number
+  ratings?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  purchaseCost?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  physicalRegularPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  physicalSalePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  digitalRegularPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  digitalSalePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  stock?: Prisma.IntFieldUpdateOperationsInput | number
+  isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  edition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pages?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  weight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  formats?: Prisma.BookUpdateformatsInput | $Enums.BookFormat[]
+  totalEarning?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  viewCount?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumBookStatusFieldUpdateOperationsInput | $Enums.BookStatus
+  suspendReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  metaKeywords?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metaDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImage?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  files?: Prisma.BookFileUncheckedUpdateManyWithoutBookNestedInput
+  orderItem?: Prisma.OrderItemUncheckedUpdateManyWithoutBookNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutBookNestedInput
+  PaymentTransaction?: Prisma.PaymentTransactionUncheckedUpdateManyWithoutBookNestedInput
+  wishlistedBy?: Prisma.WishlistUncheckedUpdateManyWithoutBookNestedInput
 }
 
 export type BookCreateManyOwnerInput = {
@@ -2920,6 +3173,7 @@ export type BookUpdateWithoutOwnerInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bundleItems?: Prisma.BundleItemUpdateManyWithoutBookNestedInput
   authorProfile?: Prisma.BookAuthorUpdateOneWithoutBooksNestedInput
   files?: Prisma.BookFileUpdateManyWithoutBookNestedInput
   category?: Prisma.BookCategoryUpdateOneWithoutBookNestedInput
@@ -2968,6 +3222,7 @@ export type BookUncheckedUpdateWithoutOwnerInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bundleItems?: Prisma.BundleItemUncheckedUpdateManyWithoutBookNestedInput
   files?: Prisma.BookFileUncheckedUpdateManyWithoutBookNestedInput
   orderItem?: Prisma.OrderItemUncheckedUpdateManyWithoutBookNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutBookNestedInput
@@ -3094,6 +3349,7 @@ export type BookUpdateWithoutAuthorProfileInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bundleItems?: Prisma.BundleItemUpdateManyWithoutBookNestedInput
   files?: Prisma.BookFileUpdateManyWithoutBookNestedInput
   owner?: Prisma.UserUpdateOneRequiredWithoutBooksNestedInput
   category?: Prisma.BookCategoryUpdateOneWithoutBookNestedInput
@@ -3142,6 +3398,7 @@ export type BookUncheckedUpdateWithoutAuthorProfileInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bundleItems?: Prisma.BundleItemUncheckedUpdateManyWithoutBookNestedInput
   files?: Prisma.BookFileUncheckedUpdateManyWithoutBookNestedInput
   orderItem?: Prisma.OrderItemUncheckedUpdateManyWithoutBookNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutBookNestedInput
@@ -3268,6 +3525,7 @@ export type BookUpdateWithoutCategoryInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bundleItems?: Prisma.BundleItemUpdateManyWithoutBookNestedInput
   authorProfile?: Prisma.BookAuthorUpdateOneWithoutBooksNestedInput
   files?: Prisma.BookFileUpdateManyWithoutBookNestedInput
   owner?: Prisma.UserUpdateOneRequiredWithoutBooksNestedInput
@@ -3316,6 +3574,7 @@ export type BookUncheckedUpdateWithoutCategoryInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bundleItems?: Prisma.BundleItemUncheckedUpdateManyWithoutBookNestedInput
   files?: Prisma.BookFileUncheckedUpdateManyWithoutBookNestedInput
   orderItem?: Prisma.OrderItemUncheckedUpdateManyWithoutBookNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutBookNestedInput
@@ -3370,6 +3629,7 @@ export type BookUncheckedUpdateManyWithoutCategoryInput = {
  */
 
 export type BookCountOutputType = {
+  bundleItems: number
   files: number
   orderItem: number
   reviews: number
@@ -3378,6 +3638,7 @@ export type BookCountOutputType = {
 }
 
 export type BookCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  bundleItems?: boolean | BookCountOutputTypeCountBundleItemsArgs
   files?: boolean | BookCountOutputTypeCountFilesArgs
   orderItem?: boolean | BookCountOutputTypeCountOrderItemArgs
   reviews?: boolean | BookCountOutputTypeCountReviewsArgs
@@ -3393,6 +3654,13 @@ export type BookCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
    * Select specific fields to fetch from the BookCountOutputType
    */
   select?: Prisma.BookCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * BookCountOutputType without action
+ */
+export type BookCountOutputTypeCountBundleItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BundleItemWhereInput
 }
 
 /**
@@ -3471,6 +3739,7 @@ export type BookSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
+  bundleItems?: boolean | Prisma.Book$bundleItemsArgs<ExtArgs>
   authorProfile?: boolean | Prisma.Book$authorProfileArgs<ExtArgs>
   files?: boolean | Prisma.Book$filesArgs<ExtArgs>
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -3616,6 +3885,7 @@ export type BookSelectScalar = {
 
 export type BookOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"commissionRate" | "commissionSource" | "commissionApprovedAt" | "id" | "title" | "author" | "authorProfileId" | "translator" | "editor" | "publisher" | "publishYear" | "ratings" | "description" | "purchaseCost" | "physicalRegularPrice" | "physicalSalePrice" | "digitalRegularPrice" | "digitalSalePrice" | "stock" | "isbn" | "edition" | "pages" | "weight" | "language" | "formats" | "totalEarning" | "viewCount" | "status" | "suspendReason" | "adminNote" | "updatedContent" | "metaKeywords" | "metaDescription" | "coverImage" | "ownerId" | "categoryId" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["book"]>
 export type BookInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  bundleItems?: boolean | Prisma.Book$bundleItemsArgs<ExtArgs>
   authorProfile?: boolean | Prisma.Book$authorProfileArgs<ExtArgs>
   files?: boolean | Prisma.Book$filesArgs<ExtArgs>
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -3640,6 +3910,7 @@ export type BookIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 export type $BookPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Book"
   objects: {
+    bundleItems: Prisma.$BundleItemPayload<ExtArgs>[]
     authorProfile: Prisma.$BookAuthorPayload<ExtArgs> | null
     files: Prisma.$BookFilePayload<ExtArgs>[]
     owner: Prisma.$UserPayload<ExtArgs>
@@ -4083,6 +4354,7 @@ readonly fields: BookFieldRefs;
  */
 export interface Prisma__BookClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  bundleItems<T extends Prisma.Book$bundleItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Book$bundleItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BundleItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   authorProfile<T extends Prisma.Book$authorProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Book$authorProfileArgs<ExtArgs>>): Prisma.Prisma__BookAuthorClient<runtime.Types.Result.GetResult<Prisma.$BookAuthorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   files<T extends Prisma.Book$filesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Book$filesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookFilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   owner<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
@@ -4552,6 +4824,30 @@ export type BookDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many Books to delete.
    */
   limit?: number
+}
+
+/**
+ * Book.bundleItems
+ */
+export type Book$bundleItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BundleItem
+   */
+  select?: Prisma.BundleItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BundleItem
+   */
+  omit?: Prisma.BundleItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BundleItemInclude<ExtArgs> | null
+  where?: Prisma.BundleItemWhereInput
+  orderBy?: Prisma.BundleItemOrderByWithRelationInput | Prisma.BundleItemOrderByWithRelationInput[]
+  cursor?: Prisma.BundleItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BundleItemScalarFieldEnum | Prisma.BundleItemScalarFieldEnum[]
 }
 
 /**
