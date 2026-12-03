@@ -12,6 +12,11 @@ import { courseController } from './course.controller.js';
 import { downloadCourseAttachment } from './course.attachments.js';
 import catchAsync from '../../utils/asyncHandler.js';
 import {
+  recordSecurityEvent,
+  SecurityEventSchema,
+  securityEventLimiter,
+} from './course.security.js';
+import {
   CreateCourseReviewSchema,
   CreateCourseSchema,
   GetAndDeleteFileSchema,
@@ -84,7 +89,11 @@ router.get(
   courseController.getSingleCourseForPaidView
 );
 
-router.get('/private/attachments/:courseId/:lessonId', requireStudent, catchAsync(downloadCourseAttachment));
+router.get(
+  '/private/attachments/:courseId/:lessonId',
+  requireStudent,
+  catchAsync(downloadCourseAttachment)
+);
 
 router.get(
   '/getAndEditCourse/:courseId',
@@ -158,6 +167,14 @@ router.delete(
   requireStudent,
   validate(GetAndDeleteFileSchema),
   courseController.deleteFile
+);
+
+router.post(
+  '/security-event',
+  securityEventLimiter,
+  requireAuth,
+  validate(SecurityEventSchema),
+  catchAsync(recordSecurityEvent)
 );
 
 router.patch('/update-lesson/:userId', requireStudent, courseController.updateLessonProgress);
