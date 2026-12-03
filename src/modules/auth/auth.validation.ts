@@ -1,5 +1,8 @@
 import { z } from 'zod';
 
+// 01XXXXXXXXX, optionally prefixed with 88 or +88.
+const BD_MOBILE_REGEX = /^(?:\+?88)?01[3-9]\d{8}$/;
+
 export const loginSchema = z.object({
   body: z.object({
     email: z.email('Invalid email address'),
@@ -34,7 +37,18 @@ export const registerSchema = z.object({
     avatarUrl: z.string().optional(),
     bio: z.string().max(150, 'Bio must be less than 150 characters').optional(),
     phoneNumber: z.string().max(14, 'Phone Number must be less than 14 characters').optional(),
-  }),
+  })
+  // Google sign-ups used to be created with a placeholder phone number. They
+  // must now provide a real Bangladeshi mobile number (gender is already required).
+  .refine(
+    body =>
+      (body.googleId === undefined && body.googleIdToken === undefined) ||
+      (body.phoneNumber !== undefined && BD_MOBILE_REGEX.test(body.phoneNumber)),
+    {
+      path: ['phoneNumber'],
+      message: 'A valid Bangladeshi mobile number (01XXXXXXXXX) is required for Google sign-up.',
+    }
+  ),
 });
 
 export const InstructorProfileSchema = z.object({
