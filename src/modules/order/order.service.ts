@@ -1281,7 +1281,7 @@ const createOrderWithEPS = async (req: Request) => {
         userData.id,
         sessionCourses.map(course => course.id)
       );
-      const quote = await buildCheckoutQuote(tx, data, userData.id);
+      const quote = await buildCheckoutQuote(tx, data, userData.id, { lockCoupon: true });
       assertCheckoutTotal(quote, data.expectedTotal);
       const { total, shippingCost, totalWeight, hasPhysicalItems, deliveryArea } = quote;
       if (quote.needsShipping) {
@@ -1334,12 +1334,13 @@ const createOrderWithEPS = async (req: Request) => {
         }
       }
       const orderItemsData = quote.items.map(
-        ({ productId, courseId, bookId, format, price, quantity }) => ({
+        ({ productId, courseId, bookId, format, price, quantity, discountAmount }) => ({
           productId,
           courseId,
           bookId,
           format,
           price,
+          discountAmount: discountAmount ?? '0.00',
           quantity,
         })
       );
@@ -1375,6 +1376,9 @@ const createOrderWithEPS = async (req: Request) => {
           : PaymentMethod.ONLINE_PAYMENT,
         shippingCost,
         totalWeight,
+        ...(quote.coupon
+          ? { couponId: quote.coupon.id, couponCode: quote.coupon.code, discountAmount: quote.discount }
+          : {}),
         stockReservationExpiresAt:
           total === 0 || isCashOnDelivery ? null : new Date(Date.now() + 15 * 60 * 1000),
         orderItems: {
@@ -1412,6 +1416,16 @@ const createOrderWithEPS = async (req: Request) => {
           shippingAddress: true,
         },
       });
+      if (quote.coupon) {
+        await tx.couponRedemption.create({
+          data: {
+            couponId: quote.coupon.id,
+            userId: userData.id,
+            orderId: orderData.id,
+            discountAmount: quote.discount,
+          },
+        });
+      }
       if (total === 0) {
         await completeNoPaymentOrder(tx, orderData.id);
       }
@@ -1777,7 +1791,7 @@ const verifyEPSPaymentByTransactionId = async (
                 {
                   userId: localPayment.userId,
                   courseId: item.courseId,
-                  pricePaid: item.price,
+                  pricePaid: item.price.minus(item.discountAmount),
                   originalPriceAtTime: item.price,
                   status: EnrollmentStatus.ACTIVE,
                 },
@@ -1787,7 +1801,7 @@ const verifyEPSPaymentByTransactionId = async (
             const course = await tx.course.update({
               where: { id: item.courseId },
               data: {
-                totalRevenueAmount: { increment: item.price },
+                totalRevenueAmount: { increment: item.price.minus(item.discountAmount) },
                 ...(enrollment.count ? { enrollmentCount: { increment: 1 } } : {}),
               },
               select: { createdById: true },
@@ -1796,7 +1810,7 @@ const verifyEPSPaymentByTransactionId = async (
               await tx.instructorProfile.update({
                 where: { id: course.createdById },
                 data: {
-                  totalRevenueAmount: { increment: item.price },
+                  totalRevenueAmount: { increment: item.price.minus(item.discountAmount) },
                   ...(enrollment.count ? { totalStudents: { increment: 1 } } : {}),
                 },
               });
@@ -1808,7 +1822,7 @@ const verifyEPSPaymentByTransactionId = async (
           if (item.bookId) {
             await tx.book.update({
               where: { id: item.bookId },
-              data: { totalEarning: { increment: item.price } },
+              data: { totalEarning: { increment: item.price.minus(item.discountAmount) } },
             });
             await tx.wishlist.deleteMany({
               where: { userId: localPayment.userId, bookId: item.bookId },
@@ -2028,6 +2042,8 @@ const getMyOrders = async (req: Request) => {
         courierStatus: true,
         courierStatusUpdatedAt: true,
         courierLastError: true,
+        couponCode: true,
+        discountAmount: true,
         createdAt: true,
         updatedAt: true,
         shippingAddress: true,
@@ -2055,6 +2071,7 @@ const getMyOrders = async (req: Request) => {
     ...order,
     totalAmount: Number(order.totalAmount),
     shippingCost: Number(order.shippingCost),
+    discountAmount: Number(order.discountAmount),
     totalWeight: Number(order.totalWeight),
     orderItems: order.orderItems.map(item => ({ ...item, price: Number(item.price) })),
   }));
@@ -2086,6 +2103,8 @@ const getMyOrderById = async (req: Request) => {
         courierStatus: true,
         courierStatusUpdatedAt: true,
         courierLastError: true,
+        couponCode: true,
+        discountAmount: true,
         createdAt: true,
         updatedAt: true,
         shippingAddress: true,
@@ -2117,6 +2136,7 @@ const getMyOrderById = async (req: Request) => {
     ...order,
     totalAmount: Number(order.totalAmount),
     shippingCost: Number(order.shippingCost),
+    discountAmount: Number(order.discountAmount),
     totalWeight: Number(order.totalWeight),
     orderItems: order.orderItems.map(item => ({ ...item, price: Number(item.price) })),
   };
@@ -2156,6 +2176,8 @@ const adminOrderSelect = {
   courierStatus: true,
   courierStatusUpdatedAt: true,
   courierLastError: true,
+  couponCode: true,
+  discountAmount: true,
   createdAt: true,
   updatedAt: true,
   shippingAddress: true,
@@ -2194,6 +2216,7 @@ const formatAdminOrder = (order: AdminOrderRow) => {
     ...order,
     totalAmount: Number(order.totalAmount),
     shippingCost: Number(order.shippingCost),
+    discountAmount: Number(order.discountAmount),
     totalWeight: Number(order.totalWeight),
     user: {
       id: order.user.id,

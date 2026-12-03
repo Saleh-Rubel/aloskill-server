@@ -26,6 +26,7 @@ import {
 } from "../../utils/phoneNumber.js";
 import {
   ACTIVE_PAYOUTS,
+  applyCouponFunding,
   allocateDiscount,
   canTransition,
   money,
@@ -197,7 +198,10 @@ export async function settleVerifiedOrder(
   await tx.$queryRaw`SELECT id FROM orders WHERE id = ${orderId} FOR UPDATE`;
   const order = await tx.order.findUniqueOrThrow({
     where: { id: orderId },
-    include: { orderItems: { orderBy: { id: "asc" } } },
+    include: {
+      orderItems: { orderBy: { id: "asc" } },
+      coupon: { select: { instructorId: true } },
+    },
   });
   if (order.financeSettledAt) {return;}
   const payment = await tx.paymentTransaction.findUniqueOrThrow({
@@ -214,7 +218,14 @@ export async function settleVerifiedOrder(
     {fail("Finance currently supports BDT purchases only.");}
   const settings = await getSettings(tx);
   await tx.$queryRaw`SELECT id FROM platform_settings WHERE id = ${financeId} FOR SHARE`;
-  const lines = order.orderItems.map((i) => scaled(i.price.toFixed(2)));
+  // Lines net of any coupon discount; the coupon part is charged below to
+  // whoever funds the coupon (instructor or platform).
+  const couponDiscounts = order.orderItems.map((i) =>
+    scaled(i.discountAmount.toFixed(2)),
+  );
+  const lines = order.orderItems.map(
+    (i, k) => scaled(i.price.toFixed(2)) - couponDiscounts[k],
+  );
   const nets = allocateDiscount(
     lines,
     scaled(order.totalAmount.toFixed(2)) -
@@ -243,12 +254,22 @@ export async function settleVerifiedOrder(
       item.courseId && r.profile ? settings.coursePlatformFeeType : "NONE";
     const feeValue =
       feeType === "NONE" ? D(0) : settings.coursePlatformFeeValue;
+    const couponDiscount = couponDiscounts[i];
+    // Commission and fees are worked out on the price before the coupon, then
+    // the coupon is charged to its funder (see applyCouponFunding).
     const split = splitSale(
-      nets[i],
+      nets[i] + couponDiscount,
       commissionRate,
       feeType,
       feeValue,
       Boolean(item.courseId),
+    );
+    const funded = applyCouponFunding(
+      split,
+      couponDiscount,
+      order.coupon?.instructorId && r.profile?.id === order.coupon.instructorId
+        ? "INSTRUCTOR"
+        : "PLATFORM",
     );
     await tx.financialEntry.create({
       data: {
@@ -262,8 +283,8 @@ export async function settleVerifiedOrder(
         productTitle: r.product.title,
         quantity: item.quantity,
         currency: order.currency,
-        grossAmount: money(lines[i]),
-        discountAmount: money(lines[i] - nets[i]),
+        grossAmount: money(lines[i] + couponDiscount),
+        discountAmount: money(lines[i] - nets[i] + couponDiscount),
         netSaleAmount: money(nets[i]),
         commissionRate,
         commissionSource: r.profile ? r.source : "PLATFORM_OWNED",
@@ -271,15 +292,18 @@ export async function settleVerifiedOrder(
         platformFeeType: feeType,
         platformFeeValue: feeValue,
         platformFeeAmount: money(split.platformFeeAmount),
-        instructorEarning: money(split.instructorEarning),
-        platformRevenue: money(split.platformRevenue),
+        instructorEarning: money(funded.instructorEarning),
+        platformRevenue: money(funded.platformRevenue),
         holdingPeriodDays: settings.holdingPeriodDays,
         availableAt: new Date(
           paidAt.getTime() + settings.holdingPeriodDays * 86400000,
         ),
         status: settings.holdingPeriodDays === 0 ? "AVAILABLE" : "PENDING",
         createdAt: paidAt,
-        note: "Line price is the stored checkout total after product discounts. Additional order discount allocated proportionally; shipping excluded.",
+        note:
+          couponDiscount > 0n
+            ? `Coupon ${order.couponCode ?? ""} discount ${money(couponDiscount)} paid by ${order.coupon?.instructorId && r.profile?.id === order.coupon.instructorId ? "instructor" : "platform"}; commission on pre-coupon price; shipping excluded.`
+            : "Line price is the stored checkout total after product discounts. Additional order discount allocated proportionally; shipping excluded.",
       },
     });
   }

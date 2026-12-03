@@ -74,6 +74,14 @@ export const CreateOrderWithEPS = z.object({
     checkoutRequestId: z.string().uuid().optional(),
     expectedTotal: z.number().finite().nonnegative().multipleOf(0.01).optional(),
     paymentMethod: z.enum(['CASH_ON_DELIVERY', 'ONLINE_PAYMENT']),
+    // Optional discount code (Admin → Coupons). Validated and priced on the server.
+    couponCode: z
+      .string()
+      .trim()
+      .max(40)
+      .transform(value => value.toUpperCase())
+      .optional()
+      .transform(value => (value ? value : undefined)),
     // Mobile number for the payment gateway when the order has no shipping
     // details and the buyer's profile has no phone yet (e.g. one-tap Google users).
     contactPhone: z
