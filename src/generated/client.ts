@@ -356,3 +356,14 @@ export type CourierSetting = Prisma.CourierSettingModel
  * A learner's private note on a lesson, optionally pinned to a video time.
  */
 export type LessonNote = Prisma.LessonNoteModel
+/**
+ * Model Broadcast
+ * An in-app announcement an admin sent to many users at once. Each
+ * recipient gets a Notification row with entityType BROADCAST.
+ */
+export type Broadcast = Prisma.BroadcastModel
+/**
+ * Model ContentPage
+ * Editable site pages such as Terms, Privacy and Refund policy.
+ */
+export type ContentPage = Prisma.ContentPageModel

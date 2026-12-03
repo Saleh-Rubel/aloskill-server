@@ -1061,6 +1061,7 @@ model ViewLog {
   createdAt  DateTime       @default(now())
 
   @@index([entityId, entityType])
+  @@index([entityType, viewedAt])
   @@map("view_logs")
 }
 
@@ -1934,4 +1935,42 @@ model LessonNote {
   @@index([userId, lessonId])
   @@index([userId, courseId])
   @@map("lesson_notes")
+}
+
+enum BroadcastAudience {
+  ALL
+  STUDENTS
+  INSTRUCTORS
+}
+
+/// An in-app announcement an admin sent to many users at once. Each
+/// recipient gets a Notification row with entityType BROADCAST.
+model Broadcast {
+  id             String            @id @default(uuid())
+  title          String            @db.VarChar(150)
+  message        String            @db.VarChar(2000)
+  actionUrl      String?
+  audience       BroadcastAudience
+  recipientCount Int               @default(0)
+  sentById       String
+  createdAt      DateTime          @default(now())
+
+  @@index([createdAt])
+  @@map("broadcasts")
+}
+
+/// Editable site pages such as Terms, Privacy and Refund policy.
+model ContentPage {
+  id              String   @id @default(uuid())
+  slug            String   @unique @db.VarChar(80)
+  title           String   @db.VarChar(150)
+  /// Plain text; a line starting with "# " or "## " is a heading.
+  body            String
+  metaDescription String?  @db.VarChar(300)
+  isPublished     Boolean  @default(false)
+  updatedById     String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@map("content_pages")
 }

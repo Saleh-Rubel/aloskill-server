@@ -1160,6 +1160,23 @@ export type EnumCourierWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumCourierFilter<$PrismaModel>
 }
 
+export type EnumBroadcastAudienceFilter<$PrismaModel = never> = {
+  equals?: $Enums.BroadcastAudience | Prisma.EnumBroadcastAudienceFieldRefInput<$PrismaModel>
+  in?: $Enums.BroadcastAudience[] | Prisma.ListEnumBroadcastAudienceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BroadcastAudience[] | Prisma.ListEnumBroadcastAudienceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBroadcastAudienceFilter<$PrismaModel> | $Enums.BroadcastAudience
+}
+
+export type EnumBroadcastAudienceWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.BroadcastAudience | Prisma.EnumBroadcastAudienceFieldRefInput<$PrismaModel>
+  in?: $Enums.BroadcastAudience[] | Prisma.ListEnumBroadcastAudienceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BroadcastAudience[] | Prisma.ListEnumBroadcastAudienceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBroadcastAudienceWithAggregatesFilter<$PrismaModel> | $Enums.BroadcastAudience
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumBroadcastAudienceFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumBroadcastAudienceFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -2279,6 +2296,23 @@ export type NestedEnumCourierWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumCourierFilter<$PrismaModel>
   _max?: Prisma.NestedEnumCourierFilter<$PrismaModel>
+}
+
+export type NestedEnumBroadcastAudienceFilter<$PrismaModel = never> = {
+  equals?: $Enums.BroadcastAudience | Prisma.EnumBroadcastAudienceFieldRefInput<$PrismaModel>
+  in?: $Enums.BroadcastAudience[] | Prisma.ListEnumBroadcastAudienceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BroadcastAudience[] | Prisma.ListEnumBroadcastAudienceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBroadcastAudienceFilter<$PrismaModel> | $Enums.BroadcastAudience
+}
+
+export type NestedEnumBroadcastAudienceWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.BroadcastAudience | Prisma.EnumBroadcastAudienceFieldRefInput<$PrismaModel>
+  in?: $Enums.BroadcastAudience[] | Prisma.ListEnumBroadcastAudienceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BroadcastAudience[] | Prisma.ListEnumBroadcastAudienceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBroadcastAudienceWithAggregatesFilter<$PrismaModel> | $Enums.BroadcastAudience
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumBroadcastAudienceFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumBroadcastAudienceFilter<$PrismaModel>
 }
 
 

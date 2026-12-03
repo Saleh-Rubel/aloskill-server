@@ -447,3 +447,12 @@ export const PayoutWorkflowStatus = {
 } as const
 
 export type PayoutWorkflowStatus = (typeof PayoutWorkflowStatus)[keyof typeof PayoutWorkflowStatus]
+
+
+export const BroadcastAudience = {
+  ALL: 'ALL',
+  STUDENTS: 'STUDENTS',
+  INSTRUCTORS: 'INSTRUCTORS'
+} as const
+
+export type BroadcastAudience = (typeof BroadcastAudience)[keyof typeof BroadcastAudience]

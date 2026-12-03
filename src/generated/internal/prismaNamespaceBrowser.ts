@@ -112,7 +112,9 @@ export const ModelName = {
   Bundle: 'Bundle',
   BundleItem: 'BundleItem',
   CourierSetting: 'CourierSetting',
-  LessonNote: 'LessonNote'
+  LessonNote: 'LessonNote',
+  Broadcast: 'Broadcast',
+  ContentPage: 'ContentPage'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1271,6 +1273,35 @@ export const LessonNoteScalarFieldEnum = {
 } as const
 
 export type LessonNoteScalarFieldEnum = (typeof LessonNoteScalarFieldEnum)[keyof typeof LessonNoteScalarFieldEnum]
+
+
+export const BroadcastScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  message: 'message',
+  actionUrl: 'actionUrl',
+  audience: 'audience',
+  recipientCount: 'recipientCount',
+  sentById: 'sentById',
+  createdAt: 'createdAt'
+} as const
+
+export type BroadcastScalarFieldEnum = (typeof BroadcastScalarFieldEnum)[keyof typeof BroadcastScalarFieldEnum]
+
+
+export const ContentPageScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  title: 'title',
+  body: 'body',
+  metaDescription: 'metaDescription',
+  isPublished: 'isPublished',
+  updatedById: 'updatedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ContentPageScalarFieldEnum = (typeof ContentPageScalarFieldEnum)[keyof typeof ContentPageScalarFieldEnum]
 
 
 export const SortOrder = {
