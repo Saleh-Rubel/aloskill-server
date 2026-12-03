@@ -619,6 +619,14 @@ const loginAdmin = async (req: Request) => {
   };
 };
 
+/** Encrypted phone columns for a student profile, or nulls when no phone was given. */
+const optionalPhoneFields = (phoneNumber: unknown) => {
+  const phone = typeof phoneNumber === 'string' ? phoneNumber.trim() : '';
+  return phone
+    ? { encryptedPhone: encryptPhoneNumber(phone), phoneLastFour: phone.slice(-4) }
+    : { encryptedPhone: null, phoneLastFour: null };
+};
+
 const registerStudent = async (req: Request) => {
   const data = req.body;
 
@@ -648,9 +656,7 @@ const registerStudent = async (req: Request) => {
       const hashedPassword = await hash(password as string);
       data.password = hashedPassword;
       const { email, avatarUrl, password: hashPassword, phoneNumber, ...restData } = data;
-      const encryptedPhoneNumber = encryptPhoneNumber(phoneNumber as string);
-      restData.encryptedPhone = encryptedPhoneNumber;
-      restData.phoneLastFour = phoneNumber.slice(-4);
+      Object.assign(restData, optionalPhoneFields(phoneNumber));
 
       const user = await executeDbOperation(async prisma => {
         return await prisma.user.create({
@@ -685,10 +691,10 @@ const registerStudent = async (req: Request) => {
     }
     if (googleId) {
       const user = await executeDbOperation(async prisma => {
+        // One-tap Google sign-up: phone and gender are usually absent and are
+        // collected later (checkout, profile settings) instead of placeholders.
         const { email, avatarUrl, phoneNumber, googleId: google, ...restData } = data;
-        const encryptedPhoneNumber = encryptPhoneNumber(phoneNumber as string);
-        restData.encryptedPhone = encryptedPhoneNumber;
-        restData.phoneLastFour = phoneNumber.slice(-4);
+        Object.assign(restData, optionalPhoneFields(phoneNumber));
 
         return await prisma.user.create({
           data: {

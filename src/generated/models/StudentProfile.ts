@@ -181,9 +181,9 @@ export type StudentProfileGroupByOutputType = {
   id: string
   userId: string
   displayName: string
-  encryptedPhone: string
-  phoneLastFour: string
-  gender: $Enums.Gender
+  encryptedPhone: string | null
+  phoneLastFour: string | null
+  gender: $Enums.Gender | null
   bio: string | null
   createdAt: Date
   deletedAt: Date | null
@@ -215,9 +215,9 @@ export type StudentProfileWhereInput = {
   id?: Prisma.StringFilter<"StudentProfile"> | string
   userId?: Prisma.StringFilter<"StudentProfile"> | string
   displayName?: Prisma.StringFilter<"StudentProfile"> | string
-  encryptedPhone?: Prisma.StringFilter<"StudentProfile"> | string
-  phoneLastFour?: Prisma.StringFilter<"StudentProfile"> | string
-  gender?: Prisma.EnumGenderFilter<"StudentProfile"> | $Enums.Gender
+  encryptedPhone?: Prisma.StringNullableFilter<"StudentProfile"> | string | null
+  phoneLastFour?: Prisma.StringNullableFilter<"StudentProfile"> | string | null
+  gender?: Prisma.EnumGenderNullableFilter<"StudentProfile"> | $Enums.Gender | null
   bio?: Prisma.StringNullableFilter<"StudentProfile"> | string | null
   createdAt?: Prisma.DateTimeFilter<"StudentProfile"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"StudentProfile"> | Date | string | null
@@ -229,9 +229,9 @@ export type StudentProfileOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
-  encryptedPhone?: Prisma.SortOrder
-  phoneLastFour?: Prisma.SortOrder
-  gender?: Prisma.SortOrder
+  encryptedPhone?: Prisma.SortOrderInput | Prisma.SortOrder
+  phoneLastFour?: Prisma.SortOrderInput | Prisma.SortOrder
+  gender?: Prisma.SortOrderInput | Prisma.SortOrder
   bio?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -246,9 +246,9 @@ export type StudentProfileWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.StudentProfileWhereInput[]
   NOT?: Prisma.StudentProfileWhereInput | Prisma.StudentProfileWhereInput[]
   displayName?: Prisma.StringFilter<"StudentProfile"> | string
-  encryptedPhone?: Prisma.StringFilter<"StudentProfile"> | string
-  phoneLastFour?: Prisma.StringFilter<"StudentProfile"> | string
-  gender?: Prisma.EnumGenderFilter<"StudentProfile"> | $Enums.Gender
+  encryptedPhone?: Prisma.StringNullableFilter<"StudentProfile"> | string | null
+  phoneLastFour?: Prisma.StringNullableFilter<"StudentProfile"> | string | null
+  gender?: Prisma.EnumGenderNullableFilter<"StudentProfile"> | $Enums.Gender | null
   bio?: Prisma.StringNullableFilter<"StudentProfile"> | string | null
   createdAt?: Prisma.DateTimeFilter<"StudentProfile"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"StudentProfile"> | Date | string | null
@@ -260,9 +260,9 @@ export type StudentProfileOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
-  encryptedPhone?: Prisma.SortOrder
-  phoneLastFour?: Prisma.SortOrder
-  gender?: Prisma.SortOrder
+  encryptedPhone?: Prisma.SortOrderInput | Prisma.SortOrder
+  phoneLastFour?: Prisma.SortOrderInput | Prisma.SortOrder
+  gender?: Prisma.SortOrderInput | Prisma.SortOrder
   bio?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -279,9 +279,9 @@ export type StudentProfileScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"StudentProfile"> | string
   userId?: Prisma.StringWithAggregatesFilter<"StudentProfile"> | string
   displayName?: Prisma.StringWithAggregatesFilter<"StudentProfile"> | string
-  encryptedPhone?: Prisma.StringWithAggregatesFilter<"StudentProfile"> | string
-  phoneLastFour?: Prisma.StringWithAggregatesFilter<"StudentProfile"> | string
-  gender?: Prisma.EnumGenderWithAggregatesFilter<"StudentProfile"> | $Enums.Gender
+  encryptedPhone?: Prisma.StringNullableWithAggregatesFilter<"StudentProfile"> | string | null
+  phoneLastFour?: Prisma.StringNullableWithAggregatesFilter<"StudentProfile"> | string | null
+  gender?: Prisma.EnumGenderNullableWithAggregatesFilter<"StudentProfile"> | $Enums.Gender | null
   bio?: Prisma.StringNullableWithAggregatesFilter<"StudentProfile"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"StudentProfile"> | Date | string
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"StudentProfile"> | Date | string | null
@@ -291,9 +291,9 @@ export type StudentProfileScalarWhereWithAggregatesInput = {
 export type StudentProfileCreateInput = {
   id?: string
   displayName: string
-  encryptedPhone: string
-  phoneLastFour: string
-  gender: $Enums.Gender
+  encryptedPhone?: string | null
+  phoneLastFour?: string | null
+  gender?: $Enums.Gender | null
   bio?: string | null
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -305,9 +305,9 @@ export type StudentProfileUncheckedCreateInput = {
   id?: string
   userId: string
   displayName: string
-  encryptedPhone: string
-  phoneLastFour: string
-  gender: $Enums.Gender
+  encryptedPhone?: string | null
+  phoneLastFour?: string | null
+  gender?: $Enums.Gender | null
   bio?: string | null
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -317,9 +317,9 @@ export type StudentProfileUncheckedCreateInput = {
 export type StudentProfileUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
-  encryptedPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  phoneLastFour?: Prisma.StringFieldUpdateOperationsInput | string
-  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  encryptedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneLastFour?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -331,9 +331,9 @@ export type StudentProfileUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
-  encryptedPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  phoneLastFour?: Prisma.StringFieldUpdateOperationsInput | string
-  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  encryptedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneLastFour?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -344,9 +344,9 @@ export type StudentProfileCreateManyInput = {
   id?: string
   userId: string
   displayName: string
-  encryptedPhone: string
-  phoneLastFour: string
-  gender: $Enums.Gender
+  encryptedPhone?: string | null
+  phoneLastFour?: string | null
+  gender?: $Enums.Gender | null
   bio?: string | null
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -356,9 +356,9 @@ export type StudentProfileCreateManyInput = {
 export type StudentProfileUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
-  encryptedPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  phoneLastFour?: Prisma.StringFieldUpdateOperationsInput | string
-  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  encryptedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneLastFour?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -369,9 +369,9 @@ export type StudentProfileUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
-  encryptedPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  phoneLastFour?: Prisma.StringFieldUpdateOperationsInput | string
-  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  encryptedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneLastFour?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -454,16 +454,16 @@ export type StudentProfileUncheckedUpdateOneWithoutUserNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.StudentProfileUpdateToOneWithWhereWithoutUserInput, Prisma.StudentProfileUpdateWithoutUserInput>, Prisma.StudentProfileUncheckedUpdateWithoutUserInput>
 }
 
-export type EnumGenderFieldUpdateOperationsInput = {
-  set?: $Enums.Gender
+export type NullableEnumGenderFieldUpdateOperationsInput = {
+  set?: $Enums.Gender | null
 }
 
 export type StudentProfileCreateWithoutUserInput = {
   id?: string
   displayName: string
-  encryptedPhone: string
-  phoneLastFour: string
-  gender: $Enums.Gender
+  encryptedPhone?: string | null
+  phoneLastFour?: string | null
+  gender?: $Enums.Gender | null
   bio?: string | null
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -473,9 +473,9 @@ export type StudentProfileCreateWithoutUserInput = {
 export type StudentProfileUncheckedCreateWithoutUserInput = {
   id?: string
   displayName: string
-  encryptedPhone: string
-  phoneLastFour: string
-  gender: $Enums.Gender
+  encryptedPhone?: string | null
+  phoneLastFour?: string | null
+  gender?: $Enums.Gender | null
   bio?: string | null
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -501,9 +501,9 @@ export type StudentProfileUpdateToOneWithWhereWithoutUserInput = {
 export type StudentProfileUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
-  encryptedPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  phoneLastFour?: Prisma.StringFieldUpdateOperationsInput | string
-  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  encryptedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneLastFour?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -513,9 +513,9 @@ export type StudentProfileUpdateWithoutUserInput = {
 export type StudentProfileUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
-  encryptedPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  phoneLastFour?: Prisma.StringFieldUpdateOperationsInput | string
-  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  encryptedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneLastFour?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -599,9 +599,9 @@ export type $StudentProfilePayload<ExtArgs extends runtime.Types.Extensions.Inte
     id: string
     userId: string
     displayName: string
-    encryptedPhone: string
-    phoneLastFour: string
-    gender: $Enums.Gender
+    encryptedPhone: string | null
+    phoneLastFour: string | null
+    gender: $Enums.Gender | null
     bio: string | null
     createdAt: Date
     deletedAt: Date | null

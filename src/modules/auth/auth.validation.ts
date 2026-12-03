@@ -1,8 +1,5 @@
 import { z } from 'zod';
 
-// 01XXXXXXXXX, optionally prefixed with 88 or +88.
-const BD_MOBILE_REGEX = /^(?:\+?88)?01[3-9]\d{8}$/;
-
 export const loginSchema = z.object({
   body: z.object({
     email: z.email('Invalid email address'),
@@ -16,7 +13,10 @@ export const loginSchema = z.object({
 export const loginAdminSchema = z.object({
   body: z.object({
     email: z.email('Invalid email address'),
-    password: z.string("Password is required for admin login").min(8, 'Password must be at least 8 characters').max(16, 'Password must be less than 16 characters'),
+    password: z
+      .string('Password is required for admin login')
+      .min(8, 'Password must be at least 8 characters')
+      .max(16, 'Password must be less than 16 characters'),
   }),
 });
 
@@ -33,22 +33,13 @@ export const registerSchema = z.object({
       .optional(),
     googleId: z.string().optional(),
     googleIdToken: z.string().max(4096).optional(),
-    gender: z.enum(['MALE', 'FEMALE']),
+    // Optional: one-tap Google sign-up does not ask for gender.
+    gender: z.enum(['MALE', 'FEMALE']).optional(),
     avatarUrl: z.string().optional(),
     bio: z.string().max(150, 'Bio must be less than 150 characters').optional(),
+    // Optional: one-tap Google sign-up does not ask for a phone number.
     phoneNumber: z.string().max(14, 'Phone Number must be less than 14 characters').optional(),
-  })
-  // Google sign-ups used to be created with a placeholder phone number. They
-  // must now provide a real Bangladeshi mobile number (gender is already required).
-  .refine(
-    body =>
-      (body.googleId === undefined && body.googleIdToken === undefined) ||
-      (body.phoneNumber !== undefined && BD_MOBILE_REGEX.test(body.phoneNumber)),
-    {
-      path: ['phoneNumber'],
-      message: 'A valid Bangladeshi mobile number (01XXXXXXXXX) is required for Google sign-up.',
-    }
-  ),
+  }),
 });
 
 export const InstructorProfileSchema = z.object({
@@ -219,4 +210,3 @@ export const resetSchema = z.object({
     token: z.string('Token is required'),
   }),
 });
-

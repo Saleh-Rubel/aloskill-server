@@ -218,11 +218,14 @@ const getStudentSettings = (req: Request) =>
       throw new NotFoundError('Student profile not found.');
     }
 
-    let phoneNumber = '';
-    try {
-      phoneNumber = decryptPhoneNumber(user.studentProfile.encryptedPhone);
-    } catch {
-      phoneNumber = '';
+    // Phone and gender are optional (one-tap Google sign-up); null means "not set yet".
+    let phoneNumber: string | null = null;
+    if (user.studentProfile.encryptedPhone) {
+      try {
+        phoneNumber = decryptPhoneNumber(user.studentProfile.encryptedPhone);
+      } catch {
+        phoneNumber = null;
+      }
     }
 
     return {

@@ -448,7 +448,11 @@ const createPayment = async (req: Request) => {
         ? userData.instructorProfile.encryptedPhone
         : '';
 
-      const phoneNumber = decryptPhoneNumber(encryptedStudentPhone || encryptedInstructorPhone);
+      const encryptedPhone = encryptedStudentPhone || encryptedInstructorPhone;
+      if (!encryptedPhone) {
+        throw new AppError('Add a phone number to your profile before paying online.', 400);
+      }
+      const phoneNumber = decryptPhoneNumber(encryptedPhone);
 
       const courses = await tx.course.findMany({
         where: { id: { in: courseIds }, deletedAt: null },

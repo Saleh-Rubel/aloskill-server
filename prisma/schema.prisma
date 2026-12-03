@@ -461,9 +461,11 @@ model StudentProfile {
   user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId         String    @unique
   displayName    String
-  encryptedPhone String
-  phoneLastFour  String    @db.Char(4)
-  gender         Gender
+  // Optional: one-tap Google sign-up creates the profile without these.
+  // Phone is collected later where it is needed (checkout, profile settings).
+  encryptedPhone String?
+  phoneLastFour  String?   @db.Char(4)
+  gender         Gender?
   bio            String?
   createdAt      DateTime  @default(now())
   deletedAt      DateTime?

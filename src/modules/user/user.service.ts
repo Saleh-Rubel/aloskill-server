@@ -1020,7 +1020,7 @@ const getAllStudentsForAdmin = async () => {
     ...student,
     studentProfile: {
       ...student.studentProfile,
-      encryptedPhone: decryptPhoneNumber(student.studentProfile?.encryptedPhone as string),
+      encryptedPhone: safeDecryptPhone(student.studentProfile?.encryptedPhone),
     },
   }));
 };
