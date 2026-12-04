@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 // @ts-ignore Node's native TypeScript test runner loads the source directly.
-import { deadline, expired, grade, publicQuestions, validateAnswers, type QuizSnapshot } from './assessment.logic.ts';
+import { SUBMIT_GRACE_MS, deadline, expired, grade, publicQuestions, summarizeQuizResults, validateAnswers, type QuizSnapshot } from './assessment.logic.ts';
 
 const snapshot: QuizSnapshot = { title: 'Test', passingScore: 60, questions: [
   { id: 'single', text: 'One correct', type: 'SINGLE_CHOICE', points: 2, options: [{ id: 'a', text: 'A', isCorrect: true }, { id: 'b', text: 'B', isCorrect: false }] },
@@ -43,4 +43,30 @@ test('a snapshot remains gradeable when the author changes the source quiz', () 
   edited.questions[0]!.options[0]!.isCorrect = false;
   assert.equal(grade(saved, { single: ['a'] }).earnedPoints, 2);
   assert.equal(grade(edited, { single: ['a'] }).earnedPoints, 0);
+});
+test('answers sent within the grace window after the deadline are still accepted', () => {
+  const started = new Date('2026-10-26T10:00:00.000Z');
+  const data = { version: 1 as const, snapshot, answers: {}, deadlineAt: deadline(started, 5) };
+  const atDeadline = new Date('2026-10-26T10:05:00.000Z');
+  assert.equal(expired(data, atDeadline, SUBMIT_GRACE_MS), false);
+  assert.equal(expired(data, new Date(atDeadline.getTime() + SUBMIT_GRACE_MS - 1), SUBMIT_GRACE_MS), false);
+  assert.equal(expired(data, new Date(atDeadline.getTime() + SUBMIT_GRACE_MS), SUBMIT_GRACE_MS), true);
+});
+test('instructor summary groups attempts per quiz and student with best score and pass status', () => {
+  const at = (m: number) => new Date(Date.UTC(2026, 0, 1, 10, m));
+  const rows = [
+    { id: '1', quizId: 'q1', userId: 'u1', scoreAchieved: '40.00', isPassed: false, startedAt: at(0), submittedAt: at(5) },
+    { id: '2', quizId: 'q1', userId: 'u1', scoreAchieved: '80.00', isPassed: true, startedAt: at(10), submittedAt: at(15) },
+    { id: '3', quizId: 'q1', userId: 'u1', scoreAchieved: '0', isPassed: false, startedAt: at(20), submittedAt: null },
+    { id: '4', quizId: 'q1', userId: 'u2', scoreAchieved: '0', isPassed: false, startedAt: at(0), submittedAt: null },
+  ];
+  const [u1, u2] = summarizeQuizResults(rows);
+  assert.equal(u1!.attemptsUsed, 3);
+  assert.equal(u1!.bestScore, 80);
+  assert.equal(u1!.passed, true);
+  assert.equal(u1!.inProgress, true);
+  assert.deepEqual(u1!.attempts.map(a => a.id), ['2', '1']);
+  assert.equal(u2!.bestScore, null);
+  assert.equal(u2!.passed, false);
+  assert.equal(u2!.attempts.length, 0);
 });

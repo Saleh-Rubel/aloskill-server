@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import multer from 'multer';
-import rateLimit from 'express-rate-limit';
+import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import { z } from 'zod';
 import { requireAuth } from '../../middleware/auth.js';
 import { AppError } from '../../middleware/errorHandler.js';
@@ -8,10 +8,12 @@ import catchAsync from '../../utils/asyncHandler.js';
 import ResponseHandler from '../../utils/response.js';
 import { identity } from '../course/video.service.js';
 import { MAX_ASSIGNMENT_FILE_BYTES, downloadFile, uploadFile } from './assessment.files.js';
-import { gradeAssignment, overview, reviewSubmissions, start, studentLesson, submitAssignment, writeAttempt } from './assessment.service.js';
+import { gradeAssignment, overview, quizResults, reviewSubmissions, start, studentLesson, submitAssignment, writeAttempt } from './assessment.service.js';
 
 export const AssessmentRoutes = Router();
+// Keyed per signed-in user, not per IP: many students can share one IP (mobile carrier NAT, campus Wi-Fi).
 AssessmentRoutes.use(requireAuth, rateLimit({ windowMs: 15 * 60 * 1000, limit: 600, standardHeaders: true, legacyHeaders: false,
+  keyGenerator: req => { const user = req.user as { id?: string; email?: string } | undefined; return user?.id ? `user:${user.id}` : user?.email ? `email:${user.email}` : ipKeyGenerator(req.ip ?? ''); },
   message: { success: false, message: 'Too many assessment requests. Please wait before retrying.' } }));
 const answersSchema = z.object({ answers: z.record(z.string().uuid(), z.array(z.string().uuid()).max(20)).refine(a => Object.keys(a).length <= 200, 'Too many answers.') }).strict();
 const submissionSchema = z.object({ text: z.string().trim().max(30_000).optional(), link: z.string().url().max(2000).refine(value => ['https:', 'http:'].includes(new URL(value).protocol), 'Use an HTTP or HTTPS project link.').optional(), fileIds: z.array(z.string().uuid()).max(5).default([]) }).strict();
@@ -32,4 +34,5 @@ AssessmentRoutes.post('/lessons/:lessonId/submissions', catchAsync(async (req, r
 AssessmentRoutes.post('/lessons/:lessonId/files', catchAsync(async (req, _res, next) => { await identity(req); await studentLesson(req, String(req.params.lessonId)); next(); }), upload.single('file'), catchAsync(async (req, res) => { ResponseHandler.created(res, 'Assignment file uploaded', await uploadFile(req)); }));
 AssessmentRoutes.get('/files/:fileId', catchAsync(async (req, res) => { await downloadFile(req, res); }));
 AssessmentRoutes.get('/courses/:courseId/submissions', catchAsync(async (req, res) => { ResponseHandler.ok(res, 'Assignment submissions', await reviewSubmissions(req)); }));
+AssessmentRoutes.get('/courses/:courseId/quiz-results', catchAsync(async (req, res) => { ResponseHandler.ok(res, 'Quiz results', await quizResults(req)); }));
 AssessmentRoutes.patch('/submissions/:submissionId/grade', catchAsync(async (req, res) => { ResponseHandler.ok(res, 'Assignment reviewed', await gradeAssignment(req, gradeSchema.parse(req.body))); }));

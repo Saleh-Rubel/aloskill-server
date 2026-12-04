@@ -34,6 +34,51 @@ export function deadline(startedAt: Date, durationMinutes: number | null): strin
   return durationMinutes && durationMinutes > 0 ? new Date(startedAt.getTime() + durationMinutes * 60_000).toISOString() : null;
 }
 
-export function expired(data: AttemptData, now = new Date()): boolean {
-  return data.deadlineAt !== null && now.getTime() >= new Date(data.deadlineAt).getTime();
+/**
+ * Network allowance after the deadline. The client submits when its timer reaches zero,
+ * so the final request normally arrives a moment late. Answers sent inside this window
+ * still count; after it the attempt is finalized with the last saved answers.
+ */
+export const SUBMIT_GRACE_MS = 15_000;
+
+export function expired(data: AttemptData, now = new Date(), graceMs = 0): boolean {
+  return data.deadlineAt !== null && now.getTime() >= new Date(data.deadlineAt).getTime() + graceMs;
+}
+
+export interface QuizResultRow {
+  id: string; quizId: string; userId: string; scoreAchieved: unknown; isPassed: boolean;
+  startedAt: Date; submittedAt: Date | null;
+}
+
+export interface QuizStudentSummary {
+  quizId: string; userId: string; attemptsUsed: number; inProgress: boolean; bestScore: number | null; passed: boolean;
+  lastSubmittedAt: Date | null;
+  attempts: { id: string; scoreAchieved: number; isPassed: boolean; startedAt: Date; submittedAt: Date }[];
+}
+
+/** One row per quiz and student for the instructor view. Best score and pass status span all submitted attempts. */
+export function summarizeQuizResults(rows: QuizResultRow[]): QuizStudentSummary[] {
+  const groups = new Map<string, { quizId: string; userId: string; rows: QuizResultRow[] }>();
+  for (const row of rows) {
+    const key = `${row.quizId}:${row.userId}`;
+    const group = groups.get(key) ?? { quizId: row.quizId, userId: row.userId, rows: [] };
+    group.rows.push(row);
+    groups.set(key, group);
+  }
+  return [...groups.values()].map(({ quizId, userId, rows: attempts }) => {
+    const submitted = attempts
+      .flatMap(a => (a.submittedAt ? [{ ...a, submittedAt: a.submittedAt }] : []))
+      .sort((a, b) => b.submittedAt.getTime() - a.submittedAt.getTime());
+    const scores = submitted.map(a => Number(a.scoreAchieved));
+    return {
+      quizId,
+      userId,
+      attemptsUsed: attempts.length,
+      inProgress: attempts.some(a => !a.submittedAt),
+      bestScore: scores.length ? Math.max(...scores) : null,
+      passed: submitted.some(a => a.isPassed),
+      lastSubmittedAt: submitted[0]?.submittedAt ?? null,
+      attempts: submitted.map(a => ({ id: a.id, scoreAchieved: Number(a.scoreAchieved), isPassed: a.isPassed, startedAt: a.startedAt, submittedAt: a.submittedAt })),
+    };
+  });
 }

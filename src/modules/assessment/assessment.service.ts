@@ -4,7 +4,10 @@ import { getDatabaseClient as db } from '../../config/database.js';
 import type { Prisma } from '../../generated/client.js';
 import { AppError } from '../../middleware/errorHandler.js';
 import { assertCourseEditor, identity } from '../course/video.service.js';
-import { deadline, expired, grade, publicQuestions, validateAnswers, type Answers, type AttemptData } from './assessment.logic.js';
+import { SUBMIT_GRACE_MS, deadline, expired as pastDeadline, grade, publicQuestions, summarizeQuizResults, validateAnswers, type Answers, type AttemptData, type QuizStudentSummary } from './assessment.logic.js';
+
+/** Deadline check used for every server decision: includes the submit grace window. */
+const expired = (data: AttemptData): boolean => pastDeadline(data, new Date(), SUBMIT_GRACE_MS);
 import { syncEnrollmentProgress } from '../learning/learning.progress.js';
 
 type Tx = Prisma.TransactionClient;
@@ -106,7 +109,7 @@ export async function writeAttempt(req: Request, submit: boolean, answers: Answe
     const attempt = await tx.quizResult.findFirstOrThrow({ where: { id: initial.id, userId } });
     if (attempt.submittedAt) return attempt; // Submission retries are idempotent.
     const data = dataOf(attempt);
-    if (expired(data)) return finalize(tx, attempt, data); // Late payloads never overwrite saved answers.
+    if (expired(data)) return finalize(tx, attempt, data); // Payloads after the grace window never overwrite saved answers.
     try { validateAnswers(data.snapshot, answers); } catch (error) { throw new AppError((error as Error).message, 400); }
     data.answers = answers;
     if (submit) return finalize(tx, attempt, data);
@@ -114,6 +117,34 @@ export async function writeAttempt(req: Request, submit: boolean, answers: Answe
   });
   if (row.submittedAt && row.isPassed) queueLearnerSync(userId);
   return { ...publicAttempt(row), serverTime: new Date().toISOString() };
+}
+
+export async function quizResults(req: Request): Promise<{
+  quizzes: { id: string; title: string; isActive: boolean; passingScore: number; attemptsAllowed: number; lessonId: string | null; lessonTitle: string }[];
+  students: (QuizStudentSummary & { student: { id: string; email: string; displayName: string | null } })[];
+  truncated: boolean;
+}> {
+  const courseId = String(req.params.courseId);
+  await assertCourseEditor(req, courseId);
+  const quizzes = await db().quiz.findMany({ where: { lesson: { deletedAt: null, module: { courseId, deletedAt: null } } },
+    select: { id: true, title: true, isActive: true, passingScore: true, attemptsAllowed: true,
+      lesson: { select: { id: true, title: true, position: true, module: { select: { position: true } } } } } });
+  const rows = await db().quizResult.findMany({ where: { quizId: { in: quizzes.map(q => q.id) } }, orderBy: { startedAt: 'desc' }, take: 5000,
+    select: { id: true, quizId: true, userId: true, scoreAchieved: true, isPassed: true, startedAt: true, submittedAt: true } });
+  const users = await db().user.findMany({ where: { id: { in: [...new Set(rows.map(r => r.userId))] } },
+    select: { id: true, email: true, studentProfile: { select: { displayName: true } } } });
+  const students = summarizeQuizResults(rows).map(row => {
+    const user = users.find(u => u.id === row.userId);
+    return { ...row, student: { id: row.userId, email: user?.email ?? '', displayName: user?.studentProfile?.displayName ?? null } };
+  });
+  return {
+    quizzes: quizzes
+      .sort((a, b) => (a.lesson?.module.position ?? 0) - (b.lesson?.module.position ?? 0) || (a.lesson?.position ?? 0) - (b.lesson?.position ?? 0))
+      .map(q => ({ id: q.id, title: q.title, isActive: q.isActive, passingScore: q.passingScore, attemptsAllowed: q.attemptsAllowed,
+        lessonId: q.lesson?.id ?? null, lessonTitle: q.lesson?.title ?? '' })),
+    students,
+    truncated: rows.length === 5000,
+  };
 }
 
 export interface AssignmentConfig { title?: string; instructions?: string; submissionTypes?: string[]; dueAt?: string | null; allowLate?: boolean; maxAttempts?: number; passingScore?: number }
