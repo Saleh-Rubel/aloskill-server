@@ -5,7 +5,43 @@
  * No database or env imports, so it can be unit tested directly.
  */
 
-export const POINT_REASONS = ['LESSON_COMPLETED', 'COURSE_COMPLETED', 'QUIZ_PASSED', 'REVIEW_POSTED', 'ADJUSTMENT'] as const;
+export const POINT_REASONS = [
+  'LESSON_COMPLETED',
+  'COURSE_COMPLETED',
+  'QUIZ_PASSED',
+  'REVIEW_POSTED',
+  'ADJUSTMENT',
+  'REDEEMED',
+  'REDEEM_REFUNDED',
+] as const;
+
+/** Spending points lowers the balance but not what a student has earned, so ranks ignore it. */
+export const SPEND_REASONS = ['REDEEMED', 'REDEEM_REFUNDED'];
+
+/**
+ * Checks a points-for-coupon request. `amount` is the coupon value in BDT.
+ * Returns the points it costs, or a message saying why it can't be done.
+ */
+export function redemptionCost(
+  amount: number,
+  balance: number,
+  rules: { enabled: boolean; pointsPerTaka: number; minPoints: number }
+): { ok: true; cost: number } | { ok: false; message: string } {
+  if (!rules.enabled) {return { ok: false, message: 'Redeeming points is turned off right now.' };}
+  if (!Number.isInteger(amount) || amount < 1) {return { ok: false, message: 'Choose a whole taka amount.' };}
+  const cost = amount * rules.pointsPerTaka;
+  if (cost < rules.minPoints) {
+    return { ok: false, message: `You can redeem from ${rules.minPoints} points (৳${Math.ceil(rules.minPoints / rules.pointsPerTaka)}).` };
+  }
+  if (cost > balance) {return { ok: false, message: `That needs ${cost} points; you have ${balance}.` };}
+  return { ok: true, cost };
+}
+
+const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no 0/O or 1/I look-alikes
+
+/** A reward coupon code such as PTS-7KQ2M9XA, from the given random bytes. */
+export const rewardCode = (bytes: Uint8Array) =>
+  `PTS-${Array.from(bytes.slice(0, 8), b => CODE_ALPHABET[b % CODE_ALPHABET.length]).join('')}`;
 export type PointReason = (typeof POINT_REASONS)[number];
 
 export type LearnerStats = {

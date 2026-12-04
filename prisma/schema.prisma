@@ -1834,6 +1834,9 @@ model Coupon {
   /// InstructorProfile id of the instructor who owns and pays for this
   /// coupon; it applies only to their items. Null = platform coupon.
   instructorId   String?
+  /// Set on a reward coupon bought with points: only this user can use it,
+  /// and it is hidden from the admin and instructor coupon lists.
+  ownerUserId    String?
   createdById    String?
   createdAt      DateTime           @default(now())
   updatedAt      DateTime           @updatedAt
@@ -1844,6 +1847,7 @@ model Coupon {
 
   @@index([isActive, deletedAt])
   @@index([instructorId])
+  @@index([ownerUserId])
   @@map("coupons")
 }
 
@@ -2030,6 +2034,12 @@ model GamificationSettings {
   coursePoints         Int      @default(100)
   quizPoints           Int      @default(20)
   reviewPoints         Int      @default(5)
+  /// Students can trade points for a one-time, platform-funded coupon.
+  redeemEnabled        Boolean  @default(true)
+  /// How many points make 1 BDT of discount.
+  pointsPerTaka        Int      @default(10)
+  minRedeemPoints      Int      @default(500)
+  redeemValidDays      Int      @default(30)
   goldMinRating        Decimal  @default(4.5) @db.Decimal(2, 1)
   goldMinStudents      Int      @default(100)
   goldMinRevenue       Decimal  @default(50000) @db.Decimal(15, 2)

@@ -29,6 +29,9 @@ const asAppError = (error: unknown): never => {
   throw error;
 };
 
+export const couponUsage = async (tx: Prisma.TransactionClient, couponId: string, userId: string) =>
+  usageFor(tx, couponId, userId);
+
 const usageFor = async (tx: Prisma.TransactionClient, couponId: string, userId: string) => {
   const counted: Prisma.CouponRedemptionWhereInput = { couponId, order: { status: { notIn: NOT_COUNTED } } };
   const [total, byUser] = await Promise.all([
@@ -57,7 +60,10 @@ export async function applyCoupon(
     await tx.$queryRaw`SELECT id FROM coupons WHERE code = ${code} FOR UPDATE`;
   }
   const coupon = await tx.coupon.findUnique({ where: { code } });
-  if (!coupon) {throw new AppError(`Coupon ${code} does not exist.`, 400);}
+  // A points reward coupon belongs to one student; for anyone else it does not exist.
+  if (!coupon || (coupon.ownerUserId && coupon.ownerUserId !== userId)) {
+    throw new AppError(`Coupon ${code} does not exist.`, 400);
+  }
   try {
     assertCouponUsable(code, coupon, await usageFor(tx, coupon.id, userId));
     const result = computeCouponDiscount(
@@ -110,7 +116,9 @@ const validateForUser = async (req: Request) => {
     const user = await prisma.user.findUnique({ where: { email }, select: { id: true } });
     if (!user) {throw new AppError('Please sign in to use a coupon.', 401);}
     const coupon = await prisma.coupon.findUnique({ where: { code } });
-    if (!coupon) {throw new AppError(`Coupon ${code} does not exist.`, 400);}
+    if (!coupon || (coupon.ownerUserId && coupon.ownerUserId !== user.id)) {
+      throw new AppError(`Coupon ${code} does not exist.`, 400);
+    }
     try {
       assertCouponUsable(code, coupon, await usageFor(prisma, coupon.id, user.id));
     } catch (error) {
@@ -159,7 +167,7 @@ const resolveActor = async (
 
 /** Coupons this actor may see and change. */
 const ownedWhere = (actor: Actor): Prisma.CouponWhereInput =>
-  actor.instructorId ? { instructorId: actor.instructorId } : {};
+  actor.instructorId ? { instructorId: actor.instructorId } : { ownerUserId: null };
 
 const statusWhere = (status: string, now: Date): Prisma.CouponWhereInput => {
   if (status === 'disabled') {return { isActive: false };}

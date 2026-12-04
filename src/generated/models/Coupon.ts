@@ -58,6 +58,7 @@ export type CouponMinAggregateOutputType = {
   perUserLimit: number | null
   isActive: boolean | null
   instructorId: string | null
+  ownerUserId: string | null
   createdById: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -79,6 +80,7 @@ export type CouponMaxAggregateOutputType = {
   perUserLimit: number | null
   isActive: boolean | null
   instructorId: string | null
+  ownerUserId: string | null
   createdById: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -100,6 +102,7 @@ export type CouponCountAggregateOutputType = {
   perUserLimit: number
   isActive: number
   instructorId: number
+  ownerUserId: number
   createdById: number
   createdAt: number
   updatedAt: number
@@ -139,6 +142,7 @@ export type CouponMinAggregateInputType = {
   perUserLimit?: true
   isActive?: true
   instructorId?: true
+  ownerUserId?: true
   createdById?: true
   createdAt?: true
   updatedAt?: true
@@ -160,6 +164,7 @@ export type CouponMaxAggregateInputType = {
   perUserLimit?: true
   isActive?: true
   instructorId?: true
+  ownerUserId?: true
   createdById?: true
   createdAt?: true
   updatedAt?: true
@@ -181,6 +186,7 @@ export type CouponCountAggregateInputType = {
   perUserLimit?: true
   isActive?: true
   instructorId?: true
+  ownerUserId?: true
   createdById?: true
   createdAt?: true
   updatedAt?: true
@@ -289,6 +295,7 @@ export type CouponGroupByOutputType = {
   perUserLimit: number
   isActive: boolean
   instructorId: string | null
+  ownerUserId: string | null
   createdById: string | null
   createdAt: Date
   updatedAt: Date
@@ -333,6 +340,7 @@ export type CouponWhereInput = {
   perUserLimit?: Prisma.IntFilter<"Coupon"> | number
   isActive?: Prisma.BoolFilter<"Coupon"> | boolean
   instructorId?: Prisma.StringNullableFilter<"Coupon"> | string | null
+  ownerUserId?: Prisma.StringNullableFilter<"Coupon"> | string | null
   createdById?: Prisma.StringNullableFilter<"Coupon"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Coupon"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Coupon"> | Date | string
@@ -356,6 +364,7 @@ export type CouponOrderByWithRelationInput = {
   perUserLimit?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   instructorId?: Prisma.SortOrderInput | Prisma.SortOrder
+  ownerUserId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -382,6 +391,7 @@ export type CouponWhereUniqueInput = Prisma.AtLeast<{
   perUserLimit?: Prisma.IntFilter<"Coupon"> | number
   isActive?: Prisma.BoolFilter<"Coupon"> | boolean
   instructorId?: Prisma.StringNullableFilter<"Coupon"> | string | null
+  ownerUserId?: Prisma.StringNullableFilter<"Coupon"> | string | null
   createdById?: Prisma.StringNullableFilter<"Coupon"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Coupon"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Coupon"> | Date | string
@@ -405,6 +415,7 @@ export type CouponOrderByWithAggregationInput = {
   perUserLimit?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   instructorId?: Prisma.SortOrderInput | Prisma.SortOrder
+  ownerUserId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -434,6 +445,7 @@ export type CouponScalarWhereWithAggregatesInput = {
   perUserLimit?: Prisma.IntWithAggregatesFilter<"Coupon"> | number
   isActive?: Prisma.BoolWithAggregatesFilter<"Coupon"> | boolean
   instructorId?: Prisma.StringNullableWithAggregatesFilter<"Coupon"> | string | null
+  ownerUserId?: Prisma.StringNullableWithAggregatesFilter<"Coupon"> | string | null
   createdById?: Prisma.StringNullableWithAggregatesFilter<"Coupon"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Coupon"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Coupon"> | Date | string
@@ -455,6 +467,7 @@ export type CouponCreateInput = {
   perUserLimit?: number
   isActive?: boolean
   instructorId?: string | null
+  ownerUserId?: string | null
   createdById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -478,6 +491,7 @@ export type CouponUncheckedCreateInput = {
   perUserLimit?: number
   isActive?: boolean
   instructorId?: string | null
+  ownerUserId?: string | null
   createdById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -501,6 +515,7 @@ export type CouponUpdateInput = {
   perUserLimit?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   instructorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownerUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -524,6 +539,7 @@ export type CouponUncheckedUpdateInput = {
   perUserLimit?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   instructorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownerUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -547,6 +563,7 @@ export type CouponCreateManyInput = {
   perUserLimit?: number
   isActive?: boolean
   instructorId?: string | null
+  ownerUserId?: string | null
   createdById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -568,6 +585,7 @@ export type CouponUpdateManyMutationInput = {
   perUserLimit?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   instructorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownerUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -589,6 +607,7 @@ export type CouponUncheckedUpdateManyInput = {
   perUserLimit?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   instructorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownerUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -615,6 +634,7 @@ export type CouponCountOrderByAggregateInput = {
   perUserLimit?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   instructorId?: Prisma.SortOrder
+  ownerUserId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -644,6 +664,7 @@ export type CouponMaxOrderByAggregateInput = {
   perUserLimit?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   instructorId?: Prisma.SortOrder
+  ownerUserId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -665,6 +686,7 @@ export type CouponMinOrderByAggregateInput = {
   perUserLimit?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   instructorId?: Prisma.SortOrder
+  ownerUserId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -737,6 +759,7 @@ export type CouponCreateWithoutOrdersInput = {
   perUserLimit?: number
   isActive?: boolean
   instructorId?: string | null
+  ownerUserId?: string | null
   createdById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -759,6 +782,7 @@ export type CouponUncheckedCreateWithoutOrdersInput = {
   perUserLimit?: number
   isActive?: boolean
   instructorId?: string | null
+  ownerUserId?: string | null
   createdById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -797,6 +821,7 @@ export type CouponUpdateWithoutOrdersInput = {
   perUserLimit?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   instructorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownerUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -819,6 +844,7 @@ export type CouponUncheckedUpdateWithoutOrdersInput = {
   perUserLimit?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   instructorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownerUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -841,6 +867,7 @@ export type CouponCreateWithoutRedemptionsInput = {
   perUserLimit?: number
   isActive?: boolean
   instructorId?: string | null
+  ownerUserId?: string | null
   createdById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -863,6 +890,7 @@ export type CouponUncheckedCreateWithoutRedemptionsInput = {
   perUserLimit?: number
   isActive?: boolean
   instructorId?: string | null
+  ownerUserId?: string | null
   createdById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -901,6 +929,7 @@ export type CouponUpdateWithoutRedemptionsInput = {
   perUserLimit?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   instructorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownerUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -923,6 +952,7 @@ export type CouponUncheckedUpdateWithoutRedemptionsInput = {
   perUserLimit?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   instructorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownerUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -985,6 +1015,7 @@ export type CouponSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   perUserLimit?: boolean
   isActive?: boolean
   instructorId?: boolean
+  ownerUserId?: boolean
   createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1009,6 +1040,7 @@ export type CouponSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   perUserLimit?: boolean
   isActive?: boolean
   instructorId?: boolean
+  ownerUserId?: boolean
   createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1030,6 +1062,7 @@ export type CouponSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   perUserLimit?: boolean
   isActive?: boolean
   instructorId?: boolean
+  ownerUserId?: boolean
   createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1051,13 +1084,14 @@ export type CouponSelectScalar = {
   perUserLimit?: boolean
   isActive?: boolean
   instructorId?: boolean
+  ownerUserId?: boolean
   createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
 }
 
-export type CouponOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "description" | "discountType" | "discountValue" | "maxDiscount" | "minOrderAmount" | "scope" | "startsAt" | "endsAt" | "usageLimit" | "perUserLimit" | "isActive" | "instructorId" | "createdById" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["coupon"]>
+export type CouponOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "description" | "discountType" | "discountValue" | "maxDiscount" | "minOrderAmount" | "scope" | "startsAt" | "endsAt" | "usageLimit" | "perUserLimit" | "isActive" | "instructorId" | "ownerUserId" | "createdById" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["coupon"]>
 export type CouponInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   orders?: boolean | Prisma.Coupon$ordersArgs<ExtArgs>
   redemptions?: boolean | Prisma.Coupon$redemptionsArgs<ExtArgs>
@@ -1106,6 +1140,11 @@ export type $CouponPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
      * coupon; it applies only to their items. Null = platform coupon.
      */
     instructorId: string | null
+    /**
+     * Set on a reward coupon bought with points: only this user can use it,
+     * and it is hidden from the admin and instructor coupon lists.
+     */
+    ownerUserId: string | null
     createdById: string | null
     createdAt: Date
     updatedAt: Date
@@ -1549,6 +1588,7 @@ export interface CouponFieldRefs {
   readonly perUserLimit: Prisma.FieldRef<"Coupon", 'Int'>
   readonly isActive: Prisma.FieldRef<"Coupon", 'Boolean'>
   readonly instructorId: Prisma.FieldRef<"Coupon", 'String'>
+  readonly ownerUserId: Prisma.FieldRef<"Coupon", 'String'>
   readonly createdById: Prisma.FieldRef<"Coupon", 'String'>
   readonly createdAt: Prisma.FieldRef<"Coupon", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Coupon", 'DateTime'>

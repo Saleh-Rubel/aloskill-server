@@ -31,6 +31,9 @@ export type GamificationSettingsAvgAggregateOutputType = {
   coursePoints: number | null
   quizPoints: number | null
   reviewPoints: number | null
+  pointsPerTaka: number | null
+  minRedeemPoints: number | null
+  redeemValidDays: number | null
   goldMinRating: runtime.Decimal | null
   goldMinStudents: number | null
   goldMinRevenue: runtime.Decimal | null
@@ -46,6 +49,9 @@ export type GamificationSettingsSumAggregateOutputType = {
   coursePoints: number | null
   quizPoints: number | null
   reviewPoints: number | null
+  pointsPerTaka: number | null
+  minRedeemPoints: number | null
+  redeemValidDays: number | null
   goldMinRating: runtime.Decimal | null
   goldMinStudents: number | null
   goldMinRevenue: runtime.Decimal | null
@@ -63,6 +69,10 @@ export type GamificationSettingsMinAggregateOutputType = {
   coursePoints: number | null
   quizPoints: number | null
   reviewPoints: number | null
+  redeemEnabled: boolean | null
+  pointsPerTaka: number | null
+  minRedeemPoints: number | null
+  redeemValidDays: number | null
   goldMinRating: runtime.Decimal | null
   goldMinStudents: number | null
   goldMinRevenue: runtime.Decimal | null
@@ -82,6 +92,10 @@ export type GamificationSettingsMaxAggregateOutputType = {
   coursePoints: number | null
   quizPoints: number | null
   reviewPoints: number | null
+  redeemEnabled: boolean | null
+  pointsPerTaka: number | null
+  minRedeemPoints: number | null
+  redeemValidDays: number | null
   goldMinRating: runtime.Decimal | null
   goldMinStudents: number | null
   goldMinRevenue: runtime.Decimal | null
@@ -101,6 +115,10 @@ export type GamificationSettingsCountAggregateOutputType = {
   coursePoints: number
   quizPoints: number
   reviewPoints: number
+  redeemEnabled: number
+  pointsPerTaka: number
+  minRedeemPoints: number
+  redeemValidDays: number
   goldMinRating: number
   goldMinStudents: number
   goldMinRevenue: number
@@ -120,6 +138,9 @@ export type GamificationSettingsAvgAggregateInputType = {
   coursePoints?: true
   quizPoints?: true
   reviewPoints?: true
+  pointsPerTaka?: true
+  minRedeemPoints?: true
+  redeemValidDays?: true
   goldMinRating?: true
   goldMinStudents?: true
   goldMinRevenue?: true
@@ -135,6 +156,9 @@ export type GamificationSettingsSumAggregateInputType = {
   coursePoints?: true
   quizPoints?: true
   reviewPoints?: true
+  pointsPerTaka?: true
+  minRedeemPoints?: true
+  redeemValidDays?: true
   goldMinRating?: true
   goldMinStudents?: true
   goldMinRevenue?: true
@@ -152,6 +176,10 @@ export type GamificationSettingsMinAggregateInputType = {
   coursePoints?: true
   quizPoints?: true
   reviewPoints?: true
+  redeemEnabled?: true
+  pointsPerTaka?: true
+  minRedeemPoints?: true
+  redeemValidDays?: true
   goldMinRating?: true
   goldMinStudents?: true
   goldMinRevenue?: true
@@ -171,6 +199,10 @@ export type GamificationSettingsMaxAggregateInputType = {
   coursePoints?: true
   quizPoints?: true
   reviewPoints?: true
+  redeemEnabled?: true
+  pointsPerTaka?: true
+  minRedeemPoints?: true
+  redeemValidDays?: true
   goldMinRating?: true
   goldMinStudents?: true
   goldMinRevenue?: true
@@ -190,6 +222,10 @@ export type GamificationSettingsCountAggregateInputType = {
   coursePoints?: true
   quizPoints?: true
   reviewPoints?: true
+  redeemEnabled?: true
+  pointsPerTaka?: true
+  minRedeemPoints?: true
+  redeemValidDays?: true
   goldMinRating?: true
   goldMinStudents?: true
   goldMinRevenue?: true
@@ -296,6 +332,10 @@ export type GamificationSettingsGroupByOutputType = {
   coursePoints: number
   quizPoints: number
   reviewPoints: number
+  redeemEnabled: boolean
+  pointsPerTaka: number
+  minRedeemPoints: number
+  redeemValidDays: number
   goldMinRating: runtime.Decimal
   goldMinStudents: number
   goldMinRevenue: runtime.Decimal
@@ -338,6 +378,10 @@ export type GamificationSettingsWhereInput = {
   coursePoints?: Prisma.IntFilter<"GamificationSettings"> | number
   quizPoints?: Prisma.IntFilter<"GamificationSettings"> | number
   reviewPoints?: Prisma.IntFilter<"GamificationSettings"> | number
+  redeemEnabled?: Prisma.BoolFilter<"GamificationSettings"> | boolean
+  pointsPerTaka?: Prisma.IntFilter<"GamificationSettings"> | number
+  minRedeemPoints?: Prisma.IntFilter<"GamificationSettings"> | number
+  redeemValidDays?: Prisma.IntFilter<"GamificationSettings"> | number
   goldMinRating?: Prisma.DecimalFilter<"GamificationSettings"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   goldMinStudents?: Prisma.IntFilter<"GamificationSettings"> | number
   goldMinRevenue?: Prisma.DecimalFilter<"GamificationSettings"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -357,6 +401,10 @@ export type GamificationSettingsOrderByWithRelationInput = {
   coursePoints?: Prisma.SortOrder
   quizPoints?: Prisma.SortOrder
   reviewPoints?: Prisma.SortOrder
+  redeemEnabled?: Prisma.SortOrder
+  pointsPerTaka?: Prisma.SortOrder
+  minRedeemPoints?: Prisma.SortOrder
+  redeemValidDays?: Prisma.SortOrder
   goldMinRating?: Prisma.SortOrder
   goldMinStudents?: Prisma.SortOrder
   goldMinRevenue?: Prisma.SortOrder
@@ -379,6 +427,10 @@ export type GamificationSettingsWhereUniqueInput = Prisma.AtLeast<{
   coursePoints?: Prisma.IntFilter<"GamificationSettings"> | number
   quizPoints?: Prisma.IntFilter<"GamificationSettings"> | number
   reviewPoints?: Prisma.IntFilter<"GamificationSettings"> | number
+  redeemEnabled?: Prisma.BoolFilter<"GamificationSettings"> | boolean
+  pointsPerTaka?: Prisma.IntFilter<"GamificationSettings"> | number
+  minRedeemPoints?: Prisma.IntFilter<"GamificationSettings"> | number
+  redeemValidDays?: Prisma.IntFilter<"GamificationSettings"> | number
   goldMinRating?: Prisma.DecimalFilter<"GamificationSettings"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   goldMinStudents?: Prisma.IntFilter<"GamificationSettings"> | number
   goldMinRevenue?: Prisma.DecimalFilter<"GamificationSettings"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -398,6 +450,10 @@ export type GamificationSettingsOrderByWithAggregationInput = {
   coursePoints?: Prisma.SortOrder
   quizPoints?: Prisma.SortOrder
   reviewPoints?: Prisma.SortOrder
+  redeemEnabled?: Prisma.SortOrder
+  pointsPerTaka?: Prisma.SortOrder
+  minRedeemPoints?: Prisma.SortOrder
+  redeemValidDays?: Prisma.SortOrder
   goldMinRating?: Prisma.SortOrder
   goldMinStudents?: Prisma.SortOrder
   goldMinRevenue?: Prisma.SortOrder
@@ -425,6 +481,10 @@ export type GamificationSettingsScalarWhereWithAggregatesInput = {
   coursePoints?: Prisma.IntWithAggregatesFilter<"GamificationSettings"> | number
   quizPoints?: Prisma.IntWithAggregatesFilter<"GamificationSettings"> | number
   reviewPoints?: Prisma.IntWithAggregatesFilter<"GamificationSettings"> | number
+  redeemEnabled?: Prisma.BoolWithAggregatesFilter<"GamificationSettings"> | boolean
+  pointsPerTaka?: Prisma.IntWithAggregatesFilter<"GamificationSettings"> | number
+  minRedeemPoints?: Prisma.IntWithAggregatesFilter<"GamificationSettings"> | number
+  redeemValidDays?: Prisma.IntWithAggregatesFilter<"GamificationSettings"> | number
   goldMinRating?: Prisma.DecimalWithAggregatesFilter<"GamificationSettings"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   goldMinStudents?: Prisma.IntWithAggregatesFilter<"GamificationSettings"> | number
   goldMinRevenue?: Prisma.DecimalWithAggregatesFilter<"GamificationSettings"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -444,6 +504,10 @@ export type GamificationSettingsCreateInput = {
   coursePoints?: number
   quizPoints?: number
   reviewPoints?: number
+  redeemEnabled?: boolean
+  pointsPerTaka?: number
+  minRedeemPoints?: number
+  redeemValidDays?: number
   goldMinRating?: runtime.Decimal | runtime.DecimalJsLike | number | string
   goldMinStudents?: number
   goldMinRevenue?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -463,6 +527,10 @@ export type GamificationSettingsUncheckedCreateInput = {
   coursePoints?: number
   quizPoints?: number
   reviewPoints?: number
+  redeemEnabled?: boolean
+  pointsPerTaka?: number
+  minRedeemPoints?: number
+  redeemValidDays?: number
   goldMinRating?: runtime.Decimal | runtime.DecimalJsLike | number | string
   goldMinStudents?: number
   goldMinRevenue?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -482,6 +550,10 @@ export type GamificationSettingsUpdateInput = {
   coursePoints?: Prisma.IntFieldUpdateOperationsInput | number
   quizPoints?: Prisma.IntFieldUpdateOperationsInput | number
   reviewPoints?: Prisma.IntFieldUpdateOperationsInput | number
+  redeemEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  pointsPerTaka?: Prisma.IntFieldUpdateOperationsInput | number
+  minRedeemPoints?: Prisma.IntFieldUpdateOperationsInput | number
+  redeemValidDays?: Prisma.IntFieldUpdateOperationsInput | number
   goldMinRating?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   goldMinStudents?: Prisma.IntFieldUpdateOperationsInput | number
   goldMinRevenue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -501,6 +573,10 @@ export type GamificationSettingsUncheckedUpdateInput = {
   coursePoints?: Prisma.IntFieldUpdateOperationsInput | number
   quizPoints?: Prisma.IntFieldUpdateOperationsInput | number
   reviewPoints?: Prisma.IntFieldUpdateOperationsInput | number
+  redeemEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  pointsPerTaka?: Prisma.IntFieldUpdateOperationsInput | number
+  minRedeemPoints?: Prisma.IntFieldUpdateOperationsInput | number
+  redeemValidDays?: Prisma.IntFieldUpdateOperationsInput | number
   goldMinRating?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   goldMinStudents?: Prisma.IntFieldUpdateOperationsInput | number
   goldMinRevenue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -520,6 +596,10 @@ export type GamificationSettingsCreateManyInput = {
   coursePoints?: number
   quizPoints?: number
   reviewPoints?: number
+  redeemEnabled?: boolean
+  pointsPerTaka?: number
+  minRedeemPoints?: number
+  redeemValidDays?: number
   goldMinRating?: runtime.Decimal | runtime.DecimalJsLike | number | string
   goldMinStudents?: number
   goldMinRevenue?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -539,6 +619,10 @@ export type GamificationSettingsUpdateManyMutationInput = {
   coursePoints?: Prisma.IntFieldUpdateOperationsInput | number
   quizPoints?: Prisma.IntFieldUpdateOperationsInput | number
   reviewPoints?: Prisma.IntFieldUpdateOperationsInput | number
+  redeemEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  pointsPerTaka?: Prisma.IntFieldUpdateOperationsInput | number
+  minRedeemPoints?: Prisma.IntFieldUpdateOperationsInput | number
+  redeemValidDays?: Prisma.IntFieldUpdateOperationsInput | number
   goldMinRating?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   goldMinStudents?: Prisma.IntFieldUpdateOperationsInput | number
   goldMinRevenue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -558,6 +642,10 @@ export type GamificationSettingsUncheckedUpdateManyInput = {
   coursePoints?: Prisma.IntFieldUpdateOperationsInput | number
   quizPoints?: Prisma.IntFieldUpdateOperationsInput | number
   reviewPoints?: Prisma.IntFieldUpdateOperationsInput | number
+  redeemEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  pointsPerTaka?: Prisma.IntFieldUpdateOperationsInput | number
+  minRedeemPoints?: Prisma.IntFieldUpdateOperationsInput | number
+  redeemValidDays?: Prisma.IntFieldUpdateOperationsInput | number
   goldMinRating?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   goldMinStudents?: Prisma.IntFieldUpdateOperationsInput | number
   goldMinRevenue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -577,6 +665,10 @@ export type GamificationSettingsCountOrderByAggregateInput = {
   coursePoints?: Prisma.SortOrder
   quizPoints?: Prisma.SortOrder
   reviewPoints?: Prisma.SortOrder
+  redeemEnabled?: Prisma.SortOrder
+  pointsPerTaka?: Prisma.SortOrder
+  minRedeemPoints?: Prisma.SortOrder
+  redeemValidDays?: Prisma.SortOrder
   goldMinRating?: Prisma.SortOrder
   goldMinStudents?: Prisma.SortOrder
   goldMinRevenue?: Prisma.SortOrder
@@ -594,6 +686,9 @@ export type GamificationSettingsAvgOrderByAggregateInput = {
   coursePoints?: Prisma.SortOrder
   quizPoints?: Prisma.SortOrder
   reviewPoints?: Prisma.SortOrder
+  pointsPerTaka?: Prisma.SortOrder
+  minRedeemPoints?: Prisma.SortOrder
+  redeemValidDays?: Prisma.SortOrder
   goldMinRating?: Prisma.SortOrder
   goldMinStudents?: Prisma.SortOrder
   goldMinRevenue?: Prisma.SortOrder
@@ -611,6 +706,10 @@ export type GamificationSettingsMaxOrderByAggregateInput = {
   coursePoints?: Prisma.SortOrder
   quizPoints?: Prisma.SortOrder
   reviewPoints?: Prisma.SortOrder
+  redeemEnabled?: Prisma.SortOrder
+  pointsPerTaka?: Prisma.SortOrder
+  minRedeemPoints?: Prisma.SortOrder
+  redeemValidDays?: Prisma.SortOrder
   goldMinRating?: Prisma.SortOrder
   goldMinStudents?: Prisma.SortOrder
   goldMinRevenue?: Prisma.SortOrder
@@ -630,6 +729,10 @@ export type GamificationSettingsMinOrderByAggregateInput = {
   coursePoints?: Prisma.SortOrder
   quizPoints?: Prisma.SortOrder
   reviewPoints?: Prisma.SortOrder
+  redeemEnabled?: Prisma.SortOrder
+  pointsPerTaka?: Prisma.SortOrder
+  minRedeemPoints?: Prisma.SortOrder
+  redeemValidDays?: Prisma.SortOrder
   goldMinRating?: Prisma.SortOrder
   goldMinStudents?: Prisma.SortOrder
   goldMinRevenue?: Prisma.SortOrder
@@ -647,6 +750,9 @@ export type GamificationSettingsSumOrderByAggregateInput = {
   coursePoints?: Prisma.SortOrder
   quizPoints?: Prisma.SortOrder
   reviewPoints?: Prisma.SortOrder
+  pointsPerTaka?: Prisma.SortOrder
+  minRedeemPoints?: Prisma.SortOrder
+  redeemValidDays?: Prisma.SortOrder
   goldMinRating?: Prisma.SortOrder
   goldMinStudents?: Prisma.SortOrder
   goldMinRevenue?: Prisma.SortOrder
@@ -666,6 +772,10 @@ export type GamificationSettingsSelect<ExtArgs extends runtime.Types.Extensions.
   coursePoints?: boolean
   quizPoints?: boolean
   reviewPoints?: boolean
+  redeemEnabled?: boolean
+  pointsPerTaka?: boolean
+  minRedeemPoints?: boolean
+  redeemValidDays?: boolean
   goldMinRating?: boolean
   goldMinStudents?: boolean
   goldMinRevenue?: boolean
@@ -685,6 +795,10 @@ export type GamificationSettingsSelectCreateManyAndReturn<ExtArgs extends runtim
   coursePoints?: boolean
   quizPoints?: boolean
   reviewPoints?: boolean
+  redeemEnabled?: boolean
+  pointsPerTaka?: boolean
+  minRedeemPoints?: boolean
+  redeemValidDays?: boolean
   goldMinRating?: boolean
   goldMinStudents?: boolean
   goldMinRevenue?: boolean
@@ -704,6 +818,10 @@ export type GamificationSettingsSelectUpdateManyAndReturn<ExtArgs extends runtim
   coursePoints?: boolean
   quizPoints?: boolean
   reviewPoints?: boolean
+  redeemEnabled?: boolean
+  pointsPerTaka?: boolean
+  minRedeemPoints?: boolean
+  redeemValidDays?: boolean
   goldMinRating?: boolean
   goldMinStudents?: boolean
   goldMinRevenue?: boolean
@@ -723,6 +841,10 @@ export type GamificationSettingsSelectScalar = {
   coursePoints?: boolean
   quizPoints?: boolean
   reviewPoints?: boolean
+  redeemEnabled?: boolean
+  pointsPerTaka?: boolean
+  minRedeemPoints?: boolean
+  redeemValidDays?: boolean
   goldMinRating?: boolean
   goldMinStudents?: boolean
   goldMinRevenue?: boolean
@@ -735,7 +857,7 @@ export type GamificationSettingsSelectScalar = {
   updatedAt?: boolean
 }
 
-export type GamificationSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "isEnabled" | "lessonPoints" | "coursePoints" | "quizPoints" | "reviewPoints" | "goldMinRating" | "goldMinStudents" | "goldMinRevenue" | "goldMinCompletion" | "platinumMinRating" | "platinumMinStudents" | "platinumMinRevenue" | "platinumMinCompletion" | "updatedById" | "updatedAt", ExtArgs["result"]["gamificationSettings"]>
+export type GamificationSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "isEnabled" | "lessonPoints" | "coursePoints" | "quizPoints" | "reviewPoints" | "redeemEnabled" | "pointsPerTaka" | "minRedeemPoints" | "redeemValidDays" | "goldMinRating" | "goldMinStudents" | "goldMinRevenue" | "goldMinCompletion" | "platinumMinRating" | "platinumMinStudents" | "platinumMinRevenue" | "platinumMinCompletion" | "updatedById" | "updatedAt", ExtArgs["result"]["gamificationSettings"]>
 
 export type $GamificationSettingsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "GamificationSettings"
@@ -747,6 +869,16 @@ export type $GamificationSettingsPayload<ExtArgs extends runtime.Types.Extension
     coursePoints: number
     quizPoints: number
     reviewPoints: number
+    /**
+     * Students can trade points for a one-time, platform-funded coupon.
+     */
+    redeemEnabled: boolean
+    /**
+     * How many points make 1 BDT of discount.
+     */
+    pointsPerTaka: number
+    minRedeemPoints: number
+    redeemValidDays: number
     goldMinRating: runtime.Decimal
     goldMinStudents: number
     goldMinRevenue: runtime.Decimal
@@ -1186,6 +1318,10 @@ export interface GamificationSettingsFieldRefs {
   readonly coursePoints: Prisma.FieldRef<"GamificationSettings", 'Int'>
   readonly quizPoints: Prisma.FieldRef<"GamificationSettings", 'Int'>
   readonly reviewPoints: Prisma.FieldRef<"GamificationSettings", 'Int'>
+  readonly redeemEnabled: Prisma.FieldRef<"GamificationSettings", 'Boolean'>
+  readonly pointsPerTaka: Prisma.FieldRef<"GamificationSettings", 'Int'>
+  readonly minRedeemPoints: Prisma.FieldRef<"GamificationSettings", 'Int'>
+  readonly redeemValidDays: Prisma.FieldRef<"GamificationSettings", 'Int'>
   readonly goldMinRating: Prisma.FieldRef<"GamificationSettings", 'Decimal'>
   readonly goldMinStudents: Prisma.FieldRef<"GamificationSettings", 'Int'>
   readonly goldMinRevenue: Prisma.FieldRef<"GamificationSettings", 'Decimal'>

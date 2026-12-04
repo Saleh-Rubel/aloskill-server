@@ -1,6 +1,15 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { computeTier, dhakaDay, dhakaDayStart, earnedAchievementCodes, periodStart, streaks } from './gamification.logic.js';
+import {
+  computeTier,
+  dhakaDay,
+  dhakaDayStart,
+  earnedAchievementCodes,
+  periodStart,
+  redemptionCost,
+  rewardCode,
+  streaks,
+} from './gamification.logic.js';
 
 void test('dhaka days roll over at midnight Bangladesh time', () => {
   // 17:59 UTC = 23:59 in Dhaka; 18:00 UTC = 00:00 next day in Dhaka.
@@ -40,4 +49,18 @@ void test('leaderboard periods include today', () => {
   const now = new Date('2026-12-10T12:00:00Z');
   assert.equal(periodStart('all', now), null);
   assert.equal(periodStart('week', now)?.toISOString(), '2026-12-03T18:00:00.000Z');
+});
+
+void test('redeeming points checks the switch, minimum and balance', () => {
+  const rules = { enabled: true, pointsPerTaka: 10, minPoints: 500 };
+  assert.deepEqual(redemptionCost(50, 800, rules), { ok: true, cost: 500 });
+  assert.equal(redemptionCost(49, 800, rules).ok, false);
+  assert.equal(redemptionCost(100, 800, rules).ok, false);
+  assert.equal(redemptionCost(50.5, 800, rules).ok, false);
+  assert.equal(redemptionCost(50, 800, { ...rules, enabled: false }).ok, false);
+});
+
+void test('reward codes use an unambiguous alphabet', () => {
+  const code = rewardCode(new Uint8Array([0, 1, 2, 3, 4, 5, 6, 255]));
+  assert.match(code, /^PTS-[A-HJ-NP-Z2-9]{8}$/);
 });

@@ -10,11 +10,12 @@
  * backfills history. Entries take the date of the activity, so a backfill
  * never floods "this week".
  */
-import { randomUUID } from 'node:crypto';
+import { randomBytes, randomUUID } from 'node:crypto';
 import { type Request } from 'express';
 import { executeDbOperation } from '../../config/database.js';
 import { type InstructorTier, type Prisma } from '../../generated/client.js';
 import { AppError } from '../../middleware/errorHandler.js';
+import { couponUsage } from '../coupon/coupon.service.js';
 import { currentUser, personSelect } from '../learning/learning.access.js';
 import {
   ACHIEVEMENTS,
@@ -24,11 +25,15 @@ import {
   type InstructorMetrics,
   type LeaderboardPeriod,
   periodStart,
+  redemptionCost,
+  rewardCode,
+  SPEND_REASONS,
   streaks,
 } from './gamification.logic.js';
 import {
   AdjustPointsSchema,
   LeaderboardQuerySchema,
+  RedeemSchema,
   SetTierSchema,
   TierListQuerySchema,
   UpdateSettingsSchema,
@@ -51,6 +56,10 @@ const publicSettings = (s: Awaited<ReturnType<typeof readSettings>>) => ({
   coursePoints: s.coursePoints,
   quizPoints: s.quizPoints,
   reviewPoints: s.reviewPoints,
+  redeemEnabled: s.redeemEnabled,
+  pointsPerTaka: s.pointsPerTaka,
+  minRedeemPoints: s.minRedeemPoints,
+  redeemValidDays: s.redeemValidDays,
   gold: {
     minRating: toNumber(s.goldMinRating),
     minStudents: s.goldMinStudents,
@@ -141,9 +150,14 @@ export function queueLearnerSyncByEmail(email: string | undefined | null) {
 
 // ── Learner endpoints ────────────────────────────────────────────────────
 
-async function sumPoints(db: Db, userId: string, since: Date | null) {
+/** Points earned (spending excluded), or with `balance` the points left to spend. */
+async function sumPoints(db: Db, userId: string, since: Date | null, balance = false) {
   const agg = await db.pointsEntry.aggregate({
-    where: { userId, ...(since ? { createdAt: { gte: since } } : {}) },
+    where: {
+      userId,
+      ...(since ? { createdAt: { gte: since } } : {}),
+      ...(balance ? {} : { reason: { notIn: SPEND_REASONS } }),
+    },
     _sum: { points: true },
   });
   return agg._sum.points ?? 0;
@@ -155,12 +169,14 @@ async function rankOf(db: Db, userId: string, since: Date | null) {
   const rows = since
     ? await db.$queryRaw<{ n: bigint }[]>`
         SELECT COUNT(*)::bigint AS n FROM (
-          SELECT "userId" FROM points_entries WHERE "createdAt" >= ${since}
+          SELECT "userId" FROM points_entries
+          WHERE "createdAt" >= ${since} AND reason NOT IN ('REDEEMED', 'REDEEM_REFUNDED')
           GROUP BY "userId" HAVING SUM(points) > ${mine}
         ) t`
     : await db.$queryRaw<{ n: bigint }[]>`
         SELECT COUNT(*)::bigint AS n FROM (
-          SELECT "userId" FROM points_entries GROUP BY "userId" HAVING SUM(points) > ${mine}
+          SELECT "userId" FROM points_entries WHERE reason NOT IN ('REDEEMED', 'REDEEM_REFUNDED')
+          GROUP BY "userId" HAVING SUM(points) > ${mine}
         ) t`;
   return { points: mine, rank: Number(rows[0]?.n ?? 0) + 1 };
 }
@@ -171,7 +187,9 @@ async function me(req: Request) {
     await syncLearner(prisma, user.id);
     const settings = await readSettings(prisma);
     const now = new Date();
-    const [total, week, earned, recent, lessonDays] = await Promise.all([
+    const [balance, rewards, total, week, earned, recent, lessonDays] = await Promise.all([
+      sumPoints(prisma, user.id, null, true),
+      rewardCoupons(prisma, user.id),
       rankOf(prisma, user.id, null),
       rankOf(prisma, user.id, periodStart('week', now)),
       prisma.userAchievement.findMany({ where: { userId: user.id }, select: { code: true, earnedAt: true } }),
@@ -197,6 +215,14 @@ async function me(req: Request) {
         review: settings.reviewPoints,
       },
       totalPoints: total.points,
+      balance,
+      redeem: {
+        enabled: settings.redeemEnabled,
+        pointsPerTaka: settings.pointsPerTaka,
+        minPoints: settings.minRedeemPoints,
+        validDays: settings.redeemValidDays,
+      },
+      rewards,
       allTimeRank: total.rank,
       weekPoints: week.points,
       weekRank: week.rank,
@@ -212,11 +238,130 @@ async function me(req: Request) {
   });
 }
 
+// ── Points for coupons ───────────────────────────────────────────────────
+
+/** A student's reward coupons, newest first, with whether each is still usable. */
+async function rewardCoupons(db: Db, userId: string) {
+  const coupons = await db.coupon.findMany({
+    where: { ownerUserId: userId },
+    orderBy: { createdAt: 'desc' },
+    take: 50,
+    select: {
+      id: true,
+      code: true,
+      discountValue: true,
+      endsAt: true,
+      createdAt: true,
+      deletedAt: true,
+      redemptions: { where: { order: { status: { notIn: ['FAILED', 'CANCELLED'] } } }, select: { orderId: true } },
+    },
+  });
+  const spent = await db.pointsEntry.findMany({
+    where: { userId, reason: 'REDEEMED', sourceId: { in: coupons.map(c => c.id) } },
+    select: { sourceId: true, points: true },
+  });
+  const cost = new Map(spent.map(e => [e.sourceId, -e.points]));
+  const now = new Date();
+  return coupons.map(c => ({
+    id: c.id,
+    code: c.code,
+    amount: Number(c.discountValue),
+    points: cost.get(c.id) ?? 0,
+    createdAt: c.createdAt,
+    endsAt: c.endsAt,
+    status: c.deletedAt
+      ? ('cancelled' as const)
+      : c.redemptions.length
+        ? ('used' as const)
+        : c.endsAt && c.endsAt <= now
+          ? ('expired' as const)
+          : ('active' as const),
+  }));
+}
+
+/** One student's points changes run one at a time, so a balance can't be spent twice. */
+const lockUser = (tx: Db, userId: string) =>
+  tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtextextended(${`points:${userId}`}, 0))::text`;
+
+async function redeem(req: Request) {
+  const { amount } = RedeemSchema.parse(req.body ?? {});
+  return executeDbOperation(prisma =>
+    prisma.$transaction(async tx => {
+      const user = await currentUser(tx, req as Actor);
+      await lockUser(tx, user.id);
+      const settings = await readSettings(tx);
+      const balance = await sumPoints(tx, user.id, null, true);
+      const check = redemptionCost(amount, balance, {
+        enabled: settings.isEnabled && settings.redeemEnabled,
+        pointsPerTaka: settings.pointsPerTaka,
+        minPoints: settings.minRedeemPoints,
+      });
+      if (!check.ok) {throw new AppError(check.message, 400);}
+
+      let code = rewardCode(randomBytes(8));
+      for (let i = 0; i < 5 && (await tx.coupon.findUnique({ where: { code }, select: { id: true } })); i++) {
+        code = rewardCode(randomBytes(8));
+      }
+      const endsAt = new Date(Date.now() + settings.redeemValidDays * 86_400_000);
+      const coupon = await tx.coupon.create({
+        data: {
+          code,
+          description: `Reward for ${check.cost} points`,
+          discountType: 'FIXED',
+          discountValue: amount,
+          scope: 'ALL',
+          endsAt,
+          usageLimit: 1,
+          perUserLimit: 1,
+          ownerUserId: user.id,
+          createdById: user.id,
+        },
+      });
+      await tx.pointsEntry.create({
+        data: { userId: user.id, points: -check.cost, reason: 'REDEEMED', sourceId: coupon.id, note: `Coupon ${code}` },
+      });
+      return { id: coupon.id, code, amount, points: check.cost, endsAt, balance: balance - check.cost };
+    })
+  );
+}
+
+/** Gives the points back for a reward coupon that was never used. */
+async function cancelReward(req: Request) {
+  const couponId = String(req.params.couponId);
+  return executeDbOperation(prisma =>
+    prisma.$transaction(async tx => {
+      const user = await currentUser(tx, req as Actor);
+      await lockUser(tx, user.id);
+      await tx.$queryRaw`SELECT id FROM coupons WHERE id = ${couponId} FOR UPDATE`;
+      const coupon = await tx.coupon.findFirst({
+        where: { id: couponId, ownerUserId: user.id, deletedAt: null },
+        select: { id: true, code: true },
+      });
+      if (!coupon) {throw new AppError('Reward coupon not found.', 404);}
+      const usage = await couponUsage(tx, coupon.id, user.id);
+      if (usage.total > 0) {
+        throw new AppError('This coupon is on an order. It can be returned only if that order fails or is cancelled.', 409);
+      }
+      const spent = await tx.pointsEntry.findUnique({
+        where: { userId_reason_sourceId: { userId: user.id, reason: 'REDEEMED', sourceId: coupon.id } },
+        select: { points: true },
+      });
+      await tx.coupon.update({ where: { id: coupon.id }, data: { isActive: false, deletedAt: new Date() } });
+      if (spent) {
+        await tx.pointsEntry.create({
+          data: { userId: user.id, points: -spent.points, reason: 'REDEEM_REFUNDED', sourceId: coupon.id, note: `Coupon ${coupon.code} returned` },
+        });
+      }
+      return { id: coupon.id, refunded: spent ? -spent.points : 0, balance: await sumPoints(tx, user.id, null, true) };
+    })
+  );
+}
+
 async function topLearners(db: Db, period: LeaderboardPeriod, take: number) {
   const since = periodStart(period, new Date());
   const groups = await db.pointsEntry.groupBy({
     by: ['userId'],
-    where: since ? { createdAt: { gte: since } } : {},
+    where: { reason: { notIn: SPEND_REASONS }, ...(since ? { createdAt: { gte: since } } : {}) },
     _sum: { points: true },
     orderBy: { _sum: { points: 'desc' } },
     take,
@@ -361,6 +506,10 @@ async function adminUpdateSettings(req: Request) {
           coursePoints: next.coursePoints,
           quizPoints: next.quizPoints,
           reviewPoints: next.reviewPoints,
+          redeemEnabled: next.redeemEnabled,
+          pointsPerTaka: next.pointsPerTaka,
+          minRedeemPoints: next.minRedeemPoints,
+          redeemValidDays: next.redeemValidDays,
           goldMinRating: next.gold.minRating,
           goldMinStudents: next.gold.minStudents,
           goldMinRevenue: next.gold.minRevenue,
@@ -391,14 +540,24 @@ async function adminUpdateSettings(req: Request) {
 async function adminOverview() {
   return executeDbOperation(async prisma => {
     const since30 = periodStart('month', new Date());
-    const [settings, total, last30, earners30, achievementCounts, badges, top] = await Promise.all([
+    const [settings, total, last30, earners30, achievementCounts, badges, top, spent, rewardsIssued, rewardsUsed] = await Promise.all([
       readSettings(prisma),
-      prisma.pointsEntry.aggregate({ _sum: { points: true } }),
-      prisma.pointsEntry.aggregate({ where: { createdAt: { gte: since30 ?? undefined } }, _sum: { points: true } }),
+      prisma.pointsEntry.aggregate({ where: { reason: { notIn: SPEND_REASONS } }, _sum: { points: true } }),
+      prisma.pointsEntry.aggregate({
+        where: { reason: { notIn: SPEND_REASONS }, createdAt: { gte: since30 ?? undefined } },
+        _sum: { points: true },
+      }),
       prisma.pointsEntry.groupBy({ by: ['userId'], where: { createdAt: { gte: since30 ?? undefined } } }),
       prisma.userAchievement.groupBy({ by: ['code'], _count: { _all: true } }),
       prisma.instructorBadge.findMany({ select: { computedTier: true, manualTier: true } }),
       topLearners(prisma, 'all', 10),
+      prisma.pointsEntry.aggregate({ where: { reason: { in: SPEND_REASONS } }, _sum: { points: true } }),
+      prisma.coupon.count({ where: { ownerUserId: { not: null }, deletedAt: null } }),
+      prisma.couponRedemption.aggregate({
+        where: { coupon: { ownerUserId: { not: null } }, order: { status: { notIn: ['FAILED', 'CANCELLED'] } } },
+        _count: { _all: true },
+        _sum: { discountAmount: true },
+      }),
     ]);
     const counts = new Map(achievementCounts.map(a => [a.code, a._count._all]));
     const tiers = { NONE: 0, GOLD: 0, PLATINUM: 0, PREMIUM: 0 } as Record<InstructorTier, number>;
@@ -408,6 +567,12 @@ async function adminOverview() {
       totalPoints: total._sum.points ?? 0,
       pointsLast30Days: last30._sum.points ?? 0,
       activeEarnersLast30Days: earners30.length,
+      redemptions: {
+        pointsSpent: -(spent._sum.points ?? 0),
+        couponsIssued: rewardsIssued,
+        couponsUsed: rewardsUsed._count._all,
+        discountGiven: Number(rewardsUsed._sum.discountAmount ?? 0),
+      },
       achievements: ACHIEVEMENTS.map(a => ({ code: a.code, title: a.title, description: a.description, earnedBy: counts.get(a.code) ?? 0 })),
       tiers,
       topLearners: top,
@@ -437,7 +602,7 @@ async function adminAdjustPoints(req: Request) {
           changesAfter: { points: body.points, note: body.note, entryId: entry.id },
         },
       });
-      return { entryId: entry.id, userId: target.id, points: body.points, total: await sumPoints(tx, target.id, null) };
+      return { entryId: entry.id, userId: target.id, points: body.points, total: await sumPoints(tx, target.id, null, true) };
     })
   );
 }
@@ -550,6 +715,8 @@ export const gamificationService = {
   me,
   leaderboard,
   publicInstructorTier,
+  redeem,
+  cancelReward,
   adminSettings,
   adminUpdateSettings,
   adminOverview,

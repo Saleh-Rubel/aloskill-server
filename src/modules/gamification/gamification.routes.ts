@@ -17,6 +17,8 @@ router.use(generalLimiter);
 
 router.get('/me', requireAuth, ok('Progress retrieved', s.me));
 router.get('/leaderboard', requireAuth, ok('Leaderboard retrieved', s.leaderboard));
+router.post('/redeem', requireAuth, ok('Reward coupon created', s.redeem));
+router.delete('/rewards/:couponId', requireAuth, ok('Reward coupon returned', s.cancelReward));
 router.get('/instructors/:instructorId', ok('Instructor tier retrieved', s.publicInstructorTier));
 
 router.use('/admin', requireAdmin);

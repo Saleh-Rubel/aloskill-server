@@ -21,6 +21,10 @@ export const UpdateSettingsSchema = z
     coursePoints: points,
     quizPoints: points,
     reviewPoints: points,
+    redeemEnabled: z.boolean(),
+    pointsPerTaka: z.coerce.number().int().min(1).max(10000),
+    minRedeemPoints: z.coerce.number().int().min(1).max(10_000_000),
+    redeemValidDays: z.coerce.number().int().min(1).max(365),
     gold: thresholds,
     platinum: thresholds,
   })
@@ -51,3 +55,5 @@ export const TierListQuerySchema = z.object({
   search: z.string().trim().max(200).optional(),
   tier: z.enum(TIERS).optional(),
 });
+
+export const RedeemSchema = z.object({ amount: z.coerce.number().int().min(1).max(100000) }).strict();
