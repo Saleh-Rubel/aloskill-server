@@ -1,10 +1,28 @@
 import type { RequestHandler } from 'express';
-import { OAuth2Client } from 'google-auth-library';
+import type { OAuth2Client } from 'google-auth-library';
 import { config } from '../config/env.js';
 import { logger } from '../utils/logger.js';
 import { AppError, UnauthorizedError, ValidationError } from './errorHandler.js';
 
-const googleClient = new OAuth2Client();
+/**
+ * Loaded on first Google sign-in, not at startup. A static import meant a
+ * missing `google-auth-library` (e.g. pulled without `npm install`) crashed
+ * the whole API before it could listen; now only Google sign-in is affected.
+ */
+let googleClientPromise: Promise<OAuth2Client> | null = null;
+const getGoogleClient = (): Promise<OAuth2Client> => {
+  googleClientPromise ??= import('google-auth-library')
+    .then(({ OAuth2Client: Client }) => new Client())
+    .catch((error: unknown) => {
+      googleClientPromise = null;
+      logger.error(
+        'google-auth-library is not installed. Run `npm install` in aloskill-server to enable Google sign-in.',
+        { error: (error as Error).message }
+      );
+      throw new AppError('Google sign-in is temporarily unavailable.', 503);
+    });
+  return googleClientPromise;
+};
 
 const allowedAudiences = (): string[] =>
   (config.GOOGLE_LOGIN_CLIENT_IDS || config.GOOGLE_CLIENT_ID)
@@ -43,6 +61,8 @@ export const verifyGoogleIdentity: RequestHandler = async (req, _res, next) => {
     if (audience.length === 0) {
       throw new AppError('Google sign-in is not configured on the server.', 503);
     }
+
+    const googleClient = await getGoogleClient();
 
     let payload;
     try {
