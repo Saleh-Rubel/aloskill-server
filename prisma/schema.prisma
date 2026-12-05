@@ -2058,8 +2058,12 @@ model GamificationSettings {
   @@map("gamification_settings")
 }
 
-/// The homepage "Play & win" quiz. One row (id "default"). Questions and
-/// prizes are JSON validated by gamification/promoGame.validation.ts.
+/// Homepage reward games, one row each, keyed by game: "default" is the
+/// quiz; "founder", "dokan" and "mela" are story games (scenarios live in
+/// gamification/story.logic.ts, so their questions stay empty); "wheel" is
+/// the lucky wheel. Admins schedule them for occasions: the homepage shows the
+/// live game with the highest priority. Questions and prizes are JSON
+/// validated by gamification/promoGame.validation.ts.
 model PromoGame {
   id                String   @id @default("default")
   isEnabled         Boolean  @default(false)
@@ -2072,6 +2076,11 @@ model PromoGame {
   /// Prize coupons work only on a first purchase, and buyers who already
   /// bought cannot play.
   firstPurchaseOnly Boolean  @default(true)
+  /// Optional schedule: the game is live only between these times.
+  startsAt          DateTime?
+  endsAt            DateTime?
+  /// When several games are live, the homepage shows the highest priority.
+  priority          Int      @default(0)
   questions         Json
   prizes            Json
   updatedById       String?
@@ -2080,9 +2089,11 @@ model PromoGame {
   @@map("promo_game")
 }
 
-/// One play of the homepage quiz: the score and the prize coupon it issued.
+/// One play of a homepage game: the score and the prize coupon it issued.
 model PromoGamePlay {
   id         String   @id @default(uuid())
+  /// quiz, founder, dokan, mela or wheel. Each game has its own play per round.
+  game       String   @default("quiz") @db.VarChar(20)
   userId     String
   user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   round      Int
@@ -2090,12 +2101,14 @@ model PromoGamePlay {
   total      Int
   prizeId    String   @db.VarChar(40)
   prizeLabel String   @db.VarChar(80)
+  /// Story games: final meters, score and player type.
+  summary    Json?
   couponId   String?  @unique
   coupon     Coupon?  @relation(fields: [couponId], references: [id], onDelete: SetNull)
   createdAt  DateTime @default(now())
 
-  @@unique([userId, round])
-  @@index([round, prizeId])
+  @@unique([userId, game, round])
+  @@index([game, round, prizeId])
   @@map("promo_game_plays")
 }
 

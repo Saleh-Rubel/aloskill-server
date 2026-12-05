@@ -14,8 +14,12 @@ import type * as Prisma from "../internal/prismaNamespace.js"
 
 /**
  * Model PromoGame
- * The homepage "Play & win" quiz. One row (id "default"). Questions and
- * prizes are JSON validated by gamification/promoGame.validation.ts.
+ * Homepage reward games, one row each, keyed by game: "default" is the
+ * quiz; "founder", "dokan" and "mela" are story games (scenarios live in
+ * gamification/story.logic.ts, so their questions stay empty); "wheel" is
+ * the lucky wheel. Admins schedule them for occasions: the homepage shows the
+ * live game with the highest priority. Questions and prizes are JSON
+ * validated by gamification/promoGame.validation.ts.
  */
 export type PromoGameModel = runtime.Types.Result.DefaultSelection<Prisma.$PromoGamePayload>
 
@@ -30,11 +34,13 @@ export type AggregatePromoGame = {
 export type PromoGameAvgAggregateOutputType = {
   round: number | null
   validHours: number | null
+  priority: number | null
 }
 
 export type PromoGameSumAggregateOutputType = {
   round: number | null
   validHours: number | null
+  priority: number | null
 }
 
 export type PromoGameMinAggregateOutputType = {
@@ -45,6 +51,9 @@ export type PromoGameMinAggregateOutputType = {
   round: number | null
   validHours: number | null
   firstPurchaseOnly: boolean | null
+  startsAt: Date | null
+  endsAt: Date | null
+  priority: number | null
   updatedById: string | null
   updatedAt: Date | null
 }
@@ -57,6 +66,9 @@ export type PromoGameMaxAggregateOutputType = {
   round: number | null
   validHours: number | null
   firstPurchaseOnly: boolean | null
+  startsAt: Date | null
+  endsAt: Date | null
+  priority: number | null
   updatedById: string | null
   updatedAt: Date | null
 }
@@ -69,6 +81,9 @@ export type PromoGameCountAggregateOutputType = {
   round: number
   validHours: number
   firstPurchaseOnly: number
+  startsAt: number
+  endsAt: number
+  priority: number
   questions: number
   prizes: number
   updatedById: number
@@ -80,11 +95,13 @@ export type PromoGameCountAggregateOutputType = {
 export type PromoGameAvgAggregateInputType = {
   round?: true
   validHours?: true
+  priority?: true
 }
 
 export type PromoGameSumAggregateInputType = {
   round?: true
   validHours?: true
+  priority?: true
 }
 
 export type PromoGameMinAggregateInputType = {
@@ -95,6 +112,9 @@ export type PromoGameMinAggregateInputType = {
   round?: true
   validHours?: true
   firstPurchaseOnly?: true
+  startsAt?: true
+  endsAt?: true
+  priority?: true
   updatedById?: true
   updatedAt?: true
 }
@@ -107,6 +127,9 @@ export type PromoGameMaxAggregateInputType = {
   round?: true
   validHours?: true
   firstPurchaseOnly?: true
+  startsAt?: true
+  endsAt?: true
+  priority?: true
   updatedById?: true
   updatedAt?: true
 }
@@ -119,6 +142,9 @@ export type PromoGameCountAggregateInputType = {
   round?: true
   validHours?: true
   firstPurchaseOnly?: true
+  startsAt?: true
+  endsAt?: true
+  priority?: true
   questions?: true
   prizes?: true
   updatedById?: true
@@ -220,6 +246,9 @@ export type PromoGameGroupByOutputType = {
   round: number
   validHours: number
   firstPurchaseOnly: boolean
+  startsAt: Date | null
+  endsAt: Date | null
+  priority: number
   questions: runtime.JsonValue
   prizes: runtime.JsonValue
   updatedById: string | null
@@ -257,6 +286,9 @@ export type PromoGameWhereInput = {
   round?: Prisma.IntFilter<"PromoGame"> | number
   validHours?: Prisma.IntFilter<"PromoGame"> | number
   firstPurchaseOnly?: Prisma.BoolFilter<"PromoGame"> | boolean
+  startsAt?: Prisma.DateTimeNullableFilter<"PromoGame"> | Date | string | null
+  endsAt?: Prisma.DateTimeNullableFilter<"PromoGame"> | Date | string | null
+  priority?: Prisma.IntFilter<"PromoGame"> | number
   questions?: Prisma.JsonFilter<"PromoGame">
   prizes?: Prisma.JsonFilter<"PromoGame">
   updatedById?: Prisma.StringNullableFilter<"PromoGame"> | string | null
@@ -271,6 +303,9 @@ export type PromoGameOrderByWithRelationInput = {
   round?: Prisma.SortOrder
   validHours?: Prisma.SortOrder
   firstPurchaseOnly?: Prisma.SortOrder
+  startsAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  endsAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  priority?: Prisma.SortOrder
   questions?: Prisma.SortOrder
   prizes?: Prisma.SortOrder
   updatedById?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -288,6 +323,9 @@ export type PromoGameWhereUniqueInput = Prisma.AtLeast<{
   round?: Prisma.IntFilter<"PromoGame"> | number
   validHours?: Prisma.IntFilter<"PromoGame"> | number
   firstPurchaseOnly?: Prisma.BoolFilter<"PromoGame"> | boolean
+  startsAt?: Prisma.DateTimeNullableFilter<"PromoGame"> | Date | string | null
+  endsAt?: Prisma.DateTimeNullableFilter<"PromoGame"> | Date | string | null
+  priority?: Prisma.IntFilter<"PromoGame"> | number
   questions?: Prisma.JsonFilter<"PromoGame">
   prizes?: Prisma.JsonFilter<"PromoGame">
   updatedById?: Prisma.StringNullableFilter<"PromoGame"> | string | null
@@ -302,6 +340,9 @@ export type PromoGameOrderByWithAggregationInput = {
   round?: Prisma.SortOrder
   validHours?: Prisma.SortOrder
   firstPurchaseOnly?: Prisma.SortOrder
+  startsAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  endsAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  priority?: Prisma.SortOrder
   questions?: Prisma.SortOrder
   prizes?: Prisma.SortOrder
   updatedById?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -324,6 +365,9 @@ export type PromoGameScalarWhereWithAggregatesInput = {
   round?: Prisma.IntWithAggregatesFilter<"PromoGame"> | number
   validHours?: Prisma.IntWithAggregatesFilter<"PromoGame"> | number
   firstPurchaseOnly?: Prisma.BoolWithAggregatesFilter<"PromoGame"> | boolean
+  startsAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PromoGame"> | Date | string | null
+  endsAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PromoGame"> | Date | string | null
+  priority?: Prisma.IntWithAggregatesFilter<"PromoGame"> | number
   questions?: Prisma.JsonWithAggregatesFilter<"PromoGame">
   prizes?: Prisma.JsonWithAggregatesFilter<"PromoGame">
   updatedById?: Prisma.StringNullableWithAggregatesFilter<"PromoGame"> | string | null
@@ -338,6 +382,9 @@ export type PromoGameCreateInput = {
   round?: number
   validHours?: number
   firstPurchaseOnly?: boolean
+  startsAt?: Date | string | null
+  endsAt?: Date | string | null
+  priority?: number
   questions: Prisma.JsonNullValueInput | runtime.InputJsonValue
   prizes: Prisma.JsonNullValueInput | runtime.InputJsonValue
   updatedById?: string | null
@@ -352,6 +399,9 @@ export type PromoGameUncheckedCreateInput = {
   round?: number
   validHours?: number
   firstPurchaseOnly?: boolean
+  startsAt?: Date | string | null
+  endsAt?: Date | string | null
+  priority?: number
   questions: Prisma.JsonNullValueInput | runtime.InputJsonValue
   prizes: Prisma.JsonNullValueInput | runtime.InputJsonValue
   updatedById?: string | null
@@ -366,6 +416,9 @@ export type PromoGameUpdateInput = {
   round?: Prisma.IntFieldUpdateOperationsInput | number
   validHours?: Prisma.IntFieldUpdateOperationsInput | number
   firstPurchaseOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
   questions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   prizes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -380,6 +433,9 @@ export type PromoGameUncheckedUpdateInput = {
   round?: Prisma.IntFieldUpdateOperationsInput | number
   validHours?: Prisma.IntFieldUpdateOperationsInput | number
   firstPurchaseOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
   questions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   prizes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -394,6 +450,9 @@ export type PromoGameCreateManyInput = {
   round?: number
   validHours?: number
   firstPurchaseOnly?: boolean
+  startsAt?: Date | string | null
+  endsAt?: Date | string | null
+  priority?: number
   questions: Prisma.JsonNullValueInput | runtime.InputJsonValue
   prizes: Prisma.JsonNullValueInput | runtime.InputJsonValue
   updatedById?: string | null
@@ -408,6 +467,9 @@ export type PromoGameUpdateManyMutationInput = {
   round?: Prisma.IntFieldUpdateOperationsInput | number
   validHours?: Prisma.IntFieldUpdateOperationsInput | number
   firstPurchaseOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
   questions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   prizes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -422,6 +484,9 @@ export type PromoGameUncheckedUpdateManyInput = {
   round?: Prisma.IntFieldUpdateOperationsInput | number
   validHours?: Prisma.IntFieldUpdateOperationsInput | number
   firstPurchaseOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
   questions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   prizes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -436,6 +501,9 @@ export type PromoGameCountOrderByAggregateInput = {
   round?: Prisma.SortOrder
   validHours?: Prisma.SortOrder
   firstPurchaseOnly?: Prisma.SortOrder
+  startsAt?: Prisma.SortOrder
+  endsAt?: Prisma.SortOrder
+  priority?: Prisma.SortOrder
   questions?: Prisma.SortOrder
   prizes?: Prisma.SortOrder
   updatedById?: Prisma.SortOrder
@@ -445,6 +513,7 @@ export type PromoGameCountOrderByAggregateInput = {
 export type PromoGameAvgOrderByAggregateInput = {
   round?: Prisma.SortOrder
   validHours?: Prisma.SortOrder
+  priority?: Prisma.SortOrder
 }
 
 export type PromoGameMaxOrderByAggregateInput = {
@@ -455,6 +524,9 @@ export type PromoGameMaxOrderByAggregateInput = {
   round?: Prisma.SortOrder
   validHours?: Prisma.SortOrder
   firstPurchaseOnly?: Prisma.SortOrder
+  startsAt?: Prisma.SortOrder
+  endsAt?: Prisma.SortOrder
+  priority?: Prisma.SortOrder
   updatedById?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -467,6 +539,9 @@ export type PromoGameMinOrderByAggregateInput = {
   round?: Prisma.SortOrder
   validHours?: Prisma.SortOrder
   firstPurchaseOnly?: Prisma.SortOrder
+  startsAt?: Prisma.SortOrder
+  endsAt?: Prisma.SortOrder
+  priority?: Prisma.SortOrder
   updatedById?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -474,6 +549,7 @@ export type PromoGameMinOrderByAggregateInput = {
 export type PromoGameSumOrderByAggregateInput = {
   round?: Prisma.SortOrder
   validHours?: Prisma.SortOrder
+  priority?: Prisma.SortOrder
 }
 
 
@@ -486,6 +562,9 @@ export type PromoGameSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   round?: boolean
   validHours?: boolean
   firstPurchaseOnly?: boolean
+  startsAt?: boolean
+  endsAt?: boolean
+  priority?: boolean
   questions?: boolean
   prizes?: boolean
   updatedById?: boolean
@@ -500,6 +579,9 @@ export type PromoGameSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   round?: boolean
   validHours?: boolean
   firstPurchaseOnly?: boolean
+  startsAt?: boolean
+  endsAt?: boolean
+  priority?: boolean
   questions?: boolean
   prizes?: boolean
   updatedById?: boolean
@@ -514,6 +596,9 @@ export type PromoGameSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   round?: boolean
   validHours?: boolean
   firstPurchaseOnly?: boolean
+  startsAt?: boolean
+  endsAt?: boolean
+  priority?: boolean
   questions?: boolean
   prizes?: boolean
   updatedById?: boolean
@@ -528,13 +613,16 @@ export type PromoGameSelectScalar = {
   round?: boolean
   validHours?: boolean
   firstPurchaseOnly?: boolean
+  startsAt?: boolean
+  endsAt?: boolean
+  priority?: boolean
   questions?: boolean
   prizes?: boolean
   updatedById?: boolean
   updatedAt?: boolean
 }
 
-export type PromoGameOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "isEnabled" | "title" | "subtitle" | "round" | "validHours" | "firstPurchaseOnly" | "questions" | "prizes" | "updatedById" | "updatedAt", ExtArgs["result"]["promoGame"]>
+export type PromoGameOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "isEnabled" | "title" | "subtitle" | "round" | "validHours" | "firstPurchaseOnly" | "startsAt" | "endsAt" | "priority" | "questions" | "prizes" | "updatedById" | "updatedAt", ExtArgs["result"]["promoGame"]>
 
 export type $PromoGamePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "PromoGame"
@@ -557,6 +645,15 @@ export type $PromoGamePayload<ExtArgs extends runtime.Types.Extensions.InternalA
      * bought cannot play.
      */
     firstPurchaseOnly: boolean
+    /**
+     * Optional schedule: the game is live only between these times.
+     */
+    startsAt: Date | null
+    endsAt: Date | null
+    /**
+     * When several games are live, the homepage shows the highest priority.
+     */
+    priority: number
     questions: runtime.JsonValue
     prizes: runtime.JsonValue
     updatedById: string | null
@@ -991,6 +1088,9 @@ export interface PromoGameFieldRefs {
   readonly round: Prisma.FieldRef<"PromoGame", 'Int'>
   readonly validHours: Prisma.FieldRef<"PromoGame", 'Int'>
   readonly firstPurchaseOnly: Prisma.FieldRef<"PromoGame", 'Boolean'>
+  readonly startsAt: Prisma.FieldRef<"PromoGame", 'DateTime'>
+  readonly endsAt: Prisma.FieldRef<"PromoGame", 'DateTime'>
+  readonly priority: Prisma.FieldRef<"PromoGame", 'Int'>
   readonly questions: Prisma.FieldRef<"PromoGame", 'Json'>
   readonly prizes: Prisma.FieldRef<"PromoGame", 'Json'>
   readonly updatedById: Prisma.FieldRef<"PromoGame", 'String'>

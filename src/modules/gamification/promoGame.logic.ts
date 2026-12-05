@@ -45,13 +45,13 @@ export class PromoRuleError extends Error {
 export function grade(questions: PromoQuestion[], answers: Record<string, number>) {
   const ids = Object.keys(answers);
   if (ids.length !== questions.length || questions.some(q => !(q.id in answers))) {
-    throw new PromoRuleError('The quiz has changed since you opened it. Please reload the page and play again.', 409);
+    throw new PromoRuleError('কুইজটি বদলে গেছে। পেজটি রিলোড করে আবার খেলুন।', 409);
   }
   let correct = 0;
   for (const q of questions) {
     const pick = answers[q.id];
     if (!Number.isInteger(pick) || pick < 0 || pick >= q.options.length) {
-      throw new PromoRuleError('Please answer every question.', 400);
+      throw new PromoRuleError('সব প্রশ্নের উত্তর দিন।', 400);
     }
     if (pick === q.answer) {correct++;}
   }
@@ -68,7 +68,7 @@ export const eligiblePrizes = (prizes: PromoPrize[], correct: number) =>
  */
 export function drawPrize(prizes: PromoPrize[], correct: number, randomInt: (max: number) => number): PromoPrize {
   const pool = eligiblePrizes(prizes, correct);
-  if (pool.length === 0) {throw new PromoRuleError('No prize is set up for this score. Please try again later.', 409);}
+  if (pool.length === 0) {throw new PromoRuleError('এই স্কোরের জন্য কোনো পুরস্কার সেট করা নেই। পরে আবার চেষ্টা করুন।', 409);}
   const total = pool.reduce((sum, p) => sum + p.weight, 0);
   let roll = randomInt(total);
   for (const p of pool) {
@@ -100,18 +100,18 @@ export function checkPrizeSetup(prizes: PromoPrize[], questionCount: number): st
 }
 
 const SCOPE_TEXT: Record<PromoPrize['scope'], string> = {
-  ALL: 'your order',
-  COURSES: 'courses',
-  BOOKS: 'books',
-  PRODUCTS: 'products',
+  ALL: 'যেকোনো অর্ডারে',
+  COURSES: 'কোর্সে',
+  BOOKS: 'বইয়ে',
+  PRODUCTS: 'প্রোডাক্টে',
 };
 
-/** Buyer-facing text, e.g. "15% off courses (up to ৳500)". */
+/** Buyer-facing Bangla text, e.g. "কোর্সে 15% ছাড় (সর্বোচ্চ ৳500)". */
 export function describePrize(p: Omit<PromoPrize, 'id' | 'label' | 'weight' | 'minCorrect'>) {
-  const amount = p.discountType === 'PERCENT' ? `${p.discountValue}% off` : `৳${p.discountValue} off`;
-  const cap = p.discountType === 'PERCENT' && p.maxDiscount ? ` (up to ৳${p.maxDiscount})` : '';
-  const min = p.minOrderAmount ? `, minimum ৳${p.minOrderAmount}` : '';
-  return `${amount} ${SCOPE_TEXT[p.scope]}${cap}${min}`;
+  const amount = p.discountType === 'PERCENT' ? `${p.discountValue}%` : `৳${p.discountValue}`;
+  const cap = p.discountType === 'PERCENT' && p.maxDiscount ? ` (সর্বোচ্চ ৳${p.maxDiscount})` : '';
+  const min = p.minOrderAmount ? `, কমপক্ষে ৳${p.minOrderAmount} কেনাকাটায়` : '';
+  return `${SCOPE_TEXT[p.scope]} ${amount} ছাড়${cap}${min}`;
 }
 
 /**
@@ -121,27 +121,50 @@ export function describePrize(p: Omit<PromoPrize, 'id' | 'label' | 'weight' | 'm
 export const DEFAULT_QUESTIONS: PromoQuestion[] = [
   {
     id: 'q1',
-    prompt: 'Which language gives a web page its styling (colours, fonts, layout)?',
-    options: ['HTML', 'CSS', 'SQL', 'Python'],
+    prompt: 'ব্যবসায় লাভ বের করতে কোনটি করতে হয়?',
+    options: ['বিক্রি + খরচ', 'বিক্রি − খরচ', 'খরচ − বিক্রি', 'বিক্রি × ২'],
     answer: 1,
   },
   {
     id: 'q2',
-    prompt: 'What is the capital of Bangladesh?',
-    options: ['Chattogram', 'Sylhet', 'Dhaka', 'Khulna'],
+    prompt: 'বাংলাদেশের রাজধানীর নাম কী?',
+    options: ['চট্টগ্রাম', 'সিলেট', 'ঢাকা', 'খুলনা'],
     answer: 2,
   },
   {
     id: 'q3',
-    prompt: 'What does "AI" stand for in technology?',
-    options: ['Automatic Internet', 'Artificial Intelligence', 'Advanced Interface', 'Applied Information'],
+    prompt: 'ওয়েবসাইট সাজাতে (রং, ফন্ট, লেআউট) কোন ভাষা ব্যবহার হয়?',
+    options: ['HTML', 'CSS', 'SQL', 'Python'],
     answer: 1,
   },
 ];
 
+const prize = (
+  id: string,
+  label: string,
+  type: 'PERCENT' | 'FIXED',
+  value: number,
+  scope: PromoPrize['scope'],
+  weight: number,
+  minCorrect: number,
+  maxDiscount: number | null = null,
+  minOrderAmount: number | null = null
+): PromoPrize => ({ id, label, discountType: type, discountValue: value, maxDiscount, minOrderAmount, scope, weight, minCorrect });
+
+/** Quiz and story games: minCorrect is correct answers (quiz) or stars (stories, 0-3). */
 export const DEFAULT_PRIZES: PromoPrize[] = [
-  { id: 'course10', label: '10% off a course', discountType: 'PERCENT', discountValue: 10, maxDiscount: 500, minOrderAmount: null, scope: 'COURSES', weight: 50, minCorrect: 0 },
-  { id: 'book15', label: '15% off books', discountType: 'PERCENT', discountValue: 15, maxDiscount: 300, minOrderAmount: null, scope: 'BOOKS', weight: 25, minCorrect: 0 },
-  { id: 'course20', label: '20% off a course', discountType: 'PERCENT', discountValue: 20, maxDiscount: 1000, minOrderAmount: null, scope: 'COURSES', weight: 20, minCorrect: 2 },
-  { id: 'any300', label: '৳300 off your first order', discountType: 'FIXED', discountValue: 300, maxDiscount: null, minOrderAmount: 1000, scope: 'ALL', weight: 5, minCorrect: 3 },
+  prize('course10', 'কোর্সে ১০% ছাড়', 'PERCENT', 10, 'COURSES', 50, 0, 500),
+  prize('book15', 'বইয়ে ১৫% ছাড়', 'PERCENT', 15, 'BOOKS', 25, 0, 300),
+  prize('course20', 'কোর্সে ২০% ছাড়', 'PERCENT', 20, 'COURSES', 20, 2, 1000),
+  prize('any300', 'প্রথম অর্ডারে ৳৩০০ ছাড়', 'FIXED', 300, 'ALL', 5, 3, null, 1000),
+];
+
+/** Lucky wheel: no score, every segment can come up. */
+export const DEFAULT_WHEEL_PRIZES: PromoPrize[] = [
+  prize('course10', 'কোর্সে ১০% ছাড়', 'PERCENT', 10, 'COURSES', 30, 0, 500),
+  prize('book10', 'বইয়ে ১০% ছাড়', 'PERCENT', 10, 'BOOKS', 25, 0, 300),
+  prize('any100', '৳১০০ ছাড়', 'FIXED', 100, 'ALL', 20, 0, null, 500),
+  prize('book15', 'বইয়ে ১৫% ছাড়', 'PERCENT', 15, 'BOOKS', 12, 0, 300),
+  prize('course20', 'কোর্সে ২০% ছাড়', 'PERCENT', 20, 'COURSES', 10, 0, 1000),
+  prize('any300', '৳৩০০ ছাড়', 'FIXED', 300, 'ALL', 3, 0, null, 1000),
 ];

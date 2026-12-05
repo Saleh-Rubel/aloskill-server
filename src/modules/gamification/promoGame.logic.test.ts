@@ -5,6 +5,7 @@ import {
   checkPrizeSetup,
   DEFAULT_PRIZES,
   DEFAULT_QUESTIONS,
+  DEFAULT_WHEEL_PRIZES,
   describePrize,
   drawPrize,
   eligiblePrizes,
@@ -72,14 +73,18 @@ void test('prize setup must let every player win', () => {
   assert.match(checkPrizeSetup([], 3) ?? '', /at least one/i);
 });
 
-void test('describePrize reads like the cart text', () => {
-  assert.equal(describePrize(DEFAULT_PRIZES[0]), '10% off courses (up to ৳500)');
-  assert.equal(describePrize(DEFAULT_PRIZES[3]), '৳300 off your order, minimum ৳1000');
+void test('describePrize gives short Bangla text', () => {
+  assert.equal(describePrize(DEFAULT_PRIZES[0]), 'কোর্সে 10% ছাড় (সর্বোচ্চ ৳500)');
+  assert.equal(describePrize(DEFAULT_PRIZES[3]), 'যেকোনো অর্ডারে ৳300 ছাড়, কমপক্ষে ৳1000 কেনাকাটায়');
 });
 
 void test('win codes use the WIN prefix', () => {
   assert.match(rewardCode(new Uint8Array(8), 'WIN'), /^WIN-[A-Z2-9]{8}$/);
   assert.match(rewardCode(new Uint8Array(8)), /^PTS-/);
+});
+
+void test('wheel prizes are a valid setup with no score', () => {
+  assert.equal(checkPrizeSetup(DEFAULT_WHEEL_PRIZES, 0), null);
 });
 
 void test('validation accepts the defaults and rejects bad content', () => {

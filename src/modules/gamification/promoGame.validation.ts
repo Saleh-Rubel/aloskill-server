@@ -47,6 +47,9 @@ export const UpdatePromoGameSchema = z
     subtitle: z.string().trim().min(3).max(200),
     validHours: z.coerce.number().int().min(1).max(24 * 90),
     firstPurchaseOnly: z.boolean(),
+    startsAt: z.coerce.date().nullable(),
+    endsAt: z.coerce.date().nullable(),
+    priority: z.coerce.number().int().min(0).max(100),
     questions: z.array(PromoQuestionSchema).min(1).max(10).refine(uniqueIds, 'Question ids must be different.'),
     prizes: z.array(PromoPrizeSchema).min(1).max(8).refine(uniqueIds, 'Prize ids must be different.'),
   })
@@ -56,5 +59,13 @@ export const UpdatePromoGameSchema = z
 export const PlaySchema = z
   .object({
     answers: z.record(slug, z.coerce.number().int().min(0).max(3)).refine(a => Object.keys(a).length <= 10, 'Too many answers.'),
+  })
+  .strict();
+
+export const GameKindSchema = z.enum(['quiz', 'founder', 'dokan', 'mela', 'wheel']);
+
+export const StoryPlaySchema = z
+  .object({
+    choices: z.record(slug, slug).refine(c => Object.keys(c).length <= 10, 'Too many choices.'),
   })
   .strict();

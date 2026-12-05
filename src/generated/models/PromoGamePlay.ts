@@ -14,7 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace.js"
 
 /**
  * Model PromoGamePlay
- * One play of the homepage quiz: the score and the prize coupon it issued.
+ * One play of a homepage game: the score and the prize coupon it issued.
  */
 export type PromoGamePlayModel = runtime.Types.Result.DefaultSelection<Prisma.$PromoGamePlayPayload>
 
@@ -40,6 +40,7 @@ export type PromoGamePlaySumAggregateOutputType = {
 
 export type PromoGamePlayMinAggregateOutputType = {
   id: string | null
+  game: string | null
   userId: string | null
   round: number | null
   correct: number | null
@@ -52,6 +53,7 @@ export type PromoGamePlayMinAggregateOutputType = {
 
 export type PromoGamePlayMaxAggregateOutputType = {
   id: string | null
+  game: string | null
   userId: string | null
   round: number | null
   correct: number | null
@@ -64,12 +66,14 @@ export type PromoGamePlayMaxAggregateOutputType = {
 
 export type PromoGamePlayCountAggregateOutputType = {
   id: number
+  game: number
   userId: number
   round: number
   correct: number
   total: number
   prizeId: number
   prizeLabel: number
+  summary: number
   couponId: number
   createdAt: number
   _all: number
@@ -90,6 +94,7 @@ export type PromoGamePlaySumAggregateInputType = {
 
 export type PromoGamePlayMinAggregateInputType = {
   id?: true
+  game?: true
   userId?: true
   round?: true
   correct?: true
@@ -102,6 +107,7 @@ export type PromoGamePlayMinAggregateInputType = {
 
 export type PromoGamePlayMaxAggregateInputType = {
   id?: true
+  game?: true
   userId?: true
   round?: true
   correct?: true
@@ -114,12 +120,14 @@ export type PromoGamePlayMaxAggregateInputType = {
 
 export type PromoGamePlayCountAggregateInputType = {
   id?: true
+  game?: true
   userId?: true
   round?: true
   correct?: true
   total?: true
   prizeId?: true
   prizeLabel?: true
+  summary?: true
   couponId?: true
   createdAt?: true
   _all?: true
@@ -213,12 +221,14 @@ export type PromoGamePlayGroupByArgs<ExtArgs extends runtime.Types.Extensions.In
 
 export type PromoGamePlayGroupByOutputType = {
   id: string
+  game: string
   userId: string
   round: number
   correct: number
   total: number
   prizeId: string
   prizeLabel: string
+  summary: runtime.JsonValue | null
   couponId: string | null
   createdAt: Date
   _count: PromoGamePlayCountAggregateOutputType | null
@@ -248,12 +258,14 @@ export type PromoGamePlayWhereInput = {
   OR?: Prisma.PromoGamePlayWhereInput[]
   NOT?: Prisma.PromoGamePlayWhereInput | Prisma.PromoGamePlayWhereInput[]
   id?: Prisma.StringFilter<"PromoGamePlay"> | string
+  game?: Prisma.StringFilter<"PromoGamePlay"> | string
   userId?: Prisma.StringFilter<"PromoGamePlay"> | string
   round?: Prisma.IntFilter<"PromoGamePlay"> | number
   correct?: Prisma.IntFilter<"PromoGamePlay"> | number
   total?: Prisma.IntFilter<"PromoGamePlay"> | number
   prizeId?: Prisma.StringFilter<"PromoGamePlay"> | string
   prizeLabel?: Prisma.StringFilter<"PromoGamePlay"> | string
+  summary?: Prisma.JsonNullableFilter<"PromoGamePlay">
   couponId?: Prisma.StringNullableFilter<"PromoGamePlay"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PromoGamePlay"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -262,12 +274,14 @@ export type PromoGamePlayWhereInput = {
 
 export type PromoGamePlayOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  game?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   round?: Prisma.SortOrder
   correct?: Prisma.SortOrder
   total?: Prisma.SortOrder
   prizeId?: Prisma.SortOrder
   prizeLabel?: Prisma.SortOrder
+  summary?: Prisma.SortOrderInput | Prisma.SortOrder
   couponId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
@@ -277,29 +291,33 @@ export type PromoGamePlayOrderByWithRelationInput = {
 export type PromoGamePlayWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   couponId?: string
-  userId_round?: Prisma.PromoGamePlayUserIdRoundCompoundUniqueInput
+  userId_game_round?: Prisma.PromoGamePlayUserIdGameRoundCompoundUniqueInput
   AND?: Prisma.PromoGamePlayWhereInput | Prisma.PromoGamePlayWhereInput[]
   OR?: Prisma.PromoGamePlayWhereInput[]
   NOT?: Prisma.PromoGamePlayWhereInput | Prisma.PromoGamePlayWhereInput[]
+  game?: Prisma.StringFilter<"PromoGamePlay"> | string
   userId?: Prisma.StringFilter<"PromoGamePlay"> | string
   round?: Prisma.IntFilter<"PromoGamePlay"> | number
   correct?: Prisma.IntFilter<"PromoGamePlay"> | number
   total?: Prisma.IntFilter<"PromoGamePlay"> | number
   prizeId?: Prisma.StringFilter<"PromoGamePlay"> | string
   prizeLabel?: Prisma.StringFilter<"PromoGamePlay"> | string
+  summary?: Prisma.JsonNullableFilter<"PromoGamePlay">
   createdAt?: Prisma.DateTimeFilter<"PromoGamePlay"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   coupon?: Prisma.XOR<Prisma.CouponNullableScalarRelationFilter, Prisma.CouponWhereInput> | null
-}, "id" | "couponId" | "userId_round">
+}, "id" | "couponId" | "userId_game_round">
 
 export type PromoGamePlayOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  game?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   round?: Prisma.SortOrder
   correct?: Prisma.SortOrder
   total?: Prisma.SortOrder
   prizeId?: Prisma.SortOrder
   prizeLabel?: Prisma.SortOrder
+  summary?: Prisma.SortOrderInput | Prisma.SortOrder
   couponId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.PromoGamePlayCountOrderByAggregateInput
@@ -314,23 +332,27 @@ export type PromoGamePlayScalarWhereWithAggregatesInput = {
   OR?: Prisma.PromoGamePlayScalarWhereWithAggregatesInput[]
   NOT?: Prisma.PromoGamePlayScalarWhereWithAggregatesInput | Prisma.PromoGamePlayScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"PromoGamePlay"> | string
+  game?: Prisma.StringWithAggregatesFilter<"PromoGamePlay"> | string
   userId?: Prisma.StringWithAggregatesFilter<"PromoGamePlay"> | string
   round?: Prisma.IntWithAggregatesFilter<"PromoGamePlay"> | number
   correct?: Prisma.IntWithAggregatesFilter<"PromoGamePlay"> | number
   total?: Prisma.IntWithAggregatesFilter<"PromoGamePlay"> | number
   prizeId?: Prisma.StringWithAggregatesFilter<"PromoGamePlay"> | string
   prizeLabel?: Prisma.StringWithAggregatesFilter<"PromoGamePlay"> | string
+  summary?: Prisma.JsonNullableWithAggregatesFilter<"PromoGamePlay">
   couponId?: Prisma.StringNullableWithAggregatesFilter<"PromoGamePlay"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PromoGamePlay"> | Date | string
 }
 
 export type PromoGamePlayCreateInput = {
   id?: string
+  game?: string
   round: number
   correct: number
   total: number
   prizeId: string
   prizeLabel: string
+  summary?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutPromoGamePlaysInput
   coupon?: Prisma.CouponCreateNestedOneWithoutPromoPlayInput
@@ -338,23 +360,27 @@ export type PromoGamePlayCreateInput = {
 
 export type PromoGamePlayUncheckedCreateInput = {
   id?: string
+  game?: string
   userId: string
   round: number
   correct: number
   total: number
   prizeId: string
   prizeLabel: string
+  summary?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   couponId?: string | null
   createdAt?: Date | string
 }
 
 export type PromoGamePlayUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  game?: Prisma.StringFieldUpdateOperationsInput | string
   round?: Prisma.IntFieldUpdateOperationsInput | number
   correct?: Prisma.IntFieldUpdateOperationsInput | number
   total?: Prisma.IntFieldUpdateOperationsInput | number
   prizeId?: Prisma.StringFieldUpdateOperationsInput | string
   prizeLabel?: Prisma.StringFieldUpdateOperationsInput | string
+  summary?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutPromoGamePlaysNestedInput
   coupon?: Prisma.CouponUpdateOneWithoutPromoPlayNestedInput
@@ -362,46 +388,54 @@ export type PromoGamePlayUpdateInput = {
 
 export type PromoGamePlayUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  game?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   round?: Prisma.IntFieldUpdateOperationsInput | number
   correct?: Prisma.IntFieldUpdateOperationsInput | number
   total?: Prisma.IntFieldUpdateOperationsInput | number
   prizeId?: Prisma.StringFieldUpdateOperationsInput | string
   prizeLabel?: Prisma.StringFieldUpdateOperationsInput | string
+  summary?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   couponId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PromoGamePlayCreateManyInput = {
   id?: string
+  game?: string
   userId: string
   round: number
   correct: number
   total: number
   prizeId: string
   prizeLabel: string
+  summary?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   couponId?: string | null
   createdAt?: Date | string
 }
 
 export type PromoGamePlayUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  game?: Prisma.StringFieldUpdateOperationsInput | string
   round?: Prisma.IntFieldUpdateOperationsInput | number
   correct?: Prisma.IntFieldUpdateOperationsInput | number
   total?: Prisma.IntFieldUpdateOperationsInput | number
   prizeId?: Prisma.StringFieldUpdateOperationsInput | string
   prizeLabel?: Prisma.StringFieldUpdateOperationsInput | string
+  summary?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PromoGamePlayUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  game?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   round?: Prisma.IntFieldUpdateOperationsInput | number
   correct?: Prisma.IntFieldUpdateOperationsInput | number
   total?: Prisma.IntFieldUpdateOperationsInput | number
   prizeId?: Prisma.StringFieldUpdateOperationsInput | string
   prizeLabel?: Prisma.StringFieldUpdateOperationsInput | string
+  summary?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   couponId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -421,19 +455,22 @@ export type PromoGamePlayNullableScalarRelationFilter = {
   isNot?: Prisma.PromoGamePlayWhereInput | null
 }
 
-export type PromoGamePlayUserIdRoundCompoundUniqueInput = {
+export type PromoGamePlayUserIdGameRoundCompoundUniqueInput = {
   userId: string
+  game: string
   round: number
 }
 
 export type PromoGamePlayCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  game?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   round?: Prisma.SortOrder
   correct?: Prisma.SortOrder
   total?: Prisma.SortOrder
   prizeId?: Prisma.SortOrder
   prizeLabel?: Prisma.SortOrder
+  summary?: Prisma.SortOrder
   couponId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -446,6 +483,7 @@ export type PromoGamePlayAvgOrderByAggregateInput = {
 
 export type PromoGamePlayMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  game?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   round?: Prisma.SortOrder
   correct?: Prisma.SortOrder
@@ -458,6 +496,7 @@ export type PromoGamePlayMaxOrderByAggregateInput = {
 
 export type PromoGamePlayMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  game?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   round?: Prisma.SortOrder
   correct?: Prisma.SortOrder
@@ -550,22 +589,26 @@ export type PromoGamePlayUncheckedUpdateOneWithoutCouponNestedInput = {
 
 export type PromoGamePlayCreateWithoutUserInput = {
   id?: string
+  game?: string
   round: number
   correct: number
   total: number
   prizeId: string
   prizeLabel: string
+  summary?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   coupon?: Prisma.CouponCreateNestedOneWithoutPromoPlayInput
 }
 
 export type PromoGamePlayUncheckedCreateWithoutUserInput = {
   id?: string
+  game?: string
   round: number
   correct: number
   total: number
   prizeId: string
   prizeLabel: string
+  summary?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   couponId?: string | null
   createdAt?: Date | string
 }
@@ -601,35 +644,41 @@ export type PromoGamePlayScalarWhereInput = {
   OR?: Prisma.PromoGamePlayScalarWhereInput[]
   NOT?: Prisma.PromoGamePlayScalarWhereInput | Prisma.PromoGamePlayScalarWhereInput[]
   id?: Prisma.StringFilter<"PromoGamePlay"> | string
+  game?: Prisma.StringFilter<"PromoGamePlay"> | string
   userId?: Prisma.StringFilter<"PromoGamePlay"> | string
   round?: Prisma.IntFilter<"PromoGamePlay"> | number
   correct?: Prisma.IntFilter<"PromoGamePlay"> | number
   total?: Prisma.IntFilter<"PromoGamePlay"> | number
   prizeId?: Prisma.StringFilter<"PromoGamePlay"> | string
   prizeLabel?: Prisma.StringFilter<"PromoGamePlay"> | string
+  summary?: Prisma.JsonNullableFilter<"PromoGamePlay">
   couponId?: Prisma.StringNullableFilter<"PromoGamePlay"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PromoGamePlay"> | Date | string
 }
 
 export type PromoGamePlayCreateWithoutCouponInput = {
   id?: string
+  game?: string
   round: number
   correct: number
   total: number
   prizeId: string
   prizeLabel: string
+  summary?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutPromoGamePlaysInput
 }
 
 export type PromoGamePlayUncheckedCreateWithoutCouponInput = {
   id?: string
+  game?: string
   userId: string
   round: number
   correct: number
   total: number
   prizeId: string
   prizeLabel: string
+  summary?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
@@ -651,66 +700,78 @@ export type PromoGamePlayUpdateToOneWithWhereWithoutCouponInput = {
 
 export type PromoGamePlayUpdateWithoutCouponInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  game?: Prisma.StringFieldUpdateOperationsInput | string
   round?: Prisma.IntFieldUpdateOperationsInput | number
   correct?: Prisma.IntFieldUpdateOperationsInput | number
   total?: Prisma.IntFieldUpdateOperationsInput | number
   prizeId?: Prisma.StringFieldUpdateOperationsInput | string
   prizeLabel?: Prisma.StringFieldUpdateOperationsInput | string
+  summary?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutPromoGamePlaysNestedInput
 }
 
 export type PromoGamePlayUncheckedUpdateWithoutCouponInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  game?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   round?: Prisma.IntFieldUpdateOperationsInput | number
   correct?: Prisma.IntFieldUpdateOperationsInput | number
   total?: Prisma.IntFieldUpdateOperationsInput | number
   prizeId?: Prisma.StringFieldUpdateOperationsInput | string
   prizeLabel?: Prisma.StringFieldUpdateOperationsInput | string
+  summary?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PromoGamePlayCreateManyUserInput = {
   id?: string
+  game?: string
   round: number
   correct: number
   total: number
   prizeId: string
   prizeLabel: string
+  summary?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   couponId?: string | null
   createdAt?: Date | string
 }
 
 export type PromoGamePlayUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  game?: Prisma.StringFieldUpdateOperationsInput | string
   round?: Prisma.IntFieldUpdateOperationsInput | number
   correct?: Prisma.IntFieldUpdateOperationsInput | number
   total?: Prisma.IntFieldUpdateOperationsInput | number
   prizeId?: Prisma.StringFieldUpdateOperationsInput | string
   prizeLabel?: Prisma.StringFieldUpdateOperationsInput | string
+  summary?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   coupon?: Prisma.CouponUpdateOneWithoutPromoPlayNestedInput
 }
 
 export type PromoGamePlayUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  game?: Prisma.StringFieldUpdateOperationsInput | string
   round?: Prisma.IntFieldUpdateOperationsInput | number
   correct?: Prisma.IntFieldUpdateOperationsInput | number
   total?: Prisma.IntFieldUpdateOperationsInput | number
   prizeId?: Prisma.StringFieldUpdateOperationsInput | string
   prizeLabel?: Prisma.StringFieldUpdateOperationsInput | string
+  summary?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   couponId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PromoGamePlayUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  game?: Prisma.StringFieldUpdateOperationsInput | string
   round?: Prisma.IntFieldUpdateOperationsInput | number
   correct?: Prisma.IntFieldUpdateOperationsInput | number
   total?: Prisma.IntFieldUpdateOperationsInput | number
   prizeId?: Prisma.StringFieldUpdateOperationsInput | string
   prizeLabel?: Prisma.StringFieldUpdateOperationsInput | string
+  summary?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   couponId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -719,12 +780,14 @@ export type PromoGamePlayUncheckedUpdateManyWithoutUserInput = {
 
 export type PromoGamePlaySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  game?: boolean
   userId?: boolean
   round?: boolean
   correct?: boolean
   total?: boolean
   prizeId?: boolean
   prizeLabel?: boolean
+  summary?: boolean
   couponId?: boolean
   createdAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -733,12 +796,14 @@ export type PromoGamePlaySelect<ExtArgs extends runtime.Types.Extensions.Interna
 
 export type PromoGamePlaySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  game?: boolean
   userId?: boolean
   round?: boolean
   correct?: boolean
   total?: boolean
   prizeId?: boolean
   prizeLabel?: boolean
+  summary?: boolean
   couponId?: boolean
   createdAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -747,12 +812,14 @@ export type PromoGamePlaySelectCreateManyAndReturn<ExtArgs extends runtime.Types
 
 export type PromoGamePlaySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  game?: boolean
   userId?: boolean
   round?: boolean
   correct?: boolean
   total?: boolean
   prizeId?: boolean
   prizeLabel?: boolean
+  summary?: boolean
   couponId?: boolean
   createdAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -761,17 +828,19 @@ export type PromoGamePlaySelectUpdateManyAndReturn<ExtArgs extends runtime.Types
 
 export type PromoGamePlaySelectScalar = {
   id?: boolean
+  game?: boolean
   userId?: boolean
   round?: boolean
   correct?: boolean
   total?: boolean
   prizeId?: boolean
   prizeLabel?: boolean
+  summary?: boolean
   couponId?: boolean
   createdAt?: boolean
 }
 
-export type PromoGamePlayOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "round" | "correct" | "total" | "prizeId" | "prizeLabel" | "couponId" | "createdAt", ExtArgs["result"]["promoGamePlay"]>
+export type PromoGamePlayOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "game" | "userId" | "round" | "correct" | "total" | "prizeId" | "prizeLabel" | "summary" | "couponId" | "createdAt", ExtArgs["result"]["promoGamePlay"]>
 export type PromoGamePlayInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   coupon?: boolean | Prisma.PromoGamePlay$couponArgs<ExtArgs>
@@ -793,12 +862,20 @@ export type $PromoGamePlayPayload<ExtArgs extends runtime.Types.Extensions.Inter
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    /**
+     * quiz, founder, dokan, mela or wheel. Each game has its own play per round.
+     */
+    game: string
     userId: string
     round: number
     correct: number
     total: number
     prizeId: string
     prizeLabel: string
+    /**
+     * Story games: final meters, score and player type.
+     */
+    summary: runtime.JsonValue | null
     couponId: string | null
     createdAt: Date
   }, ExtArgs["result"]["promoGamePlay"]>
@@ -1227,12 +1304,14 @@ export interface Prisma__PromoGamePlayClient<T, Null = never, ExtArgs extends ru
  */
 export interface PromoGamePlayFieldRefs {
   readonly id: Prisma.FieldRef<"PromoGamePlay", 'String'>
+  readonly game: Prisma.FieldRef<"PromoGamePlay", 'String'>
   readonly userId: Prisma.FieldRef<"PromoGamePlay", 'String'>
   readonly round: Prisma.FieldRef<"PromoGamePlay", 'Int'>
   readonly correct: Prisma.FieldRef<"PromoGamePlay", 'Int'>
   readonly total: Prisma.FieldRef<"PromoGamePlay", 'Int'>
   readonly prizeId: Prisma.FieldRef<"PromoGamePlay", 'String'>
   readonly prizeLabel: Prisma.FieldRef<"PromoGamePlay", 'String'>
+  readonly summary: Prisma.FieldRef<"PromoGamePlay", 'Json'>
   readonly couponId: Prisma.FieldRef<"PromoGamePlay", 'String'>
   readonly createdAt: Prisma.FieldRef<"PromoGamePlay", 'DateTime'>
 }

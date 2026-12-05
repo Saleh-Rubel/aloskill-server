@@ -391,13 +391,17 @@ export type UserAchievement = Prisma.UserAchievementModel
 export type GamificationSettings = Prisma.GamificationSettingsModel
 /**
  * Model PromoGame
- * The homepage "Play & win" quiz. One row (id "default"). Questions and
- * prizes are JSON validated by gamification/promoGame.validation.ts.
+ * Homepage reward games, one row each, keyed by game: "default" is the
+ * quiz; "founder", "dokan" and "mela" are story games (scenarios live in
+ * gamification/story.logic.ts, so their questions stay empty); "wheel" is
+ * the lucky wheel. Admins schedule them for occasions: the homepage shows the
+ * live game with the highest priority. Questions and prizes are JSON
+ * validated by gamification/promoGame.validation.ts.
  */
 export type PromoGame = Prisma.PromoGameModel
 /**
  * Model PromoGamePlay
- * One play of the homepage quiz: the score and the prize coupon it issued.
+ * One play of a homepage game: the score and the prize coupon it issued.
  */
 export type PromoGamePlay = Prisma.PromoGamePlayModel
 /**

@@ -1380,6 +1380,9 @@ export const PromoGameScalarFieldEnum = {
   round: 'round',
   validHours: 'validHours',
   firstPurchaseOnly: 'firstPurchaseOnly',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  priority: 'priority',
   questions: 'questions',
   prizes: 'prizes',
   updatedById: 'updatedById',
@@ -1391,12 +1394,14 @@ export type PromoGameScalarFieldEnum = (typeof PromoGameScalarFieldEnum)[keyof t
 
 export const PromoGamePlayScalarFieldEnum = {
   id: 'id',
+  game: 'game',
   userId: 'userId',
   round: 'round',
   correct: 'correct',
   total: 'total',
   prizeId: 'prizeId',
   prizeLabel: 'prizeLabel',
+  summary: 'summary',
   couponId: 'couponId',
   createdAt: 'createdAt'
 } as const
