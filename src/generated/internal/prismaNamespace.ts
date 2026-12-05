@@ -452,6 +452,8 @@ export const ModelName = {
   PointsEntry: 'PointsEntry',
   UserAchievement: 'UserAchievement',
   GamificationSettings: 'GamificationSettings',
+  PromoGame: 'PromoGame',
+  PromoGamePlay: 'PromoGamePlay',
   InstructorBadge: 'InstructorBadge'
 } as const
 
@@ -468,7 +470,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "userSession" | "refreshToken" | "userRoleAssignment" | "permission" | "rolePermission" | "studentProfile" | "instructorProfile" | "instructorSkill" | "socialLink" | "videoUploadJob" | "videoHostingSettings" | "course" | "courseInstructor" | "module" | "lesson" | "lessonFile" | "lessonDiscussion" | "lessonComment" | "enrollment" | "lessonProgress" | "review" | "book" | "bookAuthor" | "bookFile" | "viewLog" | "wishlist" | "order" | "orderItem" | "shippingAddress" | "paymentTransaction" | "payout" | "payoutMethod" | "bankName" | "category" | "bookCategory" | "tag" | "courseTag" | "certificate" | "notification" | "conversation" | "conversationParticipant" | "message" | "quiz" | "quizQuestion" | "questionOption" | "quizResult" | "assignmentSubmission" | "assignmentFile" | "auditLog" | "platformSettings" | "siteAppearance" | "product" | "productReceipt" | "financialEntry" | "payoutItem" | "coupon" | "couponRedemption" | "bundle" | "bundleItem" | "courierSetting" | "lessonNote" | "broadcast" | "contentPage" | "adminAccess" | "pointsEntry" | "userAchievement" | "gamificationSettings" | "instructorBadge"
+    modelProps: "user" | "userSession" | "refreshToken" | "userRoleAssignment" | "permission" | "rolePermission" | "studentProfile" | "instructorProfile" | "instructorSkill" | "socialLink" | "videoUploadJob" | "videoHostingSettings" | "course" | "courseInstructor" | "module" | "lesson" | "lessonFile" | "lessonDiscussion" | "lessonComment" | "enrollment" | "lessonProgress" | "review" | "book" | "bookAuthor" | "bookFile" | "viewLog" | "wishlist" | "order" | "orderItem" | "shippingAddress" | "paymentTransaction" | "payout" | "payoutMethod" | "bankName" | "category" | "bookCategory" | "tag" | "courseTag" | "certificate" | "notification" | "conversation" | "conversationParticipant" | "message" | "quiz" | "quizQuestion" | "questionOption" | "quizResult" | "assignmentSubmission" | "assignmentFile" | "auditLog" | "platformSettings" | "siteAppearance" | "product" | "productReceipt" | "financialEntry" | "payoutItem" | "coupon" | "couponRedemption" | "bundle" | "bundleItem" | "courierSetting" | "lessonNote" | "broadcast" | "contentPage" | "adminAccess" | "pointsEntry" | "userAchievement" | "gamificationSettings" | "promoGame" | "promoGamePlay" | "instructorBadge"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -5504,6 +5506,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    PromoGame: {
+      payload: Prisma.$PromoGamePayload<ExtArgs>
+      fields: Prisma.PromoGameFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PromoGameFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoGamePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PromoGameFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoGamePayload>
+        }
+        findFirst: {
+          args: Prisma.PromoGameFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoGamePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PromoGameFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoGamePayload>
+        }
+        findMany: {
+          args: Prisma.PromoGameFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoGamePayload>[]
+        }
+        create: {
+          args: Prisma.PromoGameCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoGamePayload>
+        }
+        createMany: {
+          args: Prisma.PromoGameCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PromoGameCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoGamePayload>[]
+        }
+        delete: {
+          args: Prisma.PromoGameDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoGamePayload>
+        }
+        update: {
+          args: Prisma.PromoGameUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoGamePayload>
+        }
+        deleteMany: {
+          args: Prisma.PromoGameDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PromoGameUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PromoGameUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoGamePayload>[]
+        }
+        upsert: {
+          args: Prisma.PromoGameUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoGamePayload>
+        }
+        aggregate: {
+          args: Prisma.PromoGameAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePromoGame>
+        }
+        groupBy: {
+          args: Prisma.PromoGameGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PromoGameGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PromoGameCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PromoGameCountAggregateOutputType> | number
+        }
+      }
+    }
+    PromoGamePlay: {
+      payload: Prisma.$PromoGamePlayPayload<ExtArgs>
+      fields: Prisma.PromoGamePlayFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PromoGamePlayFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoGamePlayPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PromoGamePlayFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoGamePlayPayload>
+        }
+        findFirst: {
+          args: Prisma.PromoGamePlayFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoGamePlayPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PromoGamePlayFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoGamePlayPayload>
+        }
+        findMany: {
+          args: Prisma.PromoGamePlayFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoGamePlayPayload>[]
+        }
+        create: {
+          args: Prisma.PromoGamePlayCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoGamePlayPayload>
+        }
+        createMany: {
+          args: Prisma.PromoGamePlayCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PromoGamePlayCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoGamePlayPayload>[]
+        }
+        delete: {
+          args: Prisma.PromoGamePlayDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoGamePlayPayload>
+        }
+        update: {
+          args: Prisma.PromoGamePlayUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoGamePlayPayload>
+        }
+        deleteMany: {
+          args: Prisma.PromoGamePlayDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PromoGamePlayUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PromoGamePlayUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoGamePlayPayload>[]
+        }
+        upsert: {
+          args: Prisma.PromoGamePlayUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoGamePlayPayload>
+        }
+        aggregate: {
+          args: Prisma.PromoGamePlayAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePromoGamePlay>
+        }
+        groupBy: {
+          args: Prisma.PromoGamePlayGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PromoGamePlayGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PromoGamePlayCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PromoGamePlayCountAggregateOutputType> | number
+        }
+      }
+    }
     InstructorBadge: {
       payload: Prisma.$InstructorBadgePayload<ExtArgs>
       fields: Prisma.InstructorBadgeFieldRefs
@@ -6683,6 +6833,7 @@ export const CouponScalarFieldEnum = {
   isActive: 'isActive',
   instructorId: 'instructorId',
   ownerUserId: 'ownerUserId',
+  firstPurchaseOnly: 'firstPurchaseOnly',
   createdById: 'createdById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -6848,6 +6999,38 @@ export const GamificationSettingsScalarFieldEnum = {
 export type GamificationSettingsScalarFieldEnum = (typeof GamificationSettingsScalarFieldEnum)[keyof typeof GamificationSettingsScalarFieldEnum]
 
 
+export const PromoGameScalarFieldEnum = {
+  id: 'id',
+  isEnabled: 'isEnabled',
+  title: 'title',
+  subtitle: 'subtitle',
+  round: 'round',
+  validHours: 'validHours',
+  firstPurchaseOnly: 'firstPurchaseOnly',
+  questions: 'questions',
+  prizes: 'prizes',
+  updatedById: 'updatedById',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PromoGameScalarFieldEnum = (typeof PromoGameScalarFieldEnum)[keyof typeof PromoGameScalarFieldEnum]
+
+
+export const PromoGamePlayScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  round: 'round',
+  correct: 'correct',
+  total: 'total',
+  prizeId: 'prizeId',
+  prizeLabel: 'prizeLabel',
+  couponId: 'couponId',
+  createdAt: 'createdAt'
+} as const
+
+export type PromoGamePlayScalarFieldEnum = (typeof PromoGamePlayScalarFieldEnum)[keyof typeof PromoGamePlayScalarFieldEnum]
+
+
 export const InstructorBadgeScalarFieldEnum = {
   instructorId: 'instructorId',
   computedTier: 'computedTier',
@@ -6875,6 +7058,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -7819,6 +8009,8 @@ export type GlobalOmitConfig = {
   pointsEntry?: Prisma.PointsEntryOmit
   userAchievement?: Prisma.UserAchievementOmit
   gamificationSettings?: Prisma.GamificationSettingsOmit
+  promoGame?: Prisma.PromoGameOmit
+  promoGamePlay?: Prisma.PromoGamePlayOmit
   instructorBadge?: Prisma.InstructorBadgeOmit
 }
 

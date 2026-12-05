@@ -40,8 +40,8 @@ export function redemptionCost(
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no 0/O or 1/I look-alikes
 
 /** A reward coupon code such as PTS-7KQ2M9XA, from the given random bytes. */
-export const rewardCode = (bytes: Uint8Array) =>
-  `PTS-${Array.from(bytes.slice(0, 8), b => CODE_ALPHABET[b % CODE_ALPHABET.length]).join('')}`;
+export const rewardCode = (bytes: Uint8Array, prefix: 'PTS' | 'WIN' = 'PTS') =>
+  `${prefix}-${Array.from(bytes.slice(0, 8), b => CODE_ALPHABET[b % CODE_ALPHABET.length]).join('')}`;
 export type PointReason = (typeof POINT_REASONS)[number];
 
 export type LearnerStats = {

@@ -390,6 +390,17 @@ export type UserAchievement = Prisma.UserAchievementModel
  */
 export type GamificationSettings = Prisma.GamificationSettingsModel
 /**
+ * Model PromoGame
+ * The homepage "Play & win" quiz. One row (id "default"). Questions and
+ * prizes are JSON validated by gamification/promoGame.validation.ts.
+ */
+export type PromoGame = Prisma.PromoGameModel
+/**
+ * Model PromoGamePlay
+ * One play of the homepage quiz: the score and the prize coupon it issued.
+ */
+export type PromoGamePlay = Prisma.PromoGamePlayModel
+/**
  * Model InstructorBadge
  * Current instructor tier. computedTier comes from the rules; an admin
  * override (manualTier) wins when set. PREMIUM is manual only.

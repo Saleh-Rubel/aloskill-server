@@ -331,6 +331,7 @@ model User {
   adminAccess              AdminAccess?
   pointsEntries            PointsEntry[]
   achievements             UserAchievement[]
+  promoGamePlays           PromoGamePlay[]
   LessonComment            LessonComment[]
   QuizResult               QuizResult[]
   assignmentSubmissions    AssignmentSubmission[]
@@ -1837,6 +1838,8 @@ model Coupon {
   /// Set on a reward coupon bought with points: only this user can use it,
   /// and it is hidden from the admin and instructor coupon lists.
   ownerUserId    String?
+  /// Only for a buyer with no earlier purchase (see coupon.service).
+  firstPurchaseOnly Boolean        @default(false)
   createdById    String?
   createdAt      DateTime           @default(now())
   updatedAt      DateTime           @updatedAt
@@ -1844,6 +1847,7 @@ model Coupon {
 
   orders      Order[]
   redemptions CouponRedemption[]
+  promoPlay   PromoGamePlay?
 
   @@index([isActive, deletedAt])
   @@index([instructorId])
@@ -2052,6 +2056,47 @@ model GamificationSettings {
   updatedAt            DateTime @updatedAt
 
   @@map("gamification_settings")
+}
+
+/// The homepage "Play & win" quiz. One row (id "default"). Questions and
+/// prizes are JSON validated by gamification/promoGame.validation.ts.
+model PromoGame {
+  id                String   @id @default("default")
+  isEnabled         Boolean  @default(false)
+  title             String   @default("Play & win a discount") @db.VarChar(80)
+  subtitle          String   @default("Answer 3 quick questions and unlock a discount on your first course or book.") @db.VarChar(200)
+  /// Each user plays once per round. Starting a new round lets everyone play again.
+  round             Int      @default(1)
+  /// How long a prize coupon stays valid, for urgency.
+  validHours        Int      @default(72)
+  /// Prize coupons work only on a first purchase, and buyers who already
+  /// bought cannot play.
+  firstPurchaseOnly Boolean  @default(true)
+  questions         Json
+  prizes            Json
+  updatedById       String?
+  updatedAt         DateTime @updatedAt
+
+  @@map("promo_game")
+}
+
+/// One play of the homepage quiz: the score and the prize coupon it issued.
+model PromoGamePlay {
+  id         String   @id @default(uuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  round      Int
+  correct    Int
+  total      Int
+  prizeId    String   @db.VarChar(40)
+  prizeLabel String   @db.VarChar(80)
+  couponId   String?  @unique
+  coupon     Coupon?  @relation(fields: [couponId], references: [id], onDelete: SetNull)
+  createdAt  DateTime @default(now())
+
+  @@unique([userId, round])
+  @@index([round, prizeId])
+  @@map("promo_game_plays")
 }
 
 enum InstructorTier {

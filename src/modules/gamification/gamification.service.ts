@@ -243,7 +243,7 @@ async function me(req: Request) {
 /** A student's reward coupons, newest first, with whether each is still usable. */
 async function rewardCoupons(db: Db, userId: string) {
   const coupons = await db.coupon.findMany({
-    where: { ownerUserId: userId },
+    where: { ownerUserId: userId, promoPlay: { is: null } },
     orderBy: { createdAt: 'desc' },
     take: 50,
     select: {
@@ -334,7 +334,7 @@ async function cancelReward(req: Request) {
       await lockUser(tx, user.id);
       await tx.$queryRaw`SELECT id FROM coupons WHERE id = ${couponId} FOR UPDATE`;
       const coupon = await tx.coupon.findFirst({
-        where: { id: couponId, ownerUserId: user.id, deletedAt: null },
+        where: { id: couponId, ownerUserId: user.id, promoPlay: { is: null }, deletedAt: null },
         select: { id: true, code: true },
       });
       if (!coupon) {throw new AppError('Reward coupon not found.', 404);}
@@ -552,9 +552,9 @@ async function adminOverview() {
       prisma.instructorBadge.findMany({ select: { computedTier: true, manualTier: true } }),
       topLearners(prisma, 'all', 10),
       prisma.pointsEntry.aggregate({ where: { reason: { in: SPEND_REASONS } }, _sum: { points: true } }),
-      prisma.coupon.count({ where: { ownerUserId: { not: null }, deletedAt: null } }),
+      prisma.coupon.count({ where: { ownerUserId: { not: null }, promoPlay: { is: null }, deletedAt: null } }),
       prisma.couponRedemption.aggregate({
-        where: { coupon: { ownerUserId: { not: null } }, order: { status: { notIn: ['FAILED', 'CANCELLED'] } } },
+        where: { coupon: { ownerUserId: { not: null }, promoPlay: { is: null } }, order: { status: { notIn: ['FAILED', 'CANCELLED'] } } },
         _count: { _all: true },
         _sum: { discountAmount: true },
       }),

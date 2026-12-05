@@ -41,6 +41,26 @@ const usageFor = async (tx: Prisma.TransactionClient, couponId: string, userId: 
   return { total, byUser };
 };
 
+/** Orders that show a buyer has bought before (paid, in delivery, done or refunded). */
+const PURCHASED: OrderStatus[] = Object.values(OrderStatus).filter(
+  s => !([OrderStatus.PENDING, OrderStatus.FAILED, OrderStatus.CANCELLED] as OrderStatus[]).includes(s)
+);
+
+/** True when the user already has a purchase, for first-purchase-only coupons. */
+export const hasEarlierPurchase = async (tx: Prisma.TransactionClient, userId: string) =>
+  (await tx.order.count({ where: { userId, status: { in: PURCHASED } }, take: 1 })) > 0;
+
+const assertFirstPurchase = async (
+  tx: Prisma.TransactionClient,
+  code: string,
+  coupon: { firstPurchaseOnly: boolean },
+  userId: string
+) => {
+  if (coupon.firstPurchaseOnly && (await hasEarlierPurchase(tx, userId))) {
+    throw new AppError(`Coupon ${code} is only for your first purchase.`, 400);
+  }
+};
+
 export type AppliedCoupon = { id: string; code: string; result: CouponResult };
 
 /**
@@ -64,6 +84,7 @@ export async function applyCoupon(
   if (!coupon || (coupon.ownerUserId && coupon.ownerUserId !== userId)) {
     throw new AppError(`Coupon ${code} does not exist.`, 400);
   }
+  await assertFirstPurchase(tx, code, coupon, userId);
   try {
     assertCouponUsable(code, coupon, await usageFor(tx, coupon.id, userId));
     const result = computeCouponDiscount(
@@ -94,6 +115,7 @@ const publicView = (c: {
   minOrderAmount: Prisma.Decimal | null;
   scope: string;
   endsAt: Date | null;
+  firstPurchaseOnly?: boolean;
 }) => ({
   code: c.code,
   description: c.description,
@@ -104,6 +126,7 @@ const publicView = (c: {
   scope: c.scope,
   endsAt: c.endsAt,
   instructorOnly: Boolean(c.instructorId),
+  firstPurchaseOnly: Boolean(c.firstPurchaseOnly),
 });
 
 /** Cart check: is this code usable by me right now? The exact amount comes from the checkout quote. */
@@ -119,6 +142,7 @@ const validateForUser = async (req: Request) => {
     if (!coupon || (coupon.ownerUserId && coupon.ownerUserId !== user.id)) {
       throw new AppError(`Coupon ${code} does not exist.`, 400);
     }
+    await assertFirstPurchase(prisma, code, coupon, user.id);
     try {
       assertCouponUsable(code, coupon, await usageFor(prisma, coupon.id, user.id));
     } catch (error) {

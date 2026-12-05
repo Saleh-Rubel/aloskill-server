@@ -119,6 +119,8 @@ export const ModelName = {
   PointsEntry: 'PointsEntry',
   UserAchievement: 'UserAchievement',
   GamificationSettings: 'GamificationSettings',
+  PromoGame: 'PromoGame',
+  PromoGamePlay: 'PromoGamePlay',
   InstructorBadge: 'InstructorBadge'
 } as const
 
@@ -1204,6 +1206,7 @@ export const CouponScalarFieldEnum = {
   isActive: 'isActive',
   instructorId: 'instructorId',
   ownerUserId: 'ownerUserId',
+  firstPurchaseOnly: 'firstPurchaseOnly',
   createdById: 'createdById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -1369,6 +1372,38 @@ export const GamificationSettingsScalarFieldEnum = {
 export type GamificationSettingsScalarFieldEnum = (typeof GamificationSettingsScalarFieldEnum)[keyof typeof GamificationSettingsScalarFieldEnum]
 
 
+export const PromoGameScalarFieldEnum = {
+  id: 'id',
+  isEnabled: 'isEnabled',
+  title: 'title',
+  subtitle: 'subtitle',
+  round: 'round',
+  validHours: 'validHours',
+  firstPurchaseOnly: 'firstPurchaseOnly',
+  questions: 'questions',
+  prizes: 'prizes',
+  updatedById: 'updatedById',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PromoGameScalarFieldEnum = (typeof PromoGameScalarFieldEnum)[keyof typeof PromoGameScalarFieldEnum]
+
+
+export const PromoGamePlayScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  round: 'round',
+  correct: 'correct',
+  total: 'total',
+  prizeId: 'prizeId',
+  prizeLabel: 'prizeLabel',
+  couponId: 'couponId',
+  createdAt: 'createdAt'
+} as const
+
+export type PromoGamePlayScalarFieldEnum = (typeof PromoGamePlayScalarFieldEnum)[keyof typeof PromoGamePlayScalarFieldEnum]
+
+
 export const InstructorBadgeScalarFieldEnum = {
   instructorId: 'instructorId',
   computedTier: 'computedTier',
@@ -1396,6 +1431,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
