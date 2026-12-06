@@ -105,25 +105,34 @@ const mapPrismaError = (
   }
 };
 
-export const errorHandler: ErrorRequestHandler = (err, req, res, _next) => {
-  // Log error details
-  errorlogger.error({
-    name: err?.name,
-    message: err?.message ?? String(err),
-    code: err?.code,
-    stack: err?.stack,
-    path: req.path,
-    method: req.method,
-    ip: req.ip,
-    userAgent: req.get('user-agent'),
-    timestamp: new Date().toISOString(),
-  });
+// Client mistakes the API already answers correctly (not found, bad input,
+// duplicate). They are not server errors, so they are not logged.
+const EXPECTED_PRISMA_CODES = new Set(['P2002', 'P2003', 'P2025']);
+const isExpectedClientError = (err: unknown): boolean =>
+  (err instanceof AppError && err.isOperational && err.statusCode < 500) ||
+  err instanceof ZodError ||
+  (err instanceof Prisma.PrismaClientKnownRequestError && EXPECTED_PRISMA_CODES.has(err.code));
 
-  // Handle Zod validation errors
+export const errorHandler: ErrorRequestHandler = (err, req, res, _next) => {
+  const original = err;
   // The database helper preserves the real error as cause. Map that error so
   // conflicts/validation/permission failures are not disguised as HTTP 500s.
   if (err?.name === 'DatabaseQueryError' && err.cause instanceof Error) {
     err = err.cause;
+  }
+
+  if (!isExpectedClientError(err)) {
+    errorlogger.error({
+      name: original?.name,
+      message: original?.message ?? String(original),
+      code: err?.code,
+      stack: original?.stack,
+      path: req.path,
+      method: req.method,
+      ip: req.ip,
+      userAgent: req.get('user-agent'),
+      timestamp: new Date().toISOString(),
+    });
   }
 
   if (err instanceof ZodError) {

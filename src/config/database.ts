@@ -76,6 +76,16 @@ const toError = (error: unknown): Error => {
 };
 
 /**
+ * An operational AppError with a 4xx status, such as "Page not found".
+ * Duck-typed so this module doesn't import the HTTP error handler.
+ */
+const isExpectedRequestError = (error: unknown): boolean => {
+  if (!(error instanceof Error)) {return false;}
+  const { isOperational, statusCode } = error as { isOperational?: unknown; statusCode?: unknown };
+  return isOperational === true && typeof statusCode === 'number' && statusCode >= 400 && statusCode < 500;
+};
+
+/**
  * Get current database configuration
  */
 const getConfig = (customConfig?: Partial<DatabaseConfig>): DatabaseConfig => {
@@ -208,6 +218,12 @@ export const executeDbOperation = async <T>(
       `${operationName} timeout`
     );
   } catch (error) {
+    // Expected request errors (not found, forbidden, bad input) are not
+    // database failures: pass them through unchanged and don't log them.
+    if (isExpectedRequestError(error)) {
+      throw error;
+    }
+
     const dbError = toError(error);
 
     console.error(`❌ ${operationName} failed`, dbError);
