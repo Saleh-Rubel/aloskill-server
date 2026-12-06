@@ -1,0 +1,21 @@
+# Keep the build context small and free of secrets.
+.git
+.github
+.husky
+.history
+.vscode
+node_modules
+dist
+coverage
+src/logs
+private-video-uploads
+*.log
+.env
+.env.*
+!.env.example
+Dockerfile
+.dockerignore
+*.sql
+package - Copy.json
+package-lock - Copy.json
+package.json.before-video-worker
