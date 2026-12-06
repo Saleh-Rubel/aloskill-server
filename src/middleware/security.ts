@@ -20,7 +20,16 @@ export const instructorQueryLimiter = rateLimit({
 // loopback as "::1", so a plain '127.0.0.1' check misses them and every
 // local request ends up throttled.
 const LOOPBACK_IPS = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1']);
-const isLoopback = (req: Request): boolean => LOOPBACK_IPS.has(req.ip ?? '');
+
+// In production the Next.js server calls the API over the Docker network
+// (BACKEND_INTERNAL_API_URL), so its requests come from a private address.
+// Requests through the public proxy carry the visitor's address instead
+// ('trust proxy' is 1), so a visitor can't appear to come from here.
+const PRIVATE_IPV4 = /^(?:10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)/;
+const isLoopback = (req: Request): boolean => {
+  const ip = (req.ip ?? '').replace(/^::ffff:/, '');
+  return LOOPBACK_IPS.has(req.ip ?? '') || LOOPBACK_IPS.has(ip) || PRIVATE_IPV4.test(ip);
+};
 
 export const generalLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
