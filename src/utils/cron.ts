@@ -37,7 +37,7 @@ cron.schedule(
     isRunning = true;
     try {
       const now = new Date();
-      const updateCourse = await runCronDbOperation(async prisma => {
+      await runCronDbOperation(async prisma => {
         return await prisma.course.updateMany({
           where: {
             discountEndDate: { lte: now },
@@ -51,7 +51,6 @@ cron.schedule(
           },
         });
       }, 'Updating Course Discount End function');
-      console.log(`Updated ${updateCourse.count} course for discountPrice and DiscountEnd date.`);
 
       // EPS documents browser return URLs rather than a server webhook. Reconcile
       // pending transactions before expiring their stock reservations so a paid
@@ -115,7 +114,7 @@ cron.schedule(
 // Every hour
 cron.schedule('0 * * * *', async () => {
   try {
-    const deletedToken = await runCronDbOperation(async prisma => {
+    await runCronDbOperation(async prisma => {
       return await prisma.refreshToken.deleteMany({
         where: {
           expiresAt: {
@@ -124,7 +123,6 @@ cron.schedule('0 * * * *', async () => {
         },
       });
     });
-    console.log(`Deleted ${deletedToken.count} expired refresh tokens.`);
   } catch (err) {
     console.error('❌ Cron job failed (delete refresh tokens):', err);
   }
@@ -138,7 +136,6 @@ cron.schedule('0 */6 * * *', () => {
 // Daily at 3 AM: refresh instructor Gold/Platinum tiers from the latest numbers.
 cron.schedule('0 3 * * *', () => {
   runCronDbOperation(prisma => recomputeInstructorTiers(prisma), 'Recompute instructor tiers')
-    .then(result => console.log(`Instructor tiers: ${result.changed} of ${result.instructors} changed.`))
     .catch(error => console.error('Instructor tier job failed', error));
 }, { timezone: 'Asia/Dhaka' });
 
@@ -148,7 +145,6 @@ cron.schedule('0 2 * * 0', () => {
 });
 
 const shutdown = (): void => {
-  console.log('🛑 Cron process shutting down...');
   disconnectCronDatabase()
     .catch(err => {
       console.error('❌ Error during cron DB shutdown:', err);

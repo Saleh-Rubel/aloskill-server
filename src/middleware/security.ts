@@ -15,6 +15,13 @@ export const instructorQueryLimiter = rateLimit({
   },
 });
 
+// Requests from this machine (the Next.js server rendering pages, or local
+// development). Express reports IPv4 loopback as "::ffff:127.0.0.1" and IPv6
+// loopback as "::1", so a plain '127.0.0.1' check misses them and every
+// local request ends up throttled.
+const LOOPBACK_IPS = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1']);
+const isLoopback = (req: Request): boolean => LOOPBACK_IPS.has(req.ip ?? '');
+
 export const generalLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 100,
@@ -26,7 +33,7 @@ export const generalLimiter = rateLimit({
   legacyHeaders: false,
   skip: (req: Request) => {
     // Assessment autosaves have their own authenticated limiter.
-    return req.path === '/health' || req.ip === '127.0.0.1' || /^\/api\/v1\/assessments(?:\/|$)/.test(req.originalUrl);
+    return req.path === '/health' || isLoopback(req) || /^\/api\/v1\/assessments(?:\/|$)/.test(req.originalUrl);
   },
 });
 
@@ -46,6 +53,7 @@ export const speedLimiter = slowDown({
   windowMs: 15 * 60 * 1000,
   delayAfter: 50,
   delayMs: () => 100,
+  skip: (req: Request) => isLoopback(req),
 });
 
 export const corsOptions = {

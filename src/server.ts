@@ -7,10 +7,7 @@ import type { Express } from 'express';
 import { type Server } from 'http';
 import { createServer } from 'node:http';
 import app from './app.js';
-import {
-  connectDatabase,
-  isDatabaseConnected,
-} from './config/database.js';
+import { connectDatabase } from './config/database.js';
 import { config } from './config/env.js';
 import './utils/cron.js';
 import { realtimeService } from './realtime/realtime.service.js';
@@ -29,7 +26,6 @@ const SERVER_TIMEOUT = 30000; // 30 seconds
  * Validate required environment variables
  */
 const validateEnvironment = (): void => {
-  console.log('  🔍 Checking environment variables...');
 
   const requiredEnvVars = ['PORT', 'NODE_ENV', 'DATABASE_URL'];
   const missingVars = requiredEnvVars.filter(varName => !process.env[varName]);
@@ -46,20 +42,15 @@ const validateEnvironment = (): void => {
     throw new Error(`Invalid PORT value: ${config.PORT}`);
   }
 
-  console.log(`  ✅ PORT: ${config.PORT}`);
-  console.log(`  ✅ NODE_ENV: ${config.NODE_ENV}`);
-  console.log(`  ✅ DATABASE_URL: ${process.env.DATABASE_URL ? 'Set' : 'Missing'}`);
 };
 
 /**
  * Initialize database connection with health check
  */
 const initializeDatabase = async (): Promise<void> => {
-  console.log('  🔌 Connecting to database...');
 
   try {
     await connectDatabase();
-    console.log('  ✅ Database connection established');
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
     console.error(`  ❌ Database error: ${errorMessage}`);
@@ -71,7 +62,6 @@ const initializeDatabase = async (): Promise<void> => {
  * Start the HTTP server
  */
 const startHttpServer = async (): Promise<void> => {
-  console.log('  🌐 Creating HTTP server...');
 
   return new Promise((resolve, reject) => {
     try {
@@ -79,8 +69,12 @@ const startHttpServer = async (): Promise<void> => {
 
       server = createServer(expressApp);
       realtimeService.initialize(server);
-      server.listen(parseInt(config.PORT), '0.0.0.0', () => {
-        console.log(`  ✅ HTTP Server listening at http://0.0.0.0:${config.PORT}`);
+      // No host argument: Node listens on both IPv6 and IPv4 when it can.
+      // Binding to '0.0.0.0' only (IPv4) makes clients that resolve
+      // "localhost" to ::1 (Windows, Node 18+) fail first and then retry on
+      // 127.0.0.1, which adds a delay to every new connection.
+      server.listen(parseInt(config.PORT), () => {
+        console.log(`✅ Server listening on port ${config.PORT} (${config.NODE_ENV})`);
         resolve();
       });
 
@@ -101,7 +95,6 @@ const startHttpServer = async (): Promise<void> => {
       // Configure server settings
       if (server) {
         server.timeout = SERVER_TIMEOUT;
-        console.log(`  ⏱️ Server timeout set to ${SERVER_TIMEOUT}ms`);
 
         // Handle runtime server errors
         server.on('error', error => {
@@ -148,7 +141,6 @@ const performHealthCheck = async (): Promise<boolean> => {
  * Start periodic health monitoring
  */
 const startHealthMonitoring = (): void => {
-  console.log('🏥 Starting health monitoring...');
 
   healthCheckTimer = setInterval(() => {
     performHealthCheck()
@@ -162,7 +154,6 @@ const startHealthMonitoring = (): void => {
       });
   }, HEALTH_CHECK_INTERVAL);
 
-  console.log('✅ Health monitoring started');
 };
 
 /**
@@ -172,7 +163,6 @@ const stopHealthMonitoring = (): void => {
   if (healthCheckTimer) {
     clearInterval(healthCheckTimer);
     healthCheckTimer = null;
-    console.log('🛑 Health monitoring stopped');
   }
 };
 
@@ -182,7 +172,6 @@ const stopHealthMonitoring = (): void => {
 const closeHttpServer = async (): Promise<void> => {
   if (!server) return;
   await realtimeService.close();
-  console.log('🔒 HTTP and Socket.IO servers closed');
   server = null;
 };
 
@@ -190,7 +179,6 @@ const closeHttpServer = async (): Promise<void> => {
  * Perform graceful shutdown
  */
 const performGracefulShutdown = async (): Promise<void> => {
-  console.log('🛑 Starting graceful shutdown...');
 
   const shutdownSteps = [
     { name: 'Stop health monitoring', action: stopHealthMonitoring },
@@ -200,9 +188,7 @@ const performGracefulShutdown = async (): Promise<void> => {
 
   for (const step of shutdownSteps) {
     try {
-      console.log(`🔄 ${step.name}...`);
       step.action();
-      console.log(`✅ ${step.name} completed`);
     } catch (error) {
       console.error(`❌ Failed to ${step.name}:`, error);
       // Continue with other shutdown steps
@@ -215,12 +201,10 @@ const performGracefulShutdown = async (): Promise<void> => {
  */
 const gracefulShutdown = async (): Promise<void> => {
   if (isShuttingDown) {
-    console.log('⏳ Shutdown already in progress...');
     return;
   }
 
   isShuttingDown = true;
-  console.log('📥 Received shutdown signal...');
 
   const shutdownPromise = performGracefulShutdown();
   const timeoutPromise = new Promise<never>((_, reject) => {
@@ -231,11 +215,9 @@ const gracefulShutdown = async (): Promise<void> => {
 
   try {
     await Promise.race([shutdownPromise, timeoutPromise]);
-    console.log('✅ Graceful shutdown completed');
     process.exit(0);
   } catch (error) {
     console.error('❌ Shutdown error:', error);
-    console.log('🚨 Forcing process exit...');
     process.exit(1);
   }
 };
@@ -244,14 +226,12 @@ const gracefulShutdown = async (): Promise<void> => {
  * Setup process signal handlers
  */
 const setupSignalHandlers = (): void => {
-  console.log('🛡️ Setting up signal handlers...');
 
   // Handle termination signals
   const signals: NodeJS.Signals[] = ['SIGTERM', 'SIGINT', 'SIGUSR2'];
 
   signals.forEach(signal => {
     process.on(signal, () => {
-      console.log(`📥 Received ${signal} signal`);
       gracefulShutdown().catch(() => {
         process.exit(1);
       });
@@ -274,7 +254,6 @@ const setupSignalHandlers = (): void => {
     });
   });
 
-  console.log('✅ Signal handlers registered');
 };
 
 /**
@@ -282,56 +261,34 @@ const setupSignalHandlers = (): void => {
  */
 const startServer = async (): Promise<void> => {
   try {
-    console.log('🚀 Starting server initialization...');
 
     // Step 1: Validate environment
-    console.log('🔍 Step 1: Validating environment...');
     validateEnvironment();
 
     // Step 2: Initialize database
-    console.log('🗄️ Step 2: Initializing database...');
     await initializeDatabase();
 
     // Step 3: Start HTTP server
-    console.log('🌐 Step 3: Starting HTTP server...');
     await startHttpServer();
 
     // Step 4: Start health monitoring
-    console.log('🏥 Step 4: Starting health monitoring...');
     startHealthMonitoring();
 
     // Step 5: Setup signal handlers
-    console.log('🛡️ Step 5: Setting up signal handlers...');
     setupSignalHandlers();
 
     // Server started successfully
-    console.log('');
-    console.log('🎉 ================================');
-    console.log('✅ SERVER STARTED SUCCESSFULLY!');
-    console.log('🎉 ================================');
-    console.log(`📊 Environment: ${config.NODE_ENV}`);
-    console.log(`🌐 Server URL: http://localhost:${config.PORT}`);
-    console.log(`🗄️ Database: ${isDatabaseConnected() ? 'Connected' : 'Disconnected'}`);
-    console.log('================================');
-    console.log('');
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
     const errorStack = error instanceof Error ? error.stack : '';
 
-    console.log('');
-    console.log('💥 ================================');
-    console.log('❌ SERVER STARTUP FAILED!');
-    console.log('💥 ================================');
-    console.error(`Error: ${errorMessage}`);
+    console.error(`❌ Server startup failed: ${errorMessage}`);
     if (errorStack) {
       console.error('Stack trace:');
       console.error(errorStack);
     }
-    console.log('================================');
-    console.log('');
 
     // Cleanup on startup failure
-    console.log('🧹 Cleaning up...');
     await performGracefulShutdown().catch(cleanupError => {
       console.error('❌ Cleanup error:', cleanupError);
     });

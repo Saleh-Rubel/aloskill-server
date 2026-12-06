@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 
 import { Queue } from 'bullmq';
 import type { EmailOptions } from '../types/mail.js';
-import redisConnection from './redisConnection.js';
+import redisConnection, { logQueueErrors } from './redisConnection.js';
 
 type EmailJobData = EmailOptions & { idempotencyKey: string };
 
@@ -18,14 +18,15 @@ export const emailQueue = new Queue<EmailJobData>(EMAIL_QUEUE_NAME, {
   },
 });
 
+logQueueErrors(emailQueue, 'email', redisConnection);
+
 export async function addEmailToQueue(email: EmailOptions): Promise<string> {
   const idempotencyKey = randomUUID();
-  const job = await emailQueue.add(
+  await emailQueue.add(
     'sendEmail',
     { ...email, idempotencyKey },
     { jobId: idempotencyKey }
   );
 
-  console.info('[email] queued', { jobId: job.id });
   return idempotencyKey;
 }

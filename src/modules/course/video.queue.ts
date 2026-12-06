@@ -1,5 +1,5 @@
 import { Queue } from 'bullmq';
-import redis from '../../emails/redisConnection.js';
+import redis, { logQueueErrors } from '../../emails/redisConnection.js';
 
 export const VIDEO_HEARTBEAT_KEY = 'videoHosting:worker:heartbeat';
 export type VideoTask = { id: string; kind: 'upload' | 'playlist' | 'cleanup' };
@@ -10,6 +10,8 @@ export const videoQueue = new Queue<VideoTask>('videoHosting', {
     removeOnComplete: true, removeOnFail: { count: 1000 },
   },
 });
+
+logQueueErrors(videoQueue, 'video', redis);
 
 export async function enqueueVideoUpload(id: string): Promise<void> {
   const jobId = `upload-${id}`;

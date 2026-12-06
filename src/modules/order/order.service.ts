@@ -577,7 +577,6 @@ const createPayment = async (req: Request) => {
 
 const validateIPN = async (req: Request) => {
   // const { tran_id, val_id } = await req.body;
-  console.log('IPN req data from ssl : ', await req.body);
   const bodyData = req.body as {
     val_id: string;
     status: string;
@@ -588,7 +587,7 @@ const validateIPN = async (req: Request) => {
   }
 
   if (bodyData.status !== 'VALID') {
-    const updateOrderStatus = await executeDbOperation(async prisma => {
+    await executeDbOperation(async prisma => {
       return await prisma.$transaction(async tx => {
         const updatedOrder = await tx.order.update({
           where: { id: bodyData.val_id },
@@ -611,7 +610,6 @@ const validateIPN = async (req: Request) => {
         });
       });
     });
-    console.log('Update Order Status for failed/cancelled: ', updateOrderStatus);
     return;
   }
 
@@ -623,7 +621,6 @@ const validateIPN = async (req: Request) => {
     throw new Error('Failed to verify transaction');
   }
   const verifyData = await verifyTxn.json();
-  console.log('IPN verify data from ssl : ', verifyData);
 
   const { status, tran_id, val_id, amount, store_amount } = verifyData as {
     status: string;
@@ -633,7 +630,7 @@ const validateIPN = async (req: Request) => {
     store_amount: number;
   };
 
-  const updateOrderStatus = await executeDbOperation(async prisma => {
+  await executeDbOperation(async prisma => {
     return await prisma.$transaction(async tx => {
       if (status === 'VALID' || status === 'VALIDATED') {
         await tx.$queryRaw`SELECT id FROM orders WHERE id = ${tran_id} FOR UPDATE`;
@@ -713,7 +710,6 @@ const validateIPN = async (req: Request) => {
     });
   });
 
-  console.log('Update Order Status: ', updateOrderStatus);
   if (status === 'VALID' || status === 'VALIDATED') {
     await notifyOrder(
       tran_id,
@@ -727,7 +723,6 @@ const validateIPN = async (req: Request) => {
 // for uddoktapay payment gateway Start
 
 const createOrderWithUDDOKTAPAY = async (req: Request) => {
-  console.log('hit the uddoktapay');
   const data = req.body as UddoktapayPayload['body'];
   const user = req.user;
   const shippingDetails = data.shippingDetails;

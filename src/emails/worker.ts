@@ -9,16 +9,9 @@ const workerConnection = createRedisConnection('worker');
 
 export const emailWorker = new Worker<EmailJobData>(
   EMAIL_QUEUE_NAME,
-  async job => {
+  job => {
     const provider = getMailProvider();
-    const result = await provider.sendEmail(job.data);
-
-    console.info('[email] accepted by provider', {
-      jobId: job.id,
-      providerMessageId: result.id,
-    });
-
-    return result;
+    return provider.sendEmail(job.data);
   },
   {
     connection: workerConnection,
@@ -40,17 +33,15 @@ emailWorker.on('error', error => {
 
 let shuttingDown = false;
 
-async function shutdown(signal: string): Promise<void> {
+async function shutdown(): Promise<void> {
   if (shuttingDown) {
     return;
   }
   shuttingDown = true;
-
-  console.info('[email] worker shutting down', { signal });
   await emailWorker.close();
   await workerConnection.quit();
   await redisConnection.quit();
 }
 
-process.once('SIGTERM', () => void shutdown('SIGTERM'));
-process.once('SIGINT', () => void shutdown('SIGINT'));
+process.once('SIGTERM', () => void shutdown());
+process.once('SIGINT', () => void shutdown());

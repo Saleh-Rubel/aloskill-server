@@ -4,7 +4,6 @@ import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { generalLimiter, securityMiddlewares, speedLimiter } from './middleware/security.js';
 import { sanitizeInput } from './middleware/validation.js';
 import router from './routes/index.js';
-import { logger } from './utils/logger.js';
 import { trackDevice } from './middleware/deviceTracker.js';
 import { maintenanceGuard } from './modules/settings/siteGuards.js';
 // import { trackActivity } from './middleware/activityTracker.js';
@@ -14,7 +13,6 @@ const app = express();
 
 // Health check endpoint
 app.get('/health', (req, res) => {
-  logger.info('Health checking.....');
   res.status(200).json({
     status: 'OK',
     timestamp: new Date().toISOString(),

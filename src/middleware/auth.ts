@@ -88,7 +88,6 @@ export const authenticate = (options: AuthOptions = {}): RequestHandler => {
 
 export const verifyAccessToken = (req: Request, res: Response, next: NextFunction) => {
   const authHeader = req.headers.authorization;
-  console.log('Authorization header:', authHeader);
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
     return res.status(401).json({ message: 'Unauthorized: Missing or malformed token' });
   }
@@ -101,9 +100,7 @@ export const verifyAccessToken = (req: Request, res: Response, next: NextFunctio
       email: string;
       role: string;
     };
-    console.log('Decoded token:', decoded);
     (req as any).user = decoded; // Attach decoded user info to the request
-    console.log('User after decoding:', (req as any).user);
     next(); // Proceed to the next handler
   } catch (err) {
     console.error('JWT verification failed:', err);

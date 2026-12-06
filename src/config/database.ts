@@ -51,8 +51,10 @@ let prismaClient: LoggedPrismaClient | null = null;
 let connectionState: ConnectionState = 'disconnected';
 
 // Configuration with defaults
+// Query logging prints every SQL statement and slows each request, so it is
+// off unless DB_LOG_QUERIES=true is set for a debugging session.
 const defaultConfig: DatabaseConfig = {
-  log: ['error', 'warn', 'info', 'query'],
+  log: process.env.DB_LOG_QUERIES === 'true' ? ['error', 'warn', 'query'] : ['error', 'warn'],
   errorFormat: 'pretty',
 };
 
@@ -86,10 +88,17 @@ const getConfig = (customConfig?: Partial<DatabaseConfig>): DatabaseConfig => {
 /**
  * Create a timeout promise
  */
-const createTimeoutPromise = <T>(ms: number, message: string): Promise<T> => {
-  return new Promise((_, reject) => {
-    setTimeout(() => reject(new Error(message)), ms);
+const withTimeout = async <T>(work: Promise<T>, ms: number, message: string): Promise<T> => {
+  let timer: NodeJS.Timeout | undefined;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error(message)), ms);
   });
+  try {
+    return await Promise.race([work, timeout]);
+  } finally {
+    // Clear the timer so finished queries do not leave a 30-second timer behind.
+    clearTimeout(timer);
+  }
 };
 
 /**
@@ -99,12 +108,6 @@ const setupEventListeners = (client: LoggedPrismaClient, config: DatabaseConfig)
   if (config.log.includes('query')) {
     client.$on('query', event => {
       console.debug(`🔍 Query: ${event.query} - Duration: ${event.duration}ms`);
-    });
-  }
-
-  if (config.log.includes('info')) {
-    client.$on('info', event => {
-      console.info(`ℹ️ Database Info: ${event.message}`);
     });
   }
 
@@ -199,10 +202,11 @@ export const executeDbOperation = async <T>(
   }
 
   try {
-    return await Promise.race([
+    return await withTimeout(
       operation(prismaClient),
-      createTimeoutPromise<T>(defaultOptions.queryTimeout, `${operationName} timeout`),
-    ]);
+      defaultOptions.queryTimeout,
+      `${operationName} timeout`
+    );
   } catch (error) {
     const dbError = toError(error);
 
