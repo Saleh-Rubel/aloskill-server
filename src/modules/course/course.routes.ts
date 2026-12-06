@@ -1,6 +1,7 @@
 import express from 'express';
 import multer from 'multer';
 import {
+  optionalAuth,
   requireAdmin,
   requireAuth,
   requireInstructor,
@@ -63,7 +64,7 @@ router.get(
 
 router.get('/student/allCourses', requireStudent, courseController.getAllCoursesForStudent);
 
-router.get('/public/allCourses', courseController.getAllCoursesForPublic);
+router.get('/public/allCourses', optionalAuth, courseController.getAllCoursesForPublic);
 
 router.get(
   '/admin/student-view',

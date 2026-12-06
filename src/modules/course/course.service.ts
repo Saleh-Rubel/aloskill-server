@@ -911,6 +911,9 @@ const getAllCoursesForStudent = async (req: Request) => {
 
 const getAllCoursesForPublic = async (req: Request) => {
   const { isHome } = req.query;
+  // Signed-in visitors see only their own enrollment (for the "Enrolled" badge);
+  // anonymous visitors see none, so the public list never exposes other users' ids.
+  const viewerId = typeof req.user?.id === 'string' ? req.user.id : null;
   const getCourses = await executeDbOperation(async prisma => {
     return await prisma.course.findMany({
       where: {
@@ -964,6 +967,8 @@ const getAllCoursesForPublic = async (req: Request) => {
           },
         },
         enrollments: {
+          // `id: ''` matches nothing, so anonymous requests get an empty list.
+          where: viewerId ? { userId: viewerId } : { id: '' },
           select: {
             userId: true,
           },
@@ -972,9 +977,7 @@ const getAllCoursesForPublic = async (req: Request) => {
     });
   }, 'Get All Associated Courses for Public view');
 
-  if (getCourses.length === 0) {
-    throw new Error('No Courses Found');
-  }
+  // An empty catalogue is a valid answer, not a server error.
   return getCourses;
 };
 
