@@ -5,9 +5,13 @@
  * existing admin working). Only full-access admins can change this, and
  * nobody can restrict their own account, so the panel can't be locked out.
  */
+import crypto from 'crypto';
 import { type Request } from 'express';
 import { z } from 'zod';
 import { executeDbOperation } from '../../config/database.js';
+import { MailService } from '../../emails/mailService.js';
+import resetPasswordTemplate from '../../emails/templates/resetPassword.js';
+import { hash, verifyHash } from '../../utils/hashing.js';
 import {
   ADMIN_PERMISSIONS,
   type AdminPermission,
@@ -25,6 +29,17 @@ const UpdateAccessSchema = z.object({
   fullAccess: z.boolean(),
   permissions: z.array(z.enum(permissionKeys)).max(permissionKeys.length).default([]),
 });
+
+const AddAdminSchema = z.object({
+  email: z.email('Enter a valid email address').max(254),
+  // The signed-in admin's own password: a stolen or unattended session alone
+  // can't create new admins.
+  currentPassword: z.string().min(1, 'Enter your own password to confirm').max(128),
+  fullAccess: z.boolean().default(true),
+  permissions: z.array(z.enum(permissionKeys)).max(permissionKeys.length).default([]),
+});
+
+const INVITE_LINK_TTL_MS = 24 * 60 * 60 * 1000;
 
 const catalog = () => permissionKeys.map(key => ({ key, label: ADMIN_PERMISSIONS[key] }));
 
@@ -124,4 +139,109 @@ const update = catchAsync(async (req, res) => {
   ResponseHandler.ok(res, 'Admin access updated', result);
 });
 
-export const adminTeamController = { myAccess, list, update };
+/**
+ * Add an admin by email. An existing account gets the ADMIN role and keeps its
+ * password. A new email gets a fresh, verified account and a "set your
+ * password" email (valid 24 hours). Full-access admins only, and they must
+ * confirm with their own password.
+ */
+const add = catchAsync(async (req, res) => {
+  await assertFullAccess(req);
+  const body = AddAdminSchema.parse(req.body);
+  const email = body.email.trim().toLowerCase();
+  const permissions = [...new Set(body.permissions)];
+  if (!body.fullAccess && permissions.length === 0) {
+    throw new AppError('Pick at least one area, or give full access.', 400);
+  }
+
+  const me = await executeDbOperation(prisma =>
+    prisma.user.findFirst({
+      where: { email: actor(req).email ?? '', deletedAt: null },
+      select: { id: true, password: true },
+    })
+  );
+  if (!me?.password || !(await verifyHash(body.currentPassword, me.password))) {
+    throw new AppError('Your password is not correct.', 400);
+  }
+
+  const inviteToken = crypto.randomBytes(48).toString('hex');
+  const result = await executeDbOperation(prisma =>
+    prisma.$transaction(async tx => {
+      const admin = await requireAdmin(tx, actor(req).email);
+      const existing = await tx.user.findFirst({
+        where: { email: { equals: email, mode: 'insensitive' } },
+        include: { assignedRole: true },
+      });
+
+      let userId: string;
+      let created = false;
+      if (existing) {
+        if (existing.deletedAt) {throw new AppError('This email belongs to a deleted account.', 409);}
+        if (existing.status === 'SUSPENDED') {throw new AppError('This account is suspended. Reactivate it first.', 409);}
+        if (existing.assignedRole.some(role => role.role === 'ADMIN')) {
+          throw new AppError('This person is already an admin.', 409);
+        }
+        await tx.userRoleAssignment.create({ data: { userId: existing.id, role: 'ADMIN', grantedById: admin.id } });
+        userId = existing.id;
+      } else {
+        const user = await tx.user.create({
+          data: {
+            email,
+            // Nobody knows this password; the invite email sets a real one.
+            password: await hash(crypto.randomBytes(32).toString('hex')),
+            isEmailVerified: true,
+            status: 'ACTIVE',
+            passwordResetTokenHash: inviteToken,
+            passwordResetExpires: new Date(Date.now() + INVITE_LINK_TTL_MS),
+            assignedRole: { create: { role: 'ADMIN', grantedById: admin.id } },
+          },
+          select: { id: true },
+        });
+        userId = user.id;
+        created = true;
+      }
+
+      if (!body.fullAccess) {
+        await tx.adminAccess.create({ data: { userId, permissions, updatedById: admin.id } });
+      }
+      await tx.auditLog.create({
+        data: {
+          userId: admin.id,
+          action: created ? 'ADMIN_CREATED' : 'ADMIN_ROLE_GRANTED',
+          entityType: 'USER',
+          entityId: userId,
+          changesAfter: { email, fullAccess: body.fullAccess, permissions: body.fullAccess ? null : permissions },
+        },
+      });
+      return { userId, created, hasPassword: !!existing?.password };
+    })
+  );
+  clearAdminAccessCache();
+
+  let inviteEmailSent = false;
+  if (result.created) {
+    try {
+      // Don't hold the request if the mail queue is unreachable.
+      await Promise.race([
+        MailService.sendEmail(email, 'You have been added as an Aloskill admin', resetPasswordTemplate, {
+          name: email,
+          resetLink: `${process.env.FRONTEND_URL}/auth/reset-password?id=${result.userId}&token=${inviteToken}`,
+        }),
+        new Promise((_resolve, reject) => setTimeout(() => reject(new Error('mail timeout')), 8000)),
+      ]);
+      inviteEmailSent = true;
+    } catch {
+      inviteEmailSent = false;
+    }
+  }
+
+  ResponseHandler.created(res, result.created ? 'Admin account created' : 'Admin added', {
+    userId: result.userId,
+    created: result.created,
+    inviteEmailSent,
+    // An existing Google-only account has no password for the admin sign-in yet.
+    needsPassword: !result.created && !result.hasPassword,
+  });
+});
+
+export const adminTeamController = { myAccess, list, update, add };

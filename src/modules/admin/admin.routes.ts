@@ -12,6 +12,7 @@ router.get('/nav-counts', adminController.navCounts);
 router.get('/dashboard', adminController.adminDashboard);
 router.get('/me/access', adminTeamController.myAccess);
 router.get('/team', adminTeamController.list);
+router.post('/team', adminTeamController.add);
 router.patch('/team/:userId', adminTeamController.update);
 router.get('/courses', adminController.adminCourses);
 router.patch('/courses/:courseId/action', adminController.adminCourseAction);
