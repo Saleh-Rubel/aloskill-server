@@ -1,7 +1,7 @@
 import { registrationGuard } from '../settings/siteGuards.js';
 import express from 'express';
 import { verifyGoogleIdentity } from '../../middleware/googleIdentity.js';
-import { authLimiter } from '../../middleware/security.js';
+import { adminLoginLimiter, authLimiter } from '../../middleware/security.js';
 import { validate } from '../../middleware/validation.js';
 import {
   forgotSchema,
@@ -22,7 +22,12 @@ router.use(authLimiter);
 
 //routes
 router.post('/login', validate(loginSchema), verifyGoogleIdentity, authController.loginUser);
-router.post('/admin-login', validate(loginAdminSchema), authController.loginAdmin);
+router.post(
+  '/admin-login',
+  validate(loginAdminSchema),
+  adminLoginLimiter,
+  authController.loginAdmin
+);
 router.post(
   '/register',
   registrationGuard,

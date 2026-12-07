@@ -57,6 +57,30 @@ export const authLimiter = rateLimit({
   standardHeaders: true,
 });
 
+// Admin sign-in attempts per email address. Logins reach the API from the
+// Next.js server, so the IP-based limits above see one address for everyone;
+// counting per email still caps guessing against a single admin account.
+// It answers exactly like the account lock in authService.loginAdmin, and kicks
+// in first, so an unknown email and a real admin look the same.
+export const adminLoginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 4,
+  skipSuccessfulRequests: true,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (req: Request) => {
+    const email: unknown = (req.body as { email?: unknown } | undefined)?.email;
+    return `admin-login:${typeof email === 'string' ? email.trim().toLowerCase() : ''}`;
+  },
+  handler: (_req, res) => {
+    res.status(429).json({
+      success: false,
+      message: 'Too many failed attempts. Please try again later.',
+      timestamp: new Date().toISOString(),
+    });
+  },
+});
+
 // Request slowing down (gradual response delay)
 export const speedLimiter = slowDown({
   windowMs: 15 * 60 * 1000,
