@@ -436,8 +436,9 @@ const burnPasswordCheck = async (password: string): Promise<void> => {
 const recordAdminLoginAudit = async (
   userId: string,
   action: 'ADMIN_LOGIN_SUCCESS' | 'ADMIN_LOGIN_FAILED' | 'ADMIN_LOGIN_LOCKED',
-  deviceData: DeviceInfo | undefined
+  req: Request
 ): Promise<void> => {
+  const deviceData = req.deviceInfo;
   await executeDbOperation(
     prisma =>
       prisma.auditLog.create({
@@ -446,8 +447,8 @@ const recordAdminLoginAudit = async (
           action,
           entityType: 'USER',
           entityId: userId,
-          ipAddress: deviceData?.ipAddress ?? null,
-          userAgent: deviceData?.userAgent?.slice(0, 500) ?? null,
+          ipAddress: req.trustedClientIp ?? deviceData?.ipAddress ?? null,
+          userAgent: (req.trustedClientUserAgent ?? deviceData?.userAgent)?.slice(0, 500) ?? null,
         },
       }),
     'Admin login audit'
@@ -510,7 +511,7 @@ const loginAdmin = async (req: Request) => {
         },
       });
     }, 'update Admin');
-    await recordAdminLoginAudit(user.id, locks ? 'ADMIN_LOGIN_LOCKED' : 'ADMIN_LOGIN_FAILED', deviceData);
+    await recordAdminLoginAudit(user.id, locks ? 'ADMIN_LOGIN_LOCKED' : 'ADMIN_LOGIN_FAILED', req);
 
     if (locks) {
       throw new AppError('Too many failed attempts. Please try again later.', 429);
@@ -642,7 +643,7 @@ const loginAdmin = async (req: Request) => {
     });
   }, 'Update Credentials Admin');
 
-  await recordAdminLoginAudit(user.id, 'ADMIN_LOGIN_SUCCESS', deviceData);
+  await recordAdminLoginAudit(user.id, 'ADMIN_LOGIN_SUCCESS', req);
   const { updatedUser } = result;
 
   return {

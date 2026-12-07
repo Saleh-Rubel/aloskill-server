@@ -1,6 +1,6 @@
 import cors from 'cors';
 import type { Request, RequestHandler } from 'express';
-import rateLimit from 'express-rate-limit';
+import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import slowDown from 'express-slow-down';
 import helmet from 'helmet';
 import { config } from '../config/env.js';
@@ -31,7 +31,16 @@ const isLoopback = (req: Request): boolean => {
   return LOOPBACK_IPS.has(req.ip ?? '') || LOOPBACK_IPS.has(ip) || PRIVATE_IPV4.test(ip);
 };
 
+/**
+ * Rate-limit key: the visitor's IP that our Next.js server forwarded (see
+ * trustedClient), else the connecting IP. Without this every login from the
+ * website counts against one shared bucket, the Next.js server's address.
+ */
+const visitorKey = (req: Request): string =>
+  ipKeyGenerator(req.trustedClientIp ?? req.ip ?? 'unknown');
+
 export const generalLimiter = rateLimit({
+  keyGenerator: visitorKey,
   windowMs: 15 * 60 * 1000,
   max: 100,
   message: {
@@ -48,6 +57,7 @@ export const generalLimiter = rateLimit({
 
 // Stricter limits for authentication endpoints
 export const authLimiter = rateLimit({
+  keyGenerator: visitorKey,
   windowMs: 15 * 60 * 1000,
   max: 50,
   message: {
