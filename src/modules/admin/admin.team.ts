@@ -21,6 +21,7 @@ import {
 import { AppError } from '../../middleware/errorHandler.js';
 import catchAsync from '../../utils/asyncHandler.js';
 import ResponseHandler from '../../utils/response.js';
+import { endSessions } from './admin.security.js';
 import { requireAdmin } from './admin.service.js';
 
 const permissionKeys = Object.keys(ADMIN_PERMISSIONS) as [AdminPermission, ...AdminPermission[]];
@@ -37,6 +38,10 @@ const AddAdminSchema = z.object({
   currentPassword: z.string().min(1, 'Enter your own password to confirm').max(128),
   fullAccess: z.boolean().default(true),
   permissions: z.array(z.enum(permissionKeys)).max(permissionKeys.length).default([]),
+});
+
+const RemoveAdminSchema = z.object({
+  currentPassword: z.string().min(1, 'Enter your own password to confirm').max(128),
 });
 
 const INVITE_LINK_TTL_MS = 24 * 60 * 60 * 1000;
@@ -154,15 +159,7 @@ const add = catchAsync(async (req, res) => {
     throw new AppError('Pick at least one area, or give full access.', 400);
   }
 
-  const me = await executeDbOperation(prisma =>
-    prisma.user.findFirst({
-      where: { email: actor(req).email ?? '', deletedAt: null },
-      select: { id: true, password: true },
-    })
-  );
-  if (!me?.password || !(await verifyHash(body.currentPassword, me.password))) {
-    throw new AppError('Your password is not correct.', 400);
-  }
+  await assertOwnPassword(req, body.currentPassword);
 
   const inviteToken = crypto.randomBytes(48).toString('hex');
   const result = await executeDbOperation(prisma =>
@@ -244,4 +241,75 @@ const add = catchAsync(async (req, res) => {
   });
 });
 
-export const adminTeamController = { myAccess, list, update, add };
+/** Confirms the signed-in admin's own password before a team change. */
+const assertOwnPassword = async (req: Request, password: string) => {
+  const me = await executeDbOperation(prisma =>
+    prisma.user.findFirst({
+      where: { email: actor(req).email ?? '', deletedAt: null },
+      select: { id: true, password: true },
+    })
+  );
+  if (!me?.password || !(await verifyHash(password, me.password))) {
+    throw new AppError('Your password is not correct.', 400);
+  }
+};
+
+/**
+ * Take admin rights away. Their admin sessions are signed out at once. The
+ * account itself stays: if admin was its only role it becomes a plain student
+ * account, so nothing they made is lost and they can be added back later.
+ * Nobody can remove themselves, and the last full-access admin can't go.
+ */
+const remove = catchAsync(async (req, res) => {
+  await assertFullAccess(req);
+  const userId = z.string().uuid().parse(req.params.userId);
+  const body = RemoveAdminSchema.parse(req.body ?? {});
+  await assertOwnPassword(req, body.currentPassword);
+
+  const result = await executeDbOperation(prisma =>
+    prisma.$transaction(async tx => {
+      const me = await requireAdmin(tx, actor(req).email);
+      if (me.id === userId) {
+        throw new AppError('You cannot remove yourself. Ask another full-access admin.', 400);
+      }
+      const target = await tx.user.findFirst({
+        where: { id: userId, deletedAt: null, assignedRole: { some: { role: 'ADMIN' } } },
+        select: { id: true, email: true, assignedRole: { select: { role: true } }, adminAccess: { select: { permissions: true } } },
+      });
+      if (!target) {throw new AppError('Admin not found.', 404);}
+
+      if (!target.adminAccess) {
+        const fullAccessAdmins = await tx.user.count({
+          where: { deletedAt: null, status: 'ACTIVE', assignedRole: { some: { role: 'ADMIN' } }, adminAccess: null },
+        });
+        if (fullAccessAdmins <= 1) {
+          throw new AppError('This is the last admin with full access, so it cannot be removed.', 400);
+        }
+      }
+
+      await tx.userRoleAssignment.deleteMany({ where: { userId, role: 'ADMIN' } });
+      await tx.adminAccess.deleteMany({ where: { userId } });
+      const otherRoles = target.assignedRole.filter(role => role.role !== 'ADMIN');
+      if (otherRoles.length === 0) {
+        await tx.userRoleAssignment.create({ data: { userId, role: 'STUDENT', grantedById: me.id } });
+      }
+      const endedSessions = await endSessions(tx, { userId });
+
+      await tx.auditLog.create({
+        data: {
+          userId: me.id,
+          action: 'ADMIN_REMOVED',
+          entityType: 'USER',
+          entityId: userId,
+          changesBefore: { email: target.email, fullAccess: !target.adminAccess, permissions: target.adminAccess?.permissions ?? null },
+          changesAfter: { roles: otherRoles.length ? otherRoles.map(role => role.role) : ['STUDENT'], endedSessions },
+        },
+      });
+      return { userId, email: target.email, endedSessions };
+    })
+  );
+  clearAdminAccessCache();
+  ResponseHandler.ok(res, 'Admin removed', result);
+});
+
+export const adminTeamController = { myAccess, list, update, add, remove };
