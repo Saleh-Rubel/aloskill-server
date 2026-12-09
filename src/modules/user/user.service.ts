@@ -724,6 +724,8 @@ const getAdminInstructors = async (req: Request) =>
             ratingAverage: true,
             ratingCount: true,
             createdAt: true,
+            slug: true,
+            specialties: { select: { specialty: true, status: true } },
             user: { select: { email: true, status: true, avatarUrl: true } },
             ownedCourses: {
               where: { deletedAt: null },
