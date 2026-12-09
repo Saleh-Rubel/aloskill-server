@@ -507,7 +507,15 @@ model InstructorProfile {
   displayName String
   DOB         DateTime
   gender      Gender
-  nationality String
+  nationality String?
+
+  //== Public creator page
+  slug          String? @unique @db.VarChar(40)
+  headline      String? @db.VarChar(120)
+  coverImageUrl String?
+  slugChangedAt DateTime?
+  /// Earlier slugs; their links redirect here and nobody else can take them.
+  previousSlugs String[] @default([])
 
   //== Contact Info
   encryptedPhone String
@@ -522,14 +530,15 @@ model InstructorProfile {
   currentOrg     String?
 
   //== Course Info
-  proposedCourseCategory String
-  courseLevel            CourseLevel
-  courseType             CourseType
+  // Required only for the INSTRUCTOR specialty; authors and makers leave them empty.
+  proposedCourseCategory String?
+  courseLevel            CourseLevel?
+  courseType             CourseType?
 
   //== Content & Teaching Skills
   teachingExperience   Decimal?         @default(0) @db.Decimal(5, 2)
-  prevTeachingApproach TeachingApproach
-  language             TeachingLanguage
+  prevTeachingApproach TeachingApproach?
+  language             TeachingLanguage?
   demoVideo            String?
 
   //== Others Info
@@ -557,6 +566,7 @@ model InstructorProfile {
   ownedCourses      Course[]           @relation("CourseOwner")
   courseInstructors CourseInstructor[]
   authorProfile     BookAuthor?
+  specialties       CreatorSpecialty[]
 
   @@index([userId])
   @@index([status])
@@ -565,6 +575,32 @@ model InstructorProfile {
   @@index([userId, status, deletedAt])
   @@index([displayName, status, deletedAt])
   @@map("instructor_profiles")
+}
+
+enum CreatorSpecialtyType {
+  INSTRUCTOR
+  AUTHOR
+  MAKER
+}
+
+/// What a creator publishes. Approved per specialty; the INSTRUCTOR role still gates uploads.
+model CreatorSpecialty {
+  id           String               @id @default(uuid())
+  profileId    String
+  profile      InstructorProfile    @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  specialty    CreatorSpecialtyType
+  status       ApplicationStatus    @default(PENDING)
+  /// Form answers for this specialty (book genres and works, product samples). Shown to admins only.
+  answers      Json?
+  reviewNote   String?              @db.VarChar(1000)
+  reviewedById String?
+  reviewedAt   DateTime?
+  createdAt    DateTime             @default(now())
+  updatedAt    DateTime             @updatedAt
+
+  @@unique([profileId, specialty])
+  @@index([specialty, status])
+  @@map("creator_specialties")
 }
 
 model InstructorSkill {

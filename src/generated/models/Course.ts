@@ -1295,6 +1295,10 @@ export type EnumLanguageFieldUpdateOperationsInput = {
   set?: $Enums.Language
 }
 
+export type EnumCourseLevelFieldUpdateOperationsInput = {
+  set?: $Enums.CourseLevel
+}
+
 export type CourseCreateNestedOneWithoutCourseInstructorsInput = {
   create?: Prisma.XOR<Prisma.CourseCreateWithoutCourseInstructorsInput, Prisma.CourseUncheckedCreateWithoutCourseInstructorsInput>
   connectOrCreate?: Prisma.CourseCreateOrConnectWithoutCourseInstructorsInput

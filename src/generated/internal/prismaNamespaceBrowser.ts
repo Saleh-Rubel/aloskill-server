@@ -59,6 +59,7 @@ export const ModelName = {
   RolePermission: 'RolePermission',
   StudentProfile: 'StudentProfile',
   InstructorProfile: 'InstructorProfile',
+  CreatorSpecialty: 'CreatorSpecialty',
   InstructorSkill: 'InstructorSkill',
   SocialLink: 'SocialLink',
   VideoUploadJob: 'VideoUploadJob',
@@ -280,6 +281,11 @@ export const InstructorProfileScalarFieldEnum = {
   DOB: 'DOB',
   gender: 'gender',
   nationality: 'nationality',
+  slug: 'slug',
+  headline: 'headline',
+  coverImageUrl: 'coverImageUrl',
+  slugChangedAt: 'slugChangedAt',
+  previousSlugs: 'previousSlugs',
   encryptedPhone: 'encryptedPhone',
   phoneLastFour: 'phoneLastFour',
   address: 'address',
@@ -314,6 +320,22 @@ export const InstructorProfileScalarFieldEnum = {
 } as const
 
 export type InstructorProfileScalarFieldEnum = (typeof InstructorProfileScalarFieldEnum)[keyof typeof InstructorProfileScalarFieldEnum]
+
+
+export const CreatorSpecialtyScalarFieldEnum = {
+  id: 'id',
+  profileId: 'profileId',
+  specialty: 'specialty',
+  status: 'status',
+  answers: 'answers',
+  reviewNote: 'reviewNote',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CreatorSpecialtyScalarFieldEnum = (typeof CreatorSpecialtyScalarFieldEnum)[keyof typeof CreatorSpecialtyScalarFieldEnum]
 
 
 export const InstructorSkillScalarFieldEnum = {

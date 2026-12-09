@@ -1,3 +1,7 @@
+import { ReviewSpecialtySchema } from '../creator/creator.logic.js';
+import { creatorService } from '../creator/creator.service.js';
+import catchAsync from '../../utils/asyncHandler.js';
+import ResponseHandler from '../../utils/response.js';
 import express from 'express';
 import { requireAdmin, requireInstructor, requireStudent } from '../../middleware/auth.js';
 import { generalLimiter } from '../../middleware/security.js';
@@ -97,6 +101,15 @@ router.patch(
   requireAdmin,
   validate(adminInstructorActionSchema),
   userController.updateAdminInstructor
+);
+
+router.patch(
+  '/admin/instructors/:profileId/specialties/:specialty',
+  requireAdmin,
+  validate(ReviewSpecialtySchema),
+  catchAsync(async (req, res) => {
+    ResponseHandler.ok(res, 'Specialty reviewed.', await creatorService.reviewSpecialty(req));
+  })
 );
 
 router.get('/instructor/me/settings', requireInstructor, userController.getInstructorSettings);

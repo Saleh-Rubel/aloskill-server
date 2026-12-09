@@ -64,6 +64,10 @@ export type InstructorProfileMinAggregateOutputType = {
   DOB: Date | null
   gender: $Enums.Gender | null
   nationality: string | null
+  slug: string | null
+  headline: string | null
+  coverImageUrl: string | null
+  slugChangedAt: Date | null
   encryptedPhone: string | null
   phoneLastFour: string | null
   address: string | null
@@ -107,6 +111,10 @@ export type InstructorProfileMaxAggregateOutputType = {
   DOB: Date | null
   gender: $Enums.Gender | null
   nationality: string | null
+  slug: string | null
+  headline: string | null
+  coverImageUrl: string | null
+  slugChangedAt: Date | null
   encryptedPhone: string | null
   phoneLastFour: string | null
   address: string | null
@@ -150,6 +158,11 @@ export type InstructorProfileCountAggregateOutputType = {
   DOB: number
   gender: number
   nationality: number
+  slug: number
+  headline: number
+  coverImageUrl: number
+  slugChangedAt: number
+  previousSlugs: number
   encryptedPhone: number
   phoneLastFour: number
   address: number
@@ -223,6 +236,10 @@ export type InstructorProfileMinAggregateInputType = {
   DOB?: true
   gender?: true
   nationality?: true
+  slug?: true
+  headline?: true
+  coverImageUrl?: true
+  slugChangedAt?: true
   encryptedPhone?: true
   phoneLastFour?: true
   address?: true
@@ -266,6 +283,10 @@ export type InstructorProfileMaxAggregateInputType = {
   DOB?: true
   gender?: true
   nationality?: true
+  slug?: true
+  headline?: true
+  coverImageUrl?: true
+  slugChangedAt?: true
   encryptedPhone?: true
   phoneLastFour?: true
   address?: true
@@ -309,6 +330,11 @@ export type InstructorProfileCountAggregateInputType = {
   DOB?: true
   gender?: true
   nationality?: true
+  slug?: true
+  headline?: true
+  coverImageUrl?: true
+  slugChangedAt?: true
+  previousSlugs?: true
   encryptedPhone?: true
   phoneLastFour?: true
   address?: true
@@ -438,7 +464,12 @@ export type InstructorProfileGroupByOutputType = {
   displayName: string
   DOB: Date
   gender: $Enums.Gender
-  nationality: string
+  nationality: string | null
+  slug: string | null
+  headline: string | null
+  coverImageUrl: string | null
+  slugChangedAt: Date | null
+  previousSlugs: string[]
   encryptedPhone: string
   phoneLastFour: string
   address: string
@@ -447,12 +478,12 @@ export type InstructorProfileGroupByOutputType = {
   experience: number
   expertise: string | null
   currentOrg: string | null
-  proposedCourseCategory: string
-  courseLevel: $Enums.CourseLevel
-  courseType: $Enums.CourseType
+  proposedCourseCategory: string | null
+  courseLevel: $Enums.CourseLevel | null
+  courseType: $Enums.CourseType | null
   teachingExperience: runtime.Decimal | null
-  prevTeachingApproach: $Enums.TeachingApproach
-  language: $Enums.TeachingLanguage
+  prevTeachingApproach: $Enums.TeachingApproach | null
+  language: $Enums.TeachingLanguage | null
   demoVideo: string | null
   bio: string
   website: string | null
@@ -504,7 +535,12 @@ export type InstructorProfileWhereInput = {
   displayName?: Prisma.StringFilter<"InstructorProfile"> | string
   DOB?: Prisma.DateTimeFilter<"InstructorProfile"> | Date | string
   gender?: Prisma.EnumGenderFilter<"InstructorProfile"> | $Enums.Gender
-  nationality?: Prisma.StringFilter<"InstructorProfile"> | string
+  nationality?: Prisma.StringNullableFilter<"InstructorProfile"> | string | null
+  slug?: Prisma.StringNullableFilter<"InstructorProfile"> | string | null
+  headline?: Prisma.StringNullableFilter<"InstructorProfile"> | string | null
+  coverImageUrl?: Prisma.StringNullableFilter<"InstructorProfile"> | string | null
+  slugChangedAt?: Prisma.DateTimeNullableFilter<"InstructorProfile"> | Date | string | null
+  previousSlugs?: Prisma.StringNullableListFilter<"InstructorProfile">
   encryptedPhone?: Prisma.StringFilter<"InstructorProfile"> | string
   phoneLastFour?: Prisma.StringFilter<"InstructorProfile"> | string
   address?: Prisma.StringFilter<"InstructorProfile"> | string
@@ -513,12 +549,12 @@ export type InstructorProfileWhereInput = {
   experience?: Prisma.IntFilter<"InstructorProfile"> | number
   expertise?: Prisma.StringNullableFilter<"InstructorProfile"> | string | null
   currentOrg?: Prisma.StringNullableFilter<"InstructorProfile"> | string | null
-  proposedCourseCategory?: Prisma.StringFilter<"InstructorProfile"> | string
-  courseLevel?: Prisma.EnumCourseLevelFilter<"InstructorProfile"> | $Enums.CourseLevel
-  courseType?: Prisma.EnumCourseTypeFilter<"InstructorProfile"> | $Enums.CourseType
+  proposedCourseCategory?: Prisma.StringNullableFilter<"InstructorProfile"> | string | null
+  courseLevel?: Prisma.EnumCourseLevelNullableFilter<"InstructorProfile"> | $Enums.CourseLevel | null
+  courseType?: Prisma.EnumCourseTypeNullableFilter<"InstructorProfile"> | $Enums.CourseType | null
   teachingExperience?: Prisma.DecimalNullableFilter<"InstructorProfile"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach?: Prisma.EnumTeachingApproachFilter<"InstructorProfile"> | $Enums.TeachingApproach
-  language?: Prisma.EnumTeachingLanguageFilter<"InstructorProfile"> | $Enums.TeachingLanguage
+  prevTeachingApproach?: Prisma.EnumTeachingApproachNullableFilter<"InstructorProfile"> | $Enums.TeachingApproach | null
+  language?: Prisma.EnumTeachingLanguageNullableFilter<"InstructorProfile"> | $Enums.TeachingLanguage | null
   demoVideo?: Prisma.StringNullableFilter<"InstructorProfile"> | string | null
   bio?: Prisma.StringFilter<"InstructorProfile"> | string
   website?: Prisma.StringNullableFilter<"InstructorProfile"> | string | null
@@ -543,6 +579,7 @@ export type InstructorProfileWhereInput = {
   ownedCourses?: Prisma.CourseListRelationFilter
   courseInstructors?: Prisma.CourseInstructorListRelationFilter
   authorProfile?: Prisma.XOR<Prisma.BookAuthorNullableScalarRelationFilter, Prisma.BookAuthorWhereInput> | null
+  specialties?: Prisma.CreatorSpecialtyListRelationFilter
 }
 
 export type InstructorProfileOrderByWithRelationInput = {
@@ -554,7 +591,12 @@ export type InstructorProfileOrderByWithRelationInput = {
   displayName?: Prisma.SortOrder
   DOB?: Prisma.SortOrder
   gender?: Prisma.SortOrder
-  nationality?: Prisma.SortOrder
+  nationality?: Prisma.SortOrderInput | Prisma.SortOrder
+  slug?: Prisma.SortOrderInput | Prisma.SortOrder
+  headline?: Prisma.SortOrderInput | Prisma.SortOrder
+  coverImageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  slugChangedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  previousSlugs?: Prisma.SortOrder
   encryptedPhone?: Prisma.SortOrder
   phoneLastFour?: Prisma.SortOrder
   address?: Prisma.SortOrder
@@ -563,12 +605,12 @@ export type InstructorProfileOrderByWithRelationInput = {
   experience?: Prisma.SortOrder
   expertise?: Prisma.SortOrderInput | Prisma.SortOrder
   currentOrg?: Prisma.SortOrderInput | Prisma.SortOrder
-  proposedCourseCategory?: Prisma.SortOrder
-  courseLevel?: Prisma.SortOrder
-  courseType?: Prisma.SortOrder
+  proposedCourseCategory?: Prisma.SortOrderInput | Prisma.SortOrder
+  courseLevel?: Prisma.SortOrderInput | Prisma.SortOrder
+  courseType?: Prisma.SortOrderInput | Prisma.SortOrder
   teachingExperience?: Prisma.SortOrderInput | Prisma.SortOrder
-  prevTeachingApproach?: Prisma.SortOrder
-  language?: Prisma.SortOrder
+  prevTeachingApproach?: Prisma.SortOrderInput | Prisma.SortOrder
+  language?: Prisma.SortOrderInput | Prisma.SortOrder
   demoVideo?: Prisma.SortOrderInput | Prisma.SortOrder
   bio?: Prisma.SortOrder
   website?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -593,11 +635,13 @@ export type InstructorProfileOrderByWithRelationInput = {
   ownedCourses?: Prisma.CourseOrderByRelationAggregateInput
   courseInstructors?: Prisma.CourseInstructorOrderByRelationAggregateInput
   authorProfile?: Prisma.BookAuthorOrderByWithRelationInput
+  specialties?: Prisma.CreatorSpecialtyOrderByRelationAggregateInput
 }
 
 export type InstructorProfileWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   userId?: string
+  slug?: string
   AND?: Prisma.InstructorProfileWhereInput | Prisma.InstructorProfileWhereInput[]
   OR?: Prisma.InstructorProfileWhereInput[]
   NOT?: Prisma.InstructorProfileWhereInput | Prisma.InstructorProfileWhereInput[]
@@ -607,7 +651,11 @@ export type InstructorProfileWhereUniqueInput = Prisma.AtLeast<{
   displayName?: Prisma.StringFilter<"InstructorProfile"> | string
   DOB?: Prisma.DateTimeFilter<"InstructorProfile"> | Date | string
   gender?: Prisma.EnumGenderFilter<"InstructorProfile"> | $Enums.Gender
-  nationality?: Prisma.StringFilter<"InstructorProfile"> | string
+  nationality?: Prisma.StringNullableFilter<"InstructorProfile"> | string | null
+  headline?: Prisma.StringNullableFilter<"InstructorProfile"> | string | null
+  coverImageUrl?: Prisma.StringNullableFilter<"InstructorProfile"> | string | null
+  slugChangedAt?: Prisma.DateTimeNullableFilter<"InstructorProfile"> | Date | string | null
+  previousSlugs?: Prisma.StringNullableListFilter<"InstructorProfile">
   encryptedPhone?: Prisma.StringFilter<"InstructorProfile"> | string
   phoneLastFour?: Prisma.StringFilter<"InstructorProfile"> | string
   address?: Prisma.StringFilter<"InstructorProfile"> | string
@@ -616,12 +664,12 @@ export type InstructorProfileWhereUniqueInput = Prisma.AtLeast<{
   experience?: Prisma.IntFilter<"InstructorProfile"> | number
   expertise?: Prisma.StringNullableFilter<"InstructorProfile"> | string | null
   currentOrg?: Prisma.StringNullableFilter<"InstructorProfile"> | string | null
-  proposedCourseCategory?: Prisma.StringFilter<"InstructorProfile"> | string
-  courseLevel?: Prisma.EnumCourseLevelFilter<"InstructorProfile"> | $Enums.CourseLevel
-  courseType?: Prisma.EnumCourseTypeFilter<"InstructorProfile"> | $Enums.CourseType
+  proposedCourseCategory?: Prisma.StringNullableFilter<"InstructorProfile"> | string | null
+  courseLevel?: Prisma.EnumCourseLevelNullableFilter<"InstructorProfile"> | $Enums.CourseLevel | null
+  courseType?: Prisma.EnumCourseTypeNullableFilter<"InstructorProfile"> | $Enums.CourseType | null
   teachingExperience?: Prisma.DecimalNullableFilter<"InstructorProfile"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach?: Prisma.EnumTeachingApproachFilter<"InstructorProfile"> | $Enums.TeachingApproach
-  language?: Prisma.EnumTeachingLanguageFilter<"InstructorProfile"> | $Enums.TeachingLanguage
+  prevTeachingApproach?: Prisma.EnumTeachingApproachNullableFilter<"InstructorProfile"> | $Enums.TeachingApproach | null
+  language?: Prisma.EnumTeachingLanguageNullableFilter<"InstructorProfile"> | $Enums.TeachingLanguage | null
   demoVideo?: Prisma.StringNullableFilter<"InstructorProfile"> | string | null
   bio?: Prisma.StringFilter<"InstructorProfile"> | string
   website?: Prisma.StringNullableFilter<"InstructorProfile"> | string | null
@@ -646,7 +694,8 @@ export type InstructorProfileWhereUniqueInput = Prisma.AtLeast<{
   ownedCourses?: Prisma.CourseListRelationFilter
   courseInstructors?: Prisma.CourseInstructorListRelationFilter
   authorProfile?: Prisma.XOR<Prisma.BookAuthorNullableScalarRelationFilter, Prisma.BookAuthorWhereInput> | null
-}, "id" | "userId">
+  specialties?: Prisma.CreatorSpecialtyListRelationFilter
+}, "id" | "userId" | "slug">
 
 export type InstructorProfileOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -657,7 +706,12 @@ export type InstructorProfileOrderByWithAggregationInput = {
   displayName?: Prisma.SortOrder
   DOB?: Prisma.SortOrder
   gender?: Prisma.SortOrder
-  nationality?: Prisma.SortOrder
+  nationality?: Prisma.SortOrderInput | Prisma.SortOrder
+  slug?: Prisma.SortOrderInput | Prisma.SortOrder
+  headline?: Prisma.SortOrderInput | Prisma.SortOrder
+  coverImageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  slugChangedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  previousSlugs?: Prisma.SortOrder
   encryptedPhone?: Prisma.SortOrder
   phoneLastFour?: Prisma.SortOrder
   address?: Prisma.SortOrder
@@ -666,12 +720,12 @@ export type InstructorProfileOrderByWithAggregationInput = {
   experience?: Prisma.SortOrder
   expertise?: Prisma.SortOrderInput | Prisma.SortOrder
   currentOrg?: Prisma.SortOrderInput | Prisma.SortOrder
-  proposedCourseCategory?: Prisma.SortOrder
-  courseLevel?: Prisma.SortOrder
-  courseType?: Prisma.SortOrder
+  proposedCourseCategory?: Prisma.SortOrderInput | Prisma.SortOrder
+  courseLevel?: Prisma.SortOrderInput | Prisma.SortOrder
+  courseType?: Prisma.SortOrderInput | Prisma.SortOrder
   teachingExperience?: Prisma.SortOrderInput | Prisma.SortOrder
-  prevTeachingApproach?: Prisma.SortOrder
-  language?: Prisma.SortOrder
+  prevTeachingApproach?: Prisma.SortOrderInput | Prisma.SortOrder
+  language?: Prisma.SortOrderInput | Prisma.SortOrder
   demoVideo?: Prisma.SortOrderInput | Prisma.SortOrder
   bio?: Prisma.SortOrder
   website?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -708,7 +762,12 @@ export type InstructorProfileScalarWhereWithAggregatesInput = {
   displayName?: Prisma.StringWithAggregatesFilter<"InstructorProfile"> | string
   DOB?: Prisma.DateTimeWithAggregatesFilter<"InstructorProfile"> | Date | string
   gender?: Prisma.EnumGenderWithAggregatesFilter<"InstructorProfile"> | $Enums.Gender
-  nationality?: Prisma.StringWithAggregatesFilter<"InstructorProfile"> | string
+  nationality?: Prisma.StringNullableWithAggregatesFilter<"InstructorProfile"> | string | null
+  slug?: Prisma.StringNullableWithAggregatesFilter<"InstructorProfile"> | string | null
+  headline?: Prisma.StringNullableWithAggregatesFilter<"InstructorProfile"> | string | null
+  coverImageUrl?: Prisma.StringNullableWithAggregatesFilter<"InstructorProfile"> | string | null
+  slugChangedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"InstructorProfile"> | Date | string | null
+  previousSlugs?: Prisma.StringNullableListFilter<"InstructorProfile">
   encryptedPhone?: Prisma.StringWithAggregatesFilter<"InstructorProfile"> | string
   phoneLastFour?: Prisma.StringWithAggregatesFilter<"InstructorProfile"> | string
   address?: Prisma.StringWithAggregatesFilter<"InstructorProfile"> | string
@@ -717,12 +776,12 @@ export type InstructorProfileScalarWhereWithAggregatesInput = {
   experience?: Prisma.IntWithAggregatesFilter<"InstructorProfile"> | number
   expertise?: Prisma.StringNullableWithAggregatesFilter<"InstructorProfile"> | string | null
   currentOrg?: Prisma.StringNullableWithAggregatesFilter<"InstructorProfile"> | string | null
-  proposedCourseCategory?: Prisma.StringWithAggregatesFilter<"InstructorProfile"> | string
-  courseLevel?: Prisma.EnumCourseLevelWithAggregatesFilter<"InstructorProfile"> | $Enums.CourseLevel
-  courseType?: Prisma.EnumCourseTypeWithAggregatesFilter<"InstructorProfile"> | $Enums.CourseType
+  proposedCourseCategory?: Prisma.StringNullableWithAggregatesFilter<"InstructorProfile"> | string | null
+  courseLevel?: Prisma.EnumCourseLevelNullableWithAggregatesFilter<"InstructorProfile"> | $Enums.CourseLevel | null
+  courseType?: Prisma.EnumCourseTypeNullableWithAggregatesFilter<"InstructorProfile"> | $Enums.CourseType | null
   teachingExperience?: Prisma.DecimalNullableWithAggregatesFilter<"InstructorProfile"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach?: Prisma.EnumTeachingApproachWithAggregatesFilter<"InstructorProfile"> | $Enums.TeachingApproach
-  language?: Prisma.EnumTeachingLanguageWithAggregatesFilter<"InstructorProfile"> | $Enums.TeachingLanguage
+  prevTeachingApproach?: Prisma.EnumTeachingApproachNullableWithAggregatesFilter<"InstructorProfile"> | $Enums.TeachingApproach | null
+  language?: Prisma.EnumTeachingLanguageNullableWithAggregatesFilter<"InstructorProfile"> | $Enums.TeachingLanguage | null
   demoVideo?: Prisma.StringNullableWithAggregatesFilter<"InstructorProfile"> | string | null
   bio?: Prisma.StringWithAggregatesFilter<"InstructorProfile"> | string
   website?: Prisma.StringNullableWithAggregatesFilter<"InstructorProfile"> | string | null
@@ -750,7 +809,12 @@ export type InstructorProfileCreateInput = {
   displayName: string
   DOB: Date | string
   gender: $Enums.Gender
-  nationality: string
+  nationality?: string | null
+  slug?: string | null
+  headline?: string | null
+  coverImageUrl?: string | null
+  slugChangedAt?: Date | string | null
+  previousSlugs?: Prisma.InstructorProfileCreatepreviousSlugsInput | string[]
   encryptedPhone: string
   phoneLastFour: string
   address: string
@@ -759,12 +823,12 @@ export type InstructorProfileCreateInput = {
   experience?: number
   expertise?: string | null
   currentOrg?: string | null
-  proposedCourseCategory: string
-  courseLevel: $Enums.CourseLevel
-  courseType: $Enums.CourseType
+  proposedCourseCategory?: string | null
+  courseLevel?: $Enums.CourseLevel | null
+  courseType?: $Enums.CourseType | null
   teachingExperience?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach: $Enums.TeachingApproach
-  language: $Enums.TeachingLanguage
+  prevTeachingApproach?: $Enums.TeachingApproach | null
+  language?: $Enums.TeachingLanguage | null
   demoVideo?: string | null
   bio: string
   website?: string | null
@@ -789,6 +853,7 @@ export type InstructorProfileCreateInput = {
   ownedCourses?: Prisma.CourseCreateNestedManyWithoutCreatedByInput
   courseInstructors?: Prisma.CourseInstructorCreateNestedManyWithoutInstructorInput
   authorProfile?: Prisma.BookAuthorCreateNestedOneWithoutInstructorProfileInput
+  specialties?: Prisma.CreatorSpecialtyCreateNestedManyWithoutProfileInput
 }
 
 export type InstructorProfileUncheckedCreateInput = {
@@ -800,7 +865,12 @@ export type InstructorProfileUncheckedCreateInput = {
   displayName: string
   DOB: Date | string
   gender: $Enums.Gender
-  nationality: string
+  nationality?: string | null
+  slug?: string | null
+  headline?: string | null
+  coverImageUrl?: string | null
+  slugChangedAt?: Date | string | null
+  previousSlugs?: Prisma.InstructorProfileCreatepreviousSlugsInput | string[]
   encryptedPhone: string
   phoneLastFour: string
   address: string
@@ -809,12 +879,12 @@ export type InstructorProfileUncheckedCreateInput = {
   experience?: number
   expertise?: string | null
   currentOrg?: string | null
-  proposedCourseCategory: string
-  courseLevel: $Enums.CourseLevel
-  courseType: $Enums.CourseType
+  proposedCourseCategory?: string | null
+  courseLevel?: $Enums.CourseLevel | null
+  courseType?: $Enums.CourseType | null
   teachingExperience?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach: $Enums.TeachingApproach
-  language: $Enums.TeachingLanguage
+  prevTeachingApproach?: $Enums.TeachingApproach | null
+  language?: $Enums.TeachingLanguage | null
   demoVideo?: string | null
   bio: string
   website?: string | null
@@ -838,6 +908,7 @@ export type InstructorProfileUncheckedCreateInput = {
   ownedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput
   courseInstructors?: Prisma.CourseInstructorUncheckedCreateNestedManyWithoutInstructorInput
   authorProfile?: Prisma.BookAuthorUncheckedCreateNestedOneWithoutInstructorProfileInput
+  specialties?: Prisma.CreatorSpecialtyUncheckedCreateNestedManyWithoutProfileInput
 }
 
 export type InstructorProfileUpdateInput = {
@@ -848,7 +919,12 @@ export type InstructorProfileUpdateInput = {
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   DOB?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
-  nationality?: Prisma.StringFieldUpdateOperationsInput | string
+  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slugChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousSlugs?: Prisma.InstructorProfileUpdatepreviousSlugsInput | string[]
   encryptedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   phoneLastFour?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
@@ -857,12 +933,12 @@ export type InstructorProfileUpdateInput = {
   experience?: Prisma.IntFieldUpdateOperationsInput | number
   expertise?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentOrg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  proposedCourseCategory?: Prisma.StringFieldUpdateOperationsInput | string
-  courseLevel?: Prisma.EnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel
-  courseType?: Prisma.EnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType
+  proposedCourseCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseLevel?: Prisma.NullableEnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel | null
+  courseType?: Prisma.NullableEnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType | null
   teachingExperience?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach?: Prisma.EnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach
-  language?: Prisma.EnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage
+  prevTeachingApproach?: Prisma.NullableEnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach | null
+  language?: Prisma.NullableEnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage | null
   demoVideo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -887,6 +963,7 @@ export type InstructorProfileUpdateInput = {
   ownedCourses?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput
   courseInstructors?: Prisma.CourseInstructorUpdateManyWithoutInstructorNestedInput
   authorProfile?: Prisma.BookAuthorUpdateOneWithoutInstructorProfileNestedInput
+  specialties?: Prisma.CreatorSpecialtyUpdateManyWithoutProfileNestedInput
 }
 
 export type InstructorProfileUncheckedUpdateInput = {
@@ -898,7 +975,12 @@ export type InstructorProfileUncheckedUpdateInput = {
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   DOB?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
-  nationality?: Prisma.StringFieldUpdateOperationsInput | string
+  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slugChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousSlugs?: Prisma.InstructorProfileUpdatepreviousSlugsInput | string[]
   encryptedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   phoneLastFour?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
@@ -907,12 +989,12 @@ export type InstructorProfileUncheckedUpdateInput = {
   experience?: Prisma.IntFieldUpdateOperationsInput | number
   expertise?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentOrg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  proposedCourseCategory?: Prisma.StringFieldUpdateOperationsInput | string
-  courseLevel?: Prisma.EnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel
-  courseType?: Prisma.EnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType
+  proposedCourseCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseLevel?: Prisma.NullableEnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel | null
+  courseType?: Prisma.NullableEnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType | null
   teachingExperience?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach?: Prisma.EnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach
-  language?: Prisma.EnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage
+  prevTeachingApproach?: Prisma.NullableEnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach | null
+  language?: Prisma.NullableEnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage | null
   demoVideo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -936,6 +1018,7 @@ export type InstructorProfileUncheckedUpdateInput = {
   ownedCourses?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput
   courseInstructors?: Prisma.CourseInstructorUncheckedUpdateManyWithoutInstructorNestedInput
   authorProfile?: Prisma.BookAuthorUncheckedUpdateOneWithoutInstructorProfileNestedInput
+  specialties?: Prisma.CreatorSpecialtyUncheckedUpdateManyWithoutProfileNestedInput
 }
 
 export type InstructorProfileCreateManyInput = {
@@ -947,7 +1030,12 @@ export type InstructorProfileCreateManyInput = {
   displayName: string
   DOB: Date | string
   gender: $Enums.Gender
-  nationality: string
+  nationality?: string | null
+  slug?: string | null
+  headline?: string | null
+  coverImageUrl?: string | null
+  slugChangedAt?: Date | string | null
+  previousSlugs?: Prisma.InstructorProfileCreatepreviousSlugsInput | string[]
   encryptedPhone: string
   phoneLastFour: string
   address: string
@@ -956,12 +1044,12 @@ export type InstructorProfileCreateManyInput = {
   experience?: number
   expertise?: string | null
   currentOrg?: string | null
-  proposedCourseCategory: string
-  courseLevel: $Enums.CourseLevel
-  courseType: $Enums.CourseType
+  proposedCourseCategory?: string | null
+  courseLevel?: $Enums.CourseLevel | null
+  courseType?: $Enums.CourseType | null
   teachingExperience?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach: $Enums.TeachingApproach
-  language: $Enums.TeachingLanguage
+  prevTeachingApproach?: $Enums.TeachingApproach | null
+  language?: $Enums.TeachingLanguage | null
   demoVideo?: string | null
   bio: string
   website?: string | null
@@ -989,7 +1077,12 @@ export type InstructorProfileUpdateManyMutationInput = {
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   DOB?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
-  nationality?: Prisma.StringFieldUpdateOperationsInput | string
+  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slugChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousSlugs?: Prisma.InstructorProfileUpdatepreviousSlugsInput | string[]
   encryptedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   phoneLastFour?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
@@ -998,12 +1091,12 @@ export type InstructorProfileUpdateManyMutationInput = {
   experience?: Prisma.IntFieldUpdateOperationsInput | number
   expertise?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentOrg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  proposedCourseCategory?: Prisma.StringFieldUpdateOperationsInput | string
-  courseLevel?: Prisma.EnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel
-  courseType?: Prisma.EnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType
+  proposedCourseCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseLevel?: Prisma.NullableEnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel | null
+  courseType?: Prisma.NullableEnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType | null
   teachingExperience?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach?: Prisma.EnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach
-  language?: Prisma.EnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage
+  prevTeachingApproach?: Prisma.NullableEnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach | null
+  language?: Prisma.NullableEnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage | null
   demoVideo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1032,7 +1125,12 @@ export type InstructorProfileUncheckedUpdateManyInput = {
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   DOB?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
-  nationality?: Prisma.StringFieldUpdateOperationsInput | string
+  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slugChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousSlugs?: Prisma.InstructorProfileUpdatepreviousSlugsInput | string[]
   encryptedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   phoneLastFour?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1041,12 +1139,12 @@ export type InstructorProfileUncheckedUpdateManyInput = {
   experience?: Prisma.IntFieldUpdateOperationsInput | number
   expertise?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentOrg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  proposedCourseCategory?: Prisma.StringFieldUpdateOperationsInput | string
-  courseLevel?: Prisma.EnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel
-  courseType?: Prisma.EnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType
+  proposedCourseCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseLevel?: Prisma.NullableEnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel | null
+  courseType?: Prisma.NullableEnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType | null
   teachingExperience?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach?: Prisma.EnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach
-  language?: Prisma.EnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage
+  prevTeachingApproach?: Prisma.NullableEnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach | null
+  language?: Prisma.NullableEnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage | null
   demoVideo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1071,6 +1169,14 @@ export type InstructorProfileNullableScalarRelationFilter = {
   isNot?: Prisma.InstructorProfileWhereInput | null
 }
 
+export type StringNullableListFilter<$PrismaModel = never> = {
+  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
+}
+
 export type InstructorProfileCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -1081,6 +1187,11 @@ export type InstructorProfileCountOrderByAggregateInput = {
   DOB?: Prisma.SortOrder
   gender?: Prisma.SortOrder
   nationality?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
+  headline?: Prisma.SortOrder
+  coverImageUrl?: Prisma.SortOrder
+  slugChangedAt?: Prisma.SortOrder
+  previousSlugs?: Prisma.SortOrder
   encryptedPhone?: Prisma.SortOrder
   phoneLastFour?: Prisma.SortOrder
   address?: Prisma.SortOrder
@@ -1138,6 +1249,10 @@ export type InstructorProfileMaxOrderByAggregateInput = {
   DOB?: Prisma.SortOrder
   gender?: Prisma.SortOrder
   nationality?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
+  headline?: Prisma.SortOrder
+  coverImageUrl?: Prisma.SortOrder
+  slugChangedAt?: Prisma.SortOrder
   encryptedPhone?: Prisma.SortOrder
   phoneLastFour?: Prisma.SortOrder
   address?: Prisma.SortOrder
@@ -1181,6 +1296,10 @@ export type InstructorProfileMinOrderByAggregateInput = {
   DOB?: Prisma.SortOrder
   gender?: Prisma.SortOrder
   nationality?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
+  headline?: Prisma.SortOrder
+  coverImageUrl?: Prisma.SortOrder
+  slugChangedAt?: Prisma.SortOrder
   encryptedPhone?: Prisma.SortOrder
   phoneLastFour?: Prisma.SortOrder
   address?: Prisma.SortOrder
@@ -1265,6 +1384,10 @@ export type InstructorProfileUncheckedUpdateOneWithoutUserNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.InstructorProfileUpdateToOneWithWhereWithoutUserInput, Prisma.InstructorProfileUpdateWithoutUserInput>, Prisma.InstructorProfileUncheckedUpdateWithoutUserInput>
 }
 
+export type InstructorProfileCreatepreviousSlugsInput = {
+  set: string[]
+}
+
 export type NullableDecimalFieldUpdateOperationsInput = {
   set?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1277,20 +1400,25 @@ export type EnumGenderFieldUpdateOperationsInput = {
   set?: $Enums.Gender
 }
 
-export type EnumCourseLevelFieldUpdateOperationsInput = {
-  set?: $Enums.CourseLevel
+export type InstructorProfileUpdatepreviousSlugsInput = {
+  set?: string[]
+  push?: string | string[]
 }
 
-export type EnumCourseTypeFieldUpdateOperationsInput = {
-  set?: $Enums.CourseType
+export type NullableEnumCourseLevelFieldUpdateOperationsInput = {
+  set?: $Enums.CourseLevel | null
 }
 
-export type EnumTeachingApproachFieldUpdateOperationsInput = {
-  set?: $Enums.TeachingApproach
+export type NullableEnumCourseTypeFieldUpdateOperationsInput = {
+  set?: $Enums.CourseType | null
 }
 
-export type EnumTeachingLanguageFieldUpdateOperationsInput = {
-  set?: $Enums.TeachingLanguage
+export type NullableEnumTeachingApproachFieldUpdateOperationsInput = {
+  set?: $Enums.TeachingApproach | null
+}
+
+export type NullableEnumTeachingLanguageFieldUpdateOperationsInput = {
+  set?: $Enums.TeachingLanguage | null
 }
 
 export type EnumApplicationStatusFieldUpdateOperationsInput = {
@@ -1303,6 +1431,20 @@ export type DecimalFieldUpdateOperationsInput = {
   decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
   multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
   divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
+}
+
+export type InstructorProfileCreateNestedOneWithoutSpecialtiesInput = {
+  create?: Prisma.XOR<Prisma.InstructorProfileCreateWithoutSpecialtiesInput, Prisma.InstructorProfileUncheckedCreateWithoutSpecialtiesInput>
+  connectOrCreate?: Prisma.InstructorProfileCreateOrConnectWithoutSpecialtiesInput
+  connect?: Prisma.InstructorProfileWhereUniqueInput
+}
+
+export type InstructorProfileUpdateOneRequiredWithoutSpecialtiesNestedInput = {
+  create?: Prisma.XOR<Prisma.InstructorProfileCreateWithoutSpecialtiesInput, Prisma.InstructorProfileUncheckedCreateWithoutSpecialtiesInput>
+  connectOrCreate?: Prisma.InstructorProfileCreateOrConnectWithoutSpecialtiesInput
+  upsert?: Prisma.InstructorProfileUpsertWithoutSpecialtiesInput
+  connect?: Prisma.InstructorProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.InstructorProfileUpdateToOneWithWhereWithoutSpecialtiesInput, Prisma.InstructorProfileUpdateWithoutSpecialtiesInput>, Prisma.InstructorProfileUncheckedUpdateWithoutSpecialtiesInput>
 }
 
 export type InstructorProfileCreateNestedOneWithoutSkillsInput = {
@@ -1401,7 +1543,12 @@ export type InstructorProfileCreateWithoutUserInput = {
   displayName: string
   DOB: Date | string
   gender: $Enums.Gender
-  nationality: string
+  nationality?: string | null
+  slug?: string | null
+  headline?: string | null
+  coverImageUrl?: string | null
+  slugChangedAt?: Date | string | null
+  previousSlugs?: Prisma.InstructorProfileCreatepreviousSlugsInput | string[]
   encryptedPhone: string
   phoneLastFour: string
   address: string
@@ -1410,12 +1557,12 @@ export type InstructorProfileCreateWithoutUserInput = {
   experience?: number
   expertise?: string | null
   currentOrg?: string | null
-  proposedCourseCategory: string
-  courseLevel: $Enums.CourseLevel
-  courseType: $Enums.CourseType
+  proposedCourseCategory?: string | null
+  courseLevel?: $Enums.CourseLevel | null
+  courseType?: $Enums.CourseType | null
   teachingExperience?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach: $Enums.TeachingApproach
-  language: $Enums.TeachingLanguage
+  prevTeachingApproach?: $Enums.TeachingApproach | null
+  language?: $Enums.TeachingLanguage | null
   demoVideo?: string | null
   bio: string
   website?: string | null
@@ -1439,6 +1586,7 @@ export type InstructorProfileCreateWithoutUserInput = {
   ownedCourses?: Prisma.CourseCreateNestedManyWithoutCreatedByInput
   courseInstructors?: Prisma.CourseInstructorCreateNestedManyWithoutInstructorInput
   authorProfile?: Prisma.BookAuthorCreateNestedOneWithoutInstructorProfileInput
+  specialties?: Prisma.CreatorSpecialtyCreateNestedManyWithoutProfileInput
 }
 
 export type InstructorProfileUncheckedCreateWithoutUserInput = {
@@ -1449,7 +1597,12 @@ export type InstructorProfileUncheckedCreateWithoutUserInput = {
   displayName: string
   DOB: Date | string
   gender: $Enums.Gender
-  nationality: string
+  nationality?: string | null
+  slug?: string | null
+  headline?: string | null
+  coverImageUrl?: string | null
+  slugChangedAt?: Date | string | null
+  previousSlugs?: Prisma.InstructorProfileCreatepreviousSlugsInput | string[]
   encryptedPhone: string
   phoneLastFour: string
   address: string
@@ -1458,12 +1611,12 @@ export type InstructorProfileUncheckedCreateWithoutUserInput = {
   experience?: number
   expertise?: string | null
   currentOrg?: string | null
-  proposedCourseCategory: string
-  courseLevel: $Enums.CourseLevel
-  courseType: $Enums.CourseType
+  proposedCourseCategory?: string | null
+  courseLevel?: $Enums.CourseLevel | null
+  courseType?: $Enums.CourseType | null
   teachingExperience?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach: $Enums.TeachingApproach
-  language: $Enums.TeachingLanguage
+  prevTeachingApproach?: $Enums.TeachingApproach | null
+  language?: $Enums.TeachingLanguage | null
   demoVideo?: string | null
   bio: string
   website?: string | null
@@ -1487,6 +1640,7 @@ export type InstructorProfileUncheckedCreateWithoutUserInput = {
   ownedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput
   courseInstructors?: Prisma.CourseInstructorUncheckedCreateNestedManyWithoutInstructorInput
   authorProfile?: Prisma.BookAuthorUncheckedCreateNestedOneWithoutInstructorProfileInput
+  specialties?: Prisma.CreatorSpecialtyUncheckedCreateNestedManyWithoutProfileInput
 }
 
 export type InstructorProfileCreateOrConnectWithoutUserInput = {
@@ -1513,7 +1667,12 @@ export type InstructorProfileUpdateWithoutUserInput = {
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   DOB?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
-  nationality?: Prisma.StringFieldUpdateOperationsInput | string
+  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slugChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousSlugs?: Prisma.InstructorProfileUpdatepreviousSlugsInput | string[]
   encryptedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   phoneLastFour?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1522,12 +1681,12 @@ export type InstructorProfileUpdateWithoutUserInput = {
   experience?: Prisma.IntFieldUpdateOperationsInput | number
   expertise?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentOrg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  proposedCourseCategory?: Prisma.StringFieldUpdateOperationsInput | string
-  courseLevel?: Prisma.EnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel
-  courseType?: Prisma.EnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType
+  proposedCourseCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseLevel?: Prisma.NullableEnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel | null
+  courseType?: Prisma.NullableEnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType | null
   teachingExperience?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach?: Prisma.EnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach
-  language?: Prisma.EnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage
+  prevTeachingApproach?: Prisma.NullableEnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach | null
+  language?: Prisma.NullableEnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage | null
   demoVideo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1551,6 +1710,7 @@ export type InstructorProfileUpdateWithoutUserInput = {
   ownedCourses?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput
   courseInstructors?: Prisma.CourseInstructorUpdateManyWithoutInstructorNestedInput
   authorProfile?: Prisma.BookAuthorUpdateOneWithoutInstructorProfileNestedInput
+  specialties?: Prisma.CreatorSpecialtyUpdateManyWithoutProfileNestedInput
 }
 
 export type InstructorProfileUncheckedUpdateWithoutUserInput = {
@@ -1561,7 +1721,12 @@ export type InstructorProfileUncheckedUpdateWithoutUserInput = {
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   DOB?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
-  nationality?: Prisma.StringFieldUpdateOperationsInput | string
+  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slugChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousSlugs?: Prisma.InstructorProfileUpdatepreviousSlugsInput | string[]
   encryptedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   phoneLastFour?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1570,12 +1735,245 @@ export type InstructorProfileUncheckedUpdateWithoutUserInput = {
   experience?: Prisma.IntFieldUpdateOperationsInput | number
   expertise?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentOrg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  proposedCourseCategory?: Prisma.StringFieldUpdateOperationsInput | string
-  courseLevel?: Prisma.EnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel
-  courseType?: Prisma.EnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType
+  proposedCourseCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseLevel?: Prisma.NullableEnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel | null
+  courseType?: Prisma.NullableEnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType | null
   teachingExperience?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach?: Prisma.EnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach
-  language?: Prisma.EnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage
+  prevTeachingApproach?: Prisma.NullableEnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach | null
+  language?: Prisma.NullableEnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage | null
+  demoVideo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
+  suspendReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ratingAverage?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  ratingCount?: Prisma.IntFieldUpdateOperationsInput | number
+  totalStudents?: Prisma.IntFieldUpdateOperationsInput | number
+  totalCourses?: Prisma.IntFieldUpdateOperationsInput | number
+  totalRevenueAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalRefunds?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  badge?: Prisma.InstructorBadgeUncheckedUpdateOneWithoutInstructorNestedInput
+  skills?: Prisma.InstructorSkillUncheckedUpdateManyWithoutInstructorNestedInput
+  socialAccount?: Prisma.SocialLinkUncheckedUpdateManyWithoutUserNestedInput
+  ownedCourses?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput
+  courseInstructors?: Prisma.CourseInstructorUncheckedUpdateManyWithoutInstructorNestedInput
+  authorProfile?: Prisma.BookAuthorUncheckedUpdateOneWithoutInstructorProfileNestedInput
+  specialties?: Prisma.CreatorSpecialtyUncheckedUpdateManyWithoutProfileNestedInput
+}
+
+export type InstructorProfileCreateWithoutSpecialtiesInput = {
+  id?: string
+  bookCommissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  courseCommissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  productCommissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  displayName: string
+  DOB: Date | string
+  gender: $Enums.Gender
+  nationality?: string | null
+  slug?: string | null
+  headline?: string | null
+  coverImageUrl?: string | null
+  slugChangedAt?: Date | string | null
+  previousSlugs?: Prisma.InstructorProfileCreatepreviousSlugsInput | string[]
+  encryptedPhone: string
+  phoneLastFour: string
+  address: string
+  city: string
+  qualifications: string
+  experience?: number
+  expertise?: string | null
+  currentOrg?: string | null
+  proposedCourseCategory?: string | null
+  courseLevel?: $Enums.CourseLevel | null
+  courseType?: $Enums.CourseType | null
+  teachingExperience?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  prevTeachingApproach?: $Enums.TeachingApproach | null
+  language?: $Enums.TeachingLanguage | null
+  demoVideo?: string | null
+  bio: string
+  website?: string | null
+  paymentId?: string | null
+  status?: $Enums.ApplicationStatus
+  suspendReason?: string | null
+  adminNote?: string | null
+  ratingAverage?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  ratingCount?: number
+  totalStudents?: number
+  totalCourses?: number
+  totalRevenueAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalRefunds?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deletedAt?: Date | string | null
+  deletionReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  badge?: Prisma.InstructorBadgeCreateNestedOneWithoutInstructorInput
+  user: Prisma.UserCreateNestedOneWithoutInstructorProfileInput
+  skills?: Prisma.InstructorSkillCreateNestedManyWithoutInstructorInput
+  socialAccount?: Prisma.SocialLinkCreateNestedManyWithoutUserInput
+  ownedCourses?: Prisma.CourseCreateNestedManyWithoutCreatedByInput
+  courseInstructors?: Prisma.CourseInstructorCreateNestedManyWithoutInstructorInput
+  authorProfile?: Prisma.BookAuthorCreateNestedOneWithoutInstructorProfileInput
+}
+
+export type InstructorProfileUncheckedCreateWithoutSpecialtiesInput = {
+  id?: string
+  userId: string
+  bookCommissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  courseCommissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  productCommissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  displayName: string
+  DOB: Date | string
+  gender: $Enums.Gender
+  nationality?: string | null
+  slug?: string | null
+  headline?: string | null
+  coverImageUrl?: string | null
+  slugChangedAt?: Date | string | null
+  previousSlugs?: Prisma.InstructorProfileCreatepreviousSlugsInput | string[]
+  encryptedPhone: string
+  phoneLastFour: string
+  address: string
+  city: string
+  qualifications: string
+  experience?: number
+  expertise?: string | null
+  currentOrg?: string | null
+  proposedCourseCategory?: string | null
+  courseLevel?: $Enums.CourseLevel | null
+  courseType?: $Enums.CourseType | null
+  teachingExperience?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  prevTeachingApproach?: $Enums.TeachingApproach | null
+  language?: $Enums.TeachingLanguage | null
+  demoVideo?: string | null
+  bio: string
+  website?: string | null
+  paymentId?: string | null
+  status?: $Enums.ApplicationStatus
+  suspendReason?: string | null
+  adminNote?: string | null
+  ratingAverage?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  ratingCount?: number
+  totalStudents?: number
+  totalCourses?: number
+  totalRevenueAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalRefunds?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deletedAt?: Date | string | null
+  deletionReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  badge?: Prisma.InstructorBadgeUncheckedCreateNestedOneWithoutInstructorInput
+  skills?: Prisma.InstructorSkillUncheckedCreateNestedManyWithoutInstructorInput
+  socialAccount?: Prisma.SocialLinkUncheckedCreateNestedManyWithoutUserInput
+  ownedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput
+  courseInstructors?: Prisma.CourseInstructorUncheckedCreateNestedManyWithoutInstructorInput
+  authorProfile?: Prisma.BookAuthorUncheckedCreateNestedOneWithoutInstructorProfileInput
+}
+
+export type InstructorProfileCreateOrConnectWithoutSpecialtiesInput = {
+  where: Prisma.InstructorProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.InstructorProfileCreateWithoutSpecialtiesInput, Prisma.InstructorProfileUncheckedCreateWithoutSpecialtiesInput>
+}
+
+export type InstructorProfileUpsertWithoutSpecialtiesInput = {
+  update: Prisma.XOR<Prisma.InstructorProfileUpdateWithoutSpecialtiesInput, Prisma.InstructorProfileUncheckedUpdateWithoutSpecialtiesInput>
+  create: Prisma.XOR<Prisma.InstructorProfileCreateWithoutSpecialtiesInput, Prisma.InstructorProfileUncheckedCreateWithoutSpecialtiesInput>
+  where?: Prisma.InstructorProfileWhereInput
+}
+
+export type InstructorProfileUpdateToOneWithWhereWithoutSpecialtiesInput = {
+  where?: Prisma.InstructorProfileWhereInput
+  data: Prisma.XOR<Prisma.InstructorProfileUpdateWithoutSpecialtiesInput, Prisma.InstructorProfileUncheckedUpdateWithoutSpecialtiesInput>
+}
+
+export type InstructorProfileUpdateWithoutSpecialtiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  bookCommissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  courseCommissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  productCommissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  DOB?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slugChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousSlugs?: Prisma.InstructorProfileUpdatepreviousSlugsInput | string[]
+  encryptedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneLastFour?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  qualifications?: Prisma.StringFieldUpdateOperationsInput | string
+  experience?: Prisma.IntFieldUpdateOperationsInput | number
+  expertise?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentOrg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proposedCourseCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseLevel?: Prisma.NullableEnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel | null
+  courseType?: Prisma.NullableEnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType | null
+  teachingExperience?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  prevTeachingApproach?: Prisma.NullableEnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach | null
+  language?: Prisma.NullableEnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage | null
+  demoVideo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
+  suspendReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ratingAverage?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  ratingCount?: Prisma.IntFieldUpdateOperationsInput | number
+  totalStudents?: Prisma.IntFieldUpdateOperationsInput | number
+  totalCourses?: Prisma.IntFieldUpdateOperationsInput | number
+  totalRevenueAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalRefunds?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  badge?: Prisma.InstructorBadgeUpdateOneWithoutInstructorNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutInstructorProfileNestedInput
+  skills?: Prisma.InstructorSkillUpdateManyWithoutInstructorNestedInput
+  socialAccount?: Prisma.SocialLinkUpdateManyWithoutUserNestedInput
+  ownedCourses?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput
+  courseInstructors?: Prisma.CourseInstructorUpdateManyWithoutInstructorNestedInput
+  authorProfile?: Prisma.BookAuthorUpdateOneWithoutInstructorProfileNestedInput
+}
+
+export type InstructorProfileUncheckedUpdateWithoutSpecialtiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  bookCommissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  courseCommissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  productCommissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  DOB?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slugChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousSlugs?: Prisma.InstructorProfileUpdatepreviousSlugsInput | string[]
+  encryptedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneLastFour?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  qualifications?: Prisma.StringFieldUpdateOperationsInput | string
+  experience?: Prisma.IntFieldUpdateOperationsInput | number
+  expertise?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentOrg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proposedCourseCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseLevel?: Prisma.NullableEnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel | null
+  courseType?: Prisma.NullableEnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType | null
+  teachingExperience?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  prevTeachingApproach?: Prisma.NullableEnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach | null
+  language?: Prisma.NullableEnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage | null
   demoVideo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1609,7 +2007,12 @@ export type InstructorProfileCreateWithoutSkillsInput = {
   displayName: string
   DOB: Date | string
   gender: $Enums.Gender
-  nationality: string
+  nationality?: string | null
+  slug?: string | null
+  headline?: string | null
+  coverImageUrl?: string | null
+  slugChangedAt?: Date | string | null
+  previousSlugs?: Prisma.InstructorProfileCreatepreviousSlugsInput | string[]
   encryptedPhone: string
   phoneLastFour: string
   address: string
@@ -1618,12 +2021,12 @@ export type InstructorProfileCreateWithoutSkillsInput = {
   experience?: number
   expertise?: string | null
   currentOrg?: string | null
-  proposedCourseCategory: string
-  courseLevel: $Enums.CourseLevel
-  courseType: $Enums.CourseType
+  proposedCourseCategory?: string | null
+  courseLevel?: $Enums.CourseLevel | null
+  courseType?: $Enums.CourseType | null
   teachingExperience?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach: $Enums.TeachingApproach
-  language: $Enums.TeachingLanguage
+  prevTeachingApproach?: $Enums.TeachingApproach | null
+  language?: $Enums.TeachingLanguage | null
   demoVideo?: string | null
   bio: string
   website?: string | null
@@ -1647,6 +2050,7 @@ export type InstructorProfileCreateWithoutSkillsInput = {
   ownedCourses?: Prisma.CourseCreateNestedManyWithoutCreatedByInput
   courseInstructors?: Prisma.CourseInstructorCreateNestedManyWithoutInstructorInput
   authorProfile?: Prisma.BookAuthorCreateNestedOneWithoutInstructorProfileInput
+  specialties?: Prisma.CreatorSpecialtyCreateNestedManyWithoutProfileInput
 }
 
 export type InstructorProfileUncheckedCreateWithoutSkillsInput = {
@@ -1658,7 +2062,12 @@ export type InstructorProfileUncheckedCreateWithoutSkillsInput = {
   displayName: string
   DOB: Date | string
   gender: $Enums.Gender
-  nationality: string
+  nationality?: string | null
+  slug?: string | null
+  headline?: string | null
+  coverImageUrl?: string | null
+  slugChangedAt?: Date | string | null
+  previousSlugs?: Prisma.InstructorProfileCreatepreviousSlugsInput | string[]
   encryptedPhone: string
   phoneLastFour: string
   address: string
@@ -1667,12 +2076,12 @@ export type InstructorProfileUncheckedCreateWithoutSkillsInput = {
   experience?: number
   expertise?: string | null
   currentOrg?: string | null
-  proposedCourseCategory: string
-  courseLevel: $Enums.CourseLevel
-  courseType: $Enums.CourseType
+  proposedCourseCategory?: string | null
+  courseLevel?: $Enums.CourseLevel | null
+  courseType?: $Enums.CourseType | null
   teachingExperience?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach: $Enums.TeachingApproach
-  language: $Enums.TeachingLanguage
+  prevTeachingApproach?: $Enums.TeachingApproach | null
+  language?: $Enums.TeachingLanguage | null
   demoVideo?: string | null
   bio: string
   website?: string | null
@@ -1695,6 +2104,7 @@ export type InstructorProfileUncheckedCreateWithoutSkillsInput = {
   ownedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput
   courseInstructors?: Prisma.CourseInstructorUncheckedCreateNestedManyWithoutInstructorInput
   authorProfile?: Prisma.BookAuthorUncheckedCreateNestedOneWithoutInstructorProfileInput
+  specialties?: Prisma.CreatorSpecialtyUncheckedCreateNestedManyWithoutProfileInput
 }
 
 export type InstructorProfileCreateOrConnectWithoutSkillsInput = {
@@ -1721,7 +2131,12 @@ export type InstructorProfileUpdateWithoutSkillsInput = {
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   DOB?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
-  nationality?: Prisma.StringFieldUpdateOperationsInput | string
+  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slugChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousSlugs?: Prisma.InstructorProfileUpdatepreviousSlugsInput | string[]
   encryptedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   phoneLastFour?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1730,12 +2145,12 @@ export type InstructorProfileUpdateWithoutSkillsInput = {
   experience?: Prisma.IntFieldUpdateOperationsInput | number
   expertise?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentOrg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  proposedCourseCategory?: Prisma.StringFieldUpdateOperationsInput | string
-  courseLevel?: Prisma.EnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel
-  courseType?: Prisma.EnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType
+  proposedCourseCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseLevel?: Prisma.NullableEnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel | null
+  courseType?: Prisma.NullableEnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType | null
   teachingExperience?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach?: Prisma.EnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach
-  language?: Prisma.EnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage
+  prevTeachingApproach?: Prisma.NullableEnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach | null
+  language?: Prisma.NullableEnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage | null
   demoVideo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1759,6 +2174,7 @@ export type InstructorProfileUpdateWithoutSkillsInput = {
   ownedCourses?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput
   courseInstructors?: Prisma.CourseInstructorUpdateManyWithoutInstructorNestedInput
   authorProfile?: Prisma.BookAuthorUpdateOneWithoutInstructorProfileNestedInput
+  specialties?: Prisma.CreatorSpecialtyUpdateManyWithoutProfileNestedInput
 }
 
 export type InstructorProfileUncheckedUpdateWithoutSkillsInput = {
@@ -1770,7 +2186,12 @@ export type InstructorProfileUncheckedUpdateWithoutSkillsInput = {
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   DOB?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
-  nationality?: Prisma.StringFieldUpdateOperationsInput | string
+  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slugChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousSlugs?: Prisma.InstructorProfileUpdatepreviousSlugsInput | string[]
   encryptedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   phoneLastFour?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1779,12 +2200,12 @@ export type InstructorProfileUncheckedUpdateWithoutSkillsInput = {
   experience?: Prisma.IntFieldUpdateOperationsInput | number
   expertise?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentOrg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  proposedCourseCategory?: Prisma.StringFieldUpdateOperationsInput | string
-  courseLevel?: Prisma.EnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel
-  courseType?: Prisma.EnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType
+  proposedCourseCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseLevel?: Prisma.NullableEnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel | null
+  courseType?: Prisma.NullableEnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType | null
   teachingExperience?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach?: Prisma.EnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach
-  language?: Prisma.EnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage
+  prevTeachingApproach?: Prisma.NullableEnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach | null
+  language?: Prisma.NullableEnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage | null
   demoVideo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1807,6 +2228,7 @@ export type InstructorProfileUncheckedUpdateWithoutSkillsInput = {
   ownedCourses?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput
   courseInstructors?: Prisma.CourseInstructorUncheckedUpdateManyWithoutInstructorNestedInput
   authorProfile?: Prisma.BookAuthorUncheckedUpdateOneWithoutInstructorProfileNestedInput
+  specialties?: Prisma.CreatorSpecialtyUncheckedUpdateManyWithoutProfileNestedInput
 }
 
 export type InstructorProfileCreateWithoutSocialAccountInput = {
@@ -1817,7 +2239,12 @@ export type InstructorProfileCreateWithoutSocialAccountInput = {
   displayName: string
   DOB: Date | string
   gender: $Enums.Gender
-  nationality: string
+  nationality?: string | null
+  slug?: string | null
+  headline?: string | null
+  coverImageUrl?: string | null
+  slugChangedAt?: Date | string | null
+  previousSlugs?: Prisma.InstructorProfileCreatepreviousSlugsInput | string[]
   encryptedPhone: string
   phoneLastFour: string
   address: string
@@ -1826,12 +2253,12 @@ export type InstructorProfileCreateWithoutSocialAccountInput = {
   experience?: number
   expertise?: string | null
   currentOrg?: string | null
-  proposedCourseCategory: string
-  courseLevel: $Enums.CourseLevel
-  courseType: $Enums.CourseType
+  proposedCourseCategory?: string | null
+  courseLevel?: $Enums.CourseLevel | null
+  courseType?: $Enums.CourseType | null
   teachingExperience?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach: $Enums.TeachingApproach
-  language: $Enums.TeachingLanguage
+  prevTeachingApproach?: $Enums.TeachingApproach | null
+  language?: $Enums.TeachingLanguage | null
   demoVideo?: string | null
   bio: string
   website?: string | null
@@ -1855,6 +2282,7 @@ export type InstructorProfileCreateWithoutSocialAccountInput = {
   ownedCourses?: Prisma.CourseCreateNestedManyWithoutCreatedByInput
   courseInstructors?: Prisma.CourseInstructorCreateNestedManyWithoutInstructorInput
   authorProfile?: Prisma.BookAuthorCreateNestedOneWithoutInstructorProfileInput
+  specialties?: Prisma.CreatorSpecialtyCreateNestedManyWithoutProfileInput
 }
 
 export type InstructorProfileUncheckedCreateWithoutSocialAccountInput = {
@@ -1866,7 +2294,12 @@ export type InstructorProfileUncheckedCreateWithoutSocialAccountInput = {
   displayName: string
   DOB: Date | string
   gender: $Enums.Gender
-  nationality: string
+  nationality?: string | null
+  slug?: string | null
+  headline?: string | null
+  coverImageUrl?: string | null
+  slugChangedAt?: Date | string | null
+  previousSlugs?: Prisma.InstructorProfileCreatepreviousSlugsInput | string[]
   encryptedPhone: string
   phoneLastFour: string
   address: string
@@ -1875,12 +2308,12 @@ export type InstructorProfileUncheckedCreateWithoutSocialAccountInput = {
   experience?: number
   expertise?: string | null
   currentOrg?: string | null
-  proposedCourseCategory: string
-  courseLevel: $Enums.CourseLevel
-  courseType: $Enums.CourseType
+  proposedCourseCategory?: string | null
+  courseLevel?: $Enums.CourseLevel | null
+  courseType?: $Enums.CourseType | null
   teachingExperience?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach: $Enums.TeachingApproach
-  language: $Enums.TeachingLanguage
+  prevTeachingApproach?: $Enums.TeachingApproach | null
+  language?: $Enums.TeachingLanguage | null
   demoVideo?: string | null
   bio: string
   website?: string | null
@@ -1903,6 +2336,7 @@ export type InstructorProfileUncheckedCreateWithoutSocialAccountInput = {
   ownedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput
   courseInstructors?: Prisma.CourseInstructorUncheckedCreateNestedManyWithoutInstructorInput
   authorProfile?: Prisma.BookAuthorUncheckedCreateNestedOneWithoutInstructorProfileInput
+  specialties?: Prisma.CreatorSpecialtyUncheckedCreateNestedManyWithoutProfileInput
 }
 
 export type InstructorProfileCreateOrConnectWithoutSocialAccountInput = {
@@ -1929,7 +2363,12 @@ export type InstructorProfileUpdateWithoutSocialAccountInput = {
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   DOB?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
-  nationality?: Prisma.StringFieldUpdateOperationsInput | string
+  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slugChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousSlugs?: Prisma.InstructorProfileUpdatepreviousSlugsInput | string[]
   encryptedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   phoneLastFour?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1938,12 +2377,12 @@ export type InstructorProfileUpdateWithoutSocialAccountInput = {
   experience?: Prisma.IntFieldUpdateOperationsInput | number
   expertise?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentOrg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  proposedCourseCategory?: Prisma.StringFieldUpdateOperationsInput | string
-  courseLevel?: Prisma.EnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel
-  courseType?: Prisma.EnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType
+  proposedCourseCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseLevel?: Prisma.NullableEnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel | null
+  courseType?: Prisma.NullableEnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType | null
   teachingExperience?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach?: Prisma.EnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach
-  language?: Prisma.EnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage
+  prevTeachingApproach?: Prisma.NullableEnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach | null
+  language?: Prisma.NullableEnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage | null
   demoVideo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1967,6 +2406,7 @@ export type InstructorProfileUpdateWithoutSocialAccountInput = {
   ownedCourses?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput
   courseInstructors?: Prisma.CourseInstructorUpdateManyWithoutInstructorNestedInput
   authorProfile?: Prisma.BookAuthorUpdateOneWithoutInstructorProfileNestedInput
+  specialties?: Prisma.CreatorSpecialtyUpdateManyWithoutProfileNestedInput
 }
 
 export type InstructorProfileUncheckedUpdateWithoutSocialAccountInput = {
@@ -1978,7 +2418,12 @@ export type InstructorProfileUncheckedUpdateWithoutSocialAccountInput = {
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   DOB?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
-  nationality?: Prisma.StringFieldUpdateOperationsInput | string
+  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slugChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousSlugs?: Prisma.InstructorProfileUpdatepreviousSlugsInput | string[]
   encryptedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   phoneLastFour?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1987,12 +2432,12 @@ export type InstructorProfileUncheckedUpdateWithoutSocialAccountInput = {
   experience?: Prisma.IntFieldUpdateOperationsInput | number
   expertise?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentOrg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  proposedCourseCategory?: Prisma.StringFieldUpdateOperationsInput | string
-  courseLevel?: Prisma.EnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel
-  courseType?: Prisma.EnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType
+  proposedCourseCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseLevel?: Prisma.NullableEnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel | null
+  courseType?: Prisma.NullableEnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType | null
   teachingExperience?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach?: Prisma.EnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach
-  language?: Prisma.EnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage
+  prevTeachingApproach?: Prisma.NullableEnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach | null
+  language?: Prisma.NullableEnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage | null
   demoVideo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2015,6 +2460,7 @@ export type InstructorProfileUncheckedUpdateWithoutSocialAccountInput = {
   ownedCourses?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput
   courseInstructors?: Prisma.CourseInstructorUncheckedUpdateManyWithoutInstructorNestedInput
   authorProfile?: Prisma.BookAuthorUncheckedUpdateOneWithoutInstructorProfileNestedInput
+  specialties?: Prisma.CreatorSpecialtyUncheckedUpdateManyWithoutProfileNestedInput
 }
 
 export type InstructorProfileCreateWithoutOwnedCoursesInput = {
@@ -2025,7 +2471,12 @@ export type InstructorProfileCreateWithoutOwnedCoursesInput = {
   displayName: string
   DOB: Date | string
   gender: $Enums.Gender
-  nationality: string
+  nationality?: string | null
+  slug?: string | null
+  headline?: string | null
+  coverImageUrl?: string | null
+  slugChangedAt?: Date | string | null
+  previousSlugs?: Prisma.InstructorProfileCreatepreviousSlugsInput | string[]
   encryptedPhone: string
   phoneLastFour: string
   address: string
@@ -2034,12 +2485,12 @@ export type InstructorProfileCreateWithoutOwnedCoursesInput = {
   experience?: number
   expertise?: string | null
   currentOrg?: string | null
-  proposedCourseCategory: string
-  courseLevel: $Enums.CourseLevel
-  courseType: $Enums.CourseType
+  proposedCourseCategory?: string | null
+  courseLevel?: $Enums.CourseLevel | null
+  courseType?: $Enums.CourseType | null
   teachingExperience?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach: $Enums.TeachingApproach
-  language: $Enums.TeachingLanguage
+  prevTeachingApproach?: $Enums.TeachingApproach | null
+  language?: $Enums.TeachingLanguage | null
   demoVideo?: string | null
   bio: string
   website?: string | null
@@ -2063,6 +2514,7 @@ export type InstructorProfileCreateWithoutOwnedCoursesInput = {
   socialAccount?: Prisma.SocialLinkCreateNestedManyWithoutUserInput
   courseInstructors?: Prisma.CourseInstructorCreateNestedManyWithoutInstructorInput
   authorProfile?: Prisma.BookAuthorCreateNestedOneWithoutInstructorProfileInput
+  specialties?: Prisma.CreatorSpecialtyCreateNestedManyWithoutProfileInput
 }
 
 export type InstructorProfileUncheckedCreateWithoutOwnedCoursesInput = {
@@ -2074,7 +2526,12 @@ export type InstructorProfileUncheckedCreateWithoutOwnedCoursesInput = {
   displayName: string
   DOB: Date | string
   gender: $Enums.Gender
-  nationality: string
+  nationality?: string | null
+  slug?: string | null
+  headline?: string | null
+  coverImageUrl?: string | null
+  slugChangedAt?: Date | string | null
+  previousSlugs?: Prisma.InstructorProfileCreatepreviousSlugsInput | string[]
   encryptedPhone: string
   phoneLastFour: string
   address: string
@@ -2083,12 +2540,12 @@ export type InstructorProfileUncheckedCreateWithoutOwnedCoursesInput = {
   experience?: number
   expertise?: string | null
   currentOrg?: string | null
-  proposedCourseCategory: string
-  courseLevel: $Enums.CourseLevel
-  courseType: $Enums.CourseType
+  proposedCourseCategory?: string | null
+  courseLevel?: $Enums.CourseLevel | null
+  courseType?: $Enums.CourseType | null
   teachingExperience?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach: $Enums.TeachingApproach
-  language: $Enums.TeachingLanguage
+  prevTeachingApproach?: $Enums.TeachingApproach | null
+  language?: $Enums.TeachingLanguage | null
   demoVideo?: string | null
   bio: string
   website?: string | null
@@ -2111,6 +2568,7 @@ export type InstructorProfileUncheckedCreateWithoutOwnedCoursesInput = {
   socialAccount?: Prisma.SocialLinkUncheckedCreateNestedManyWithoutUserInput
   courseInstructors?: Prisma.CourseInstructorUncheckedCreateNestedManyWithoutInstructorInput
   authorProfile?: Prisma.BookAuthorUncheckedCreateNestedOneWithoutInstructorProfileInput
+  specialties?: Prisma.CreatorSpecialtyUncheckedCreateNestedManyWithoutProfileInput
 }
 
 export type InstructorProfileCreateOrConnectWithoutOwnedCoursesInput = {
@@ -2137,7 +2595,12 @@ export type InstructorProfileUpdateWithoutOwnedCoursesInput = {
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   DOB?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
-  nationality?: Prisma.StringFieldUpdateOperationsInput | string
+  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slugChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousSlugs?: Prisma.InstructorProfileUpdatepreviousSlugsInput | string[]
   encryptedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   phoneLastFour?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2146,12 +2609,12 @@ export type InstructorProfileUpdateWithoutOwnedCoursesInput = {
   experience?: Prisma.IntFieldUpdateOperationsInput | number
   expertise?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentOrg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  proposedCourseCategory?: Prisma.StringFieldUpdateOperationsInput | string
-  courseLevel?: Prisma.EnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel
-  courseType?: Prisma.EnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType
+  proposedCourseCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseLevel?: Prisma.NullableEnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel | null
+  courseType?: Prisma.NullableEnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType | null
   teachingExperience?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach?: Prisma.EnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach
-  language?: Prisma.EnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage
+  prevTeachingApproach?: Prisma.NullableEnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach | null
+  language?: Prisma.NullableEnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage | null
   demoVideo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2175,6 +2638,7 @@ export type InstructorProfileUpdateWithoutOwnedCoursesInput = {
   socialAccount?: Prisma.SocialLinkUpdateManyWithoutUserNestedInput
   courseInstructors?: Prisma.CourseInstructorUpdateManyWithoutInstructorNestedInput
   authorProfile?: Prisma.BookAuthorUpdateOneWithoutInstructorProfileNestedInput
+  specialties?: Prisma.CreatorSpecialtyUpdateManyWithoutProfileNestedInput
 }
 
 export type InstructorProfileUncheckedUpdateWithoutOwnedCoursesInput = {
@@ -2186,7 +2650,12 @@ export type InstructorProfileUncheckedUpdateWithoutOwnedCoursesInput = {
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   DOB?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
-  nationality?: Prisma.StringFieldUpdateOperationsInput | string
+  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slugChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousSlugs?: Prisma.InstructorProfileUpdatepreviousSlugsInput | string[]
   encryptedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   phoneLastFour?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2195,12 +2664,12 @@ export type InstructorProfileUncheckedUpdateWithoutOwnedCoursesInput = {
   experience?: Prisma.IntFieldUpdateOperationsInput | number
   expertise?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentOrg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  proposedCourseCategory?: Prisma.StringFieldUpdateOperationsInput | string
-  courseLevel?: Prisma.EnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel
-  courseType?: Prisma.EnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType
+  proposedCourseCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseLevel?: Prisma.NullableEnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel | null
+  courseType?: Prisma.NullableEnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType | null
   teachingExperience?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach?: Prisma.EnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach
-  language?: Prisma.EnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage
+  prevTeachingApproach?: Prisma.NullableEnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach | null
+  language?: Prisma.NullableEnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage | null
   demoVideo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2223,6 +2692,7 @@ export type InstructorProfileUncheckedUpdateWithoutOwnedCoursesInput = {
   socialAccount?: Prisma.SocialLinkUncheckedUpdateManyWithoutUserNestedInput
   courseInstructors?: Prisma.CourseInstructorUncheckedUpdateManyWithoutInstructorNestedInput
   authorProfile?: Prisma.BookAuthorUncheckedUpdateOneWithoutInstructorProfileNestedInput
+  specialties?: Prisma.CreatorSpecialtyUncheckedUpdateManyWithoutProfileNestedInput
 }
 
 export type InstructorProfileCreateWithoutCourseInstructorsInput = {
@@ -2233,7 +2703,12 @@ export type InstructorProfileCreateWithoutCourseInstructorsInput = {
   displayName: string
   DOB: Date | string
   gender: $Enums.Gender
-  nationality: string
+  nationality?: string | null
+  slug?: string | null
+  headline?: string | null
+  coverImageUrl?: string | null
+  slugChangedAt?: Date | string | null
+  previousSlugs?: Prisma.InstructorProfileCreatepreviousSlugsInput | string[]
   encryptedPhone: string
   phoneLastFour: string
   address: string
@@ -2242,12 +2717,12 @@ export type InstructorProfileCreateWithoutCourseInstructorsInput = {
   experience?: number
   expertise?: string | null
   currentOrg?: string | null
-  proposedCourseCategory: string
-  courseLevel: $Enums.CourseLevel
-  courseType: $Enums.CourseType
+  proposedCourseCategory?: string | null
+  courseLevel?: $Enums.CourseLevel | null
+  courseType?: $Enums.CourseType | null
   teachingExperience?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach: $Enums.TeachingApproach
-  language: $Enums.TeachingLanguage
+  prevTeachingApproach?: $Enums.TeachingApproach | null
+  language?: $Enums.TeachingLanguage | null
   demoVideo?: string | null
   bio: string
   website?: string | null
@@ -2271,6 +2746,7 @@ export type InstructorProfileCreateWithoutCourseInstructorsInput = {
   socialAccount?: Prisma.SocialLinkCreateNestedManyWithoutUserInput
   ownedCourses?: Prisma.CourseCreateNestedManyWithoutCreatedByInput
   authorProfile?: Prisma.BookAuthorCreateNestedOneWithoutInstructorProfileInput
+  specialties?: Prisma.CreatorSpecialtyCreateNestedManyWithoutProfileInput
 }
 
 export type InstructorProfileUncheckedCreateWithoutCourseInstructorsInput = {
@@ -2282,7 +2758,12 @@ export type InstructorProfileUncheckedCreateWithoutCourseInstructorsInput = {
   displayName: string
   DOB: Date | string
   gender: $Enums.Gender
-  nationality: string
+  nationality?: string | null
+  slug?: string | null
+  headline?: string | null
+  coverImageUrl?: string | null
+  slugChangedAt?: Date | string | null
+  previousSlugs?: Prisma.InstructorProfileCreatepreviousSlugsInput | string[]
   encryptedPhone: string
   phoneLastFour: string
   address: string
@@ -2291,12 +2772,12 @@ export type InstructorProfileUncheckedCreateWithoutCourseInstructorsInput = {
   experience?: number
   expertise?: string | null
   currentOrg?: string | null
-  proposedCourseCategory: string
-  courseLevel: $Enums.CourseLevel
-  courseType: $Enums.CourseType
+  proposedCourseCategory?: string | null
+  courseLevel?: $Enums.CourseLevel | null
+  courseType?: $Enums.CourseType | null
   teachingExperience?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach: $Enums.TeachingApproach
-  language: $Enums.TeachingLanguage
+  prevTeachingApproach?: $Enums.TeachingApproach | null
+  language?: $Enums.TeachingLanguage | null
   demoVideo?: string | null
   bio: string
   website?: string | null
@@ -2319,6 +2800,7 @@ export type InstructorProfileUncheckedCreateWithoutCourseInstructorsInput = {
   socialAccount?: Prisma.SocialLinkUncheckedCreateNestedManyWithoutUserInput
   ownedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput
   authorProfile?: Prisma.BookAuthorUncheckedCreateNestedOneWithoutInstructorProfileInput
+  specialties?: Prisma.CreatorSpecialtyUncheckedCreateNestedManyWithoutProfileInput
 }
 
 export type InstructorProfileCreateOrConnectWithoutCourseInstructorsInput = {
@@ -2345,7 +2827,12 @@ export type InstructorProfileUpdateWithoutCourseInstructorsInput = {
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   DOB?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
-  nationality?: Prisma.StringFieldUpdateOperationsInput | string
+  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slugChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousSlugs?: Prisma.InstructorProfileUpdatepreviousSlugsInput | string[]
   encryptedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   phoneLastFour?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2354,12 +2841,12 @@ export type InstructorProfileUpdateWithoutCourseInstructorsInput = {
   experience?: Prisma.IntFieldUpdateOperationsInput | number
   expertise?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentOrg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  proposedCourseCategory?: Prisma.StringFieldUpdateOperationsInput | string
-  courseLevel?: Prisma.EnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel
-  courseType?: Prisma.EnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType
+  proposedCourseCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseLevel?: Prisma.NullableEnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel | null
+  courseType?: Prisma.NullableEnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType | null
   teachingExperience?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach?: Prisma.EnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach
-  language?: Prisma.EnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage
+  prevTeachingApproach?: Prisma.NullableEnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach | null
+  language?: Prisma.NullableEnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage | null
   demoVideo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2383,6 +2870,7 @@ export type InstructorProfileUpdateWithoutCourseInstructorsInput = {
   socialAccount?: Prisma.SocialLinkUpdateManyWithoutUserNestedInput
   ownedCourses?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput
   authorProfile?: Prisma.BookAuthorUpdateOneWithoutInstructorProfileNestedInput
+  specialties?: Prisma.CreatorSpecialtyUpdateManyWithoutProfileNestedInput
 }
 
 export type InstructorProfileUncheckedUpdateWithoutCourseInstructorsInput = {
@@ -2394,7 +2882,12 @@ export type InstructorProfileUncheckedUpdateWithoutCourseInstructorsInput = {
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   DOB?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
-  nationality?: Prisma.StringFieldUpdateOperationsInput | string
+  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slugChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousSlugs?: Prisma.InstructorProfileUpdatepreviousSlugsInput | string[]
   encryptedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   phoneLastFour?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2403,12 +2896,12 @@ export type InstructorProfileUncheckedUpdateWithoutCourseInstructorsInput = {
   experience?: Prisma.IntFieldUpdateOperationsInput | number
   expertise?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentOrg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  proposedCourseCategory?: Prisma.StringFieldUpdateOperationsInput | string
-  courseLevel?: Prisma.EnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel
-  courseType?: Prisma.EnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType
+  proposedCourseCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseLevel?: Prisma.NullableEnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel | null
+  courseType?: Prisma.NullableEnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType | null
   teachingExperience?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach?: Prisma.EnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach
-  language?: Prisma.EnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage
+  prevTeachingApproach?: Prisma.NullableEnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach | null
+  language?: Prisma.NullableEnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage | null
   demoVideo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2431,6 +2924,7 @@ export type InstructorProfileUncheckedUpdateWithoutCourseInstructorsInput = {
   socialAccount?: Prisma.SocialLinkUncheckedUpdateManyWithoutUserNestedInput
   ownedCourses?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput
   authorProfile?: Prisma.BookAuthorUncheckedUpdateOneWithoutInstructorProfileNestedInput
+  specialties?: Prisma.CreatorSpecialtyUncheckedUpdateManyWithoutProfileNestedInput
 }
 
 export type InstructorProfileCreateWithoutAuthorProfileInput = {
@@ -2441,7 +2935,12 @@ export type InstructorProfileCreateWithoutAuthorProfileInput = {
   displayName: string
   DOB: Date | string
   gender: $Enums.Gender
-  nationality: string
+  nationality?: string | null
+  slug?: string | null
+  headline?: string | null
+  coverImageUrl?: string | null
+  slugChangedAt?: Date | string | null
+  previousSlugs?: Prisma.InstructorProfileCreatepreviousSlugsInput | string[]
   encryptedPhone: string
   phoneLastFour: string
   address: string
@@ -2450,12 +2949,12 @@ export type InstructorProfileCreateWithoutAuthorProfileInput = {
   experience?: number
   expertise?: string | null
   currentOrg?: string | null
-  proposedCourseCategory: string
-  courseLevel: $Enums.CourseLevel
-  courseType: $Enums.CourseType
+  proposedCourseCategory?: string | null
+  courseLevel?: $Enums.CourseLevel | null
+  courseType?: $Enums.CourseType | null
   teachingExperience?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach: $Enums.TeachingApproach
-  language: $Enums.TeachingLanguage
+  prevTeachingApproach?: $Enums.TeachingApproach | null
+  language?: $Enums.TeachingLanguage | null
   demoVideo?: string | null
   bio: string
   website?: string | null
@@ -2479,6 +2978,7 @@ export type InstructorProfileCreateWithoutAuthorProfileInput = {
   socialAccount?: Prisma.SocialLinkCreateNestedManyWithoutUserInput
   ownedCourses?: Prisma.CourseCreateNestedManyWithoutCreatedByInput
   courseInstructors?: Prisma.CourseInstructorCreateNestedManyWithoutInstructorInput
+  specialties?: Prisma.CreatorSpecialtyCreateNestedManyWithoutProfileInput
 }
 
 export type InstructorProfileUncheckedCreateWithoutAuthorProfileInput = {
@@ -2490,7 +2990,12 @@ export type InstructorProfileUncheckedCreateWithoutAuthorProfileInput = {
   displayName: string
   DOB: Date | string
   gender: $Enums.Gender
-  nationality: string
+  nationality?: string | null
+  slug?: string | null
+  headline?: string | null
+  coverImageUrl?: string | null
+  slugChangedAt?: Date | string | null
+  previousSlugs?: Prisma.InstructorProfileCreatepreviousSlugsInput | string[]
   encryptedPhone: string
   phoneLastFour: string
   address: string
@@ -2499,12 +3004,12 @@ export type InstructorProfileUncheckedCreateWithoutAuthorProfileInput = {
   experience?: number
   expertise?: string | null
   currentOrg?: string | null
-  proposedCourseCategory: string
-  courseLevel: $Enums.CourseLevel
-  courseType: $Enums.CourseType
+  proposedCourseCategory?: string | null
+  courseLevel?: $Enums.CourseLevel | null
+  courseType?: $Enums.CourseType | null
   teachingExperience?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach: $Enums.TeachingApproach
-  language: $Enums.TeachingLanguage
+  prevTeachingApproach?: $Enums.TeachingApproach | null
+  language?: $Enums.TeachingLanguage | null
   demoVideo?: string | null
   bio: string
   website?: string | null
@@ -2527,6 +3032,7 @@ export type InstructorProfileUncheckedCreateWithoutAuthorProfileInput = {
   socialAccount?: Prisma.SocialLinkUncheckedCreateNestedManyWithoutUserInput
   ownedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput
   courseInstructors?: Prisma.CourseInstructorUncheckedCreateNestedManyWithoutInstructorInput
+  specialties?: Prisma.CreatorSpecialtyUncheckedCreateNestedManyWithoutProfileInput
 }
 
 export type InstructorProfileCreateOrConnectWithoutAuthorProfileInput = {
@@ -2553,7 +3059,12 @@ export type InstructorProfileUpdateWithoutAuthorProfileInput = {
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   DOB?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
-  nationality?: Prisma.StringFieldUpdateOperationsInput | string
+  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slugChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousSlugs?: Prisma.InstructorProfileUpdatepreviousSlugsInput | string[]
   encryptedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   phoneLastFour?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2562,12 +3073,12 @@ export type InstructorProfileUpdateWithoutAuthorProfileInput = {
   experience?: Prisma.IntFieldUpdateOperationsInput | number
   expertise?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentOrg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  proposedCourseCategory?: Prisma.StringFieldUpdateOperationsInput | string
-  courseLevel?: Prisma.EnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel
-  courseType?: Prisma.EnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType
+  proposedCourseCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseLevel?: Prisma.NullableEnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel | null
+  courseType?: Prisma.NullableEnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType | null
   teachingExperience?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach?: Prisma.EnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach
-  language?: Prisma.EnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage
+  prevTeachingApproach?: Prisma.NullableEnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach | null
+  language?: Prisma.NullableEnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage | null
   demoVideo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2591,6 +3102,7 @@ export type InstructorProfileUpdateWithoutAuthorProfileInput = {
   socialAccount?: Prisma.SocialLinkUpdateManyWithoutUserNestedInput
   ownedCourses?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput
   courseInstructors?: Prisma.CourseInstructorUpdateManyWithoutInstructorNestedInput
+  specialties?: Prisma.CreatorSpecialtyUpdateManyWithoutProfileNestedInput
 }
 
 export type InstructorProfileUncheckedUpdateWithoutAuthorProfileInput = {
@@ -2602,7 +3114,12 @@ export type InstructorProfileUncheckedUpdateWithoutAuthorProfileInput = {
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   DOB?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
-  nationality?: Prisma.StringFieldUpdateOperationsInput | string
+  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slugChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousSlugs?: Prisma.InstructorProfileUpdatepreviousSlugsInput | string[]
   encryptedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   phoneLastFour?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2611,12 +3128,12 @@ export type InstructorProfileUncheckedUpdateWithoutAuthorProfileInput = {
   experience?: Prisma.IntFieldUpdateOperationsInput | number
   expertise?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentOrg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  proposedCourseCategory?: Prisma.StringFieldUpdateOperationsInput | string
-  courseLevel?: Prisma.EnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel
-  courseType?: Prisma.EnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType
+  proposedCourseCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseLevel?: Prisma.NullableEnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel | null
+  courseType?: Prisma.NullableEnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType | null
   teachingExperience?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach?: Prisma.EnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach
-  language?: Prisma.EnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage
+  prevTeachingApproach?: Prisma.NullableEnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach | null
+  language?: Prisma.NullableEnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage | null
   demoVideo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2639,6 +3156,7 @@ export type InstructorProfileUncheckedUpdateWithoutAuthorProfileInput = {
   socialAccount?: Prisma.SocialLinkUncheckedUpdateManyWithoutUserNestedInput
   ownedCourses?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput
   courseInstructors?: Prisma.CourseInstructorUncheckedUpdateManyWithoutInstructorNestedInput
+  specialties?: Prisma.CreatorSpecialtyUncheckedUpdateManyWithoutProfileNestedInput
 }
 
 export type InstructorProfileCreateWithoutBadgeInput = {
@@ -2649,7 +3167,12 @@ export type InstructorProfileCreateWithoutBadgeInput = {
   displayName: string
   DOB: Date | string
   gender: $Enums.Gender
-  nationality: string
+  nationality?: string | null
+  slug?: string | null
+  headline?: string | null
+  coverImageUrl?: string | null
+  slugChangedAt?: Date | string | null
+  previousSlugs?: Prisma.InstructorProfileCreatepreviousSlugsInput | string[]
   encryptedPhone: string
   phoneLastFour: string
   address: string
@@ -2658,12 +3181,12 @@ export type InstructorProfileCreateWithoutBadgeInput = {
   experience?: number
   expertise?: string | null
   currentOrg?: string | null
-  proposedCourseCategory: string
-  courseLevel: $Enums.CourseLevel
-  courseType: $Enums.CourseType
+  proposedCourseCategory?: string | null
+  courseLevel?: $Enums.CourseLevel | null
+  courseType?: $Enums.CourseType | null
   teachingExperience?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach: $Enums.TeachingApproach
-  language: $Enums.TeachingLanguage
+  prevTeachingApproach?: $Enums.TeachingApproach | null
+  language?: $Enums.TeachingLanguage | null
   demoVideo?: string | null
   bio: string
   website?: string | null
@@ -2687,6 +3210,7 @@ export type InstructorProfileCreateWithoutBadgeInput = {
   ownedCourses?: Prisma.CourseCreateNestedManyWithoutCreatedByInput
   courseInstructors?: Prisma.CourseInstructorCreateNestedManyWithoutInstructorInput
   authorProfile?: Prisma.BookAuthorCreateNestedOneWithoutInstructorProfileInput
+  specialties?: Prisma.CreatorSpecialtyCreateNestedManyWithoutProfileInput
 }
 
 export type InstructorProfileUncheckedCreateWithoutBadgeInput = {
@@ -2698,7 +3222,12 @@ export type InstructorProfileUncheckedCreateWithoutBadgeInput = {
   displayName: string
   DOB: Date | string
   gender: $Enums.Gender
-  nationality: string
+  nationality?: string | null
+  slug?: string | null
+  headline?: string | null
+  coverImageUrl?: string | null
+  slugChangedAt?: Date | string | null
+  previousSlugs?: Prisma.InstructorProfileCreatepreviousSlugsInput | string[]
   encryptedPhone: string
   phoneLastFour: string
   address: string
@@ -2707,12 +3236,12 @@ export type InstructorProfileUncheckedCreateWithoutBadgeInput = {
   experience?: number
   expertise?: string | null
   currentOrg?: string | null
-  proposedCourseCategory: string
-  courseLevel: $Enums.CourseLevel
-  courseType: $Enums.CourseType
+  proposedCourseCategory?: string | null
+  courseLevel?: $Enums.CourseLevel | null
+  courseType?: $Enums.CourseType | null
   teachingExperience?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach: $Enums.TeachingApproach
-  language: $Enums.TeachingLanguage
+  prevTeachingApproach?: $Enums.TeachingApproach | null
+  language?: $Enums.TeachingLanguage | null
   demoVideo?: string | null
   bio: string
   website?: string | null
@@ -2735,6 +3264,7 @@ export type InstructorProfileUncheckedCreateWithoutBadgeInput = {
   ownedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput
   courseInstructors?: Prisma.CourseInstructorUncheckedCreateNestedManyWithoutInstructorInput
   authorProfile?: Prisma.BookAuthorUncheckedCreateNestedOneWithoutInstructorProfileInput
+  specialties?: Prisma.CreatorSpecialtyUncheckedCreateNestedManyWithoutProfileInput
 }
 
 export type InstructorProfileCreateOrConnectWithoutBadgeInput = {
@@ -2761,7 +3291,12 @@ export type InstructorProfileUpdateWithoutBadgeInput = {
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   DOB?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
-  nationality?: Prisma.StringFieldUpdateOperationsInput | string
+  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slugChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousSlugs?: Prisma.InstructorProfileUpdatepreviousSlugsInput | string[]
   encryptedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   phoneLastFour?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2770,12 +3305,12 @@ export type InstructorProfileUpdateWithoutBadgeInput = {
   experience?: Prisma.IntFieldUpdateOperationsInput | number
   expertise?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentOrg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  proposedCourseCategory?: Prisma.StringFieldUpdateOperationsInput | string
-  courseLevel?: Prisma.EnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel
-  courseType?: Prisma.EnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType
+  proposedCourseCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseLevel?: Prisma.NullableEnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel | null
+  courseType?: Prisma.NullableEnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType | null
   teachingExperience?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach?: Prisma.EnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach
-  language?: Prisma.EnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage
+  prevTeachingApproach?: Prisma.NullableEnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach | null
+  language?: Prisma.NullableEnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage | null
   demoVideo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2799,6 +3334,7 @@ export type InstructorProfileUpdateWithoutBadgeInput = {
   ownedCourses?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput
   courseInstructors?: Prisma.CourseInstructorUpdateManyWithoutInstructorNestedInput
   authorProfile?: Prisma.BookAuthorUpdateOneWithoutInstructorProfileNestedInput
+  specialties?: Prisma.CreatorSpecialtyUpdateManyWithoutProfileNestedInput
 }
 
 export type InstructorProfileUncheckedUpdateWithoutBadgeInput = {
@@ -2810,7 +3346,12 @@ export type InstructorProfileUncheckedUpdateWithoutBadgeInput = {
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   DOB?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
-  nationality?: Prisma.StringFieldUpdateOperationsInput | string
+  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slugChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousSlugs?: Prisma.InstructorProfileUpdatepreviousSlugsInput | string[]
   encryptedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   phoneLastFour?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2819,12 +3360,12 @@ export type InstructorProfileUncheckedUpdateWithoutBadgeInput = {
   experience?: Prisma.IntFieldUpdateOperationsInput | number
   expertise?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentOrg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  proposedCourseCategory?: Prisma.StringFieldUpdateOperationsInput | string
-  courseLevel?: Prisma.EnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel
-  courseType?: Prisma.EnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType
+  proposedCourseCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseLevel?: Prisma.NullableEnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel | null
+  courseType?: Prisma.NullableEnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType | null
   teachingExperience?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  prevTeachingApproach?: Prisma.EnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach
-  language?: Prisma.EnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage
+  prevTeachingApproach?: Prisma.NullableEnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach | null
+  language?: Prisma.NullableEnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage | null
   demoVideo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2847,6 +3388,7 @@ export type InstructorProfileUncheckedUpdateWithoutBadgeInput = {
   ownedCourses?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput
   courseInstructors?: Prisma.CourseInstructorUncheckedUpdateManyWithoutInstructorNestedInput
   authorProfile?: Prisma.BookAuthorUncheckedUpdateOneWithoutInstructorProfileNestedInput
+  specialties?: Prisma.CreatorSpecialtyUncheckedUpdateManyWithoutProfileNestedInput
 }
 
 
@@ -2859,6 +3401,7 @@ export type InstructorProfileCountOutputType = {
   socialAccount: number
   ownedCourses: number
   courseInstructors: number
+  specialties: number
 }
 
 export type InstructorProfileCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2866,6 +3409,7 @@ export type InstructorProfileCountOutputTypeSelect<ExtArgs extends runtime.Types
   socialAccount?: boolean | InstructorProfileCountOutputTypeCountSocialAccountArgs
   ownedCourses?: boolean | InstructorProfileCountOutputTypeCountOwnedCoursesArgs
   courseInstructors?: boolean | InstructorProfileCountOutputTypeCountCourseInstructorsArgs
+  specialties?: boolean | InstructorProfileCountOutputTypeCountSpecialtiesArgs
 }
 
 /**
@@ -2906,6 +3450,13 @@ export type InstructorProfileCountOutputTypeCountCourseInstructorsArgs<ExtArgs e
   where?: Prisma.CourseInstructorWhereInput
 }
 
+/**
+ * InstructorProfileCountOutputType without action
+ */
+export type InstructorProfileCountOutputTypeCountSpecialtiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CreatorSpecialtyWhereInput
+}
+
 
 export type InstructorProfileSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2917,6 +3468,11 @@ export type InstructorProfileSelect<ExtArgs extends runtime.Types.Extensions.Int
   DOB?: boolean
   gender?: boolean
   nationality?: boolean
+  slug?: boolean
+  headline?: boolean
+  coverImageUrl?: boolean
+  slugChangedAt?: boolean
+  previousSlugs?: boolean
   encryptedPhone?: boolean
   phoneLastFour?: boolean
   address?: boolean
@@ -2955,6 +3511,7 @@ export type InstructorProfileSelect<ExtArgs extends runtime.Types.Extensions.Int
   ownedCourses?: boolean | Prisma.InstructorProfile$ownedCoursesArgs<ExtArgs>
   courseInstructors?: boolean | Prisma.InstructorProfile$courseInstructorsArgs<ExtArgs>
   authorProfile?: boolean | Prisma.InstructorProfile$authorProfileArgs<ExtArgs>
+  specialties?: boolean | Prisma.InstructorProfile$specialtiesArgs<ExtArgs>
   _count?: boolean | Prisma.InstructorProfileCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["instructorProfile"]>
 
@@ -2968,6 +3525,11 @@ export type InstructorProfileSelectCreateManyAndReturn<ExtArgs extends runtime.T
   DOB?: boolean
   gender?: boolean
   nationality?: boolean
+  slug?: boolean
+  headline?: boolean
+  coverImageUrl?: boolean
+  slugChangedAt?: boolean
+  previousSlugs?: boolean
   encryptedPhone?: boolean
   phoneLastFour?: boolean
   address?: boolean
@@ -3012,6 +3574,11 @@ export type InstructorProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   DOB?: boolean
   gender?: boolean
   nationality?: boolean
+  slug?: boolean
+  headline?: boolean
+  coverImageUrl?: boolean
+  slugChangedAt?: boolean
+  previousSlugs?: boolean
   encryptedPhone?: boolean
   phoneLastFour?: boolean
   address?: boolean
@@ -3056,6 +3623,11 @@ export type InstructorProfileSelectScalar = {
   DOB?: boolean
   gender?: boolean
   nationality?: boolean
+  slug?: boolean
+  headline?: boolean
+  coverImageUrl?: boolean
+  slugChangedAt?: boolean
+  previousSlugs?: boolean
   encryptedPhone?: boolean
   phoneLastFour?: boolean
   address?: boolean
@@ -3089,7 +3661,7 @@ export type InstructorProfileSelectScalar = {
   updatedAt?: boolean
 }
 
-export type InstructorProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "bookCommissionRate" | "courseCommissionRate" | "productCommissionRate" | "displayName" | "DOB" | "gender" | "nationality" | "encryptedPhone" | "phoneLastFour" | "address" | "city" | "qualifications" | "experience" | "expertise" | "currentOrg" | "proposedCourseCategory" | "courseLevel" | "courseType" | "teachingExperience" | "prevTeachingApproach" | "language" | "demoVideo" | "bio" | "website" | "paymentId" | "status" | "suspendReason" | "adminNote" | "ratingAverage" | "ratingCount" | "totalStudents" | "totalCourses" | "totalRevenueAmount" | "totalRefunds" | "deletedAt" | "deletionReason" | "createdAt" | "updatedAt", ExtArgs["result"]["instructorProfile"]>
+export type InstructorProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "bookCommissionRate" | "courseCommissionRate" | "productCommissionRate" | "displayName" | "DOB" | "gender" | "nationality" | "slug" | "headline" | "coverImageUrl" | "slugChangedAt" | "previousSlugs" | "encryptedPhone" | "phoneLastFour" | "address" | "city" | "qualifications" | "experience" | "expertise" | "currentOrg" | "proposedCourseCategory" | "courseLevel" | "courseType" | "teachingExperience" | "prevTeachingApproach" | "language" | "demoVideo" | "bio" | "website" | "paymentId" | "status" | "suspendReason" | "adminNote" | "ratingAverage" | "ratingCount" | "totalStudents" | "totalCourses" | "totalRevenueAmount" | "totalRefunds" | "deletedAt" | "deletionReason" | "createdAt" | "updatedAt", ExtArgs["result"]["instructorProfile"]>
 export type InstructorProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   badge?: boolean | Prisma.InstructorProfile$badgeArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -3098,6 +3670,7 @@ export type InstructorProfileInclude<ExtArgs extends runtime.Types.Extensions.In
   ownedCourses?: boolean | Prisma.InstructorProfile$ownedCoursesArgs<ExtArgs>
   courseInstructors?: boolean | Prisma.InstructorProfile$courseInstructorsArgs<ExtArgs>
   authorProfile?: boolean | Prisma.InstructorProfile$authorProfileArgs<ExtArgs>
+  specialties?: boolean | Prisma.InstructorProfile$specialtiesArgs<ExtArgs>
   _count?: boolean | Prisma.InstructorProfileCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type InstructorProfileIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3117,6 +3690,7 @@ export type $InstructorProfilePayload<ExtArgs extends runtime.Types.Extensions.I
     ownedCourses: Prisma.$CoursePayload<ExtArgs>[]
     courseInstructors: Prisma.$CourseInstructorPayload<ExtArgs>[]
     authorProfile: Prisma.$BookAuthorPayload<ExtArgs> | null
+    specialties: Prisma.$CreatorSpecialtyPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3127,7 +3701,15 @@ export type $InstructorProfilePayload<ExtArgs extends runtime.Types.Extensions.I
     displayName: string
     DOB: Date
     gender: $Enums.Gender
-    nationality: string
+    nationality: string | null
+    slug: string | null
+    headline: string | null
+    coverImageUrl: string | null
+    slugChangedAt: Date | null
+    /**
+     * Earlier slugs; their links redirect here and nobody else can take them.
+     */
+    previousSlugs: string[]
     encryptedPhone: string
     phoneLastFour: string
     address: string
@@ -3136,12 +3718,12 @@ export type $InstructorProfilePayload<ExtArgs extends runtime.Types.Extensions.I
     experience: number
     expertise: string | null
     currentOrg: string | null
-    proposedCourseCategory: string
-    courseLevel: $Enums.CourseLevel
-    courseType: $Enums.CourseType
+    proposedCourseCategory: string | null
+    courseLevel: $Enums.CourseLevel | null
+    courseType: $Enums.CourseType | null
     teachingExperience: runtime.Decimal | null
-    prevTeachingApproach: $Enums.TeachingApproach
-    language: $Enums.TeachingLanguage
+    prevTeachingApproach: $Enums.TeachingApproach | null
+    language: $Enums.TeachingLanguage | null
     demoVideo: string | null
     bio: string
     website: string | null
@@ -3560,6 +4142,7 @@ export interface Prisma__InstructorProfileClient<T, Null = never, ExtArgs extend
   ownedCourses<T extends Prisma.InstructorProfile$ownedCoursesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InstructorProfile$ownedCoursesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CoursePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   courseInstructors<T extends Prisma.InstructorProfile$courseInstructorsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InstructorProfile$courseInstructorsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CourseInstructorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   authorProfile<T extends Prisma.InstructorProfile$authorProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InstructorProfile$authorProfileArgs<ExtArgs>>): Prisma.Prisma__BookAuthorClient<runtime.Types.Result.GetResult<Prisma.$BookAuthorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  specialties<T extends Prisma.InstructorProfile$specialtiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InstructorProfile$specialtiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreatorSpecialtyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3598,6 +4181,11 @@ export interface InstructorProfileFieldRefs {
   readonly DOB: Prisma.FieldRef<"InstructorProfile", 'DateTime'>
   readonly gender: Prisma.FieldRef<"InstructorProfile", 'Gender'>
   readonly nationality: Prisma.FieldRef<"InstructorProfile", 'String'>
+  readonly slug: Prisma.FieldRef<"InstructorProfile", 'String'>
+  readonly headline: Prisma.FieldRef<"InstructorProfile", 'String'>
+  readonly coverImageUrl: Prisma.FieldRef<"InstructorProfile", 'String'>
+  readonly slugChangedAt: Prisma.FieldRef<"InstructorProfile", 'DateTime'>
+  readonly previousSlugs: Prisma.FieldRef<"InstructorProfile", 'String[]'>
   readonly encryptedPhone: Prisma.FieldRef<"InstructorProfile", 'String'>
   readonly phoneLastFour: Prisma.FieldRef<"InstructorProfile", 'String'>
   readonly address: Prisma.FieldRef<"InstructorProfile", 'String'>
@@ -4156,6 +4744,30 @@ export type InstructorProfile$authorProfileArgs<ExtArgs extends runtime.Types.Ex
    */
   include?: Prisma.BookAuthorInclude<ExtArgs> | null
   where?: Prisma.BookAuthorWhereInput
+}
+
+/**
+ * InstructorProfile.specialties
+ */
+export type InstructorProfile$specialtiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CreatorSpecialty
+   */
+  select?: Prisma.CreatorSpecialtySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CreatorSpecialty
+   */
+  omit?: Prisma.CreatorSpecialtyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CreatorSpecialtyInclude<ExtArgs> | null
+  where?: Prisma.CreatorSpecialtyWhereInput
+  orderBy?: Prisma.CreatorSpecialtyOrderByWithRelationInput | Prisma.CreatorSpecialtyOrderByWithRelationInput[]
+  cursor?: Prisma.CreatorSpecialtyWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CreatorSpecialtyScalarFieldEnum | Prisma.CreatorSpecialtyScalarFieldEnum[]
 }
 
 /**

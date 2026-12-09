@@ -312,32 +312,32 @@ export type EnumGenderFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumGenderFilter<$PrismaModel> | $Enums.Gender
 }
 
-export type EnumCourseLevelFilter<$PrismaModel = never> = {
-  equals?: $Enums.CourseLevel | Prisma.EnumCourseLevelFieldRefInput<$PrismaModel>
-  in?: $Enums.CourseLevel[] | Prisma.ListEnumCourseLevelFieldRefInput<$PrismaModel>
-  notIn?: $Enums.CourseLevel[] | Prisma.ListEnumCourseLevelFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumCourseLevelFilter<$PrismaModel> | $Enums.CourseLevel
+export type EnumCourseLevelNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.CourseLevel | Prisma.EnumCourseLevelFieldRefInput<$PrismaModel> | null
+  in?: $Enums.CourseLevel[] | Prisma.ListEnumCourseLevelFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.CourseLevel[] | Prisma.ListEnumCourseLevelFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumCourseLevelNullableFilter<$PrismaModel> | $Enums.CourseLevel | null
 }
 
-export type EnumCourseTypeFilter<$PrismaModel = never> = {
-  equals?: $Enums.CourseType | Prisma.EnumCourseTypeFieldRefInput<$PrismaModel>
-  in?: $Enums.CourseType[] | Prisma.ListEnumCourseTypeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.CourseType[] | Prisma.ListEnumCourseTypeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumCourseTypeFilter<$PrismaModel> | $Enums.CourseType
+export type EnumCourseTypeNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.CourseType | Prisma.EnumCourseTypeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.CourseType[] | Prisma.ListEnumCourseTypeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.CourseType[] | Prisma.ListEnumCourseTypeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumCourseTypeNullableFilter<$PrismaModel> | $Enums.CourseType | null
 }
 
-export type EnumTeachingApproachFilter<$PrismaModel = never> = {
-  equals?: $Enums.TeachingApproach | Prisma.EnumTeachingApproachFieldRefInput<$PrismaModel>
-  in?: $Enums.TeachingApproach[] | Prisma.ListEnumTeachingApproachFieldRefInput<$PrismaModel>
-  notIn?: $Enums.TeachingApproach[] | Prisma.ListEnumTeachingApproachFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumTeachingApproachFilter<$PrismaModel> | $Enums.TeachingApproach
+export type EnumTeachingApproachNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.TeachingApproach | Prisma.EnumTeachingApproachFieldRefInput<$PrismaModel> | null
+  in?: $Enums.TeachingApproach[] | Prisma.ListEnumTeachingApproachFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.TeachingApproach[] | Prisma.ListEnumTeachingApproachFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumTeachingApproachNullableFilter<$PrismaModel> | $Enums.TeachingApproach | null
 }
 
-export type EnumTeachingLanguageFilter<$PrismaModel = never> = {
-  equals?: $Enums.TeachingLanguage | Prisma.EnumTeachingLanguageFieldRefInput<$PrismaModel>
-  in?: $Enums.TeachingLanguage[] | Prisma.ListEnumTeachingLanguageFieldRefInput<$PrismaModel>
-  notIn?: $Enums.TeachingLanguage[] | Prisma.ListEnumTeachingLanguageFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumTeachingLanguageFilter<$PrismaModel> | $Enums.TeachingLanguage
+export type EnumTeachingLanguageNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.TeachingLanguage | Prisma.EnumTeachingLanguageFieldRefInput<$PrismaModel> | null
+  in?: $Enums.TeachingLanguage[] | Prisma.ListEnumTeachingLanguageFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.TeachingLanguage[] | Prisma.ListEnumTeachingLanguageFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumTeachingLanguageNullableFilter<$PrismaModel> | $Enums.TeachingLanguage | null
 }
 
 export type EnumApplicationStatusFilter<$PrismaModel = never> = {
@@ -384,44 +384,44 @@ export type EnumGenderWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumGenderFilter<$PrismaModel>
 }
 
-export type EnumCourseLevelWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.CourseLevel | Prisma.EnumCourseLevelFieldRefInput<$PrismaModel>
-  in?: $Enums.CourseLevel[] | Prisma.ListEnumCourseLevelFieldRefInput<$PrismaModel>
-  notIn?: $Enums.CourseLevel[] | Prisma.ListEnumCourseLevelFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumCourseLevelWithAggregatesFilter<$PrismaModel> | $Enums.CourseLevel
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumCourseLevelFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumCourseLevelFilter<$PrismaModel>
+export type EnumCourseLevelNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CourseLevel | Prisma.EnumCourseLevelFieldRefInput<$PrismaModel> | null
+  in?: $Enums.CourseLevel[] | Prisma.ListEnumCourseLevelFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.CourseLevel[] | Prisma.ListEnumCourseLevelFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumCourseLevelNullableWithAggregatesFilter<$PrismaModel> | $Enums.CourseLevel | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCourseLevelNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCourseLevelNullableFilter<$PrismaModel>
 }
 
-export type EnumCourseTypeWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.CourseType | Prisma.EnumCourseTypeFieldRefInput<$PrismaModel>
-  in?: $Enums.CourseType[] | Prisma.ListEnumCourseTypeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.CourseType[] | Prisma.ListEnumCourseTypeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumCourseTypeWithAggregatesFilter<$PrismaModel> | $Enums.CourseType
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumCourseTypeFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumCourseTypeFilter<$PrismaModel>
+export type EnumCourseTypeNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CourseType | Prisma.EnumCourseTypeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.CourseType[] | Prisma.ListEnumCourseTypeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.CourseType[] | Prisma.ListEnumCourseTypeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumCourseTypeNullableWithAggregatesFilter<$PrismaModel> | $Enums.CourseType | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCourseTypeNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCourseTypeNullableFilter<$PrismaModel>
 }
 
-export type EnumTeachingApproachWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.TeachingApproach | Prisma.EnumTeachingApproachFieldRefInput<$PrismaModel>
-  in?: $Enums.TeachingApproach[] | Prisma.ListEnumTeachingApproachFieldRefInput<$PrismaModel>
-  notIn?: $Enums.TeachingApproach[] | Prisma.ListEnumTeachingApproachFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumTeachingApproachWithAggregatesFilter<$PrismaModel> | $Enums.TeachingApproach
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumTeachingApproachFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumTeachingApproachFilter<$PrismaModel>
+export type EnumTeachingApproachNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TeachingApproach | Prisma.EnumTeachingApproachFieldRefInput<$PrismaModel> | null
+  in?: $Enums.TeachingApproach[] | Prisma.ListEnumTeachingApproachFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.TeachingApproach[] | Prisma.ListEnumTeachingApproachFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumTeachingApproachNullableWithAggregatesFilter<$PrismaModel> | $Enums.TeachingApproach | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTeachingApproachNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTeachingApproachNullableFilter<$PrismaModel>
 }
 
-export type EnumTeachingLanguageWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.TeachingLanguage | Prisma.EnumTeachingLanguageFieldRefInput<$PrismaModel>
-  in?: $Enums.TeachingLanguage[] | Prisma.ListEnumTeachingLanguageFieldRefInput<$PrismaModel>
-  notIn?: $Enums.TeachingLanguage[] | Prisma.ListEnumTeachingLanguageFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumTeachingLanguageWithAggregatesFilter<$PrismaModel> | $Enums.TeachingLanguage
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumTeachingLanguageFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumTeachingLanguageFilter<$PrismaModel>
+export type EnumTeachingLanguageNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TeachingLanguage | Prisma.EnumTeachingLanguageFieldRefInput<$PrismaModel> | null
+  in?: $Enums.TeachingLanguage[] | Prisma.ListEnumTeachingLanguageFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.TeachingLanguage[] | Prisma.ListEnumTeachingLanguageFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumTeachingLanguageNullableWithAggregatesFilter<$PrismaModel> | $Enums.TeachingLanguage | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTeachingLanguageNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTeachingLanguageNullableFilter<$PrismaModel>
 }
 
 export type EnumApplicationStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -448,6 +448,23 @@ export type DecimalWithAggregatesFilter<$PrismaModel = never> = {
   _sum?: Prisma.NestedDecimalFilter<$PrismaModel>
   _min?: Prisma.NestedDecimalFilter<$PrismaModel>
   _max?: Prisma.NestedDecimalFilter<$PrismaModel>
+}
+
+export type EnumCreatorSpecialtyTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.CreatorSpecialtyType | Prisma.EnumCreatorSpecialtyTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CreatorSpecialtyType[] | Prisma.ListEnumCreatorSpecialtyTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CreatorSpecialtyType[] | Prisma.ListEnumCreatorSpecialtyTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCreatorSpecialtyTypeFilter<$PrismaModel> | $Enums.CreatorSpecialtyType
+}
+
+export type EnumCreatorSpecialtyTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CreatorSpecialtyType | Prisma.EnumCreatorSpecialtyTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CreatorSpecialtyType[] | Prisma.ListEnumCreatorSpecialtyTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CreatorSpecialtyType[] | Prisma.ListEnumCreatorSpecialtyTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCreatorSpecialtyTypeWithAggregatesFilter<$PrismaModel> | $Enums.CreatorSpecialtyType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCreatorSpecialtyTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCreatorSpecialtyTypeFilter<$PrismaModel>
 }
 
 export type EnumSocialPlatformFilter<$PrismaModel = never> = {
@@ -586,6 +603,13 @@ export type EnumLanguageFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumLanguageFilter<$PrismaModel> | $Enums.Language
 }
 
+export type EnumCourseLevelFilter<$PrismaModel = never> = {
+  equals?: $Enums.CourseLevel | Prisma.EnumCourseLevelFieldRefInput<$PrismaModel>
+  in?: $Enums.CourseLevel[] | Prisma.ListEnumCourseLevelFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CourseLevel[] | Prisma.ListEnumCourseLevelFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCourseLevelFilter<$PrismaModel> | $Enums.CourseLevel
+}
+
 export type EnumCourseStatusWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.CourseStatus | Prisma.EnumCourseStatusFieldRefInput<$PrismaModel>
   in?: $Enums.CourseStatus[] | Prisma.ListEnumCourseStatusFieldRefInput<$PrismaModel>
@@ -604,6 +628,16 @@ export type EnumLanguageWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumLanguageFilter<$PrismaModel>
   _max?: Prisma.NestedEnumLanguageFilter<$PrismaModel>
+}
+
+export type EnumCourseLevelWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CourseLevel | Prisma.EnumCourseLevelFieldRefInput<$PrismaModel>
+  in?: $Enums.CourseLevel[] | Prisma.ListEnumCourseLevelFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CourseLevel[] | Prisma.ListEnumCourseLevelFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCourseLevelWithAggregatesFilter<$PrismaModel> | $Enums.CourseLevel
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCourseLevelFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCourseLevelFilter<$PrismaModel>
 }
 
 export type EnumInstructorRoleNullableFilter<$PrismaModel = never> = {
@@ -1546,32 +1580,32 @@ export type NestedEnumGenderFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumGenderFilter<$PrismaModel> | $Enums.Gender
 }
 
-export type NestedEnumCourseLevelFilter<$PrismaModel = never> = {
-  equals?: $Enums.CourseLevel | Prisma.EnumCourseLevelFieldRefInput<$PrismaModel>
-  in?: $Enums.CourseLevel[] | Prisma.ListEnumCourseLevelFieldRefInput<$PrismaModel>
-  notIn?: $Enums.CourseLevel[] | Prisma.ListEnumCourseLevelFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumCourseLevelFilter<$PrismaModel> | $Enums.CourseLevel
+export type NestedEnumCourseLevelNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.CourseLevel | Prisma.EnumCourseLevelFieldRefInput<$PrismaModel> | null
+  in?: $Enums.CourseLevel[] | Prisma.ListEnumCourseLevelFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.CourseLevel[] | Prisma.ListEnumCourseLevelFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumCourseLevelNullableFilter<$PrismaModel> | $Enums.CourseLevel | null
 }
 
-export type NestedEnumCourseTypeFilter<$PrismaModel = never> = {
-  equals?: $Enums.CourseType | Prisma.EnumCourseTypeFieldRefInput<$PrismaModel>
-  in?: $Enums.CourseType[] | Prisma.ListEnumCourseTypeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.CourseType[] | Prisma.ListEnumCourseTypeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumCourseTypeFilter<$PrismaModel> | $Enums.CourseType
+export type NestedEnumCourseTypeNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.CourseType | Prisma.EnumCourseTypeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.CourseType[] | Prisma.ListEnumCourseTypeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.CourseType[] | Prisma.ListEnumCourseTypeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumCourseTypeNullableFilter<$PrismaModel> | $Enums.CourseType | null
 }
 
-export type NestedEnumTeachingApproachFilter<$PrismaModel = never> = {
-  equals?: $Enums.TeachingApproach | Prisma.EnumTeachingApproachFieldRefInput<$PrismaModel>
-  in?: $Enums.TeachingApproach[] | Prisma.ListEnumTeachingApproachFieldRefInput<$PrismaModel>
-  notIn?: $Enums.TeachingApproach[] | Prisma.ListEnumTeachingApproachFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumTeachingApproachFilter<$PrismaModel> | $Enums.TeachingApproach
+export type NestedEnumTeachingApproachNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.TeachingApproach | Prisma.EnumTeachingApproachFieldRefInput<$PrismaModel> | null
+  in?: $Enums.TeachingApproach[] | Prisma.ListEnumTeachingApproachFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.TeachingApproach[] | Prisma.ListEnumTeachingApproachFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumTeachingApproachNullableFilter<$PrismaModel> | $Enums.TeachingApproach | null
 }
 
-export type NestedEnumTeachingLanguageFilter<$PrismaModel = never> = {
-  equals?: $Enums.TeachingLanguage | Prisma.EnumTeachingLanguageFieldRefInput<$PrismaModel>
-  in?: $Enums.TeachingLanguage[] | Prisma.ListEnumTeachingLanguageFieldRefInput<$PrismaModel>
-  notIn?: $Enums.TeachingLanguage[] | Prisma.ListEnumTeachingLanguageFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumTeachingLanguageFilter<$PrismaModel> | $Enums.TeachingLanguage
+export type NestedEnumTeachingLanguageNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.TeachingLanguage | Prisma.EnumTeachingLanguageFieldRefInput<$PrismaModel> | null
+  in?: $Enums.TeachingLanguage[] | Prisma.ListEnumTeachingLanguageFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.TeachingLanguage[] | Prisma.ListEnumTeachingLanguageFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumTeachingLanguageNullableFilter<$PrismaModel> | $Enums.TeachingLanguage | null
 }
 
 export type NestedEnumApplicationStatusFilter<$PrismaModel = never> = {
@@ -1618,44 +1652,44 @@ export type NestedEnumGenderWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumGenderFilter<$PrismaModel>
 }
 
-export type NestedEnumCourseLevelWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.CourseLevel | Prisma.EnumCourseLevelFieldRefInput<$PrismaModel>
-  in?: $Enums.CourseLevel[] | Prisma.ListEnumCourseLevelFieldRefInput<$PrismaModel>
-  notIn?: $Enums.CourseLevel[] | Prisma.ListEnumCourseLevelFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumCourseLevelWithAggregatesFilter<$PrismaModel> | $Enums.CourseLevel
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumCourseLevelFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumCourseLevelFilter<$PrismaModel>
+export type NestedEnumCourseLevelNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CourseLevel | Prisma.EnumCourseLevelFieldRefInput<$PrismaModel> | null
+  in?: $Enums.CourseLevel[] | Prisma.ListEnumCourseLevelFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.CourseLevel[] | Prisma.ListEnumCourseLevelFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumCourseLevelNullableWithAggregatesFilter<$PrismaModel> | $Enums.CourseLevel | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCourseLevelNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCourseLevelNullableFilter<$PrismaModel>
 }
 
-export type NestedEnumCourseTypeWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.CourseType | Prisma.EnumCourseTypeFieldRefInput<$PrismaModel>
-  in?: $Enums.CourseType[] | Prisma.ListEnumCourseTypeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.CourseType[] | Prisma.ListEnumCourseTypeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumCourseTypeWithAggregatesFilter<$PrismaModel> | $Enums.CourseType
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumCourseTypeFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumCourseTypeFilter<$PrismaModel>
+export type NestedEnumCourseTypeNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CourseType | Prisma.EnumCourseTypeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.CourseType[] | Prisma.ListEnumCourseTypeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.CourseType[] | Prisma.ListEnumCourseTypeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumCourseTypeNullableWithAggregatesFilter<$PrismaModel> | $Enums.CourseType | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCourseTypeNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCourseTypeNullableFilter<$PrismaModel>
 }
 
-export type NestedEnumTeachingApproachWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.TeachingApproach | Prisma.EnumTeachingApproachFieldRefInput<$PrismaModel>
-  in?: $Enums.TeachingApproach[] | Prisma.ListEnumTeachingApproachFieldRefInput<$PrismaModel>
-  notIn?: $Enums.TeachingApproach[] | Prisma.ListEnumTeachingApproachFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumTeachingApproachWithAggregatesFilter<$PrismaModel> | $Enums.TeachingApproach
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumTeachingApproachFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumTeachingApproachFilter<$PrismaModel>
+export type NestedEnumTeachingApproachNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TeachingApproach | Prisma.EnumTeachingApproachFieldRefInput<$PrismaModel> | null
+  in?: $Enums.TeachingApproach[] | Prisma.ListEnumTeachingApproachFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.TeachingApproach[] | Prisma.ListEnumTeachingApproachFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumTeachingApproachNullableWithAggregatesFilter<$PrismaModel> | $Enums.TeachingApproach | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTeachingApproachNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTeachingApproachNullableFilter<$PrismaModel>
 }
 
-export type NestedEnumTeachingLanguageWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.TeachingLanguage | Prisma.EnumTeachingLanguageFieldRefInput<$PrismaModel>
-  in?: $Enums.TeachingLanguage[] | Prisma.ListEnumTeachingLanguageFieldRefInput<$PrismaModel>
-  notIn?: $Enums.TeachingLanguage[] | Prisma.ListEnumTeachingLanguageFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumTeachingLanguageWithAggregatesFilter<$PrismaModel> | $Enums.TeachingLanguage
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumTeachingLanguageFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumTeachingLanguageFilter<$PrismaModel>
+export type NestedEnumTeachingLanguageNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TeachingLanguage | Prisma.EnumTeachingLanguageFieldRefInput<$PrismaModel> | null
+  in?: $Enums.TeachingLanguage[] | Prisma.ListEnumTeachingLanguageFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.TeachingLanguage[] | Prisma.ListEnumTeachingLanguageFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumTeachingLanguageNullableWithAggregatesFilter<$PrismaModel> | $Enums.TeachingLanguage | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTeachingLanguageNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTeachingLanguageNullableFilter<$PrismaModel>
 }
 
 export type NestedEnumApplicationStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -1682,6 +1716,23 @@ export type NestedDecimalWithAggregatesFilter<$PrismaModel = never> = {
   _sum?: Prisma.NestedDecimalFilter<$PrismaModel>
   _min?: Prisma.NestedDecimalFilter<$PrismaModel>
   _max?: Prisma.NestedDecimalFilter<$PrismaModel>
+}
+
+export type NestedEnumCreatorSpecialtyTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.CreatorSpecialtyType | Prisma.EnumCreatorSpecialtyTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CreatorSpecialtyType[] | Prisma.ListEnumCreatorSpecialtyTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CreatorSpecialtyType[] | Prisma.ListEnumCreatorSpecialtyTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCreatorSpecialtyTypeFilter<$PrismaModel> | $Enums.CreatorSpecialtyType
+}
+
+export type NestedEnumCreatorSpecialtyTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CreatorSpecialtyType | Prisma.EnumCreatorSpecialtyTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CreatorSpecialtyType[] | Prisma.ListEnumCreatorSpecialtyTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CreatorSpecialtyType[] | Prisma.ListEnumCreatorSpecialtyTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCreatorSpecialtyTypeWithAggregatesFilter<$PrismaModel> | $Enums.CreatorSpecialtyType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCreatorSpecialtyTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCreatorSpecialtyTypeFilter<$PrismaModel>
 }
 
 export type NestedEnumSocialPlatformFilter<$PrismaModel = never> = {
@@ -1820,6 +1871,13 @@ export type NestedEnumLanguageFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumLanguageFilter<$PrismaModel> | $Enums.Language
 }
 
+export type NestedEnumCourseLevelFilter<$PrismaModel = never> = {
+  equals?: $Enums.CourseLevel | Prisma.EnumCourseLevelFieldRefInput<$PrismaModel>
+  in?: $Enums.CourseLevel[] | Prisma.ListEnumCourseLevelFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CourseLevel[] | Prisma.ListEnumCourseLevelFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCourseLevelFilter<$PrismaModel> | $Enums.CourseLevel
+}
+
 export type NestedEnumCourseStatusWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.CourseStatus | Prisma.EnumCourseStatusFieldRefInput<$PrismaModel>
   in?: $Enums.CourseStatus[] | Prisma.ListEnumCourseStatusFieldRefInput<$PrismaModel>
@@ -1838,6 +1896,16 @@ export type NestedEnumLanguageWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumLanguageFilter<$PrismaModel>
   _max?: Prisma.NestedEnumLanguageFilter<$PrismaModel>
+}
+
+export type NestedEnumCourseLevelWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CourseLevel | Prisma.EnumCourseLevelFieldRefInput<$PrismaModel>
+  in?: $Enums.CourseLevel[] | Prisma.ListEnumCourseLevelFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CourseLevel[] | Prisma.ListEnumCourseLevelFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCourseLevelWithAggregatesFilter<$PrismaModel> | $Enums.CourseLevel
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCourseLevelFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCourseLevelFilter<$PrismaModel>
 }
 
 export type NestedEnumInstructorRoleNullableFilter<$PrismaModel = never> = {

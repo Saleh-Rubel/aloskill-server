@@ -362,6 +362,15 @@ export const PurchaseFormat = {
 export type PurchaseFormat = (typeof PurchaseFormat)[keyof typeof PurchaseFormat]
 
 
+export const CreatorSpecialtyType = {
+  INSTRUCTOR: 'INSTRUCTOR',
+  AUTHOR: 'AUTHOR',
+  MAKER: 'MAKER'
+} as const
+
+export type CreatorSpecialtyType = (typeof CreatorSpecialtyType)[keyof typeof CreatorSpecialtyType]
+
+
 export const VideoHostingType = {
   FREE: 'FREE',
   PREMIUM: 'PREMIUM'

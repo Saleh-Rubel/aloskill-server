@@ -445,7 +445,9 @@ const getSingleInstructor = async (req: Request) => {
             slug: true,
           },
         },
+        slug: true,
         ownedCourses: {
+          where: { status: 'PUBLISHED', deletedAt: null },
           select: {
             id: true,
             title: true,
@@ -566,6 +568,7 @@ const getSingleInstructor = async (req: Request) => {
     avatarUrl: instructor.user.avatarUrl,
 
     // Instructor Profile fields (flat)
+    slug: instructor.slug,
     displayName: instructor.displayName,
     ratingAverage:
       instructor.courseReviewAggregate._count._all > 0
@@ -648,9 +651,15 @@ const getAllInstructors = async () => {
           },
         },
         userId: true,
+        slug: true,
+        headline: true,
         displayName: true,
         ratingAverage: true,
         totalCourses: true,
+        specialties: {
+          where: { status: ApplicationStatus.APPROVED },
+          select: { specialty: true },
+        },
         skills: {
           select: {
             skill: true,
@@ -669,6 +678,11 @@ const getAllInstructors = async () => {
   return [
     ...instructors.map(instructor => ({
       id: instructor.userId,
+      slug: instructor.slug,
+      headline: instructor.headline,
+      specialties: instructor.specialties.length
+        ? instructor.specialties.map(item => item.specialty)
+        : ['INSTRUCTOR'],
       avatarUrl: instructor.user.avatarUrl,
       role: instructor.user.assignedRole.map(role => role.role),
       skills: instructor.skills.map(s => s.skill),
@@ -754,6 +768,27 @@ const getAdminInstructorDetails = async (req: Request) =>
             createdAt: true,
             ratingAverage: true,
             ratingCount: true,
+            slug: true,
+            headline: true,
+            qualifications: true,
+            experience: true,
+            proposedCourseCategory: true,
+            courseLevel: true,
+            courseType: true,
+            prevTeachingApproach: true,
+            language: true,
+            demoVideo: true,
+            specialties: {
+              select: {
+                specialty: true,
+                status: true,
+                answers: true,
+                reviewNote: true,
+                reviewedAt: true,
+                createdAt: true,
+              },
+              orderBy: { createdAt: 'asc' },
+            },
             user: { select: { email: true, status: true, avatarUrl: true } },
             authorProfile: {
               select: { id: true, _count: { select: { books: { where: { deletedAt: null } } } } },
@@ -820,6 +855,19 @@ const getAdminInstructorDetails = async (req: Request) =>
           suspendReason: profile.suspendReason,
           createdAt: profile.createdAt,
           user: profile.user,
+          slug: profile.slug,
+          headline: profile.headline,
+          qualifications: profile.qualifications,
+          experience: profile.experience,
+          teaching: {
+            proposedCourseCategory: profile.proposedCourseCategory,
+            courseLevel: profile.courseLevel,
+            courseType: profile.courseType,
+            prevTeachingApproach: profile.prevTeachingApproach,
+            language: profile.language,
+            demoVideo: profile.demoVideo,
+          },
+          specialties: profile.specialties,
           authorBookCount: profile.authorProfile?._count.books ?? 0,
           stats: {
             courses: courses.length,
@@ -872,6 +920,17 @@ const updateAdminInstructor = async (req: Request) => {
               status:
                 action === 'APPROVE' ? ApplicationStatus.APPROVED : ApplicationStatus.REJECTED,
               adminNote: note,
+            },
+          });
+          // Deciding the whole application decides every specialty still waiting.
+          await tx.creatorSpecialty.updateMany({
+            where: { profileId: profile.id, status: ApplicationStatus.PENDING },
+            data: {
+              status:
+                action === 'APPROVE' ? ApplicationStatus.APPROVED : ApplicationStatus.REJECTED,
+              reviewNote: note ?? null,
+              reviewedById: admin.id,
+              reviewedAt: new Date(),
             },
           });
           if (action === 'APPROVE') {
@@ -1408,6 +1467,15 @@ const updateAdminUser = async (req: Request) => {
             data: {
               status: approved ? ApplicationStatus.APPROVED : ApplicationStatus.REJECTED,
               adminNote: note,
+            },
+          });
+          await tx.creatorSpecialty.updateMany({
+            where: { profileId: target.instructorProfile.id, status: ApplicationStatus.PENDING },
+            data: {
+              status: approved ? ApplicationStatus.APPROVED : ApplicationStatus.REJECTED,
+              reviewNote: note ?? null,
+              reviewedById: admin.id,
+              reviewedAt: new Date(),
             },
           });
           if (approved) {

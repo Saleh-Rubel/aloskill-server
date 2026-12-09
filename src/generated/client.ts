@@ -80,6 +80,11 @@ export type StudentProfile = Prisma.StudentProfileModel
  */
 export type InstructorProfile = Prisma.InstructorProfileModel
 /**
+ * Model CreatorSpecialty
+ * What a creator publishes. Approved per specialty; the INSTRUCTOR role still gates uploads.
+ */
+export type CreatorSpecialty = Prisma.CreatorSpecialtyModel
+/**
  * Model InstructorSkill
  * 
  */

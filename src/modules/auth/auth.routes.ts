@@ -1,11 +1,12 @@
 import { registrationGuard } from '../settings/siteGuards.js';
 import express from 'express';
+import { optionalAuth } from '../../middleware/auth.js';
+import { CreatorApplicationSchema } from '../creator/creator.logic.js';
 import { verifyGoogleIdentity } from '../../middleware/googleIdentity.js';
 import { authLimiter } from '../../middleware/security.js';
 import { validate } from '../../middleware/validation.js';
 import {
   forgotSchema,
-  InstructorProfileSchema,
   loginAdminSchema,
   loginSchema,
   registerSchema,
@@ -30,12 +31,17 @@ router.post(
   verifyGoogleIdentity,
   authController.registerStudent
 );
-router.post(
-  '/register-instructor',
-  registrationGuard,
-  validate(InstructorProfileSchema),
-  authController.registerInstructor
-);
+// One application for instructors, authors and makers. Signed-in users apply for their own
+// account; the old path stays for clients that have not updated yet.
+for (const path of ['/register-creator', '/register-instructor']) {
+  router.post(
+    path,
+    registrationGuard,
+    optionalAuth,
+    validate(CreatorApplicationSchema),
+    authController.registerInstructor
+  );
+}
 router.post('/verify-user', validate(verifyUserSchema), authController.verifyUser);
 router.post(
   '/resend-verification',

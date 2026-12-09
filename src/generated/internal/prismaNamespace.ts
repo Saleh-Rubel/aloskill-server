@@ -392,6 +392,7 @@ export const ModelName = {
   RolePermission: 'RolePermission',
   StudentProfile: 'StudentProfile',
   InstructorProfile: 'InstructorProfile',
+  CreatorSpecialty: 'CreatorSpecialty',
   InstructorSkill: 'InstructorSkill',
   SocialLink: 'SocialLink',
   VideoUploadJob: 'VideoUploadJob',
@@ -470,7 +471,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "userSession" | "refreshToken" | "userRoleAssignment" | "permission" | "rolePermission" | "studentProfile" | "instructorProfile" | "instructorSkill" | "socialLink" | "videoUploadJob" | "videoHostingSettings" | "course" | "courseInstructor" | "module" | "lesson" | "lessonFile" | "lessonDiscussion" | "lessonComment" | "enrollment" | "lessonProgress" | "review" | "book" | "bookAuthor" | "bookFile" | "viewLog" | "wishlist" | "order" | "orderItem" | "shippingAddress" | "paymentTransaction" | "payout" | "payoutMethod" | "bankName" | "category" | "bookCategory" | "tag" | "courseTag" | "certificate" | "notification" | "conversation" | "conversationParticipant" | "message" | "quiz" | "quizQuestion" | "questionOption" | "quizResult" | "assignmentSubmission" | "assignmentFile" | "auditLog" | "platformSettings" | "siteAppearance" | "product" | "productReceipt" | "financialEntry" | "payoutItem" | "coupon" | "couponRedemption" | "bundle" | "bundleItem" | "courierSetting" | "lessonNote" | "broadcast" | "contentPage" | "adminAccess" | "pointsEntry" | "userAchievement" | "gamificationSettings" | "promoGame" | "promoGamePlay" | "instructorBadge"
+    modelProps: "user" | "userSession" | "refreshToken" | "userRoleAssignment" | "permission" | "rolePermission" | "studentProfile" | "instructorProfile" | "creatorSpecialty" | "instructorSkill" | "socialLink" | "videoUploadJob" | "videoHostingSettings" | "course" | "courseInstructor" | "module" | "lesson" | "lessonFile" | "lessonDiscussion" | "lessonComment" | "enrollment" | "lessonProgress" | "review" | "book" | "bookAuthor" | "bookFile" | "viewLog" | "wishlist" | "order" | "orderItem" | "shippingAddress" | "paymentTransaction" | "payout" | "payoutMethod" | "bankName" | "category" | "bookCategory" | "tag" | "courseTag" | "certificate" | "notification" | "conversation" | "conversationParticipant" | "message" | "quiz" | "quizQuestion" | "questionOption" | "quizResult" | "assignmentSubmission" | "assignmentFile" | "auditLog" | "platformSettings" | "siteAppearance" | "product" | "productReceipt" | "financialEntry" | "payoutItem" | "coupon" | "couponRedemption" | "bundle" | "bundleItem" | "courierSetting" | "lessonNote" | "broadcast" | "contentPage" | "adminAccess" | "pointsEntry" | "userAchievement" | "gamificationSettings" | "promoGame" | "promoGamePlay" | "instructorBadge"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1063,6 +1064,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.InstructorProfileCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.InstructorProfileCountAggregateOutputType> | number
+        }
+      }
+    }
+    CreatorSpecialty: {
+      payload: Prisma.$CreatorSpecialtyPayload<ExtArgs>
+      fields: Prisma.CreatorSpecialtyFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CreatorSpecialtyFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorSpecialtyPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CreatorSpecialtyFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorSpecialtyPayload>
+        }
+        findFirst: {
+          args: Prisma.CreatorSpecialtyFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorSpecialtyPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CreatorSpecialtyFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorSpecialtyPayload>
+        }
+        findMany: {
+          args: Prisma.CreatorSpecialtyFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorSpecialtyPayload>[]
+        }
+        create: {
+          args: Prisma.CreatorSpecialtyCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorSpecialtyPayload>
+        }
+        createMany: {
+          args: Prisma.CreatorSpecialtyCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CreatorSpecialtyCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorSpecialtyPayload>[]
+        }
+        delete: {
+          args: Prisma.CreatorSpecialtyDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorSpecialtyPayload>
+        }
+        update: {
+          args: Prisma.CreatorSpecialtyUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorSpecialtyPayload>
+        }
+        deleteMany: {
+          args: Prisma.CreatorSpecialtyDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CreatorSpecialtyUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CreatorSpecialtyUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorSpecialtyPayload>[]
+        }
+        upsert: {
+          args: Prisma.CreatorSpecialtyUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorSpecialtyPayload>
+        }
+        aggregate: {
+          args: Prisma.CreatorSpecialtyAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCreatorSpecialty>
+        }
+        groupBy: {
+          args: Prisma.CreatorSpecialtyGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CreatorSpecialtyGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CreatorSpecialtyCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CreatorSpecialtyCountAggregateOutputType> | number
         }
       }
     }
@@ -5907,6 +5982,11 @@ export const InstructorProfileScalarFieldEnum = {
   DOB: 'DOB',
   gender: 'gender',
   nationality: 'nationality',
+  slug: 'slug',
+  headline: 'headline',
+  coverImageUrl: 'coverImageUrl',
+  slugChangedAt: 'slugChangedAt',
+  previousSlugs: 'previousSlugs',
   encryptedPhone: 'encryptedPhone',
   phoneLastFour: 'phoneLastFour',
   address: 'address',
@@ -5941,6 +6021,22 @@ export const InstructorProfileScalarFieldEnum = {
 } as const
 
 export type InstructorProfileScalarFieldEnum = (typeof InstructorProfileScalarFieldEnum)[keyof typeof InstructorProfileScalarFieldEnum]
+
+
+export const CreatorSpecialtyScalarFieldEnum = {
+  id: 'id',
+  profileId: 'profileId',
+  specialty: 'specialty',
+  status: 'status',
+  answers: 'answers',
+  reviewNote: 'reviewNote',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CreatorSpecialtyScalarFieldEnum = (typeof CreatorSpecialtyScalarFieldEnum)[keyof typeof CreatorSpecialtyScalarFieldEnum]
 
 
 export const InstructorSkillScalarFieldEnum = {
@@ -7307,6 +7403,20 @@ export type ListEnumApplicationStatusFieldRefInput<$PrismaModel> = FieldRefInput
 
 
 /**
+ * Reference to a field of type 'CreatorSpecialtyType'
+ */
+export type EnumCreatorSpecialtyTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CreatorSpecialtyType'>
+    
+
+
+/**
+ * Reference to a field of type 'CreatorSpecialtyType[]'
+ */
+export type ListEnumCreatorSpecialtyTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CreatorSpecialtyType[]'>
+    
+
+
+/**
  * Reference to a field of type 'SocialPlatform'
  */
 export type EnumSocialPlatformFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SocialPlatform'>
@@ -7954,6 +8064,7 @@ export type GlobalOmitConfig = {
   rolePermission?: Prisma.RolePermissionOmit
   studentProfile?: Prisma.StudentProfileOmit
   instructorProfile?: Prisma.InstructorProfileOmit
+  creatorSpecialty?: Prisma.CreatorSpecialtyOmit
   instructorSkill?: Prisma.InstructorSkillOmit
   socialLink?: Prisma.SocialLinkOmit
   videoUploadJob?: Prisma.VideoUploadJobOmit

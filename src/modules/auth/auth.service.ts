@@ -11,6 +11,7 @@ import type { DeviceInfo } from '../../types/deviceSessionStore.js';
 import { DeviceFingerprint } from '../../utils/deviceFingerprint.js';
 import { hash, verifyHash } from '../../utils/hashing.js';
 import { encryptPhoneNumber } from '../../utils/phoneNumber.js';
+import { creatorService } from '../creator/creator.service.js';
 
 const REFRESH_TOKEN_TTL = 7 * 24 * 60 * 60 * 1000;
 
@@ -803,145 +804,8 @@ const registerStudent = async (req: Request) => {
   }
 };
 
-const registerInstructor = async (req: Request) => {
-  const data = req.body;
-  if (data.DOB) {
-    data.DOB = new Date(data.DOB as string);
-  }
-
-  if (!data.email) {
-    throw new Error('User Email not found');
-  }
-
-  const existingUser = await executeDbOperation(async prisma => {
-    return await prisma.user.findUnique({
-      where: {
-        email: data.email,
-      },
-      select: LOGIN_USER_SELECT,
-    });
-  }, 'User Exist in Instructor Registration');
-
-  if (!existingUser) {
-    if (!data.password) {
-      throw new Error('Password Required for Instructor Registration');
-    }
-    const hashedPassword = await hash(data.password as string);
-    data.password = hashedPassword;
-    const { email, password, profileImage, phoneNumber, skills, socialAccount, ...restData } = data;
-    const encryptedPhoneNumber = encryptPhoneNumber(phoneNumber as string);
-    restData.encryptedPhone = encryptedPhoneNumber;
-    restData.phoneLastFour = phoneNumber.slice(-4);
-
-    const user = await executeDbOperation(async prisma => {
-      return await prisma.user.create({
-        data: {
-          email,
-          password,
-          avatarUrl: profileImage,
-          emailVerificationTokenHash: crypto.randomBytes(64).toString('hex'),
-          emailVerificationExpires: new Date(Date.now() + 6 * 60 * 60 * 1000),
-          studentProfile: {
-            create: {
-              displayName: restData.displayName,
-              encryptedPhone: restData.encryptedPhone,
-              phoneLastFour: restData.phoneLastFour,
-              gender: restData.gender,
-              bio: restData.bio,
-            },
-          },
-          assignedRole: {
-            create: {
-              role: UserRole.STUDENT,
-            },
-          },
-          instructorProfile: {
-            create: {
-              ...restData,
-              skills: {
-                createMany: {
-                  data: skills.map((skillName: string) => ({
-                    skill: skillName,
-                  })),
-                  skipDuplicates: true,
-                },
-              },
-              socialAccount: {
-                createMany: {
-                  data: socialAccount.map((social: any) => ({ ...social })),
-                  skipDuplicates: true,
-                },
-              },
-            },
-          },
-        },
-        select: {
-          ...LOGIN_USER_SELECT,
-          emailVerificationTokenHash: true,
-        },
-      });
-    }, 'create instructor profile');
-
-    return buildUserProfile(user);
-  }
-
-  if (existingUser.status === UserStatus.INACTIVE) {
-    throw new Error('Your account has been deactivated or Suspended');
-  }
-
-  if (existingUser?.instructorProfile) {
-    throw new Error('Profile Already Exists with this email');
-  }
-
-  // === If user exist but does not have an instructor profile ===
-  const {
-    email: _email,
-    password: _password,
-    profileImage,
-    phoneNumber,
-    skills,
-    socialAccount,
-    ...restData
-  } = data;
-  const encryptedPhoneNumber = encryptPhoneNumber(phoneNumber as string);
-  restData.encryptedPhone = encryptedPhoneNumber;
-  restData.phoneLastFour = phoneNumber.slice(-4);
-
-  const user = await executeDbOperation(async prisma => {
-    return await prisma.user.update({
-      where: {
-        email: data.email,
-      },
-      data: {
-        avatarUrl: profileImage,
-        instructorProfile: {
-          create: {
-            ...restData,
-            skills: {
-              createMany: {
-                data: skills.map((skillName: string) => ({
-                  skill: skillName,
-                })),
-                skipDuplicates: true,
-              },
-            },
-            socialAccount: {
-              createMany: {
-                data: socialAccount.map((social: any) => ({ ...social })),
-                skipDuplicates: true,
-              },
-            },
-          },
-        },
-      },
-      select: {
-        ...LOGIN_USER_SELECT,
-      },
-    });
-  }, 'create instructor profile');
-
-  return buildUserProfile(user);
-};
+// The creator application (instructors, authors, makers) lives in the creator module.
+const registerInstructor = async (req: Request) => await creatorService.registerCreator(req);
 
 const verifyUser = async (req: Request) => {
   const { id, token } = req.body;
