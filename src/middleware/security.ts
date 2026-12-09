@@ -25,10 +25,23 @@ const LOOPBACK_IPS = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1']);
 // (BACKEND_INTERNAL_API_URL), so its requests come from a private address.
 // Requests through the public proxy carry the visitor's address instead
 // ('trust proxy' is 1), so a visitor can't appear to come from here.
+// Coolify's Docker network can also be IPv6: unique local fc00::/7 (fc.., fd..)
+// and link-local fe80::/10.
 const PRIVATE_IPV4 = /^(?:10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)/;
+const PRIVATE_IPV6 = /^(?:f[cd][0-9a-f]{0,2}|fe[89ab][0-9a-f]?):/i;
 const isLoopback = (req: Request): boolean => {
   const ip = (req.ip ?? '').replace(/^::ffff:/, '');
-  return LOOPBACK_IPS.has(req.ip ?? '') || LOOPBACK_IPS.has(ip) || PRIVATE_IPV4.test(ip);
+  return LOOPBACK_IPS.has(req.ip ?? '') || LOOPBACK_IPS.has(ip) || PRIVATE_IPV4.test(ip) || PRIVATE_IPV6.test(ip);
+};
+
+// generalLimiter is mounted on /api/v1 in app.ts and again on many routers.
+// express-rate-limit counts every pass, so without this a request to those
+// routes used 2 of the 100 allowed, and the admin panel ran out quickly.
+const countedByGeneralLimiter = new WeakSet<Request>();
+const alreadyCounted = (req: Request): boolean => {
+  if (countedByGeneralLimiter.has(req)) {return true;}
+  countedByGeneralLimiter.add(req);
+  return false;
 };
 
 /**
@@ -51,7 +64,10 @@ export const generalLimiter = rateLimit({
   legacyHeaders: false,
   skip: (req: Request) => {
     // Assessment autosaves have their own authenticated limiter.
-    return req.path === '/health' || isLoopback(req) || /^\/api\/v1\/assessments(?:\/|$)/.test(req.originalUrl);
+    if (req.path === '/health' || isLoopback(req) || /^\/api\/v1\/assessments(?:\/|$)/.test(req.originalUrl)) {
+      return true;
+    }
+    return alreadyCounted(req);
   },
 });
 
