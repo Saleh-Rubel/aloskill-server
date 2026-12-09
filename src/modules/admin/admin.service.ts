@@ -135,6 +135,7 @@ const approvalDetail = async (req: Request) =>
           skills: true,
           socialAccount: true,
           authorProfile: { select: { id: true, name: true, bio: true } },
+          specialties: { select: { specialty: true, status: true, answers: true } },
         },
       });
     }
@@ -215,12 +216,21 @@ const decideApproval = async (req: Request) => {
             throw new Error('Instructor is no longer pending.');
           }
           recipientId = profile.userId;
-          subject = 'Instructor application';
+          subject = 'Creator application';
           await tx.instructorProfile.update({
             where: { id: key },
             data: {
               status: decision === 'APPROVE' ? 'APPROVED' : 'REJECTED',
               adminNote: note?.trim() || null,
+            },
+          });
+          await tx.creatorSpecialty.updateMany({
+            where: { profileId: key, status: 'PENDING' },
+            data: {
+              status: decision === 'APPROVE' ? 'APPROVED' : 'REJECTED',
+              reviewNote: note?.trim() || null,
+              reviewedById: admin.id,
+              reviewedAt: new Date(),
             },
           });
           if (decision === 'APPROVE') {
