@@ -88,6 +88,14 @@ const envSchema = z.object({
   // OAuth client ID(s) the frontend uses for "Sign in with Google" (comma-separated).
   // ID tokens are only accepted when their audience is one of these. Falls back to GOOGLE_CLIENT_ID.
   GOOGLE_LOGIN_CLIENT_IDS: z.string().default(''),
+  // Shared with the Next.js server (same value in both apps, 32+ random chars).
+  // With it, the frontend can tell the API the real visitor's IP for logins, so
+  // login rate limits count each visitor instead of the whole site at once.
+  // Leave empty to turn this off.
+  INTERNAL_API_KEY: z
+    .string()
+    .refine(value => value === '' || value.length >= 32, 'INTERNAL_API_KEY must be at least 32 characters')
+    .default(''),
   GOOGLE_CLIENT_SECRET: z.string().default(''),
   GOOGLE_REDIRECT_URI: z.string().default(''),
   YOUTUBE_CHANNEL_ID: z.string().default(''),

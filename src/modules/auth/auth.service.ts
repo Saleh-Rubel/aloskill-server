@@ -6,6 +6,7 @@
 import crypto from 'crypto';
 import { type Request } from 'express';
 import { executeDbOperation } from '../../config/database.js';
+import { AppError, ForbiddenError, UnauthorizedError } from '../../middleware/errorHandler.js';
 import { UserRole, UserStatus } from '../../generated/client.js';
 import type { DeviceInfo } from '../../types/deviceSessionStore.js';
 import { DeviceFingerprint } from '../../utils/deviceFingerprint.js';
@@ -118,8 +119,9 @@ const loginUser = async (req: Request) => {
 
   const hasAdminRole = user.assignedRole.some(role => role.role === UserRole.ADMIN);
 
+  // Same message as a wrong password, so this page can't be used to find admin emails.
   if (hasAdminRole) {
-    throw new Error('You are not authorized to login through this endpoint');
+    throw new Error('Invalid email or password');
   }
 
   // Enforce device limit (3 devices max)
@@ -414,95 +416,125 @@ const loginUser = async (req: Request) => {
   throw new Error('Invalid login payload');
 };
 
+// One message for every credential failure, so the admin login can't be used
+// to find out which emails exist or belong to an admin.
+export const ADMIN_LOGIN_FAILED = 'Invalid email or password';
+const ADMIN_MAX_FAILED_ATTEMPTS = 5;
+const ADMIN_FAILED_WINDOW_MS = 30 * 60 * 1000;
+const ADMIN_LOCK_MS = 60 * 60 * 1000;
+const ADMIN_MAX_ACTIVE_SESSIONS = 3;
+
+// Verifying against a throwaway hash when the email is unknown keeps the
+// response time the same as for a real account with a wrong password.
+let dummyHashPromise: Promise<string> | null = null;
+const burnPasswordCheck = async (password: string): Promise<void> => {
+  dummyHashPromise ??= hash(crypto.randomBytes(16).toString('hex'));
+  await verifyHash(password, await dummyHashPromise).catch(() => false);
+};
+
+// Shown on Admin → Security (audit log). A failed write must never block or
+// unblock a sign-in, so errors are swallowed.
+const recordAdminLoginAudit = async (
+  userId: string,
+  action: 'ADMIN_LOGIN_SUCCESS' | 'ADMIN_LOGIN_FAILED' | 'ADMIN_LOGIN_LOCKED',
+  req: Request
+): Promise<void> => {
+  const deviceData = req.deviceInfo;
+  await executeDbOperation(
+    prisma =>
+      prisma.auditLog.create({
+        data: {
+          userId,
+          action,
+          entityType: 'USER',
+          entityId: userId,
+          ipAddress: req.trustedClientIp ?? deviceData?.ipAddress ?? null,
+          userAgent: (req.trustedClientUserAgent ?? deviceData?.userAgent)?.slice(0, 500) ?? null,
+        },
+      }),
+    'Admin login audit'
+  ).catch(() => undefined);
+};
+
 const loginAdmin = async (req: Request) => {
-  const data = req.body;
+  const data = req.body as { email?: unknown; password?: unknown };
   const deviceData = req.deviceInfo as DeviceInfo;
   const deviceId = DeviceFingerprint.generateDeviceId(deviceData);
   const { refreshToken, hashedToken, expiresAt } = generateRefreshToken();
 
-  if (data.password.length < 8 || data.password.length > 16) {
-    throw new Error('Password must be between 8 and 16 characters');
-  }
-  if (!data.email) {
-    throw new Error('Email is not provided for login');
+  const email = typeof data.email === 'string' ? data.email.trim().toLowerCase() : '';
+  const password = typeof data.password === 'string' ? data.password : '';
+  if (!email || !password) {
+    throw new UnauthorizedError(ADMIN_LOGIN_FAILED);
   }
 
   const user = await executeDbOperation(async prisma => {
     return await prisma.user.findFirst({
       where: {
-        email: data.email,
+        email: { equals: email, mode: 'insensitive' },
         deletedAt: null,
       },
       include: { sessions: { include: { refreshTokens: true } }, assignedRole: true },
     });
   });
 
-  if (!user) {
-    throw new Error('User does not exist');
+  const hasAdminRole = !!user?.assignedRole.some(role => role.role === UserRole.ADMIN);
+
+  // Unknown email, not an admin, or no password set (Google-only account):
+  // all look exactly like a wrong password.
+  if (!user || !hasAdminRole || !user.password) {
+    await burnPasswordCheck(password);
+    throw new UnauthorizedError(ADMIN_LOGIN_FAILED);
   }
 
-  if (user.status !== UserStatus.ACTIVE) {
-    throw new Error('Your account has been deactivated or Suspended');
+  // A locked account is reported without checking the password, so guessing
+  // can't continue while the lock is on.
+  if (user.lockUntil && user.lockUntil > new Date()) {
+    throw new AppError('Too many failed attempts. Please try again later.', 429);
   }
 
-  const hasAdminRole = user.assignedRole.some(role => role.role === UserRole.ADMIN);
-
-  if (!hasAdminRole) {
-    throw new Error('You are not authorized to login through this endpoint');
-  }
-
-  // Enforce device limit (3 devices max)
-  const activeSessions = user.sessions.filter(session => session.isActive);
-  if (activeSessions.length >= 3) {
-    throw new Error('Device limit exceeded');
-  }
-
-  if (!data.password || typeof data.password !== 'string' || data.password.trim() === '') {
-    throw new Error('Invalid Password');
-  }
-  if (!user.password) {
-    throw new Error('Invalid login method');
-  }
-  if (!user.isEmailVerified) {
-    throw new Error('Please Verify Your Email');
-  } else if (user.lockUntil && user.lockUntil > new Date()) {
-    throw new Error(`Account locked. Try again after ${user.lockUntil.toLocaleTimeString()}`);
-  }
-
-  const isPasswordValid = await verifyHash(data.password as string, user.password);
+  const isPasswordValid = await verifyHash(password, user.password);
 
   if (!isPasswordValid) {
-    const updateUserFailedAttempt = await executeDbOperation(async prisma => {
+    const shouldResetAttempts =
+      !user.failedLoginAt || user.failedLoginAt < new Date(Date.now() - ADMIN_FAILED_WINDOW_MS);
+    const newAttemptCount = shouldResetAttempts ? 1 : user.loginAttempts + 1;
+    const locks = newAttemptCount >= ADMIN_MAX_FAILED_ATTEMPTS;
+
+    await executeDbOperation(async prisma => {
       return await prisma.user.update({
-        where: {
-          id: user.id,
+        where: { id: user.id },
+        data: {
+          ...(shouldResetAttempts
+            ? { loginAttempts: 1, failedLoginAt: new Date() }
+            : { loginAttempts: { increment: 1 } }),
+          ...(locks ? { lockUntil: new Date(Date.now() + ADMIN_LOCK_MS) } : {}),
         },
-        data: (() => {
-          const shouldResetAttempts =
-            !user.failedLoginAt || user.failedLoginAt < new Date(Date.now() - 30 * 60 * 1000);
-          const newAttemptCount = shouldResetAttempts ? 1 : user.loginAttempts + 1;
-
-          const updatePayload: any = shouldResetAttempts
-            ? {
-                loginAttempts: 1,
-                failedLoginAt: new Date(),
-              }
-            : {
-                loginAttempts: { increment: 1 },
-              };
-
-          if (newAttemptCount >= 5) {
-            const lockUntilTime = new Date(Date.now() + 1 * 60 * 60 * 1000);
-            updatePayload.lockUntil = lockUntilTime;
-          }
-          return updatePayload;
-        })(),
       });
     }, 'update Admin');
-    throw new Error(
-      updateUserFailedAttempt.lockUntil
-        ? `Account locked. Try again after ${updateUserFailedAttempt.lockUntil.toLocaleTimeString()}`
-        : 'Incorrect password'
+    await recordAdminLoginAudit(user.id, locks ? 'ADMIN_LOGIN_LOCKED' : 'ADMIN_LOGIN_FAILED', req);
+
+    if (locks) {
+      throw new AppError('Too many failed attempts. Please try again later.', 429);
+    }
+    throw new UnauthorizedError(ADMIN_LOGIN_FAILED);
+  }
+
+  // Only someone who knows the password gets told about the account's state.
+  if (user.status !== UserStatus.ACTIVE) {
+    throw new ForbiddenError('This account is suspended or deactivated');
+  }
+  if (!user.isEmailVerified) {
+    throw new ForbiddenError('Please verify your email first');
+  }
+
+  // Signing in again on a device that already has a session reuses it, so the
+  // limit only blocks a genuinely new device.
+  const activeSessions = user.sessions.filter(session => session.isActive);
+  const isKnownDevice = activeSessions.some(session => session.deviceId === deviceId);
+  if (!isKnownDevice && activeSessions.length >= ADMIN_MAX_ACTIVE_SESSIONS) {
+    throw new ForbiddenError(
+      'Signed in on too many devices. Sign out on another device, or ask another admin to end a session.'
     );
   }
 
@@ -612,6 +644,7 @@ const loginAdmin = async (req: Request) => {
     });
   }, 'Update Credentials Admin');
 
+  await recordAdminLoginAudit(user.id, 'ADMIN_LOGIN_SUCCESS', req);
   const { updatedUser } = result;
 
   return {

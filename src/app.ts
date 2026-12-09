@@ -5,6 +5,7 @@ import { generalLimiter, securityMiddlewares, speedLimiter } from './middleware/
 import { sanitizeInput } from './middleware/validation.js';
 import router from './routes/index.js';
 import { trackDevice } from './middleware/deviceTracker.js';
+import { trustedClient } from './middleware/trustedClient.js';
 import { maintenanceGuard } from './modules/settings/siteGuards.js';
 // import { trackActivity } from './middleware/activityTracker.js';
 
@@ -33,6 +34,9 @@ if (process.env.NODE_ENV === 'production') {
 // Security middleware
 app.use(securityMiddlewares);
 app.use(sanitizeInput);
+
+// Visitor IP forwarded by our own Next.js server (needs INTERNAL_API_KEY)
+app.use(trustedClient);
 
 // Global middleware for tracking device and activity
 app.use(trackDevice);

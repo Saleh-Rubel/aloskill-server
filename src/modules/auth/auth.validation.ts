@@ -12,11 +12,10 @@ export const loginSchema = z.object({
 
 export const loginAdminSchema = z.object({
   body: z.object({
-    email: z.email('Invalid email address'),
-    password: z
-      .string('Password is required for admin login')
-      .min(8, 'Password must be at least 8 characters')
-      .max(16, 'Password must be less than 16 characters'),
+    email: z.email('Invalid email address').max(254),
+    // Only an upper bound (to keep hashing cheap): length rules are for setting a
+    // password, and telling a visitor about them here only helps guessing.
+    password: z.string('Password is required').min(1, 'Password is required').max(128),
   }),
 });
 

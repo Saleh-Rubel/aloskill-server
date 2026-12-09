@@ -1,6 +1,6 @@
 import cors from 'cors';
 import type { Request, RequestHandler } from 'express';
-import rateLimit from 'express-rate-limit';
+import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import slowDown from 'express-slow-down';
 import helmet from 'helmet';
 import { config } from '../config/env.js';
@@ -31,7 +31,16 @@ const isLoopback = (req: Request): boolean => {
   return LOOPBACK_IPS.has(req.ip ?? '') || LOOPBACK_IPS.has(ip) || PRIVATE_IPV4.test(ip);
 };
 
+/**
+ * Rate-limit key: the visitor's IP that our Next.js server forwarded (see
+ * trustedClient), else the connecting IP. Without this every login from the
+ * website counts against one shared bucket, the Next.js server's address.
+ */
+const visitorKey = (req: Request): string =>
+  ipKeyGenerator(req.trustedClientIp ?? req.ip ?? 'unknown');
+
 export const generalLimiter = rateLimit({
+  keyGenerator: visitorKey,
   windowMs: 15 * 60 * 1000,
   max: 100,
   message: {
@@ -48,6 +57,7 @@ export const generalLimiter = rateLimit({
 
 // Stricter limits for authentication endpoints
 export const authLimiter = rateLimit({
+  keyGenerator: visitorKey,
   windowMs: 15 * 60 * 1000,
   max: 50,
   message: {
@@ -55,6 +65,30 @@ export const authLimiter = rateLimit({
     message: 'Please try again in 15 minutes.',
   },
   standardHeaders: true,
+});
+
+// Admin sign-in attempts per email address. Logins reach the API from the
+// Next.js server, so the IP-based limits above see one address for everyone;
+// counting per email still caps guessing against a single admin account.
+// It answers exactly like the account lock in authService.loginAdmin, and kicks
+// in first, so an unknown email and a real admin look the same.
+export const adminLoginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 4,
+  skipSuccessfulRequests: true,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (req: Request) => {
+    const email: unknown = (req.body as { email?: unknown } | undefined)?.email;
+    return `admin-login:${typeof email === 'string' ? email.trim().toLowerCase() : ''}`;
+  },
+  handler: (_req, res) => {
+    res.status(429).json({
+      success: false,
+      message: 'Too many failed attempts. Please try again later.',
+      timestamp: new Date().toISOString(),
+    });
+  },
 });
 
 // Request slowing down (gradual response delay)

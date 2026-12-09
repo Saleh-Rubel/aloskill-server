@@ -187,7 +187,7 @@ const securitySummary = (req: Request) =>
     return { activeSessions, suspiciousSessions, compromisedSessions, auditEvents24h, securityEvents24h };
   }, 'Admin Security Summary');
 
-const endSessions = async (
+export const endSessions = async (
   tx: Prisma.TransactionClient,
   where: Prisma.UserSessionWhereInput
 ): Promise<number> => {
