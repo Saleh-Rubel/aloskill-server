@@ -4,10 +4,15 @@ import { mkdir, open, unlink } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { getDatabaseClient as db } from '../../config/database.js';
 import { config } from '../../config/env.js';
-import type { Prisma, VideoUploadJob } from '../../generated/client.js';
+import type { Prisma, VideoHostingSettings, VideoUploadJob } from '../../generated/client.js';
 import { AppError } from '../../middleware/errorHandler.js';
 
-export const videoSettings = () => db().videoHostingSettings.upsert({ where: { id: 'central' }, create: { id: 'central' }, update: {} });
+// Insert-if-missing instead of upsert, so parallel first reads on a fresh
+// database cannot race into a unique constraint error (P2002).
+export const videoSettings = async (): Promise<VideoHostingSettings> => {
+  await db().videoHostingSettings.createMany({ data: [{ id: 'central' }], skipDuplicates: true });
+  return db().videoHostingSettings.findUniqueOrThrow({ where: { id: 'central' } });
+};
 export async function identity(req: Request): Promise<string> {
   const auth = req.user as { id?: string; email?: string } | undefined;
   const user = await db().user.findFirst({ where: {

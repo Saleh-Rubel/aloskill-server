@@ -90,17 +90,19 @@ const DEFAULTS: Record<GameKind, { title: string; subtitle: string; prizes: Prom
 
 async function readGame(db: Db, kind: GameKind) {
   const d = DEFAULTS[kind];
-  return db.promoGame.upsert({
-    where: { id: ROW_ID(kind) },
-    create: {
+  // Insert-if-missing instead of upsert: parallel first reads on a fresh
+  // database would otherwise race into a unique constraint error (P2002).
+  await db.promoGame.createMany({
+    data: [{
       id: ROW_ID(kind),
       title: d.title,
       subtitle: d.subtitle,
       questions: (kind === 'quiz' ? DEFAULT_QUESTIONS : []) as unknown as Prisma.InputJsonValue,
       prizes: d.prizes as unknown as Prisma.InputJsonValue,
-    },
-    update: {},
+    }],
+    skipDuplicates: true,
   });
+  return db.promoGame.findUniqueOrThrow({ where: { id: ROW_ID(kind) } });
 }
 
 /** Highest score: quiz = number of questions, stories = stars, wheel = none. */

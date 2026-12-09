@@ -44,8 +44,14 @@ type Actor = { user?: { id?: string; email?: string } };
 
 // ── Settings ─────────────────────────────────────────────────────────────
 
+// The settings row is created on first read. Many requests can do that first
+// read at once on a fresh database, and an upsert there races into a unique
+// constraint error (P2002). INSERT ... ON CONFLICT DO NOTHING (createMany with
+// skipDuplicates) never fails on a duplicate, so it is safe in parallel and
+// inside a transaction, then the row is read back.
 async function readSettings(db: Db) {
-  return db.gamificationSettings.upsert({ where: { id: 'default' }, create: { id: 'default' }, update: {} });
+  await db.gamificationSettings.createMany({ data: [{ id: 'default' }], skipDuplicates: true });
+  return db.gamificationSettings.findUniqueOrThrow({ where: { id: 'default' } });
 }
 
 const toNumber = (v: Prisma.Decimal | number) => Number(v);
