@@ -312,4 +312,60 @@ const remove = catchAsync(async (req, res) => {
   ResponseHandler.ok(res, 'Admin removed', result);
 });
 
-export const adminTeamController = { myAccess, list, update, add, remove };
+/**
+ * Send another admin a "set a new password" email (link valid 24 hours).
+ * Their current password keeps working until they use the link, so this can't
+ * be used to lock someone out. Full-access admins only, confirmed with their
+ * own password. To change your own password use PATCH /admin/me/password.
+ */
+const sendPasswordReset = catchAsync(async (req, res) => {
+  await assertFullAccess(req);
+  const userId = z.string().uuid().parse(req.params.userId);
+  const body = RemoveAdminSchema.parse(req.body ?? {});
+  await assertOwnPassword(req, body.currentPassword);
+
+  const token = crypto.randomBytes(48).toString('hex');
+  const target = await executeDbOperation(prisma =>
+    prisma.$transaction(async tx => {
+      const me = await requireAdmin(tx, actor(req).email);
+      if (me.id === userId) {
+        throw new AppError('To change your own password, use Change my password.', 400);
+      }
+      const admin = await tx.user.findFirst({
+        where: { id: userId, deletedAt: null, assignedRole: { some: { role: 'ADMIN' } } },
+        select: { id: true, email: true, status: true },
+      });
+      if (!admin) {throw new AppError('Admin not found.', 404);}
+      if (admin.status !== 'ACTIVE') {throw new AppError('This account is not active. Reactivate it first.', 409);}
+      await tx.user.update({
+        where: { id: admin.id },
+        data: { passwordResetTokenHash: token, passwordResetExpires: new Date(Date.now() + INVITE_LINK_TTL_MS) },
+      });
+      await tx.auditLog.create({
+        data: { userId: me.id, action: 'ADMIN_PASSWORD_RESET_SENT', entityType: 'USER', entityId: admin.id },
+      });
+      return admin;
+    })
+  );
+
+  let emailSent = false;
+  try {
+    await Promise.race([
+      MailService.sendEmail(target.email, 'Set a new password for your Aloskill admin account', resetPasswordTemplate, {
+        name: target.email,
+        resetLink: `${process.env.FRONTEND_URL}/auth/reset-password?id=${target.id}&token=${token}`,
+      }),
+      new Promise((_resolve, reject) => setTimeout(() => reject(new Error('mail timeout')), 8000)),
+    ]);
+    emailSent = true;
+  } catch {
+    emailSent = false;
+  }
+  ResponseHandler.ok(res, emailSent ? 'Password reset email sent' : 'Could not send the email', {
+    userId: target.id,
+    email: target.email,
+    emailSent,
+  });
+});
+
+export const adminTeamController = { myAccess, list, update, add, remove, sendPasswordReset };

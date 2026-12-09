@@ -6,6 +6,11 @@ void test('every admin can open the dashboard and their own access', () => {
   assert.equal(permissionForPath('/admin/dashboard'), 'any');
   assert.equal(permissionForPath('/admin/nav-counts'), 'any');
   assert.equal(permissionForPath('/admin/me/access'), 'any');
+  assert.equal(permissionForPath('/admin/me/password'), 'any');
+});
+
+void test('resetting another admin\'s password needs full access', () => {
+  assert.equal(permissionForPath('/admin/team/abc/reset-password'), 'full');
 });
 
 void test('admin paths map to their permission', () => {

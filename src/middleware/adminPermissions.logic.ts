@@ -21,7 +21,7 @@ export const ADMIN_PERMISSIONS = {
 export type AdminPermission = keyof typeof ADMIN_PERMISSIONS;
 
 /** Paths every admin may use, such as the dashboard and sidebar counts. */
-const ANY_ADMIN = [/^\/admin\/(nav-counts|dashboard|me\/access)$/];
+const ANY_ADMIN = [/^\/admin\/(nav-counts|dashboard|me\/access|me\/password)$/];
 
 /**
  * Admin API paths (after /api/v1) and the permission each needs. An admin

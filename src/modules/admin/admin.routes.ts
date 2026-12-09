@@ -1,6 +1,9 @@
 import express from 'express';
 import { requireAdmin } from '../../middleware/auth.js';
 import { generalLimiter } from '../../middleware/security.js';
+import { validate } from '../../middleware/validation.js';
+import { userController } from '../user/user.controller.js';
+import { changePasswordSchema } from '../user/user.validation.js';
 import { adminController } from './admin.controller.js';
 import { adminReviewsController } from './admin.reviews.js';
 import { adminSecurityController } from './admin.security.js';
@@ -11,10 +14,13 @@ router.use(generalLimiter, requireAdmin);
 router.get('/nav-counts', adminController.navCounts);
 router.get('/dashboard', adminController.adminDashboard);
 router.get('/me/access', adminTeamController.myAccess);
+// The signed-in admin changes their own password (same rules as students).
+router.patch('/me/password', validate(changePasswordSchema), userController.changePassword);
 router.get('/team', adminTeamController.list);
 router.post('/team', adminTeamController.add);
 router.patch('/team/:userId', adminTeamController.update);
 router.delete('/team/:userId', adminTeamController.remove);
+router.post('/team/:userId/reset-password', adminTeamController.sendPasswordReset);
 router.get('/courses', adminController.adminCourses);
 router.patch('/courses/:courseId/action', adminController.adminCourseAction);
 router.get('/all-approvals', adminController.allApprovals);
