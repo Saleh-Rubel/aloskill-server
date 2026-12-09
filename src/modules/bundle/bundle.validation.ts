@@ -44,6 +44,8 @@ export const ListBundlesQuerySchema = z.object({
   limit: z.coerce.number().int().min(1).max(50).default(20),
   search: z.string().trim().max(120).optional(),
   status: z.enum(['all', 'active', 'inactive', 'disabled']).default('all'),
+  /** `books` keeps only bundles made entirely of e-books (the "Books Bundle Offer" menu item). */
+  kind: z.enum(['all', 'books']).default('all'),
 });
 
 export const AdminBundleStatusSchema = z

@@ -163,6 +163,7 @@ const listPublic = async (req: Request) => {
       where: {
         ...liveWhere,
         ...(q.search ? { title: { contains: q.search, mode: 'insensitive' } } : {}),
+        ...(q.kind === 'books' ? { items: { some: {}, every: { courseId: null } } } : {}),
       },
       include: bundleInclude,
       orderBy: { createdAt: 'desc' },
