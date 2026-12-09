@@ -4,11 +4,14 @@
  *
  *   node dist/scripts/createAdmin.js someone@example.com            (production image)
  *   npm run admin:create -- someone@example.com                     (local, from source)
+ *   node dist/scripts/createAdmin.js someone@example.com --reset-password
  *
  * - If the email already has an account, it gets the ADMIN role and keeps its
  *   current password. Its other roles stay.
  * - If not, a new verified, active account is created with a random password,
  *   printed once here. Sign in, then change it with "Forgot password".
+ * - --reset-password: for an existing admin who lost the password (or never
+ *   saw it), sets a new random password and prints it once.
  *
  * New admins get full access. Narrow it on Admin → Team if needed.
  */
@@ -19,10 +22,18 @@ import { hash } from '../utils/hashing.js';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+// 24 random characters, no look-alikes, plus symbols so it passes any policy.
+const randomPassword = (): string => {
+  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
+  return `${Array.from(crypto.randomBytes(20), byte => alphabet[byte % alphabet.length]).join('')}-#9a`;
+};
+
 const main = async (): Promise<void> => {
-  const email = (process.argv[2] ?? '').trim().toLowerCase();
+  const args = process.argv.slice(2);
+  const resetPassword = args.includes('--reset-password');
+  const email = (args.find(arg => !arg.startsWith('--')) ?? '').trim().toLowerCase();
   if (!EMAIL_PATTERN.test(email)) {
-    console.error('Usage: node dist/scripts/createAdmin.js <email>');
+    console.error('Usage: node dist/scripts/createAdmin.js <email> [--reset-password]');
     process.exitCode = 1;
     return;
   }
@@ -40,8 +51,38 @@ const main = async (): Promise<void> => {
         process.exitCode = 1;
         return;
       }
-      if (existing.assignedRole.some(role => role.role === UserRole.ADMIN)) {
+      const isAdmin = existing.assignedRole.some(role => role.role === UserRole.ADMIN);
+      if (resetPassword) {
+        if (!isAdmin) {
+          console.error(`${email} is not an admin. Run without --reset-password first to make it one.`);
+          process.exitCode = 1;
+          return;
+        }
+        const password = randomPassword();
+        await prisma.$transaction([
+          prisma.user.update({
+            where: { id: existing.id },
+            data: {
+              password: await hash(password),
+              passwordChangedAt: new Date(),
+              passwordResetTokenHash: null,
+              passwordResetExpires: null,
+            },
+          }),
+          prisma.auditLog.create({
+            data: { userId: existing.id, action: 'ADMIN_PASSWORD_RESET_BY_SCRIPT', entityType: 'USER', entityId: existing.id },
+          }),
+        ]);
+        console.log(`New password for ${existing.email} (shown once): ${password}`);
+        console.log('Sign in at /alo/auth/admin.');
+        if (existing.status !== UserStatus.ACTIVE || !existing.isEmailVerified) {
+          console.log(`Note: the account is ${existing.status}${existing.isEmailVerified ? '' : ', email not verified'}; it can't sign in until that's fixed.`);
+        }
+        return;
+      }
+      if (isAdmin) {
         console.log(`${email} is already an admin. Nothing changed.`);
+        console.log('Lost the password? Add --reset-password to set a new one.');
         return;
       }
       await prisma.$transaction([
@@ -65,9 +106,12 @@ const main = async (): Promise<void> => {
       return;
     }
 
-    // 24 random characters, no look-alikes, plus symbols so it passes any policy.
-    const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
-    const password = `${Array.from(crypto.randomBytes(20), byte => alphabet[byte % alphabet.length]).join('')}-#9a`;
+    if (resetPassword) {
+      console.error(`No account found for ${email}. Run without --reset-password to create the admin.`);
+      process.exitCode = 1;
+      return;
+    }
+    const password = randomPassword();
 
     const user = await prisma.user.create({
       data: {

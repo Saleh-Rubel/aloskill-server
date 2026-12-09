@@ -100,9 +100,10 @@ const loginUser = async (req: Request) => {
   }
 
   const user = await executeDbOperation(async prisma => {
+    // Case-insensitive: sign-up keeps the email as typed, admin scripts store it lowercased.
     return await prisma.user.findFirst({
       where: {
-        email: data.email,
+        email: { equals: String(data.email).trim(), mode: 'insensitive' },
         deletedAt: null,
       },
       include: { sessions: { include: { refreshTokens: true } }, assignedRole: true },
@@ -941,9 +942,10 @@ const forgotPassword = async (req: Request) => {
   const { email } = req.body;
 
   const user = await executeDbOperation(async prisma => {
-    return await prisma.user.findUnique({
+    return await prisma.user.findFirst({
       where: {
-        email,
+        email: { equals: typeof email === 'string' ? email.trim() : '', mode: 'insensitive' },
+        deletedAt: null,
       },
     });
   }, 'find User in forgot password');
