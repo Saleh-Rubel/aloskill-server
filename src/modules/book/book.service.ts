@@ -163,6 +163,48 @@ const resolveBookAuthor = async (
   };
 };
 
+/**
+ * Replaces a book's co-authors with `coAuthorIds` (in that order). Ids must be
+ * live, active author profiles; the main author is skipped if repeated.
+ * `undefined` leaves the current list untouched (older clients don't send it).
+ */
+const setBookCoAuthors = async (
+  tx: TransactionClient,
+  bookId: string,
+  mainAuthorId: string | null,
+  coAuthorIds: string[] | undefined
+) => {
+  if (coAuthorIds === undefined) {
+    return;
+  }
+  const ids = [...new Set(coAuthorIds)].filter(id => id !== mainAuthorId);
+  if (ids.length) {
+    const found = await tx.bookAuthor.findMany({
+      where: { id: { in: ids }, deletedAt: null, isActive: true },
+      select: { id: true },
+    });
+    if (found.length !== ids.length) {
+      throw new Error('One or more selected co-authors were not found or are inactive.');
+    }
+  }
+  await tx.bookCoAuthor.deleteMany({ where: { bookId } });
+  if (ids.length) {
+    await tx.bookCoAuthor.createMany({
+      data: ids.map((authorId, position) => ({ bookId, authorId, position })),
+    });
+  }
+};
+
+/** Select for a book's co-authors, in display order. */
+const CO_AUTHORS_SELECT = {
+  orderBy: { position: 'asc' as const },
+  select: { author: { select: { id: true, name: true, slug: true } } },
+};
+
+const flattenCoAuthors = <T extends { coAuthors?: { author: { id: string; name: string; slug: string } }[] }>(
+  book: T
+) => ({ ...book, coAuthors: (book.coAuthors ?? []).map(entry => entry.author) });
+
 const createBook = async (
   tx: TransactionClient,
   owner: Awaited<ReturnType<typeof getAuthorizedOwner>>,
@@ -216,6 +258,7 @@ const createBook = async (
     },
     include: { files: true },
   });
+  await setBookCoAuthors(tx, newBook.id, resolvedAuthor.authorProfileId, data.coAuthorIds);
   await tx.auditLog.create({
     data: {
       userId: owner.id,
@@ -646,6 +689,7 @@ const updateBook = async (req: Request) => {
           files: true,
         },
       });
+      await setBookCoAuthors(tx, updated.id, resolvedAuthor.authorProfileId, data.coAuthorIds);
 
       await tx.auditLog.create({
         data: {
@@ -703,7 +747,10 @@ const getPublishedBooksByInstructor = async (req: Request) => {
           // Books attached to this instructor's Author Profile, including
           // books uploaded by an admin on behalf of the instructor.
           ...(instructor.authorProfile?.id
-            ? [{ authorProfileId: instructor.authorProfile.id }]
+            ? [
+                { authorProfileId: instructor.authorProfile.id },
+                { coAuthors: { some: { authorId: instructor.authorProfile.id } } },
+              ]
             : []),
         ],
       },
@@ -794,6 +841,7 @@ const getBookDetailsForPublicView = async (req: Request) => {
               instructorProfileId: true,
             },
           },
+          coAuthors: CO_AUTHORS_SELECT,
           publisher: true,
           translator: true,
           editor: true,
@@ -858,7 +906,7 @@ const getBookDetailsForPublicView = async (req: Request) => {
   const average = Number(result.reviewSummary._avg.rating ?? 0);
 
   return {
-    ...result.book,
+    ...flattenCoAuthors(result.book),
     ratings: Math.round(average * 10) / 10,
     reviewCount: result.reviewSummary._count._all,
   };
@@ -1639,12 +1687,13 @@ const getSingleBookDataForAdminEdit = async (req: Request) => {
         include: {
           files: true,
           category: true,
+          coAuthors: CO_AUTHORS_SELECT,
         },
       });
       if (!book) {
         throw new Error('Book not found.');
       }
-      return book;
+      return flattenCoAuthors(book);
     });
   }, 'Get Single Book Data for Admin Edit');
 
@@ -2202,6 +2251,22 @@ const createBookAuthor = async (req: Request) => {
   );
 };
 
+const PUBLIC_AUTHOR_BOOK_SELECT = {
+  id: true,
+  title: true,
+  author: true,
+  coverImage: true,
+  physicalRegularPrice: true,
+  physicalSalePrice: true,
+  digitalRegularPrice: true,
+  digitalSalePrice: true,
+  formats: true,
+  stock: true,
+  publisher: true,
+  createdAt: true,
+  category: { select: { name: true } },
+} as const;
+
 const getPublicAuthorProfile = async (req: Request) => {
   const slug = req.params.slug as string;
   if (!slug) {
@@ -2221,21 +2286,13 @@ const getPublicAuthorProfile = async (req: Request) => {
         instructorProfileId: true,
         books: {
           where: { status: BookStatus.APPROVED, deletedAt: null },
-          select: {
-            id: true,
-            title: true,
-            author: true,
-            coverImage: true,
-            physicalRegularPrice: true,
-            physicalSalePrice: true,
-            digitalRegularPrice: true,
-            digitalSalePrice: true,
-            formats: true,
-            stock: true,
-            publisher: true,
-            category: { select: { name: true } },
-          },
+          select: PUBLIC_AUTHOR_BOOK_SELECT,
           orderBy: { createdAt: 'desc' },
+        },
+        // Books where this author is listed as a co-author.
+        coAuthoredBooks: {
+          where: { book: { status: BookStatus.APPROVED, deletedAt: null } },
+          select: { book: { select: PUBLIC_AUTHOR_BOOK_SELECT } },
         },
         instructorProfile: {
           select: {
@@ -2269,8 +2326,16 @@ const getPublicAuthorProfile = async (req: Request) => {
       return null;
     }
 
+    const ownBookIds = new Set(author.books.map(book => book.id));
+    const books = [
+      ...author.books,
+      ...author.coAuthoredBooks.map(entry => entry.book).filter(book => !ownBookIds.has(book.id)),
+    ].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+
     return {
       ...author,
+      books,
+      coAuthoredBooks: undefined,
       photoUrl: author.photoUrl ?? author.instructorProfile?.user.avatarUrl ?? null,
       bio: author.bio ?? author.instructorProfile?.bio ?? null,
       websiteUrl: author.websiteUrl ?? author.instructorProfile?.website ?? null,

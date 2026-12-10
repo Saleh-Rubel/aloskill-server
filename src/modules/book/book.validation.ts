@@ -12,6 +12,12 @@ export const CreateBookSchema = z.object({
         .min(1, 'Author name is required')
         .regex(/^[^<>]*$/, 'Author name must not contain any opening or closing HTML tags'),
       authorProfileId: z.uuid().optional(),
+      // Additional authors (author profile ids), in display order.
+      coAuthorIds: z
+        .array(z.uuid('Select co-authors from the author list'))
+        .max(10, 'A book can have at most 10 additional authors')
+        .refine(ids => new Set(ids).size === ids.length, 'The same co-author was added twice')
+        .optional(),
       translator: z
         .string()
         .regex(/^[^<>]*$/, 'Translator name must not contain any opening or closing HTML tags')

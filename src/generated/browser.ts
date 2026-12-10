@@ -143,6 +143,11 @@ export type Book = Prisma.BookModel
  */
 export type BookAuthor = Prisma.BookAuthorModel
 /**
+ * Model BookCoAuthor
+ * A book's additional (co-)authors, beyond the main author.
+ */
+export type BookCoAuthor = Prisma.BookCoAuthorModel
+/**
  * Model BookFile
  * 
  */

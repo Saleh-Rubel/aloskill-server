@@ -998,6 +998,8 @@ model Book {
   author          String
   authorProfileId String?
   authorProfile   BookAuthor? @relation(fields: [authorProfileId], references: [id], onDelete: SetNull)
+  /// Additional authors, in display order. The main author stays in author/authorProfileId.
+  coAuthors       BookCoAuthor[]
   translator      String?
   editor          String?
   publisher       String
@@ -1068,6 +1070,7 @@ model BookAuthor {
   websiteUrl          String?
   isActive            Boolean            @default(true)
   books               Book[]
+  coAuthoredBooks     BookCoAuthor[]
   createdAt           DateTime           @default(now())
   updatedAt           DateTime           @updatedAt
   deletedAt           DateTime?
@@ -1076,6 +1079,20 @@ model BookAuthor {
   @@index([instructorProfileId])
   @@index([isActive, deletedAt])
   @@map("book_authors")
+}
+
+/// A book's additional (co-)authors, beyond the main author.
+model BookCoAuthor {
+  bookId    String
+  book      Book       @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  authorId  String
+  author    BookAuthor @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  position  Int        @default(0)
+  createdAt DateTime   @default(now())
+
+  @@id([bookId, authorId])
+  @@index([authorId])
+  @@map("book_co_authors")
 }
 
 model BookFile {

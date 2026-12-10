@@ -333,7 +333,11 @@ const courseWhere = (profileId: string): Prisma.CourseWhereInput => ({
 const bookWhere = (profileId: string, userId: string): Prisma.BookWhereInput => ({
   status: 'APPROVED',
   deletedAt: null,
-  OR: [{ ownerId: userId }, { authorProfile: { instructorProfileId: profileId } }],
+  OR: [
+    { ownerId: userId },
+    { authorProfile: { instructorProfileId: profileId } },
+    { coAuthors: { some: { author: { instructorProfileId: profileId } } } },
+  ],
 });
 
 const productWhere = (userId: string): Prisma.ProductWhereInput => ({
@@ -379,6 +383,7 @@ const BOOK_CARD = {
   ownerId: true,
   category: { select: { name: true } },
   authorProfile: { select: { instructorProfileId: true, slug: true } },
+  coAuthors: { select: { author: { select: { instructorProfileId: true } } } },
 } satisfies Prisma.BookSelect;
 
 const PRODUCT_CARD = {
@@ -436,7 +441,11 @@ const bookCard = (
   publisher: book.publisher,
   category: book.category?.name ?? null,
   // The creator wrote it, or sells another author's book.
-  role: book.authorProfile?.instructorProfileId === profileId ? 'AUTHOR' : 'PUBLISHER',
+  role:
+    book.authorProfile?.instructorProfileId === profileId ||
+    book.coAuthors.some(entry => entry.author.instructorProfileId === profileId)
+      ? 'AUTHOR'
+      : 'PUBLISHER',
 });
 
 const productCard = (product: Prisma.ProductGetPayload<{ select: typeof PRODUCT_CARD }>) => ({

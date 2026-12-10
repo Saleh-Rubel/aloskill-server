@@ -36,3 +36,8 @@ void test('unmapped admin paths and the team page need full access', () => {
   // look-alike prefixes do not leak access
   assert.equal(permissionForPath('/appearances'), 'full');
 });
+
+void test('course categories are managed with the courses permission', () => {
+  assert.equal(permissionForPath('/admin/course-categories'), 'courses');
+  assert.equal(permissionForPath('/admin/course-categories/abc'), 'courses');
+});

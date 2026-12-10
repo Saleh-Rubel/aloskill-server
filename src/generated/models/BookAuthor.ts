@@ -232,6 +232,7 @@ export type BookAuthorWhereInput = {
   deletedAt?: Prisma.DateTimeNullableFilter<"BookAuthor"> | Date | string | null
   instructorProfile?: Prisma.XOR<Prisma.InstructorProfileNullableScalarRelationFilter, Prisma.InstructorProfileWhereInput> | null
   books?: Prisma.BookListRelationFilter
+  coAuthoredBooks?: Prisma.BookCoAuthorListRelationFilter
 }
 
 export type BookAuthorOrderByWithRelationInput = {
@@ -248,6 +249,7 @@ export type BookAuthorOrderByWithRelationInput = {
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   instructorProfile?: Prisma.InstructorProfileOrderByWithRelationInput
   books?: Prisma.BookOrderByRelationAggregateInput
+  coAuthoredBooks?: Prisma.BookCoAuthorOrderByRelationAggregateInput
 }
 
 export type BookAuthorWhereUniqueInput = Prisma.AtLeast<{
@@ -267,6 +269,7 @@ export type BookAuthorWhereUniqueInput = Prisma.AtLeast<{
   deletedAt?: Prisma.DateTimeNullableFilter<"BookAuthor"> | Date | string | null
   instructorProfile?: Prisma.XOR<Prisma.InstructorProfileNullableScalarRelationFilter, Prisma.InstructorProfileWhereInput> | null
   books?: Prisma.BookListRelationFilter
+  coAuthoredBooks?: Prisma.BookCoAuthorListRelationFilter
 }, "id" | "instructorProfileId" | "slug">
 
 export type BookAuthorOrderByWithAggregationInput = {
@@ -316,6 +319,7 @@ export type BookAuthorCreateInput = {
   deletedAt?: Date | string | null
   instructorProfile?: Prisma.InstructorProfileCreateNestedOneWithoutAuthorProfileInput
   books?: Prisma.BookCreateNestedManyWithoutAuthorProfileInput
+  coAuthoredBooks?: Prisma.BookCoAuthorCreateNestedManyWithoutAuthorInput
 }
 
 export type BookAuthorUncheckedCreateInput = {
@@ -331,6 +335,7 @@ export type BookAuthorUncheckedCreateInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   books?: Prisma.BookUncheckedCreateNestedManyWithoutAuthorProfileInput
+  coAuthoredBooks?: Prisma.BookCoAuthorUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type BookAuthorUpdateInput = {
@@ -346,6 +351,7 @@ export type BookAuthorUpdateInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   instructorProfile?: Prisma.InstructorProfileUpdateOneWithoutAuthorProfileNestedInput
   books?: Prisma.BookUpdateManyWithoutAuthorProfileNestedInput
+  coAuthoredBooks?: Prisma.BookCoAuthorUpdateManyWithoutAuthorNestedInput
 }
 
 export type BookAuthorUncheckedUpdateInput = {
@@ -361,6 +367,7 @@ export type BookAuthorUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   books?: Prisma.BookUncheckedUpdateManyWithoutAuthorProfileNestedInput
+  coAuthoredBooks?: Prisma.BookCoAuthorUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type BookAuthorCreateManyInput = {
@@ -451,6 +458,11 @@ export type BookAuthorMinOrderByAggregateInput = {
   deletedAt?: Prisma.SortOrder
 }
 
+export type BookAuthorScalarRelationFilter = {
+  is?: Prisma.BookAuthorWhereInput
+  isNot?: Prisma.BookAuthorWhereInput
+}
+
 export type BookAuthorCreateNestedOneWithoutInstructorProfileInput = {
   create?: Prisma.XOR<Prisma.BookAuthorCreateWithoutInstructorProfileInput, Prisma.BookAuthorUncheckedCreateWithoutInstructorProfileInput>
   connectOrCreate?: Prisma.BookAuthorCreateOrConnectWithoutInstructorProfileInput
@@ -499,6 +511,20 @@ export type BookAuthorUpdateOneWithoutBooksNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BookAuthorUpdateToOneWithWhereWithoutBooksInput, Prisma.BookAuthorUpdateWithoutBooksInput>, Prisma.BookAuthorUncheckedUpdateWithoutBooksInput>
 }
 
+export type BookAuthorCreateNestedOneWithoutCoAuthoredBooksInput = {
+  create?: Prisma.XOR<Prisma.BookAuthorCreateWithoutCoAuthoredBooksInput, Prisma.BookAuthorUncheckedCreateWithoutCoAuthoredBooksInput>
+  connectOrCreate?: Prisma.BookAuthorCreateOrConnectWithoutCoAuthoredBooksInput
+  connect?: Prisma.BookAuthorWhereUniqueInput
+}
+
+export type BookAuthorUpdateOneRequiredWithoutCoAuthoredBooksNestedInput = {
+  create?: Prisma.XOR<Prisma.BookAuthorCreateWithoutCoAuthoredBooksInput, Prisma.BookAuthorUncheckedCreateWithoutCoAuthoredBooksInput>
+  connectOrCreate?: Prisma.BookAuthorCreateOrConnectWithoutCoAuthoredBooksInput
+  upsert?: Prisma.BookAuthorUpsertWithoutCoAuthoredBooksInput
+  connect?: Prisma.BookAuthorWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BookAuthorUpdateToOneWithWhereWithoutCoAuthoredBooksInput, Prisma.BookAuthorUpdateWithoutCoAuthoredBooksInput>, Prisma.BookAuthorUncheckedUpdateWithoutCoAuthoredBooksInput>
+}
+
 export type BookAuthorCreateWithoutInstructorProfileInput = {
   id?: string
   name: string
@@ -511,6 +537,7 @@ export type BookAuthorCreateWithoutInstructorProfileInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   books?: Prisma.BookCreateNestedManyWithoutAuthorProfileInput
+  coAuthoredBooks?: Prisma.BookCoAuthorCreateNestedManyWithoutAuthorInput
 }
 
 export type BookAuthorUncheckedCreateWithoutInstructorProfileInput = {
@@ -525,6 +552,7 @@ export type BookAuthorUncheckedCreateWithoutInstructorProfileInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   books?: Prisma.BookUncheckedCreateNestedManyWithoutAuthorProfileInput
+  coAuthoredBooks?: Prisma.BookCoAuthorUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type BookAuthorCreateOrConnectWithoutInstructorProfileInput = {
@@ -555,6 +583,7 @@ export type BookAuthorUpdateWithoutInstructorProfileInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   books?: Prisma.BookUpdateManyWithoutAuthorProfileNestedInput
+  coAuthoredBooks?: Prisma.BookCoAuthorUpdateManyWithoutAuthorNestedInput
 }
 
 export type BookAuthorUncheckedUpdateWithoutInstructorProfileInput = {
@@ -569,6 +598,7 @@ export type BookAuthorUncheckedUpdateWithoutInstructorProfileInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   books?: Prisma.BookUncheckedUpdateManyWithoutAuthorProfileNestedInput
+  coAuthoredBooks?: Prisma.BookCoAuthorUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type BookAuthorCreateWithoutBooksInput = {
@@ -583,6 +613,7 @@ export type BookAuthorCreateWithoutBooksInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   instructorProfile?: Prisma.InstructorProfileCreateNestedOneWithoutAuthorProfileInput
+  coAuthoredBooks?: Prisma.BookCoAuthorCreateNestedManyWithoutAuthorInput
 }
 
 export type BookAuthorUncheckedCreateWithoutBooksInput = {
@@ -597,6 +628,7 @@ export type BookAuthorUncheckedCreateWithoutBooksInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  coAuthoredBooks?: Prisma.BookCoAuthorUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type BookAuthorCreateOrConnectWithoutBooksInput = {
@@ -627,6 +659,7 @@ export type BookAuthorUpdateWithoutBooksInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   instructorProfile?: Prisma.InstructorProfileUpdateOneWithoutAuthorProfileNestedInput
+  coAuthoredBooks?: Prisma.BookCoAuthorUpdateManyWithoutAuthorNestedInput
 }
 
 export type BookAuthorUncheckedUpdateWithoutBooksInput = {
@@ -641,6 +674,83 @@ export type BookAuthorUncheckedUpdateWithoutBooksInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  coAuthoredBooks?: Prisma.BookCoAuthorUncheckedUpdateManyWithoutAuthorNestedInput
+}
+
+export type BookAuthorCreateWithoutCoAuthoredBooksInput = {
+  id?: string
+  name: string
+  slug: string
+  bio?: string | null
+  photoUrl?: string | null
+  websiteUrl?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  instructorProfile?: Prisma.InstructorProfileCreateNestedOneWithoutAuthorProfileInput
+  books?: Prisma.BookCreateNestedManyWithoutAuthorProfileInput
+}
+
+export type BookAuthorUncheckedCreateWithoutCoAuthoredBooksInput = {
+  id?: string
+  instructorProfileId?: string | null
+  name: string
+  slug: string
+  bio?: string | null
+  photoUrl?: string | null
+  websiteUrl?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  books?: Prisma.BookUncheckedCreateNestedManyWithoutAuthorProfileInput
+}
+
+export type BookAuthorCreateOrConnectWithoutCoAuthoredBooksInput = {
+  where: Prisma.BookAuthorWhereUniqueInput
+  create: Prisma.XOR<Prisma.BookAuthorCreateWithoutCoAuthoredBooksInput, Prisma.BookAuthorUncheckedCreateWithoutCoAuthoredBooksInput>
+}
+
+export type BookAuthorUpsertWithoutCoAuthoredBooksInput = {
+  update: Prisma.XOR<Prisma.BookAuthorUpdateWithoutCoAuthoredBooksInput, Prisma.BookAuthorUncheckedUpdateWithoutCoAuthoredBooksInput>
+  create: Prisma.XOR<Prisma.BookAuthorCreateWithoutCoAuthoredBooksInput, Prisma.BookAuthorUncheckedCreateWithoutCoAuthoredBooksInput>
+  where?: Prisma.BookAuthorWhereInput
+}
+
+export type BookAuthorUpdateToOneWithWhereWithoutCoAuthoredBooksInput = {
+  where?: Prisma.BookAuthorWhereInput
+  data: Prisma.XOR<Prisma.BookAuthorUpdateWithoutCoAuthoredBooksInput, Prisma.BookAuthorUncheckedUpdateWithoutCoAuthoredBooksInput>
+}
+
+export type BookAuthorUpdateWithoutCoAuthoredBooksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  websiteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  instructorProfile?: Prisma.InstructorProfileUpdateOneWithoutAuthorProfileNestedInput
+  books?: Prisma.BookUpdateManyWithoutAuthorProfileNestedInput
+}
+
+export type BookAuthorUncheckedUpdateWithoutCoAuthoredBooksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  instructorProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  websiteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  books?: Prisma.BookUncheckedUpdateManyWithoutAuthorProfileNestedInput
 }
 
 
@@ -650,10 +760,12 @@ export type BookAuthorUncheckedUpdateWithoutBooksInput = {
 
 export type BookAuthorCountOutputType = {
   books: number
+  coAuthoredBooks: number
 }
 
 export type BookAuthorCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   books?: boolean | BookAuthorCountOutputTypeCountBooksArgs
+  coAuthoredBooks?: boolean | BookAuthorCountOutputTypeCountCoAuthoredBooksArgs
 }
 
 /**
@@ -673,6 +785,13 @@ export type BookAuthorCountOutputTypeCountBooksArgs<ExtArgs extends runtime.Type
   where?: Prisma.BookWhereInput
 }
 
+/**
+ * BookAuthorCountOutputType without action
+ */
+export type BookAuthorCountOutputTypeCountCoAuthoredBooksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BookCoAuthorWhereInput
+}
+
 
 export type BookAuthorSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -688,6 +807,7 @@ export type BookAuthorSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   deletedAt?: boolean
   instructorProfile?: boolean | Prisma.BookAuthor$instructorProfileArgs<ExtArgs>
   books?: boolean | Prisma.BookAuthor$booksArgs<ExtArgs>
+  coAuthoredBooks?: boolean | Prisma.BookAuthor$coAuthoredBooksArgs<ExtArgs>
   _count?: boolean | Prisma.BookAuthorCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["bookAuthor"]>
 
@@ -739,6 +859,7 @@ export type BookAuthorOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs
 export type BookAuthorInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   instructorProfile?: boolean | Prisma.BookAuthor$instructorProfileArgs<ExtArgs>
   books?: boolean | Prisma.BookAuthor$booksArgs<ExtArgs>
+  coAuthoredBooks?: boolean | Prisma.BookAuthor$coAuthoredBooksArgs<ExtArgs>
   _count?: boolean | Prisma.BookAuthorCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type BookAuthorIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -753,6 +874,7 @@ export type $BookAuthorPayload<ExtArgs extends runtime.Types.Extensions.Internal
   objects: {
     instructorProfile: Prisma.$InstructorProfilePayload<ExtArgs> | null
     books: Prisma.$BookPayload<ExtArgs>[]
+    coAuthoredBooks: Prisma.$BookCoAuthorPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1162,6 +1284,7 @@ export interface Prisma__BookAuthorClient<T, Null = never, ExtArgs extends runti
   readonly [Symbol.toStringTag]: "PrismaPromise"
   instructorProfile<T extends Prisma.BookAuthor$instructorProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BookAuthor$instructorProfileArgs<ExtArgs>>): Prisma.Prisma__InstructorProfileClient<runtime.Types.Result.GetResult<Prisma.$InstructorProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   books<T extends Prisma.BookAuthor$booksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BookAuthor$booksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  coAuthoredBooks<T extends Prisma.BookAuthor$coAuthoredBooksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BookAuthor$coAuthoredBooksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookCoAuthorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1638,6 +1761,30 @@ export type BookAuthor$booksArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.BookScalarFieldEnum | Prisma.BookScalarFieldEnum[]
+}
+
+/**
+ * BookAuthor.coAuthoredBooks
+ */
+export type BookAuthor$coAuthoredBooksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BookCoAuthor
+   */
+  select?: Prisma.BookCoAuthorSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BookCoAuthor
+   */
+  omit?: Prisma.BookCoAuthorOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BookCoAuthorInclude<ExtArgs> | null
+  where?: Prisma.BookCoAuthorWhereInput
+  orderBy?: Prisma.BookCoAuthorOrderByWithRelationInput | Prisma.BookCoAuthorOrderByWithRelationInput[]
+  cursor?: Prisma.BookCoAuthorWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BookCoAuthorScalarFieldEnum | Prisma.BookCoAuthorScalarFieldEnum[]
 }
 
 /**

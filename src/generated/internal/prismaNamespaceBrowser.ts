@@ -76,6 +76,7 @@ export const ModelName = {
   Review: 'Review',
   Book: 'Book',
   BookAuthor: 'BookAuthor',
+  BookCoAuthor: 'BookCoAuthor',
   BookFile: 'BookFile',
   ViewLog: 'ViewLog',
   Wishlist: 'Wishlist',
@@ -661,6 +662,16 @@ export const BookAuthorScalarFieldEnum = {
 } as const
 
 export type BookAuthorScalarFieldEnum = (typeof BookAuthorScalarFieldEnum)[keyof typeof BookAuthorScalarFieldEnum]
+
+
+export const BookCoAuthorScalarFieldEnum = {
+  bookId: 'bookId',
+  authorId: 'authorId',
+  position: 'position',
+  createdAt: 'createdAt'
+} as const
+
+export type BookCoAuthorScalarFieldEnum = (typeof BookCoAuthorScalarFieldEnum)[keyof typeof BookCoAuthorScalarFieldEnum]
 
 
 export const BookFileScalarFieldEnum = {

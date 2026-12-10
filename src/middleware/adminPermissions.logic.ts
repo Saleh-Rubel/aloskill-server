@@ -29,7 +29,7 @@ const ANY_ADMIN = [/^\/admin\/(nav-counts|dashboard|me\/access|me\/password)$/];
  * restricted admins until someone maps them.
  */
 const ROUTES: [RegExp, AdminPermission][] = [
-  [/^\/admin\/courses(\/|$)/, 'courses'],
+  [/^\/admin\/(courses|course-categories)(\/|$)/, 'courses'],
   [/^\/course\/admin\//, 'courses'],
   [/^\/admin\/(all-approvals|approvals)(\/|$)/, 'approvals'],
   [/^\/admin\/(security|audit-logs|sessions)(\/|$)/, 'security'],

@@ -409,6 +409,7 @@ export const ModelName = {
   Review: 'Review',
   Book: 'Book',
   BookAuthor: 'BookAuthor',
+  BookCoAuthor: 'BookCoAuthor',
   BookFile: 'BookFile',
   ViewLog: 'ViewLog',
   Wishlist: 'Wishlist',
@@ -471,7 +472,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "userSession" | "refreshToken" | "userRoleAssignment" | "permission" | "rolePermission" | "studentProfile" | "instructorProfile" | "creatorSpecialty" | "instructorSkill" | "socialLink" | "videoUploadJob" | "videoHostingSettings" | "course" | "courseInstructor" | "module" | "lesson" | "lessonFile" | "lessonDiscussion" | "lessonComment" | "enrollment" | "lessonProgress" | "review" | "book" | "bookAuthor" | "bookFile" | "viewLog" | "wishlist" | "order" | "orderItem" | "shippingAddress" | "paymentTransaction" | "payout" | "payoutMethod" | "bankName" | "category" | "bookCategory" | "tag" | "courseTag" | "certificate" | "notification" | "conversation" | "conversationParticipant" | "message" | "quiz" | "quizQuestion" | "questionOption" | "quizResult" | "assignmentSubmission" | "assignmentFile" | "auditLog" | "platformSettings" | "siteAppearance" | "product" | "productReceipt" | "financialEntry" | "payoutItem" | "coupon" | "couponRedemption" | "bundle" | "bundleItem" | "courierSetting" | "lessonNote" | "broadcast" | "contentPage" | "adminAccess" | "pointsEntry" | "userAchievement" | "gamificationSettings" | "promoGame" | "promoGamePlay" | "instructorBadge"
+    modelProps: "user" | "userSession" | "refreshToken" | "userRoleAssignment" | "permission" | "rolePermission" | "studentProfile" | "instructorProfile" | "creatorSpecialty" | "instructorSkill" | "socialLink" | "videoUploadJob" | "videoHostingSettings" | "course" | "courseInstructor" | "module" | "lesson" | "lessonFile" | "lessonDiscussion" | "lessonComment" | "enrollment" | "lessonProgress" | "review" | "book" | "bookAuthor" | "bookCoAuthor" | "bookFile" | "viewLog" | "wishlist" | "order" | "orderItem" | "shippingAddress" | "paymentTransaction" | "payout" | "payoutMethod" | "bankName" | "category" | "bookCategory" | "tag" | "courseTag" | "certificate" | "notification" | "conversation" | "conversationParticipant" | "message" | "quiz" | "quizQuestion" | "questionOption" | "quizResult" | "assignmentSubmission" | "assignmentFile" | "auditLog" | "platformSettings" | "siteAppearance" | "product" | "productReceipt" | "financialEntry" | "payoutItem" | "coupon" | "couponRedemption" | "bundle" | "bundleItem" | "courierSetting" | "lessonNote" | "broadcast" | "contentPage" | "adminAccess" | "pointsEntry" | "userAchievement" | "gamificationSettings" | "promoGame" | "promoGamePlay" | "instructorBadge"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2322,6 +2323,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.BookAuthorCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.BookAuthorCountAggregateOutputType> | number
+        }
+      }
+    }
+    BookCoAuthor: {
+      payload: Prisma.$BookCoAuthorPayload<ExtArgs>
+      fields: Prisma.BookCoAuthorFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BookCoAuthorFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookCoAuthorPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BookCoAuthorFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookCoAuthorPayload>
+        }
+        findFirst: {
+          args: Prisma.BookCoAuthorFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookCoAuthorPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BookCoAuthorFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookCoAuthorPayload>
+        }
+        findMany: {
+          args: Prisma.BookCoAuthorFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookCoAuthorPayload>[]
+        }
+        create: {
+          args: Prisma.BookCoAuthorCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookCoAuthorPayload>
+        }
+        createMany: {
+          args: Prisma.BookCoAuthorCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BookCoAuthorCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookCoAuthorPayload>[]
+        }
+        delete: {
+          args: Prisma.BookCoAuthorDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookCoAuthorPayload>
+        }
+        update: {
+          args: Prisma.BookCoAuthorUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookCoAuthorPayload>
+        }
+        deleteMany: {
+          args: Prisma.BookCoAuthorDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BookCoAuthorUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BookCoAuthorUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookCoAuthorPayload>[]
+        }
+        upsert: {
+          args: Prisma.BookCoAuthorUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookCoAuthorPayload>
+        }
+        aggregate: {
+          args: Prisma.BookCoAuthorAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBookCoAuthor>
+        }
+        groupBy: {
+          args: Prisma.BookCoAuthorGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BookCoAuthorGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BookCoAuthorCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BookCoAuthorCountAggregateOutputType> | number
         }
       }
     }
@@ -6364,6 +6439,16 @@ export const BookAuthorScalarFieldEnum = {
 export type BookAuthorScalarFieldEnum = (typeof BookAuthorScalarFieldEnum)[keyof typeof BookAuthorScalarFieldEnum]
 
 
+export const BookCoAuthorScalarFieldEnum = {
+  bookId: 'bookId',
+  authorId: 'authorId',
+  position: 'position',
+  createdAt: 'createdAt'
+} as const
+
+export type BookCoAuthorScalarFieldEnum = (typeof BookCoAuthorScalarFieldEnum)[keyof typeof BookCoAuthorScalarFieldEnum]
+
+
 export const BookFileScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -8081,6 +8166,7 @@ export type GlobalOmitConfig = {
   review?: Prisma.ReviewOmit
   book?: Prisma.BookOmit
   bookAuthor?: Prisma.BookAuthorOmit
+  bookCoAuthor?: Prisma.BookCoAuthorOmit
   bookFile?: Prisma.BookFileOmit
   viewLog?: Prisma.ViewLogOmit
   wishlist?: Prisma.WishlistOmit
