@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unsafe-argument */
 /* eslint-disable @typescript-eslint/explicit-function-return-type */
 import type { Request, Response } from 'express';
 import { randomUUID } from 'node:crypto';
@@ -7,6 +6,7 @@ import { getDatabaseClient as db } from '../../config/database.js';
 import { config } from '../../config/env.js';
 import { AppError } from '../../middleware/errorHandler.js';
 import { assertCourseEditor, identity } from '../course/video.service.js';
+import { detectImageKind, optimizeImage } from '../../utils/imageOptimizer.js';
 import { studentLesson, type AssignmentConfig } from './assessment.service.js';
 
 export const MAX_ASSIGNMENT_FILE_BYTES = 10 * 1024 * 1024;
@@ -77,15 +77,18 @@ export async function uploadFile(req: Request) {
     throw new AppError('Select a file to upload.', 400);
   }
   const metadata = validateFile(req.file.originalname, req.file.buffer);
+  // Screenshots and photos are scaled down and re-compressed in their own format.
+  const kind = detectImageKind(req.file.buffer);
+  const bytes = kind ? (await optimizeImage(req.file.buffer, kind)).buffer : req.file.buffer;
   const storageKey = `assessments/${lesson.id}/${randomUUID()}${metadata.extension}`;
   // The storage URL and access key never appear in client responses. Downloads use the authenticated proxy.
   const response = await fetch(storageUrl(storageKey), {
     method: 'PUT',
     headers: {
-      AccessKey: config.BUNNY_ASSESSMENT_STORAGE_PASSWORD!,
+      AccessKey: config.BUNNY_ASSESSMENT_STORAGE_PASSWORD,
       'Content-Type': metadata.mimeType,
     },
-    body: new Uint8Array(req.file.buffer),
+    body: new Uint8Array(bytes),
     signal: AbortSignal.timeout(60_000),
   });
   if (!response.ok) {
@@ -97,7 +100,7 @@ export async function uploadFile(req: Request) {
       lessonId: lesson.id,
       name: metadata.name,
       mimeType: metadata.mimeType,
-      size: req.file.size,
+      size: bytes.length,
       storageKey,
     },
   });
@@ -123,7 +126,7 @@ export async function downloadFile(req: Request, res: Response) {
     await assertCourseEditor(req, lesson.module.courseId);
   }
   const response = await fetch(storageUrl(file.storageKey), {
-    headers: { AccessKey: config.BUNNY_ASSESSMENT_STORAGE_PASSWORD! },
+    headers: { AccessKey: config.BUNNY_ASSESSMENT_STORAGE_PASSWORD },
     signal: AbortSignal.timeout(30_000),
   });
   if (!response.ok) {

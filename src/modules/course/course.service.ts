@@ -32,6 +32,7 @@ import {
 } from '../../generated/client.js';
 import type { CreateCoursePayload } from './course.validation.js';
 import { syncEnrollmentProgress } from '../learning/learning.progress.js';
+import { guardUploadedImage } from '../../utils/imageOptimizer.js';
 
 /**
  * Access tokens created by older auth code contain email + role but no user id.
@@ -2741,6 +2742,8 @@ const createFileToBunny = async (req: Request, folderOverride?: string) => {
   const fileName = `${timestamp}-${uniqueId}-${originalName}`;
   const storageZone = config.BUNNY_STORAGE_ZONE_USERNAME;
   const accessKey = config.BUNNY_STORAGE_ZONE_PASSWORD;
+  // Images are size-capped, checked and re-compressed before they reach storage.
+  const body = req.file?.buffer ? await guardUploadedImage(req.file) : undefined;
   const safePath = encodeURI(folder.replace(/^\/+|\/+$/g, '').replace(/\/+/g, '/'));
 
   const uploadfile = await fetch(`https://${HOSTNAME}/${storageZone}/${safePath}/${fileName}`, {
@@ -2749,7 +2752,7 @@ const createFileToBunny = async (req: Request, folderOverride?: string) => {
       AccessKey: accessKey,
       'Content-Type': 'application/octet-stream',
     },
-    body: req.file?.buffer ? new Uint8Array(req.file.buffer) : undefined,
+    body: body ? new Uint8Array(body) : undefined,
   });
   if (!uploadfile.ok) {
     const errorText = await uploadfile.text();

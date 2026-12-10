@@ -1,4 +1,5 @@
 import express from 'express';
+import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import multer from 'multer';
 import {
   optionalAuth,
@@ -36,6 +37,24 @@ const upload = multer({
     fileSize: 50 * 1024 * 1024,
     files: 1,
   },
+});
+
+// Caps how many files one account can push into storage. Admins are exempt
+// (bulk book import uploads hundreds of covers and PDFs in one go).
+const userUploadLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: 200,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  skip: req =>
+    ((req.user as { role?: string[] } | undefined)?.role ?? []).some(
+      role => role === 'ADMIN' || role === 'SUPERADMIN'
+    ),
+  keyGenerator: req => {
+    const user = req.user as { id?: string } | undefined;
+    return user?.id ? `upload:${user.id}` : ipKeyGenerator(req.ip ?? '');
+  },
+  message: { success: false, message: 'Too many uploads. Please try again in an hour.' },
 });
 
 const router = express.Router({ caseSensitive: true });
@@ -133,6 +152,7 @@ router.post('/bunny-signature', requireInstructor, courseController.getBunnySign
 router.post(
   '/file-upload',
   requireStudent,
+  userUploadLimiter,
   (req, res, next) => {
     upload.single('file')(req, res, next);
   },
@@ -143,6 +163,7 @@ router.post(
 router.post(
   '/instructor-file-upload',
   requireInstructor,
+  userUploadLimiter,
   (req, res, next) => {
     upload.single('file')(req, res, next);
   },

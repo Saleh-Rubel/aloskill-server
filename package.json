@@ -41,7 +41,8 @@
     "check-all": "run-p typecheck lint:check prettier:check security:audit",
     "format-all": "run-p lint:fix prettier:fix",
     "worker:video:prod": "node dist/modules/course/video.worker.js",
-    "admin:create": "tsx src/scripts/createAdmin.ts"
+    "admin:create": "tsx src/scripts/createAdmin.ts",
+    "uploads:orphans": "tsx src/scripts/cleanupOrphanUploads.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.3.0",
@@ -69,6 +70,7 @@
     "pg": "^8.17.2",
     "prisma": "^7.3.0",
     "resend": "^6.1.0",
+    "sharp": "^0.35.6",
     "socket.io": "^4.8.3",
     "ts-node-dev": "^2.0.0",
     "ua-parser-js": "^2.0.5",
