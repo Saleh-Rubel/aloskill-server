@@ -145,18 +145,33 @@ export const helmetOptions = {
   hidePoweredBy: true,
 };
 
+/** Largest single file accepted by /course/instructor-file-upload (multer enforces it). */
+export const FILE_UPLOAD_MAX_BYTES = 50 * 1024 * 1024;
+
 // Request size limiting middleware
 export const requestSizeLimiter: RequestHandler = (req, res, next) => {
   const contentLength = parseInt(req.headers['content-length'] ?? '0');
 
   const isAssignmentUpload = req.method === 'POST' && /^\/api\/v1\/assessments\/lessons\/[a-f0-9-]+\/files(?:\?|$)/i.test(req.originalUrl);
-  // Multipart headers add a small amount beyond the 10 MB file cap enforced by multer.
-  const maximum = isAssignmentUpload ? 10 * 1024 * 1024 + 64 * 1024 : 5 * 1024 * 1024;
+  // Book PDFs, product files and settings images go through this route (admins
+  // and instructors only); multer caps the file itself at FILE_UPLOAD_MAX_BYTES.
+  const isFileUpload =
+    req.method === 'POST' && /^\/api\/v1\/course\/instructor-file-upload(?:\?|$)/i.test(req.originalUrl);
+  // Multipart headers add a small amount beyond the file cap enforced by multer.
+  const maximum = isAssignmentUpload
+    ? 10 * 1024 * 1024 + 64 * 1024
+    : isFileUpload
+      ? FILE_UPLOAD_MAX_BYTES + 64 * 1024
+      : 5 * 1024 * 1024;
   if (contentLength > maximum) {
-    // 5MB limit
     return res.status(413).json({
+      success: false,
       error: 'Request too large',
-      message: isAssignmentUpload ? 'Assignment files must be at most 10 MB.' : 'Request body must be less than 5MB',
+      message: isAssignmentUpload
+        ? 'Assignment files must be at most 10 MB.'
+        : isFileUpload
+          ? `Files must be at most ${FILE_UPLOAD_MAX_BYTES / 1024 / 1024} MB.`
+          : 'Request body must be less than 5MB',
     });
   }
 

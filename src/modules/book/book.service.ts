@@ -18,6 +18,7 @@ import {
   PurchaseFormat,
   TransactionStatus,
 } from '../../generated/enums.js';
+import { AppError } from '../../middleware/errorHandler.js';
 import { notificationService } from '../notification/notification.service.js';
 import {
   CreateBookBodySchema,
@@ -35,17 +36,17 @@ const getAuthorizedOwner = async (tx: TransactionClient, email: string) => {
     include: { assignedRole: true },
   });
   if (!owner) {
-    throw new Error('Unauthorized: Owner not found.');
+    throw new AppError('Your account could not be found. Please sign in again.', 401);
   }
   if (!owner.assignedRole.some(r => r.role === 'ADMIN' || r.role === 'INSTRUCTOR')) {
-    throw new Error('Security Violation: Only Admins or Instructors can upload books.');
+    throw new AppError('Only admins and instructors can upload books.', 403);
   }
   return owner;
 };
 
 const getAuthorizedAdmin = async (tx: TransactionClient, email?: string) => {
   if (!email) {
-    throw new Error('Unauthorized: User not authenticated.');
+    throw new AppError('Please sign in again.', 401);
   }
   const admin = await tx.user.findUnique({
     where: { email, deletedAt: null, status: 'ACTIVE' },
@@ -103,7 +104,7 @@ const ensureInstructorAuthorProfile = async (
   });
 
   if (!instructor || instructor.deletedAt) {
-    throw new Error('Instructor profile not found.');
+    throw new AppError('Your instructor profile was not found. Complete your instructor profile before uploading a book.', 400);
   }
 
   const existing = await tx.bookAuthor.findUnique({
@@ -144,7 +145,7 @@ const resolveBookAuthor = async (
       where: { id: data.authorProfileId, deletedAt: null, isActive: true },
     });
     if (!author) {
-      throw new Error('Selected author profile was not found.');
+      throw new AppError('The selected author profile was not found. Pick the author again from the list.', 400);
     }
     return { authorName: author.name, authorProfileId: author.id };
   }
@@ -184,7 +185,7 @@ const setBookCoAuthors = async (
       select: { id: true },
     });
     if (found.length !== ids.length) {
-      throw new Error('One or more selected co-authors were not found or are inactive.');
+      throw new AppError('One or more selected co-authors were not found or are inactive.', 400);
     }
   }
   await tx.bookCoAuthor.deleteMany({ where: { bookId } });
@@ -212,7 +213,7 @@ const createBook = async (
 ) => {
   const category = await tx.bookCategory.findUnique({ where: { name: data.category } });
   if (!category) {
-    throw new Error(`Invalid category: ${data.category}.`);
+    throw new AppError(`The category "${data.category}" does not exist. Pick a category from the list.`, 400);
   }
 
   const resolvedAuthor = await resolveBookAuthor(tx, owner, data);
@@ -249,7 +250,7 @@ const createBook = async (
         f === 'Hardcover' ? BookFormat.HARDCOVER : BookFormat.E_BOOK
       ),
       files: {
-        create: data.files.map(file => ({
+        create: (data.files ?? []).map(file => ({
           name: file.name,
           url: file.url,
           fileType: file.fileType,
@@ -289,7 +290,7 @@ const uploadBook = async (req: Request) => {
   const data = req.body as UploadBookPayload['body'];
   const user = req.user;
   if (!user.email) {
-    throw new Error('Unauthorized: User not authenticated.');
+    throw new AppError('Please sign in again.', 401);
   }
 
   const upload = await executeDbOperation(async prisma => {
@@ -482,7 +483,7 @@ const parseMediaUrls = (value: unknown): MediaUrlMap => {
 const bulkUploadBooks = async (req: Request) => {
   const userEmail = req.user.email;
   if (!userEmail) {
-    throw new Error('Unauthorized: User not authenticated.');
+    throw new AppError('Please sign in again.', 401);
   }
   if (!req.file?.buffer) {
     throw new Error('An Excel file is required in the "file" field.');
@@ -605,12 +606,12 @@ const bulkUploadBooks = async (req: Request) => {
 const updateBook = async (req: Request) => {
   const { bookId } = req.query;
   if (typeof bookId !== 'string') {
-    throw new Error('Invalid book ID.');
+    throw new AppError('Invalid book ID.', 400);
   }
   const data = req.body as UploadBookPayload['body'];
   const user = req.user;
   if (!user.email) {
-    throw new Error('Unauthorized: User not authenticated.');
+    throw new AppError('Please sign in again.', 401);
   }
 
   const updatedBook = await executeDbOperation(async prisma => {
@@ -620,30 +621,30 @@ const updateBook = async (req: Request) => {
         include: { assignedRole: true },
       });
       if (!owner) {
-        throw new Error('Unauthorized: Owner not found.');
+        throw new AppError('Your account could not be found. Please sign in again.', 401);
       }
       const isAuthorized = owner.assignedRole.some(
         r => r.role === 'ADMIN' || r.role === 'INSTRUCTOR'
       );
       if (!isAuthorized) {
-        throw new Error('Security Violation: Only Admins or Instructors can update books.');
+        throw new AppError('Only admins and instructors can update books.', 403);
       }
       const category = await tx.bookCategory.findUnique({
         where: { name: data.category },
       });
       if (!category) {
-        throw new Error('Invalid Category ID.');
+        throw new AppError('The selected category does not exist. Pick a category from the list.', 400);
       }
       const existingBook = await tx.book.findUnique({
         where: { id: bookId, deletedAt: null },
         include: { files: true },
       });
       if (!existingBook) {
-        throw new Error('Book not found.');
+        throw new AppError('Book not found.', 404);
       }
       const isAdmin = owner.assignedRole.some(r => r.role === 'ADMIN');
       if (!isAdmin && existingBook.ownerId !== owner.id) {
-        throw new Error('Forbidden: You can only update books that you uploaded.');
+        throw new AppError('You can only update books that you uploaded.', 403);
       }
       const resolvedAuthor = await resolveBookAuthor(tx, owner, data);
       const updated = await tx.book.update({
@@ -678,7 +679,7 @@ const updateBook = async (req: Request) => {
             f === 'Hardcover' ? BookFormat.HARDCOVER : BookFormat.E_BOOK
           ),
           files: {
-            create: data.files.map(file => ({
+            create: (data.files ?? []).map(file => ({
               name: file.name,
               url: file.url,
               fileType: file.fileType,
@@ -1023,7 +1024,7 @@ const getBookReviewStatus = async (req: Request) => {
   const email = req.user?.email;
 
   if (!email) {
-    throw new Error('Unauthorized: User not authenticated.');
+    throw new AppError('Please sign in again.', 401);
   }
 
   return await executeDbOperation(async prisma => {
@@ -1098,7 +1099,7 @@ const submitBookReview = async (req: Request) => {
   };
 
   if (!email) {
-    throw new Error('Unauthorized: User not authenticated.');
+    throw new AppError('Please sign in again.', 401);
   }
 
   return await executeDbOperation(async prisma => {
@@ -1299,7 +1300,7 @@ const getSingleBookForCheckout = async (req: Request) => {
 const getAllBooksDataforUser = async (req: Request) => {
   const user = req.user;
   if (!user.email) {
-    throw new Error('Unauthorized: User not authenticated.');
+    throw new AppError('Please sign in again.', 401);
   }
 
   const booksData = await executeDbOperation(async prisma => {
@@ -1444,7 +1445,7 @@ const getPurchasedEbookFile = async (req: Request) => {
   const orderItemId = req.params.orderItemId as string | undefined;
 
   if (!userEmail) {
-    throw new Error('Unauthorized: User not authenticated.');
+    throw new AppError('Please sign in again.', 401);
   }
   if (!orderItemId) {
     throw new Error('Order item ID is required.');
@@ -1511,7 +1512,7 @@ const getPurchasedEbookFile = async (req: Request) => {
 const getAllBooksDataforAdmin = async (req: Request) => {
   const user = req.user;
   if (!user.email) {
-    throw new Error('Unauthorized: User not authenticated.');
+    throw new AppError('Please sign in again.', 401);
   }
 
   const booksData = await executeDbOperation(async prisma => {
@@ -1659,11 +1660,11 @@ const getAllBooksDataforAdmin = async (req: Request) => {
 const getSingleBookDataForAdminEdit = async (req: Request) => {
   const { bookId } = req.query;
   if (typeof bookId !== 'string') {
-    throw new Error('Invalid book ID.');
+    throw new AppError('Invalid book ID.', 400);
   }
   const user = req.user;
   if (!user.email) {
-    throw new Error('Unauthorized: User not authenticated.');
+    throw new AppError('Please sign in again.', 401);
   }
 
   const bookData = await executeDbOperation(async prisma => {
@@ -1691,7 +1692,7 @@ const getSingleBookDataForAdminEdit = async (req: Request) => {
         },
       });
       if (!book) {
-        throw new Error('Book not found.');
+        throw new AppError('Book not found.', 404);
       }
       return flattenCoAuthors(book);
     });
@@ -1703,11 +1704,11 @@ const getSingleBookDataForAdminEdit = async (req: Request) => {
 const approveBook = async (req: Request) => {
   const { modifiedBookId } = req.query;
   if (typeof modifiedBookId !== 'string') {
-    throw new Error('Invalid book ID.');
+    throw new AppError('Invalid book ID.', 400);
   }
   const user = req.user;
   if (!user.email) {
-    throw new Error('Unauthorized: User not authenticated.');
+    throw new AppError('Please sign in again.', 401);
   }
 
   const approvedBook = await executeDbOperation(async prisma => {
@@ -1727,7 +1728,7 @@ const approveBook = async (req: Request) => {
         where: { id: modifiedBookId },
       });
       if (!book) {
-        throw new Error('Book not found.');
+        throw new AppError('Book not found.', 404);
       }
       if (book.status !== BookStatus.PENDING) {
         throw new Error('Only books in PENDING status can be approved.');
@@ -1774,7 +1775,7 @@ const updateBookSelling = async (req: Request) => {
         const admin = await getAuthorizedAdmin(tx, req.user.email);
         const book = await tx.book.findFirst({ where: { id: bookId, deletedAt: null } });
         if (!book) {
-          throw new Error('Book not found.');
+          throw new AppError('Book not found.', 404);
         }
         if (book.status === BookStatus.PENDING) {
           throw new Error('Pending books must be handled from the approvals route.');
@@ -1836,7 +1837,7 @@ const updateBookStock = async (req: Request) => {
         const admin = await getAuthorizedAdmin(tx, req.user.email);
         const book = await tx.book.findFirst({ where: { id: bookId, deletedAt: null } });
         if (!book) {
-          throw new Error('Book not found.');
+          throw new AppError('Book not found.', 404);
         }
 
         const updatedBook = await tx.book.update({
@@ -1871,7 +1872,7 @@ const deleteBook = async (req: Request) => {
         const admin = await getAuthorizedAdmin(tx, req.user.email);
         const book = await tx.book.findFirst({ where: { id: bookId, deletedAt: null } });
         if (!book) {
-          throw new Error('Book not found.');
+          throw new AppError('Book not found.', 404);
         }
 
         const deletedBook = await tx.book.update({
@@ -2356,7 +2357,7 @@ const getPublicAuthorProfile = async (req: Request) => {
 const getAllBooksDataForInstructor = async (req: Request) => {
   const email = req.user.email;
   if (!email) {
-    throw new Error('Unauthorized: User not authenticated.');
+    throw new AppError('Please sign in again.', 401);
   }
 
   return await executeDbOperation(async prisma => {
@@ -2423,10 +2424,10 @@ const getSingleBookDataForInstructorEdit = async (req: Request) => {
   const bookId = req.query.bookId;
   const email = req.user.email;
   if (typeof bookId !== 'string') {
-    throw new Error('Invalid book ID.');
+    throw new AppError('Invalid book ID.', 400);
   }
   if (!email) {
-    throw new Error('Unauthorized: User not authenticated.');
+    throw new AppError('Please sign in again.', 401);
   }
 
   return await executeDbOperation(async prisma => {

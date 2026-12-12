@@ -97,15 +97,19 @@ export const CreateBookSchema = z.object({
         .regex(/^[^<>]*$/, 'Meta description must not contain any opening or closing HTML tags')
         .optional(),
       coverImageUrl: z.url('Cover Image url must be a valid URL'),
-      files: z.array(
-        z.object({
-          name: z
-            .string()
-            .regex(/^[^<>]*$/, 'File names must not contain any opening or closing HTML tags'),
-          url: z.url('File url must be a valid URL'),
-          fileType: z.enum(['PREVIEW', 'EBOOK']),
-        })
-      ),
+      files: z
+        .array(
+          z.object({
+            name: z
+              .string()
+              .regex(/^[^<>]*$/, 'File names must not contain any opening or closing HTML tags'),
+            url: z.url('File url must be a valid URL'),
+            fileType: z.enum(['PREVIEW', 'EBOOK']),
+          })
+        )
+        // A hardcover-only book with no preview has no files; older form builds
+        // left the field out entirely, which failed validation.
+        .default([]),
     })
     .refine(
       data => {

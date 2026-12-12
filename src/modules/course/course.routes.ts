@@ -8,7 +8,11 @@ import {
   requireInstructor,
   requireStudent,
 } from '../../middleware/auth.js';
-import { generalLimiter, instructorQueryLimiter } from '../../middleware/security.js';
+import {
+  FILE_UPLOAD_MAX_BYTES,
+  generalLimiter,
+  instructorQueryLimiter,
+} from '../../middleware/security.js';
 import { validate } from '../../middleware/validation.js';
 import { courseController } from './course.controller.js';
 import { downloadCourseAttachment } from './course.attachments.js';
@@ -34,10 +38,32 @@ import {
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: {
-    fileSize: 50 * 1024 * 1024,
+    fileSize: FILE_UPLOAD_MAX_BYTES,
     files: 1,
   },
 });
+
+// Multer errors are not AppErrors, so without this a too-large file came back
+// as a bare "Internal server error".
+const singleFileUpload: express.RequestHandler = (req, res, next) => {
+  upload.single('file')(req, res, error => {
+    if (!error) {
+      next();
+      return;
+    }
+    if (error instanceof multer.MulterError) {
+      const message =
+        error.code === 'LIMIT_FILE_SIZE'
+          ? `Files must be at most ${FILE_UPLOAD_MAX_BYTES / 1024 / 1024} MB.`
+          : error.code === 'LIMIT_FILE_COUNT' || error.code === 'LIMIT_UNEXPECTED_FILE'
+            ? 'Upload one file at a time in the "file" field.'
+            : 'The file could not be read. Please try again.';
+      res.status(error.code === 'LIMIT_FILE_SIZE' ? 413 : 400).json({ success: false, message });
+      return;
+    }
+    next(error);
+  });
+};
 
 // Caps how many files one account can push into storage. Admins are exempt
 // (bulk book import uploads hundreds of covers and PDFs in one go).
@@ -153,9 +179,7 @@ router.post(
   '/file-upload',
   requireStudent,
   userUploadLimiter,
-  (req, res, next) => {
-    upload.single('file')(req, res, next);
-  },
+  singleFileUpload,
   courseController.createFileToBunny
 );
 
@@ -164,9 +188,7 @@ router.post(
   '/instructor-file-upload',
   requireInstructor,
   userUploadLimiter,
-  (req, res, next) => {
-    upload.single('file')(req, res, next);
-  },
+  singleFileUpload,
   courseController.createFileToBunny
 );
 
