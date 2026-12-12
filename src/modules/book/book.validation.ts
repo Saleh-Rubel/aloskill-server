@@ -197,6 +197,10 @@ export const UpdateBookStockSchema = z.object({
   }),
 });
 
+export const PublishDraftBookSchema = z.object({
+  params: z.object({ bookId: z.uuid() }),
+});
+
 export const DeleteBookSchema = z.object({
   params: z.object({ bookId: z.uuid() }),
   body: z.object({ note: AdminNoteSchema }),

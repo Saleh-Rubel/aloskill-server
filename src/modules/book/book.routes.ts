@@ -10,6 +10,7 @@ import {
   CreateBookReviewSchema,
   CreateBookSchema,
   DeleteBookSchema,
+  PublishDraftBookSchema,
   UpdateBookAuthorSchema,
   UpdateBookSellingSchema,
   UpdateBookStockSchema,
@@ -92,6 +93,13 @@ router.get('/admin/all-books-data', requireAdmin, bookController.getAllBooksData
 router.get('/admin/books/edit', requireAdmin, bookController.getSingleBookDataForAdminEdit);
 
 router.patch('/admin/books/approve', requireAdmin, bookController.approvedBook);
+
+router.patch(
+  '/admin/books/:bookId/publish',
+  requireAdmin,
+  validate(PublishDraftBookSchema),
+  bookController.publishDraftBook
+);
 
 router.patch(
   '/admin/books/:bookId/selling',

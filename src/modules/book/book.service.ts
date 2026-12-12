@@ -53,7 +53,7 @@ const getAuthorizedAdmin = async (tx: TransactionClient, email?: string) => {
     include: { assignedRole: true },
   });
   if (!admin?.assignedRole.some(role => role.role === 'ADMIN')) {
-    throw new Error('Security Violation: Only admins can perform this action.');
+    throw new AppError('Only admins can perform this action.', 403);
   }
   return admin;
 };
@@ -1642,7 +1642,30 @@ const getAllBooksDataforAdmin = async (req: Request) => {
         },
       });
 
+      // Drafts saved from the admin form. They are not for sale, so they stay
+      // out of the totals above; instructors' own drafts stay private to them.
+      const drafts = await tx.book.findMany({
+        where: {
+          deletedAt: null,
+          status: BookStatus.DRAFT,
+          owner: { assignedRole: { some: { role: 'ADMIN' } } },
+        },
+        select: {
+          id: true,
+          title: true,
+          author: true,
+          coverImage: true,
+          formats: true,
+          physicalRegularPrice: true,
+          digitalRegularPrice: true,
+          updatedAt: true,
+          category: { select: { id: true, name: true } },
+        },
+        orderBy: { updatedAt: 'desc' },
+      });
+
       return {
+        drafts,
         totalBooks: stockData._count.id,
         totalSold: stats._sum.quantity ?? 0,
         totalStock: stockData._sum.stock ?? 0,
@@ -1763,6 +1786,66 @@ const approveBook = async (req: Request) => {
   });
 
   return approvedBook.id;
+};
+
+/** Admin: put a draft saved from the admin form straight into the store. */
+const publishDraftBook = async (req: Request) => {
+  const { bookId } = req.params as { bookId: string };
+  const user = req.user;
+  if (!user.email) {
+    throw new AppError('Please sign in again.', 401);
+  }
+
+  return await executeDbOperation(
+    prisma =>
+      prisma.$transaction(async tx => {
+        const admin = await getAuthorizedAdmin(tx, user.email);
+        const book = await tx.book.findFirst({
+          where: { id: bookId, deletedAt: null },
+          include: {
+            files: { select: { fileType: true } },
+            owner: { select: { assignedRole: { select: { role: true } } } },
+          },
+        });
+        if (!book) {
+          throw new AppError('Book not found.', 404);
+        }
+        if (book.status !== BookStatus.DRAFT) {
+          throw new AppError(`Only draft books can be published here. This book is ${book.status.toLowerCase()}.`, 409);
+        }
+        const ownerIsAdmin = book.owner.assignedRole.some(r => r.role === 'ADMIN');
+        if (!ownerIsAdmin) {
+          throw new AppError("This is an instructor's draft. The instructor must submit it for review first.", 403);
+        }
+        if (
+          book.formats.includes(BookFormat.E_BOOK) &&
+          !book.files.some(file => file.fileType === BookFileType.EBOOK)
+        ) {
+          throw new AppError('Upload the e-book PDF before publishing an e-book.', 400);
+        }
+
+        const published = await tx.book.update({
+          where: { id: book.id },
+          data: {
+            status: BookStatus.APPROVED,
+            ...(await finalizeCommission(tx, 'book', book.id)),
+          },
+        });
+        await tx.auditLog.create({
+          data: {
+            userId: admin.id,
+            action: 'BOOK_PUBLISHED',
+            entityType: 'BOOK',
+            entityId: published.id,
+            changesBefore: { status: book.status },
+            changesAfter: { status: published.status },
+            ipAddress: req.ip ?? 'unknown',
+          },
+        });
+        return { id: published.id, status: published.status };
+      }),
+    'Publish Draft Book'
+  );
 };
 
 const updateBookSelling = async (req: Request) => {
@@ -2457,6 +2540,7 @@ export const bookService = {
   bulkUploadBooks,
   updateBook,
   getAllBooksDataforAdmin,
+  publishDraftBook,
   getSingleBookDataForAdminEdit,
   approveBook,
   updateBookSelling,

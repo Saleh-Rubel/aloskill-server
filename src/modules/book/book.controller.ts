@@ -67,6 +67,11 @@ const submitBookReview = catchAsync(async (req, res): Promise<void> => {
   ResponseHandler.ok(res, 'Book review saved successfully!', result);
 });
 
+const publishDraftBook = catchAsync(async (req, res): Promise<void> => {
+  const result = await bookService.publishDraftBook(req);
+  ResponseHandler.ok(res, 'Book published.', result);
+});
+
 const getAllBooksDataforAdmin = catchAsync(async (req, res): Promise<void> => {
   const result = await bookService.getAllBooksDataforAdmin(req);
   ResponseHandler.ok(res, 'Books Data Retrieved Successfully!', result);
@@ -154,6 +159,7 @@ export const bookController = {
   bulkUploadBooks,
   updateBook,
   getAllBooksDataforAdmin,
+  publishDraftBook,
   getSingleBookDataForAdminEdit,
   approvedBook,
   updateBookSelling,
