@@ -680,6 +680,43 @@ const getPublicTab = async (req: Request) => {
 };
 
 /** Maps an old /instructors/<userId> or /authors/<slug> link to the creator page, if there is one. */
+/**
+ * Why a handle has no public page, so the site can say "under review" instead of a bare 404.
+ * Reveals no more than /slug-available already does (whether a handle is taken).
+ */
+const slugState = async (req: Request) => {
+  const slug = String(req.params.slug ?? '').toLowerCase();
+  return transaction('Creator page state', async tx => {
+    const profile = await tx.instructorProfile.findFirst({
+      where: { slug },
+      select: {
+        status: true,
+        deletedAt: true,
+        user: { select: { status: true, deletedAt: true } },
+        specialties: { select: { status: true } },
+      },
+    });
+    if (!profile) {
+      return { state: 'NOT_FOUND' as const };
+    }
+    const hidden =
+      profile.deletedAt !== null ||
+      profile.user.deletedAt !== null ||
+      profile.user.status === UserStatus.INACTIVE ||
+      profile.user.status === UserStatus.SUSPENDED;
+    if (hidden) {
+      return { state: 'UNAVAILABLE' as const };
+    }
+    if (profile.status === ApplicationStatus.APPROVED) {
+      return { state: 'LIVE' as const };
+    }
+    const pending =
+      profile.status === ApplicationStatus.PENDING ||
+      profile.specialties.some(item => item.status === ApplicationStatus.PENDING);
+    return { state: pending ? ('UNDER_REVIEW' as const) : ('UNAVAILABLE' as const) };
+  });
+};
+
 const resolveCreator = async (req: Request) => {
   const userId = queryText(req.query.userId) || undefined;
   const authorSlug = queryText(req.query.authorSlug) || undefined;
@@ -935,6 +972,7 @@ export const creatorService = {
   getPublicProfile,
   getPublicTab,
   resolveCreator,
+  slugState,
   sitemapEntries,
   getMyCreatorProfile,
   updateMyCreatorProfile,

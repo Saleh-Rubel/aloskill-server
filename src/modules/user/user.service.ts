@@ -638,6 +638,8 @@ const getAllInstructors = async () => {
       where: {
         status: ApplicationStatus.APPROVED,
         deletedAt: null,
+        // Same rule as the public creator page, so lists never link to a page that 404s.
+        user: { deletedAt: null, status: { notIn: [UserStatus.INACTIVE, UserStatus.SUSPENDED] } },
       },
       select: {
         user: {

@@ -21,6 +21,7 @@ const handle = (message: string, work: (req: Request) => Promise<unknown>) =>
 router.get('/slug-available', optionalAuth, handle('Slug checked.', creatorService.slugAvailable));
 router.get('/resolve', handle('Creator resolved.', creatorService.resolveCreator));
 router.get('/sitemap', handle('Creator sitemap.', creatorService.sitemapEntries));
+router.get('/state/:slug', handle('Creator page state.', creatorService.slugState));
 router.get('/public/:slug', handle('Creator profile.', creatorService.getPublicProfile));
 router.get(
   '/public/:slug/:tab',
