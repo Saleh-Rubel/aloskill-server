@@ -264,6 +264,7 @@ export const UpdateBookAuthorSchema = z.object({
       photoUrl: z.url().nullable().optional(),
       websiteUrl: z.url().nullable().optional(),
       isActive: z.boolean().optional(),
+      instructorProfileId: z.uuid().optional(),
     })
     .refine(data => Object.keys(data).length > 0, 'At least one change is required.'),
 });

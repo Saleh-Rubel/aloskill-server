@@ -339,9 +339,10 @@ const bookWhere = (profileId: string, userId: string): Prisma.BookWhereInput => 
   ],
 });
 
-const productWhere = (userId: string): Prisma.ProductWhereInput => ({
-  ownerId: userId,
+/** Products the creator sells, or made and an admin listed for them. */
+const productWhere = (profileId: string, userId: string): Prisma.ProductWhereInput => ({
   status: 'APPROVED',
+  OR: [{ ownerId: userId }, { makerProfileId: profileId }],
 });
 
 const reviewWhere = (profileId: string, userId: string): Prisma.ReviewWhereInput => ({
@@ -536,7 +537,7 @@ const getPublicProfile = async (req: Request) => {
       await Promise.all([
         tx.course.count({ where: courseWhere(profile.id) }),
         tx.book.count({ where: bookWhere(profile.id, profile.userId) }),
-        tx.product.count({ where: productWhere(profile.userId) }),
+        tx.product.count({ where: productWhere(profile.id, profile.userId) }),
         tx.review.aggregate({
           where: reviewWhere(profile.id, profile.userId),
           _avg: { rating: true },
@@ -556,7 +557,7 @@ const getPublicProfile = async (req: Request) => {
           take: 3,
         }),
         tx.product.findMany({
-          where: productWhere(profile.userId),
+          where: productWhere(profile.id, profile.userId),
           select: PRODUCT_CARD,
           orderBy: { createdAt: 'desc' },
           take: 3,
@@ -660,7 +661,7 @@ const getPublicTab = async (req: Request) => {
       );
     }
     if (tab === 'products') {
-      const where = productWhere(profile.userId);
+      const where = productWhere(profile.id, profile.userId);
       const [items, total] = await Promise.all([
         tx.product.findMany({
           where,

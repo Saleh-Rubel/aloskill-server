@@ -2,7 +2,7 @@
 /* eslint-disable @typescript-eslint/no-base-to-string */
 /* eslint-disable @typescript-eslint/explicit-module-boundary-types */
 /* eslint-disable @typescript-eslint/explicit-function-return-type */
-import { digitalAccessOrderWhere } from '../order/order.fulfilment.logic.js';
+import { PAID_ORDER_STATUSES, digitalAccessOrderWhere } from '../order/order.fulfilment.logic.js';
 import { queueLearnerSync } from '../gamification/gamification.service.js';
 import { Decimal } from '@prisma/client/runtime/client';
 import { type Request } from 'express';
@@ -2142,6 +2142,8 @@ const updateBookAuthor = async (req: Request) => {
     photoUrl?: string | null;
     websiteUrl?: string | null;
     isActive?: boolean;
+    /** Link an external author to a registered instructor (one-way; can't be changed later). */
+    instructorProfileId?: string;
   };
   return await executeDbOperation(async prisma => {
     return await prisma.$transaction(async tx => {
@@ -2150,15 +2152,38 @@ const updateBookAuthor = async (req: Request) => {
         where: { id: authorId, deletedAt: null },
       });
       if (!existing) {
-        throw new Error('Author profile not found.');
+        throw new AppError('Author profile not found.', 404);
       }
       if (input.name && existing.instructorProfileId && input.name !== existing.name) {
-        throw new Error('An instructor author name is managed by their instructor profile.');
+        throw new AppError('An instructor author name is managed by their instructor profile.', 400);
       }
+      let linkedName: string | undefined;
+      if (input.instructorProfileId !== undefined) {
+        if (typeof input.instructorProfileId !== 'string' || !input.instructorProfileId) {
+          throw new AppError('Choose an instructor to link.', 400);
+        }
+        if (existing.instructorProfileId) {
+          throw new AppError('This author is already linked to an instructor.', 409);
+        }
+        const instructor = await tx.instructorProfile.findFirst({
+          where: { id: input.instructorProfileId, status: ApplicationStatus.APPROVED, deletedAt: null },
+          select: { displayName: true, authorProfile: { select: { id: true } } },
+        });
+        if (!instructor) {
+          throw new AppError('Instructor profile not found or is not approved.', 400);
+        }
+        if (instructor.authorProfile) {
+          throw new AppError('This instructor already has an author profile.', 409);
+        }
+        // The instructor profile owns the name from now on (it follows their display name).
+        linkedName = instructor.displayName;
+      }
+      const newName = linkedName ?? input.name?.trim();
       const author = await tx.bookAuthor.update({
         where: { id: authorId },
         data: {
-          ...(input.name !== undefined ? { name: input.name.trim() } : {}),
+          ...(input.instructorProfileId !== undefined ? { instructorProfileId: input.instructorProfileId } : {}),
+          ...(newName !== undefined ? { name: newName } : {}),
           ...(input.bio !== undefined ? { bio: input.bio } : {}),
           ...(input.photoUrl !== undefined ? { photoUrl: input.photoUrl } : {}),
           ...(input.websiteUrl !== undefined ? { websiteUrl: input.websiteUrl } : {}),
@@ -2166,7 +2191,7 @@ const updateBookAuthor = async (req: Request) => {
         },
       });
       // Book rows also store the author as text for legacy and search views.
-      if (input.name && input.name.trim() !== existing.name) {
+      if (newName && newName !== existing.name) {
         await tx.book.updateMany({
           where: { authorProfileId: authorId, deletedAt: null },
           data: { author: author.name },
@@ -2428,14 +2453,15 @@ const getAllBooksDataForInstructor = async (req: Request) => {
   return await executeDbOperation(async prisma => {
     const instructor = await prisma.user.findUnique({
       where: { email, deletedAt: null, status: 'ACTIVE' },
-      include: { assignedRole: true },
+      include: { assignedRole: true, instructorProfile: { select: { id: true } } },
     });
     if (!instructor || !instructor.assignedRole.some(role => role.role === 'INSTRUCTOR')) {
       throw new Error('Security Violation: Only instructors can access this data.');
     }
 
     const ownerFilter = { ownerId: instructor.id, deletedAt: null };
-    const [sales, stock, bookBreakdown] = await Promise.all([
+    const profileId = instructor.instructorProfile?.id;
+    const [sales, stock, bookBreakdown, linkedBooks] = await Promise.all([
       prisma.orderItem.aggregate({
         where: {
           book: ownerFilter,
@@ -2470,9 +2496,49 @@ const getAllBooksDataForInstructor = async (req: Request) => {
         },
         orderBy: { createdAt: 'desc' },
       }),
+      // Published books someone else (usually an admin) uploaded with this
+      // instructor as the author or a co-author. Shown read-only; the totals
+      // above stay limited to the instructor's own uploads.
+      profileId
+        ? prisma.book.findMany({
+            where: {
+              ownerId: { not: instructor.id },
+              deletedAt: null,
+              status: BookStatus.APPROVED,
+              OR: [
+                { authorProfile: { instructorProfileId: profileId } },
+                { coAuthors: { some: { author: { instructorProfileId: profileId } } } },
+              ],
+            },
+            select: {
+              id: true,
+              title: true,
+              author: true,
+              coverImage: true,
+              formats: true,
+              physicalRegularPrice: true,
+              physicalSalePrice: true,
+              digitalRegularPrice: true,
+              digitalSalePrice: true,
+              status: true,
+              createdAt: true,
+              authorProfile: { select: { instructorProfileId: true } },
+              orderItem: {
+                where: { order: { status: { in: PAID_ORDER_STATUSES } } },
+                select: { quantity: true },
+              },
+            },
+            orderBy: { createdAt: 'desc' },
+          })
+        : Promise.resolve([]),
     ]);
 
     return {
+      linkedBooks: linkedBooks.map(({ authorProfile, orderItem, ...book }) => ({
+        ...book,
+        role: authorProfile?.instructorProfileId === profileId ? 'AUTHOR' : 'CO_AUTHOR',
+        unitsSold: orderItem.reduce((sum, item) => sum + item.quantity, 0),
+      })),
       totalBooks: stock._count.id,
       totalSold: sales._count.id,
       totalStock: stock._sum.stock ?? 0,

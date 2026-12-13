@@ -1160,6 +1160,7 @@ export type SiteAppearanceScalarFieldEnum = (typeof SiteAppearanceScalarFieldEnu
 export const ProductScalarFieldEnum = {
   id: 'id',
   ownerId: 'ownerId',
+  makerProfileId: 'makerProfileId',
   title: 'title',
   description: 'description',
   category: 'category',

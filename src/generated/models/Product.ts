@@ -45,6 +45,7 @@ export type ProductSumAggregateOutputType = {
 export type ProductMinAggregateOutputType = {
   id: string | null
   ownerId: string | null
+  makerProfileId: string | null
   title: string | null
   description: string | null
   category: string | null
@@ -66,6 +67,7 @@ export type ProductMinAggregateOutputType = {
 export type ProductMaxAggregateOutputType = {
   id: string | null
   ownerId: string | null
+  makerProfileId: string | null
   title: string | null
   description: string | null
   category: string | null
@@ -87,6 +89,7 @@ export type ProductMaxAggregateOutputType = {
 export type ProductCountAggregateOutputType = {
   id: number
   ownerId: number
+  makerProfileId: number
   title: number
   description: number
   category: number
@@ -127,6 +130,7 @@ export type ProductSumAggregateInputType = {
 export type ProductMinAggregateInputType = {
   id?: true
   ownerId?: true
+  makerProfileId?: true
   title?: true
   description?: true
   category?: true
@@ -148,6 +152,7 @@ export type ProductMinAggregateInputType = {
 export type ProductMaxAggregateInputType = {
   id?: true
   ownerId?: true
+  makerProfileId?: true
   title?: true
   description?: true
   category?: true
@@ -169,6 +174,7 @@ export type ProductMaxAggregateInputType = {
 export type ProductCountAggregateInputType = {
   id?: true
   ownerId?: true
+  makerProfileId?: true
   title?: true
   description?: true
   category?: true
@@ -278,6 +284,7 @@ export type ProductGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 export type ProductGroupByOutputType = {
   id: string
   ownerId: string
+  makerProfileId: string | null
   title: string
   description: string
   category: string
@@ -323,6 +330,7 @@ export type ProductWhereInput = {
   NOT?: Prisma.ProductWhereInput | Prisma.ProductWhereInput[]
   id?: Prisma.StringFilter<"Product"> | string
   ownerId?: Prisma.StringFilter<"Product"> | string
+  makerProfileId?: Prisma.StringNullableFilter<"Product"> | string | null
   title?: Prisma.StringFilter<"Product"> | string
   description?: Prisma.StringFilter<"Product"> | string
   category?: Prisma.StringFilter<"Product"> | string
@@ -341,6 +349,7 @@ export type ProductWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   owner?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  makerProfile?: Prisma.XOR<Prisma.InstructorProfileNullableScalarRelationFilter, Prisma.InstructorProfileWhereInput> | null
   receipts?: Prisma.ProductReceiptListRelationFilter
   orderItems?: Prisma.OrderItemListRelationFilter
 }
@@ -348,6 +357,7 @@ export type ProductWhereInput = {
 export type ProductOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
+  makerProfileId?: Prisma.SortOrderInput | Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   category?: Prisma.SortOrder
@@ -366,6 +376,7 @@ export type ProductOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   owner?: Prisma.UserOrderByWithRelationInput
+  makerProfile?: Prisma.InstructorProfileOrderByWithRelationInput
   receipts?: Prisma.ProductReceiptOrderByRelationAggregateInput
   orderItems?: Prisma.OrderItemOrderByRelationAggregateInput
 }
@@ -376,6 +387,7 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.ProductWhereInput[]
   NOT?: Prisma.ProductWhereInput | Prisma.ProductWhereInput[]
   ownerId?: Prisma.StringFilter<"Product"> | string
+  makerProfileId?: Prisma.StringNullableFilter<"Product"> | string | null
   title?: Prisma.StringFilter<"Product"> | string
   description?: Prisma.StringFilter<"Product"> | string
   category?: Prisma.StringFilter<"Product"> | string
@@ -394,6 +406,7 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   owner?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  makerProfile?: Prisma.XOR<Prisma.InstructorProfileNullableScalarRelationFilter, Prisma.InstructorProfileWhereInput> | null
   receipts?: Prisma.ProductReceiptListRelationFilter
   orderItems?: Prisma.OrderItemListRelationFilter
 }, "id">
@@ -401,6 +414,7 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
 export type ProductOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
+  makerProfileId?: Prisma.SortOrderInput | Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   category?: Prisma.SortOrder
@@ -431,6 +445,7 @@ export type ProductScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ProductScalarWhereWithAggregatesInput | Prisma.ProductScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Product"> | string
   ownerId?: Prisma.StringWithAggregatesFilter<"Product"> | string
+  makerProfileId?: Prisma.StringNullableWithAggregatesFilter<"Product"> | string | null
   title?: Prisma.StringWithAggregatesFilter<"Product"> | string
   description?: Prisma.StringWithAggregatesFilter<"Product"> | string
   category?: Prisma.StringWithAggregatesFilter<"Product"> | string
@@ -470,6 +485,7 @@ export type ProductCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   owner: Prisma.UserCreateNestedOneWithoutProductsInput
+  makerProfile?: Prisma.InstructorProfileCreateNestedOneWithoutMadeProductsInput
   receipts?: Prisma.ProductReceiptCreateNestedManyWithoutProductInput
   orderItems?: Prisma.OrderItemCreateNestedManyWithoutProductInput
 }
@@ -477,6 +493,7 @@ export type ProductCreateInput = {
 export type ProductUncheckedCreateInput = {
   id?: string
   ownerId: string
+  makerProfileId?: string | null
   title: string
   description: string
   category: string
@@ -518,6 +535,7 @@ export type ProductUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutProductsNestedInput
+  makerProfile?: Prisma.InstructorProfileUpdateOneWithoutMadeProductsNestedInput
   receipts?: Prisma.ProductReceiptUpdateManyWithoutProductNestedInput
   orderItems?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
 }
@@ -525,6 +543,7 @@ export type ProductUpdateInput = {
 export type ProductUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  makerProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
@@ -549,6 +568,7 @@ export type ProductUncheckedUpdateInput = {
 export type ProductCreateManyInput = {
   id?: string
   ownerId: string
+  makerProfileId?: string | null
   title: string
   description: string
   category: string
@@ -592,6 +612,7 @@ export type ProductUpdateManyMutationInput = {
 export type ProductUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  makerProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
@@ -629,6 +650,7 @@ export type ProductNullableScalarRelationFilter = {
 export type ProductCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
+  makerProfileId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   category?: Prisma.SortOrder
@@ -659,6 +681,7 @@ export type ProductAvgOrderByAggregateInput = {
 export type ProductMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
+  makerProfileId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   category?: Prisma.SortOrder
@@ -680,6 +703,7 @@ export type ProductMaxOrderByAggregateInput = {
 export type ProductMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
+  makerProfileId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   category?: Prisma.SortOrder
@@ -753,6 +777,48 @@ export type ProductUncheckedUpdateManyWithoutOwnerNestedInput = {
   deleteMany?: Prisma.ProductScalarWhereInput | Prisma.ProductScalarWhereInput[]
 }
 
+export type ProductCreateNestedManyWithoutMakerProfileInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutMakerProfileInput, Prisma.ProductUncheckedCreateWithoutMakerProfileInput> | Prisma.ProductCreateWithoutMakerProfileInput[] | Prisma.ProductUncheckedCreateWithoutMakerProfileInput[]
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutMakerProfileInput | Prisma.ProductCreateOrConnectWithoutMakerProfileInput[]
+  createMany?: Prisma.ProductCreateManyMakerProfileInputEnvelope
+  connect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+}
+
+export type ProductUncheckedCreateNestedManyWithoutMakerProfileInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutMakerProfileInput, Prisma.ProductUncheckedCreateWithoutMakerProfileInput> | Prisma.ProductCreateWithoutMakerProfileInput[] | Prisma.ProductUncheckedCreateWithoutMakerProfileInput[]
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutMakerProfileInput | Prisma.ProductCreateOrConnectWithoutMakerProfileInput[]
+  createMany?: Prisma.ProductCreateManyMakerProfileInputEnvelope
+  connect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+}
+
+export type ProductUpdateManyWithoutMakerProfileNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutMakerProfileInput, Prisma.ProductUncheckedCreateWithoutMakerProfileInput> | Prisma.ProductCreateWithoutMakerProfileInput[] | Prisma.ProductUncheckedCreateWithoutMakerProfileInput[]
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutMakerProfileInput | Prisma.ProductCreateOrConnectWithoutMakerProfileInput[]
+  upsert?: Prisma.ProductUpsertWithWhereUniqueWithoutMakerProfileInput | Prisma.ProductUpsertWithWhereUniqueWithoutMakerProfileInput[]
+  createMany?: Prisma.ProductCreateManyMakerProfileInputEnvelope
+  set?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  disconnect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  delete?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  connect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  update?: Prisma.ProductUpdateWithWhereUniqueWithoutMakerProfileInput | Prisma.ProductUpdateWithWhereUniqueWithoutMakerProfileInput[]
+  updateMany?: Prisma.ProductUpdateManyWithWhereWithoutMakerProfileInput | Prisma.ProductUpdateManyWithWhereWithoutMakerProfileInput[]
+  deleteMany?: Prisma.ProductScalarWhereInput | Prisma.ProductScalarWhereInput[]
+}
+
+export type ProductUncheckedUpdateManyWithoutMakerProfileNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutMakerProfileInput, Prisma.ProductUncheckedCreateWithoutMakerProfileInput> | Prisma.ProductCreateWithoutMakerProfileInput[] | Prisma.ProductUncheckedCreateWithoutMakerProfileInput[]
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutMakerProfileInput | Prisma.ProductCreateOrConnectWithoutMakerProfileInput[]
+  upsert?: Prisma.ProductUpsertWithWhereUniqueWithoutMakerProfileInput | Prisma.ProductUpsertWithWhereUniqueWithoutMakerProfileInput[]
+  createMany?: Prisma.ProductCreateManyMakerProfileInputEnvelope
+  set?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  disconnect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  delete?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  connect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  update?: Prisma.ProductUpdateWithWhereUniqueWithoutMakerProfileInput | Prisma.ProductUpdateWithWhereUniqueWithoutMakerProfileInput[]
+  updateMany?: Prisma.ProductUpdateManyWithWhereWithoutMakerProfileInput | Prisma.ProductUpdateManyWithWhereWithoutMakerProfileInput[]
+  deleteMany?: Prisma.ProductScalarWhereInput | Prisma.ProductScalarWhereInput[]
+}
+
 export type ProductCreateNestedOneWithoutOrderItemsInput = {
   create?: Prisma.XOR<Prisma.ProductCreateWithoutOrderItemsInput, Prisma.ProductUncheckedCreateWithoutOrderItemsInput>
   connectOrCreate?: Prisma.ProductCreateOrConnectWithoutOrderItemsInput
@@ -815,12 +881,14 @@ export type ProductCreateWithoutOwnerInput = {
   relatedBookId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  makerProfile?: Prisma.InstructorProfileCreateNestedOneWithoutMadeProductsInput
   receipts?: Prisma.ProductReceiptCreateNestedManyWithoutProductInput
   orderItems?: Prisma.OrderItemCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutOwnerInput = {
   id?: string
+  makerProfileId?: string | null
   title: string
   description: string
   category: string
@@ -874,6 +942,7 @@ export type ProductScalarWhereInput = {
   NOT?: Prisma.ProductScalarWhereInput | Prisma.ProductScalarWhereInput[]
   id?: Prisma.StringFilter<"Product"> | string
   ownerId?: Prisma.StringFilter<"Product"> | string
+  makerProfileId?: Prisma.StringNullableFilter<"Product"> | string | null
   title?: Prisma.StringFilter<"Product"> | string
   description?: Prisma.StringFilter<"Product"> | string
   category?: Prisma.StringFilter<"Product"> | string
@@ -891,6 +960,80 @@ export type ProductScalarWhereInput = {
   relatedBookId?: Prisma.StringNullableFilter<"Product"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
+}
+
+export type ProductCreateWithoutMakerProfileInput = {
+  id?: string
+  title: string
+  description: string
+  category: string
+  imageUrls?: Prisma.ProductCreateimageUrlsInput | string[]
+  proposedPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weight: number
+  stock?: number
+  status?: $Enums.ProductStatus
+  reviewNote?: string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
+  relatedCourseId?: string | null
+  relatedBookId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  owner: Prisma.UserCreateNestedOneWithoutProductsInput
+  receipts?: Prisma.ProductReceiptCreateNestedManyWithoutProductInput
+  orderItems?: Prisma.OrderItemCreateNestedManyWithoutProductInput
+}
+
+export type ProductUncheckedCreateWithoutMakerProfileInput = {
+  id?: string
+  ownerId: string
+  title: string
+  description: string
+  category: string
+  imageUrls?: Prisma.ProductCreateimageUrlsInput | string[]
+  proposedPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weight: number
+  stock?: number
+  status?: $Enums.ProductStatus
+  reviewNote?: string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
+  relatedCourseId?: string | null
+  relatedBookId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  receipts?: Prisma.ProductReceiptUncheckedCreateNestedManyWithoutProductInput
+  orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
+}
+
+export type ProductCreateOrConnectWithoutMakerProfileInput = {
+  where: Prisma.ProductWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductCreateWithoutMakerProfileInput, Prisma.ProductUncheckedCreateWithoutMakerProfileInput>
+}
+
+export type ProductCreateManyMakerProfileInputEnvelope = {
+  data: Prisma.ProductCreateManyMakerProfileInput | Prisma.ProductCreateManyMakerProfileInput[]
+  skipDuplicates?: boolean
+}
+
+export type ProductUpsertWithWhereUniqueWithoutMakerProfileInput = {
+  where: Prisma.ProductWhereUniqueInput
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutMakerProfileInput, Prisma.ProductUncheckedUpdateWithoutMakerProfileInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutMakerProfileInput, Prisma.ProductUncheckedCreateWithoutMakerProfileInput>
+}
+
+export type ProductUpdateWithWhereUniqueWithoutMakerProfileInput = {
+  where: Prisma.ProductWhereUniqueInput
+  data: Prisma.XOR<Prisma.ProductUpdateWithoutMakerProfileInput, Prisma.ProductUncheckedUpdateWithoutMakerProfileInput>
+}
+
+export type ProductUpdateManyWithWhereWithoutMakerProfileInput = {
+  where: Prisma.ProductScalarWhereInput
+  data: Prisma.XOR<Prisma.ProductUpdateManyMutationInput, Prisma.ProductUncheckedUpdateManyWithoutMakerProfileInput>
 }
 
 export type ProductCreateWithoutOrderItemsInput = {
@@ -913,12 +1056,14 @@ export type ProductCreateWithoutOrderItemsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   owner: Prisma.UserCreateNestedOneWithoutProductsInput
+  makerProfile?: Prisma.InstructorProfileCreateNestedOneWithoutMadeProductsInput
   receipts?: Prisma.ProductReceiptCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutOrderItemsInput = {
   id?: string
   ownerId: string
+  makerProfileId?: string | null
   title: string
   description: string
   category: string
@@ -975,12 +1120,14 @@ export type ProductUpdateWithoutOrderItemsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutProductsNestedInput
+  makerProfile?: Prisma.InstructorProfileUpdateOneWithoutMadeProductsNestedInput
   receipts?: Prisma.ProductReceiptUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutOrderItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  makerProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1021,12 +1168,14 @@ export type ProductCreateWithoutReceiptsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   owner: Prisma.UserCreateNestedOneWithoutProductsInput
+  makerProfile?: Prisma.InstructorProfileCreateNestedOneWithoutMadeProductsInput
   orderItems?: Prisma.OrderItemCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutReceiptsInput = {
   id?: string
   ownerId: string
+  makerProfileId?: string | null
   title: string
   description: string
   category: string
@@ -1083,12 +1232,14 @@ export type ProductUpdateWithoutReceiptsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutProductsNestedInput
+  makerProfile?: Prisma.InstructorProfileUpdateOneWithoutMadeProductsNestedInput
   orderItems?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutReceiptsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  makerProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1111,6 +1262,7 @@ export type ProductUncheckedUpdateWithoutReceiptsInput = {
 
 export type ProductCreateManyOwnerInput = {
   id?: string
+  makerProfileId?: string | null
   title: string
   description: string
   category: string
@@ -1149,12 +1301,14 @@ export type ProductUpdateWithoutOwnerInput = {
   relatedBookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  makerProfile?: Prisma.InstructorProfileUpdateOneWithoutMadeProductsNestedInput
   receipts?: Prisma.ProductReceiptUpdateManyWithoutProductNestedInput
   orderItems?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutOwnerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  makerProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1178,6 +1332,99 @@ export type ProductUncheckedUpdateWithoutOwnerInput = {
 
 export type ProductUncheckedUpdateManyWithoutOwnerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  makerProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  imageUrls?: Prisma.ProductUpdateimageUrlsInput | string[]
+  proposedPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weight?: Prisma.IntFieldUpdateOperationsInput | number
+  stock?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  relatedCourseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  relatedBookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ProductCreateManyMakerProfileInput = {
+  id?: string
+  ownerId: string
+  title: string
+  description: string
+  category: string
+  imageUrls?: Prisma.ProductCreateimageUrlsInput | string[]
+  proposedPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weight: number
+  stock?: number
+  status?: $Enums.ProductStatus
+  reviewNote?: string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
+  relatedCourseId?: string | null
+  relatedBookId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ProductUpdateWithoutMakerProfileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  imageUrls?: Prisma.ProductUpdateimageUrlsInput | string[]
+  proposedPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weight?: Prisma.IntFieldUpdateOperationsInput | number
+  stock?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  relatedCourseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  relatedBookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  owner?: Prisma.UserUpdateOneRequiredWithoutProductsNestedInput
+  receipts?: Prisma.ProductReceiptUpdateManyWithoutProductNestedInput
+  orderItems?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateWithoutMakerProfileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  imageUrls?: Prisma.ProductUpdateimageUrlsInput | string[]
+  proposedPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weight?: Prisma.IntFieldUpdateOperationsInput | number
+  stock?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  relatedCourseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  relatedBookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  receipts?: Prisma.ProductReceiptUncheckedUpdateManyWithoutProductNestedInput
+  orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateManyWithoutMakerProfileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1240,6 +1487,7 @@ export type ProductCountOutputTypeCountOrderItemsArgs<ExtArgs extends runtime.Ty
 export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   ownerId?: boolean
+  makerProfileId?: boolean
   title?: boolean
   description?: boolean
   category?: boolean
@@ -1258,6 +1506,7 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   createdAt?: boolean
   updatedAt?: boolean
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  makerProfile?: boolean | Prisma.Product$makerProfileArgs<ExtArgs>
   receipts?: boolean | Prisma.Product$receiptsArgs<ExtArgs>
   orderItems?: boolean | Prisma.Product$orderItemsArgs<ExtArgs>
   _count?: boolean | Prisma.ProductCountOutputTypeDefaultArgs<ExtArgs>
@@ -1266,6 +1515,7 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 export type ProductSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   ownerId?: boolean
+  makerProfileId?: boolean
   title?: boolean
   description?: boolean
   category?: boolean
@@ -1284,11 +1534,13 @@ export type ProductSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   createdAt?: boolean
   updatedAt?: boolean
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  makerProfile?: boolean | Prisma.Product$makerProfileArgs<ExtArgs>
 }, ExtArgs["result"]["product"]>
 
 export type ProductSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   ownerId?: boolean
+  makerProfileId?: boolean
   title?: boolean
   description?: boolean
   category?: boolean
@@ -1307,11 +1559,13 @@ export type ProductSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   createdAt?: boolean
   updatedAt?: boolean
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  makerProfile?: boolean | Prisma.Product$makerProfileArgs<ExtArgs>
 }, ExtArgs["result"]["product"]>
 
 export type ProductSelectScalar = {
   id?: boolean
   ownerId?: boolean
+  makerProfileId?: boolean
   title?: boolean
   description?: boolean
   category?: boolean
@@ -1331,30 +1585,39 @@ export type ProductSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ownerId" | "title" | "description" | "category" | "imageUrls" | "proposedPrice" | "approvedPrice" | "weight" | "stock" | "status" | "reviewNote" | "commissionRate" | "commissionSource" | "commissionApprovedAt" | "relatedCourseId" | "relatedBookId" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
+export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ownerId" | "makerProfileId" | "title" | "description" | "category" | "imageUrls" | "proposedPrice" | "approvedPrice" | "weight" | "stock" | "status" | "reviewNote" | "commissionRate" | "commissionSource" | "commissionApprovedAt" | "relatedCourseId" | "relatedBookId" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
 export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  makerProfile?: boolean | Prisma.Product$makerProfileArgs<ExtArgs>
   receipts?: boolean | Prisma.Product$receiptsArgs<ExtArgs>
   orderItems?: boolean | Prisma.Product$orderItemsArgs<ExtArgs>
   _count?: boolean | Prisma.ProductCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProductIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  makerProfile?: boolean | Prisma.Product$makerProfileArgs<ExtArgs>
 }
 export type ProductIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  makerProfile?: boolean | Prisma.Product$makerProfileArgs<ExtArgs>
 }
 
 export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Product"
   objects: {
     owner: Prisma.$UserPayload<ExtArgs>
+    makerProfile: Prisma.$InstructorProfilePayload<ExtArgs> | null
     receipts: Prisma.$ProductReceiptPayload<ExtArgs>[]
     orderItems: Prisma.$OrderItemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     ownerId: string
+    /**
+     * The registered creator who made it, when an admin uploads it for them.
+     * They see it in their dashboard and on their creator page; the owner still sells it.
+     */
+    makerProfileId: string | null
     title: string
     description: string
     category: string
@@ -1767,6 +2030,7 @@ readonly fields: ProductFieldRefs;
 export interface Prisma__ProductClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   owner<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  makerProfile<T extends Prisma.Product$makerProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$makerProfileArgs<ExtArgs>>): Prisma.Prisma__InstructorProfileClient<runtime.Types.Result.GetResult<Prisma.$InstructorProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   receipts<T extends Prisma.Product$receiptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$receiptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductReceiptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   orderItems<T extends Prisma.Product$orderItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$orderItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1800,6 +2064,7 @@ export interface Prisma__ProductClient<T, Null = never, ExtArgs extends runtime.
 export interface ProductFieldRefs {
   readonly id: Prisma.FieldRef<"Product", 'String'>
   readonly ownerId: Prisma.FieldRef<"Product", 'String'>
+  readonly makerProfileId: Prisma.FieldRef<"Product", 'String'>
   readonly title: Prisma.FieldRef<"Product", 'String'>
   readonly description: Prisma.FieldRef<"Product", 'String'>
   readonly category: Prisma.FieldRef<"Product", 'String'>
@@ -2210,6 +2475,25 @@ export type ProductDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Products to delete.
    */
   limit?: number
+}
+
+/**
+ * Product.makerProfile
+ */
+export type Product$makerProfileArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InstructorProfile
+   */
+  select?: Prisma.InstructorProfileSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InstructorProfile
+   */
+  omit?: Prisma.InstructorProfileOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InstructorProfileInclude<ExtArgs> | null
+  where?: Prisma.InstructorProfileWhereInput
 }
 
 /**

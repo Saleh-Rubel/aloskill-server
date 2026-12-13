@@ -580,6 +580,7 @@ export type InstructorProfileWhereInput = {
   courseInstructors?: Prisma.CourseInstructorListRelationFilter
   authorProfile?: Prisma.XOR<Prisma.BookAuthorNullableScalarRelationFilter, Prisma.BookAuthorWhereInput> | null
   specialties?: Prisma.CreatorSpecialtyListRelationFilter
+  madeProducts?: Prisma.ProductListRelationFilter
 }
 
 export type InstructorProfileOrderByWithRelationInput = {
@@ -636,6 +637,7 @@ export type InstructorProfileOrderByWithRelationInput = {
   courseInstructors?: Prisma.CourseInstructorOrderByRelationAggregateInput
   authorProfile?: Prisma.BookAuthorOrderByWithRelationInput
   specialties?: Prisma.CreatorSpecialtyOrderByRelationAggregateInput
+  madeProducts?: Prisma.ProductOrderByRelationAggregateInput
 }
 
 export type InstructorProfileWhereUniqueInput = Prisma.AtLeast<{
@@ -695,6 +697,7 @@ export type InstructorProfileWhereUniqueInput = Prisma.AtLeast<{
   courseInstructors?: Prisma.CourseInstructorListRelationFilter
   authorProfile?: Prisma.XOR<Prisma.BookAuthorNullableScalarRelationFilter, Prisma.BookAuthorWhereInput> | null
   specialties?: Prisma.CreatorSpecialtyListRelationFilter
+  madeProducts?: Prisma.ProductListRelationFilter
 }, "id" | "userId" | "slug">
 
 export type InstructorProfileOrderByWithAggregationInput = {
@@ -854,6 +857,7 @@ export type InstructorProfileCreateInput = {
   courseInstructors?: Prisma.CourseInstructorCreateNestedManyWithoutInstructorInput
   authorProfile?: Prisma.BookAuthorCreateNestedOneWithoutInstructorProfileInput
   specialties?: Prisma.CreatorSpecialtyCreateNestedManyWithoutProfileInput
+  madeProducts?: Prisma.ProductCreateNestedManyWithoutMakerProfileInput
 }
 
 export type InstructorProfileUncheckedCreateInput = {
@@ -909,6 +913,7 @@ export type InstructorProfileUncheckedCreateInput = {
   courseInstructors?: Prisma.CourseInstructorUncheckedCreateNestedManyWithoutInstructorInput
   authorProfile?: Prisma.BookAuthorUncheckedCreateNestedOneWithoutInstructorProfileInput
   specialties?: Prisma.CreatorSpecialtyUncheckedCreateNestedManyWithoutProfileInput
+  madeProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutMakerProfileInput
 }
 
 export type InstructorProfileUpdateInput = {
@@ -964,6 +969,7 @@ export type InstructorProfileUpdateInput = {
   courseInstructors?: Prisma.CourseInstructorUpdateManyWithoutInstructorNestedInput
   authorProfile?: Prisma.BookAuthorUpdateOneWithoutInstructorProfileNestedInput
   specialties?: Prisma.CreatorSpecialtyUpdateManyWithoutProfileNestedInput
+  madeProducts?: Prisma.ProductUpdateManyWithoutMakerProfileNestedInput
 }
 
 export type InstructorProfileUncheckedUpdateInput = {
@@ -1019,6 +1025,7 @@ export type InstructorProfileUncheckedUpdateInput = {
   courseInstructors?: Prisma.CourseInstructorUncheckedUpdateManyWithoutInstructorNestedInput
   authorProfile?: Prisma.BookAuthorUncheckedUpdateOneWithoutInstructorProfileNestedInput
   specialties?: Prisma.CreatorSpecialtyUncheckedUpdateManyWithoutProfileNestedInput
+  madeProducts?: Prisma.ProductUncheckedUpdateManyWithoutMakerProfileNestedInput
 }
 
 export type InstructorProfileCreateManyInput = {
@@ -1521,6 +1528,22 @@ export type InstructorProfileUpdateOneWithoutAuthorProfileNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.InstructorProfileUpdateToOneWithWhereWithoutAuthorProfileInput, Prisma.InstructorProfileUpdateWithoutAuthorProfileInput>, Prisma.InstructorProfileUncheckedUpdateWithoutAuthorProfileInput>
 }
 
+export type InstructorProfileCreateNestedOneWithoutMadeProductsInput = {
+  create?: Prisma.XOR<Prisma.InstructorProfileCreateWithoutMadeProductsInput, Prisma.InstructorProfileUncheckedCreateWithoutMadeProductsInput>
+  connectOrCreate?: Prisma.InstructorProfileCreateOrConnectWithoutMadeProductsInput
+  connect?: Prisma.InstructorProfileWhereUniqueInput
+}
+
+export type InstructorProfileUpdateOneWithoutMadeProductsNestedInput = {
+  create?: Prisma.XOR<Prisma.InstructorProfileCreateWithoutMadeProductsInput, Prisma.InstructorProfileUncheckedCreateWithoutMadeProductsInput>
+  connectOrCreate?: Prisma.InstructorProfileCreateOrConnectWithoutMadeProductsInput
+  upsert?: Prisma.InstructorProfileUpsertWithoutMadeProductsInput
+  disconnect?: Prisma.InstructorProfileWhereInput | boolean
+  delete?: Prisma.InstructorProfileWhereInput | boolean
+  connect?: Prisma.InstructorProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.InstructorProfileUpdateToOneWithWhereWithoutMadeProductsInput, Prisma.InstructorProfileUpdateWithoutMadeProductsInput>, Prisma.InstructorProfileUncheckedUpdateWithoutMadeProductsInput>
+}
+
 export type InstructorProfileCreateNestedOneWithoutBadgeInput = {
   create?: Prisma.XOR<Prisma.InstructorProfileCreateWithoutBadgeInput, Prisma.InstructorProfileUncheckedCreateWithoutBadgeInput>
   connectOrCreate?: Prisma.InstructorProfileCreateOrConnectWithoutBadgeInput
@@ -1587,6 +1610,7 @@ export type InstructorProfileCreateWithoutUserInput = {
   courseInstructors?: Prisma.CourseInstructorCreateNestedManyWithoutInstructorInput
   authorProfile?: Prisma.BookAuthorCreateNestedOneWithoutInstructorProfileInput
   specialties?: Prisma.CreatorSpecialtyCreateNestedManyWithoutProfileInput
+  madeProducts?: Prisma.ProductCreateNestedManyWithoutMakerProfileInput
 }
 
 export type InstructorProfileUncheckedCreateWithoutUserInput = {
@@ -1641,6 +1665,7 @@ export type InstructorProfileUncheckedCreateWithoutUserInput = {
   courseInstructors?: Prisma.CourseInstructorUncheckedCreateNestedManyWithoutInstructorInput
   authorProfile?: Prisma.BookAuthorUncheckedCreateNestedOneWithoutInstructorProfileInput
   specialties?: Prisma.CreatorSpecialtyUncheckedCreateNestedManyWithoutProfileInput
+  madeProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutMakerProfileInput
 }
 
 export type InstructorProfileCreateOrConnectWithoutUserInput = {
@@ -1711,6 +1736,7 @@ export type InstructorProfileUpdateWithoutUserInput = {
   courseInstructors?: Prisma.CourseInstructorUpdateManyWithoutInstructorNestedInput
   authorProfile?: Prisma.BookAuthorUpdateOneWithoutInstructorProfileNestedInput
   specialties?: Prisma.CreatorSpecialtyUpdateManyWithoutProfileNestedInput
+  madeProducts?: Prisma.ProductUpdateManyWithoutMakerProfileNestedInput
 }
 
 export type InstructorProfileUncheckedUpdateWithoutUserInput = {
@@ -1765,6 +1791,7 @@ export type InstructorProfileUncheckedUpdateWithoutUserInput = {
   courseInstructors?: Prisma.CourseInstructorUncheckedUpdateManyWithoutInstructorNestedInput
   authorProfile?: Prisma.BookAuthorUncheckedUpdateOneWithoutInstructorProfileNestedInput
   specialties?: Prisma.CreatorSpecialtyUncheckedUpdateManyWithoutProfileNestedInput
+  madeProducts?: Prisma.ProductUncheckedUpdateManyWithoutMakerProfileNestedInput
 }
 
 export type InstructorProfileCreateWithoutSpecialtiesInput = {
@@ -1819,6 +1846,7 @@ export type InstructorProfileCreateWithoutSpecialtiesInput = {
   ownedCourses?: Prisma.CourseCreateNestedManyWithoutCreatedByInput
   courseInstructors?: Prisma.CourseInstructorCreateNestedManyWithoutInstructorInput
   authorProfile?: Prisma.BookAuthorCreateNestedOneWithoutInstructorProfileInput
+  madeProducts?: Prisma.ProductCreateNestedManyWithoutMakerProfileInput
 }
 
 export type InstructorProfileUncheckedCreateWithoutSpecialtiesInput = {
@@ -1873,6 +1901,7 @@ export type InstructorProfileUncheckedCreateWithoutSpecialtiesInput = {
   ownedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput
   courseInstructors?: Prisma.CourseInstructorUncheckedCreateNestedManyWithoutInstructorInput
   authorProfile?: Prisma.BookAuthorUncheckedCreateNestedOneWithoutInstructorProfileInput
+  madeProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutMakerProfileInput
 }
 
 export type InstructorProfileCreateOrConnectWithoutSpecialtiesInput = {
@@ -1943,6 +1972,7 @@ export type InstructorProfileUpdateWithoutSpecialtiesInput = {
   ownedCourses?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput
   courseInstructors?: Prisma.CourseInstructorUpdateManyWithoutInstructorNestedInput
   authorProfile?: Prisma.BookAuthorUpdateOneWithoutInstructorProfileNestedInput
+  madeProducts?: Prisma.ProductUpdateManyWithoutMakerProfileNestedInput
 }
 
 export type InstructorProfileUncheckedUpdateWithoutSpecialtiesInput = {
@@ -1997,6 +2027,7 @@ export type InstructorProfileUncheckedUpdateWithoutSpecialtiesInput = {
   ownedCourses?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput
   courseInstructors?: Prisma.CourseInstructorUncheckedUpdateManyWithoutInstructorNestedInput
   authorProfile?: Prisma.BookAuthorUncheckedUpdateOneWithoutInstructorProfileNestedInput
+  madeProducts?: Prisma.ProductUncheckedUpdateManyWithoutMakerProfileNestedInput
 }
 
 export type InstructorProfileCreateWithoutSkillsInput = {
@@ -2051,6 +2082,7 @@ export type InstructorProfileCreateWithoutSkillsInput = {
   courseInstructors?: Prisma.CourseInstructorCreateNestedManyWithoutInstructorInput
   authorProfile?: Prisma.BookAuthorCreateNestedOneWithoutInstructorProfileInput
   specialties?: Prisma.CreatorSpecialtyCreateNestedManyWithoutProfileInput
+  madeProducts?: Prisma.ProductCreateNestedManyWithoutMakerProfileInput
 }
 
 export type InstructorProfileUncheckedCreateWithoutSkillsInput = {
@@ -2105,6 +2137,7 @@ export type InstructorProfileUncheckedCreateWithoutSkillsInput = {
   courseInstructors?: Prisma.CourseInstructorUncheckedCreateNestedManyWithoutInstructorInput
   authorProfile?: Prisma.BookAuthorUncheckedCreateNestedOneWithoutInstructorProfileInput
   specialties?: Prisma.CreatorSpecialtyUncheckedCreateNestedManyWithoutProfileInput
+  madeProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutMakerProfileInput
 }
 
 export type InstructorProfileCreateOrConnectWithoutSkillsInput = {
@@ -2175,6 +2208,7 @@ export type InstructorProfileUpdateWithoutSkillsInput = {
   courseInstructors?: Prisma.CourseInstructorUpdateManyWithoutInstructorNestedInput
   authorProfile?: Prisma.BookAuthorUpdateOneWithoutInstructorProfileNestedInput
   specialties?: Prisma.CreatorSpecialtyUpdateManyWithoutProfileNestedInput
+  madeProducts?: Prisma.ProductUpdateManyWithoutMakerProfileNestedInput
 }
 
 export type InstructorProfileUncheckedUpdateWithoutSkillsInput = {
@@ -2229,6 +2263,7 @@ export type InstructorProfileUncheckedUpdateWithoutSkillsInput = {
   courseInstructors?: Prisma.CourseInstructorUncheckedUpdateManyWithoutInstructorNestedInput
   authorProfile?: Prisma.BookAuthorUncheckedUpdateOneWithoutInstructorProfileNestedInput
   specialties?: Prisma.CreatorSpecialtyUncheckedUpdateManyWithoutProfileNestedInput
+  madeProducts?: Prisma.ProductUncheckedUpdateManyWithoutMakerProfileNestedInput
 }
 
 export type InstructorProfileCreateWithoutSocialAccountInput = {
@@ -2283,6 +2318,7 @@ export type InstructorProfileCreateWithoutSocialAccountInput = {
   courseInstructors?: Prisma.CourseInstructorCreateNestedManyWithoutInstructorInput
   authorProfile?: Prisma.BookAuthorCreateNestedOneWithoutInstructorProfileInput
   specialties?: Prisma.CreatorSpecialtyCreateNestedManyWithoutProfileInput
+  madeProducts?: Prisma.ProductCreateNestedManyWithoutMakerProfileInput
 }
 
 export type InstructorProfileUncheckedCreateWithoutSocialAccountInput = {
@@ -2337,6 +2373,7 @@ export type InstructorProfileUncheckedCreateWithoutSocialAccountInput = {
   courseInstructors?: Prisma.CourseInstructorUncheckedCreateNestedManyWithoutInstructorInput
   authorProfile?: Prisma.BookAuthorUncheckedCreateNestedOneWithoutInstructorProfileInput
   specialties?: Prisma.CreatorSpecialtyUncheckedCreateNestedManyWithoutProfileInput
+  madeProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutMakerProfileInput
 }
 
 export type InstructorProfileCreateOrConnectWithoutSocialAccountInput = {
@@ -2407,6 +2444,7 @@ export type InstructorProfileUpdateWithoutSocialAccountInput = {
   courseInstructors?: Prisma.CourseInstructorUpdateManyWithoutInstructorNestedInput
   authorProfile?: Prisma.BookAuthorUpdateOneWithoutInstructorProfileNestedInput
   specialties?: Prisma.CreatorSpecialtyUpdateManyWithoutProfileNestedInput
+  madeProducts?: Prisma.ProductUpdateManyWithoutMakerProfileNestedInput
 }
 
 export type InstructorProfileUncheckedUpdateWithoutSocialAccountInput = {
@@ -2461,6 +2499,7 @@ export type InstructorProfileUncheckedUpdateWithoutSocialAccountInput = {
   courseInstructors?: Prisma.CourseInstructorUncheckedUpdateManyWithoutInstructorNestedInput
   authorProfile?: Prisma.BookAuthorUncheckedUpdateOneWithoutInstructorProfileNestedInput
   specialties?: Prisma.CreatorSpecialtyUncheckedUpdateManyWithoutProfileNestedInput
+  madeProducts?: Prisma.ProductUncheckedUpdateManyWithoutMakerProfileNestedInput
 }
 
 export type InstructorProfileCreateWithoutOwnedCoursesInput = {
@@ -2515,6 +2554,7 @@ export type InstructorProfileCreateWithoutOwnedCoursesInput = {
   courseInstructors?: Prisma.CourseInstructorCreateNestedManyWithoutInstructorInput
   authorProfile?: Prisma.BookAuthorCreateNestedOneWithoutInstructorProfileInput
   specialties?: Prisma.CreatorSpecialtyCreateNestedManyWithoutProfileInput
+  madeProducts?: Prisma.ProductCreateNestedManyWithoutMakerProfileInput
 }
 
 export type InstructorProfileUncheckedCreateWithoutOwnedCoursesInput = {
@@ -2569,6 +2609,7 @@ export type InstructorProfileUncheckedCreateWithoutOwnedCoursesInput = {
   courseInstructors?: Prisma.CourseInstructorUncheckedCreateNestedManyWithoutInstructorInput
   authorProfile?: Prisma.BookAuthorUncheckedCreateNestedOneWithoutInstructorProfileInput
   specialties?: Prisma.CreatorSpecialtyUncheckedCreateNestedManyWithoutProfileInput
+  madeProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutMakerProfileInput
 }
 
 export type InstructorProfileCreateOrConnectWithoutOwnedCoursesInput = {
@@ -2639,6 +2680,7 @@ export type InstructorProfileUpdateWithoutOwnedCoursesInput = {
   courseInstructors?: Prisma.CourseInstructorUpdateManyWithoutInstructorNestedInput
   authorProfile?: Prisma.BookAuthorUpdateOneWithoutInstructorProfileNestedInput
   specialties?: Prisma.CreatorSpecialtyUpdateManyWithoutProfileNestedInput
+  madeProducts?: Prisma.ProductUpdateManyWithoutMakerProfileNestedInput
 }
 
 export type InstructorProfileUncheckedUpdateWithoutOwnedCoursesInput = {
@@ -2693,6 +2735,7 @@ export type InstructorProfileUncheckedUpdateWithoutOwnedCoursesInput = {
   courseInstructors?: Prisma.CourseInstructorUncheckedUpdateManyWithoutInstructorNestedInput
   authorProfile?: Prisma.BookAuthorUncheckedUpdateOneWithoutInstructorProfileNestedInput
   specialties?: Prisma.CreatorSpecialtyUncheckedUpdateManyWithoutProfileNestedInput
+  madeProducts?: Prisma.ProductUncheckedUpdateManyWithoutMakerProfileNestedInput
 }
 
 export type InstructorProfileCreateWithoutCourseInstructorsInput = {
@@ -2747,6 +2790,7 @@ export type InstructorProfileCreateWithoutCourseInstructorsInput = {
   ownedCourses?: Prisma.CourseCreateNestedManyWithoutCreatedByInput
   authorProfile?: Prisma.BookAuthorCreateNestedOneWithoutInstructorProfileInput
   specialties?: Prisma.CreatorSpecialtyCreateNestedManyWithoutProfileInput
+  madeProducts?: Prisma.ProductCreateNestedManyWithoutMakerProfileInput
 }
 
 export type InstructorProfileUncheckedCreateWithoutCourseInstructorsInput = {
@@ -2801,6 +2845,7 @@ export type InstructorProfileUncheckedCreateWithoutCourseInstructorsInput = {
   ownedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput
   authorProfile?: Prisma.BookAuthorUncheckedCreateNestedOneWithoutInstructorProfileInput
   specialties?: Prisma.CreatorSpecialtyUncheckedCreateNestedManyWithoutProfileInput
+  madeProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutMakerProfileInput
 }
 
 export type InstructorProfileCreateOrConnectWithoutCourseInstructorsInput = {
@@ -2871,6 +2916,7 @@ export type InstructorProfileUpdateWithoutCourseInstructorsInput = {
   ownedCourses?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput
   authorProfile?: Prisma.BookAuthorUpdateOneWithoutInstructorProfileNestedInput
   specialties?: Prisma.CreatorSpecialtyUpdateManyWithoutProfileNestedInput
+  madeProducts?: Prisma.ProductUpdateManyWithoutMakerProfileNestedInput
 }
 
 export type InstructorProfileUncheckedUpdateWithoutCourseInstructorsInput = {
@@ -2925,6 +2971,7 @@ export type InstructorProfileUncheckedUpdateWithoutCourseInstructorsInput = {
   ownedCourses?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput
   authorProfile?: Prisma.BookAuthorUncheckedUpdateOneWithoutInstructorProfileNestedInput
   specialties?: Prisma.CreatorSpecialtyUncheckedUpdateManyWithoutProfileNestedInput
+  madeProducts?: Prisma.ProductUncheckedUpdateManyWithoutMakerProfileNestedInput
 }
 
 export type InstructorProfileCreateWithoutAuthorProfileInput = {
@@ -2979,6 +3026,7 @@ export type InstructorProfileCreateWithoutAuthorProfileInput = {
   ownedCourses?: Prisma.CourseCreateNestedManyWithoutCreatedByInput
   courseInstructors?: Prisma.CourseInstructorCreateNestedManyWithoutInstructorInput
   specialties?: Prisma.CreatorSpecialtyCreateNestedManyWithoutProfileInput
+  madeProducts?: Prisma.ProductCreateNestedManyWithoutMakerProfileInput
 }
 
 export type InstructorProfileUncheckedCreateWithoutAuthorProfileInput = {
@@ -3033,6 +3081,7 @@ export type InstructorProfileUncheckedCreateWithoutAuthorProfileInput = {
   ownedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput
   courseInstructors?: Prisma.CourseInstructorUncheckedCreateNestedManyWithoutInstructorInput
   specialties?: Prisma.CreatorSpecialtyUncheckedCreateNestedManyWithoutProfileInput
+  madeProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutMakerProfileInput
 }
 
 export type InstructorProfileCreateOrConnectWithoutAuthorProfileInput = {
@@ -3103,6 +3152,7 @@ export type InstructorProfileUpdateWithoutAuthorProfileInput = {
   ownedCourses?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput
   courseInstructors?: Prisma.CourseInstructorUpdateManyWithoutInstructorNestedInput
   specialties?: Prisma.CreatorSpecialtyUpdateManyWithoutProfileNestedInput
+  madeProducts?: Prisma.ProductUpdateManyWithoutMakerProfileNestedInput
 }
 
 export type InstructorProfileUncheckedUpdateWithoutAuthorProfileInput = {
@@ -3156,6 +3206,243 @@ export type InstructorProfileUncheckedUpdateWithoutAuthorProfileInput = {
   socialAccount?: Prisma.SocialLinkUncheckedUpdateManyWithoutUserNestedInput
   ownedCourses?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput
   courseInstructors?: Prisma.CourseInstructorUncheckedUpdateManyWithoutInstructorNestedInput
+  specialties?: Prisma.CreatorSpecialtyUncheckedUpdateManyWithoutProfileNestedInput
+  madeProducts?: Prisma.ProductUncheckedUpdateManyWithoutMakerProfileNestedInput
+}
+
+export type InstructorProfileCreateWithoutMadeProductsInput = {
+  id?: string
+  bookCommissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  courseCommissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  productCommissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  displayName: string
+  DOB: Date | string
+  gender: $Enums.Gender
+  nationality?: string | null
+  slug?: string | null
+  headline?: string | null
+  coverImageUrl?: string | null
+  slugChangedAt?: Date | string | null
+  previousSlugs?: Prisma.InstructorProfileCreatepreviousSlugsInput | string[]
+  encryptedPhone: string
+  phoneLastFour: string
+  address: string
+  city: string
+  qualifications: string
+  experience?: number
+  expertise?: string | null
+  currentOrg?: string | null
+  proposedCourseCategory?: string | null
+  courseLevel?: $Enums.CourseLevel | null
+  courseType?: $Enums.CourseType | null
+  teachingExperience?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  prevTeachingApproach?: $Enums.TeachingApproach | null
+  language?: $Enums.TeachingLanguage | null
+  demoVideo?: string | null
+  bio: string
+  website?: string | null
+  paymentId?: string | null
+  status?: $Enums.ApplicationStatus
+  suspendReason?: string | null
+  adminNote?: string | null
+  ratingAverage?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  ratingCount?: number
+  totalStudents?: number
+  totalCourses?: number
+  totalRevenueAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalRefunds?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deletedAt?: Date | string | null
+  deletionReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  badge?: Prisma.InstructorBadgeCreateNestedOneWithoutInstructorInput
+  user: Prisma.UserCreateNestedOneWithoutInstructorProfileInput
+  skills?: Prisma.InstructorSkillCreateNestedManyWithoutInstructorInput
+  socialAccount?: Prisma.SocialLinkCreateNestedManyWithoutUserInput
+  ownedCourses?: Prisma.CourseCreateNestedManyWithoutCreatedByInput
+  courseInstructors?: Prisma.CourseInstructorCreateNestedManyWithoutInstructorInput
+  authorProfile?: Prisma.BookAuthorCreateNestedOneWithoutInstructorProfileInput
+  specialties?: Prisma.CreatorSpecialtyCreateNestedManyWithoutProfileInput
+}
+
+export type InstructorProfileUncheckedCreateWithoutMadeProductsInput = {
+  id?: string
+  userId: string
+  bookCommissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  courseCommissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  productCommissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  displayName: string
+  DOB: Date | string
+  gender: $Enums.Gender
+  nationality?: string | null
+  slug?: string | null
+  headline?: string | null
+  coverImageUrl?: string | null
+  slugChangedAt?: Date | string | null
+  previousSlugs?: Prisma.InstructorProfileCreatepreviousSlugsInput | string[]
+  encryptedPhone: string
+  phoneLastFour: string
+  address: string
+  city: string
+  qualifications: string
+  experience?: number
+  expertise?: string | null
+  currentOrg?: string | null
+  proposedCourseCategory?: string | null
+  courseLevel?: $Enums.CourseLevel | null
+  courseType?: $Enums.CourseType | null
+  teachingExperience?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  prevTeachingApproach?: $Enums.TeachingApproach | null
+  language?: $Enums.TeachingLanguage | null
+  demoVideo?: string | null
+  bio: string
+  website?: string | null
+  paymentId?: string | null
+  status?: $Enums.ApplicationStatus
+  suspendReason?: string | null
+  adminNote?: string | null
+  ratingAverage?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  ratingCount?: number
+  totalStudents?: number
+  totalCourses?: number
+  totalRevenueAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalRefunds?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deletedAt?: Date | string | null
+  deletionReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  badge?: Prisma.InstructorBadgeUncheckedCreateNestedOneWithoutInstructorInput
+  skills?: Prisma.InstructorSkillUncheckedCreateNestedManyWithoutInstructorInput
+  socialAccount?: Prisma.SocialLinkUncheckedCreateNestedManyWithoutUserInput
+  ownedCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutCreatedByInput
+  courseInstructors?: Prisma.CourseInstructorUncheckedCreateNestedManyWithoutInstructorInput
+  authorProfile?: Prisma.BookAuthorUncheckedCreateNestedOneWithoutInstructorProfileInput
+  specialties?: Prisma.CreatorSpecialtyUncheckedCreateNestedManyWithoutProfileInput
+}
+
+export type InstructorProfileCreateOrConnectWithoutMadeProductsInput = {
+  where: Prisma.InstructorProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.InstructorProfileCreateWithoutMadeProductsInput, Prisma.InstructorProfileUncheckedCreateWithoutMadeProductsInput>
+}
+
+export type InstructorProfileUpsertWithoutMadeProductsInput = {
+  update: Prisma.XOR<Prisma.InstructorProfileUpdateWithoutMadeProductsInput, Prisma.InstructorProfileUncheckedUpdateWithoutMadeProductsInput>
+  create: Prisma.XOR<Prisma.InstructorProfileCreateWithoutMadeProductsInput, Prisma.InstructorProfileUncheckedCreateWithoutMadeProductsInput>
+  where?: Prisma.InstructorProfileWhereInput
+}
+
+export type InstructorProfileUpdateToOneWithWhereWithoutMadeProductsInput = {
+  where?: Prisma.InstructorProfileWhereInput
+  data: Prisma.XOR<Prisma.InstructorProfileUpdateWithoutMadeProductsInput, Prisma.InstructorProfileUncheckedUpdateWithoutMadeProductsInput>
+}
+
+export type InstructorProfileUpdateWithoutMadeProductsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  bookCommissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  courseCommissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  productCommissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  DOB?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slugChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousSlugs?: Prisma.InstructorProfileUpdatepreviousSlugsInput | string[]
+  encryptedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneLastFour?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  qualifications?: Prisma.StringFieldUpdateOperationsInput | string
+  experience?: Prisma.IntFieldUpdateOperationsInput | number
+  expertise?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentOrg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proposedCourseCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseLevel?: Prisma.NullableEnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel | null
+  courseType?: Prisma.NullableEnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType | null
+  teachingExperience?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  prevTeachingApproach?: Prisma.NullableEnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach | null
+  language?: Prisma.NullableEnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage | null
+  demoVideo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
+  suspendReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ratingAverage?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  ratingCount?: Prisma.IntFieldUpdateOperationsInput | number
+  totalStudents?: Prisma.IntFieldUpdateOperationsInput | number
+  totalCourses?: Prisma.IntFieldUpdateOperationsInput | number
+  totalRevenueAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalRefunds?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  badge?: Prisma.InstructorBadgeUpdateOneWithoutInstructorNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutInstructorProfileNestedInput
+  skills?: Prisma.InstructorSkillUpdateManyWithoutInstructorNestedInput
+  socialAccount?: Prisma.SocialLinkUpdateManyWithoutUserNestedInput
+  ownedCourses?: Prisma.CourseUpdateManyWithoutCreatedByNestedInput
+  courseInstructors?: Prisma.CourseInstructorUpdateManyWithoutInstructorNestedInput
+  authorProfile?: Prisma.BookAuthorUpdateOneWithoutInstructorProfileNestedInput
+  specialties?: Prisma.CreatorSpecialtyUpdateManyWithoutProfileNestedInput
+}
+
+export type InstructorProfileUncheckedUpdateWithoutMadeProductsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  bookCommissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  courseCommissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  productCommissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  DOB?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slugChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousSlugs?: Prisma.InstructorProfileUpdatepreviousSlugsInput | string[]
+  encryptedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneLastFour?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  qualifications?: Prisma.StringFieldUpdateOperationsInput | string
+  experience?: Prisma.IntFieldUpdateOperationsInput | number
+  expertise?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentOrg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proposedCourseCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseLevel?: Prisma.NullableEnumCourseLevelFieldUpdateOperationsInput | $Enums.CourseLevel | null
+  courseType?: Prisma.NullableEnumCourseTypeFieldUpdateOperationsInput | $Enums.CourseType | null
+  teachingExperience?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  prevTeachingApproach?: Prisma.NullableEnumTeachingApproachFieldUpdateOperationsInput | $Enums.TeachingApproach | null
+  language?: Prisma.NullableEnumTeachingLanguageFieldUpdateOperationsInput | $Enums.TeachingLanguage | null
+  demoVideo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
+  suspendReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ratingAverage?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  ratingCount?: Prisma.IntFieldUpdateOperationsInput | number
+  totalStudents?: Prisma.IntFieldUpdateOperationsInput | number
+  totalCourses?: Prisma.IntFieldUpdateOperationsInput | number
+  totalRevenueAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalRefunds?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  badge?: Prisma.InstructorBadgeUncheckedUpdateOneWithoutInstructorNestedInput
+  skills?: Prisma.InstructorSkillUncheckedUpdateManyWithoutInstructorNestedInput
+  socialAccount?: Prisma.SocialLinkUncheckedUpdateManyWithoutUserNestedInput
+  ownedCourses?: Prisma.CourseUncheckedUpdateManyWithoutCreatedByNestedInput
+  courseInstructors?: Prisma.CourseInstructorUncheckedUpdateManyWithoutInstructorNestedInput
+  authorProfile?: Prisma.BookAuthorUncheckedUpdateOneWithoutInstructorProfileNestedInput
   specialties?: Prisma.CreatorSpecialtyUncheckedUpdateManyWithoutProfileNestedInput
 }
 
@@ -3211,6 +3498,7 @@ export type InstructorProfileCreateWithoutBadgeInput = {
   courseInstructors?: Prisma.CourseInstructorCreateNestedManyWithoutInstructorInput
   authorProfile?: Prisma.BookAuthorCreateNestedOneWithoutInstructorProfileInput
   specialties?: Prisma.CreatorSpecialtyCreateNestedManyWithoutProfileInput
+  madeProducts?: Prisma.ProductCreateNestedManyWithoutMakerProfileInput
 }
 
 export type InstructorProfileUncheckedCreateWithoutBadgeInput = {
@@ -3265,6 +3553,7 @@ export type InstructorProfileUncheckedCreateWithoutBadgeInput = {
   courseInstructors?: Prisma.CourseInstructorUncheckedCreateNestedManyWithoutInstructorInput
   authorProfile?: Prisma.BookAuthorUncheckedCreateNestedOneWithoutInstructorProfileInput
   specialties?: Prisma.CreatorSpecialtyUncheckedCreateNestedManyWithoutProfileInput
+  madeProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutMakerProfileInput
 }
 
 export type InstructorProfileCreateOrConnectWithoutBadgeInput = {
@@ -3335,6 +3624,7 @@ export type InstructorProfileUpdateWithoutBadgeInput = {
   courseInstructors?: Prisma.CourseInstructorUpdateManyWithoutInstructorNestedInput
   authorProfile?: Prisma.BookAuthorUpdateOneWithoutInstructorProfileNestedInput
   specialties?: Prisma.CreatorSpecialtyUpdateManyWithoutProfileNestedInput
+  madeProducts?: Prisma.ProductUpdateManyWithoutMakerProfileNestedInput
 }
 
 export type InstructorProfileUncheckedUpdateWithoutBadgeInput = {
@@ -3389,6 +3679,7 @@ export type InstructorProfileUncheckedUpdateWithoutBadgeInput = {
   courseInstructors?: Prisma.CourseInstructorUncheckedUpdateManyWithoutInstructorNestedInput
   authorProfile?: Prisma.BookAuthorUncheckedUpdateOneWithoutInstructorProfileNestedInput
   specialties?: Prisma.CreatorSpecialtyUncheckedUpdateManyWithoutProfileNestedInput
+  madeProducts?: Prisma.ProductUncheckedUpdateManyWithoutMakerProfileNestedInput
 }
 
 
@@ -3402,6 +3693,7 @@ export type InstructorProfileCountOutputType = {
   ownedCourses: number
   courseInstructors: number
   specialties: number
+  madeProducts: number
 }
 
 export type InstructorProfileCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3410,6 +3702,7 @@ export type InstructorProfileCountOutputTypeSelect<ExtArgs extends runtime.Types
   ownedCourses?: boolean | InstructorProfileCountOutputTypeCountOwnedCoursesArgs
   courseInstructors?: boolean | InstructorProfileCountOutputTypeCountCourseInstructorsArgs
   specialties?: boolean | InstructorProfileCountOutputTypeCountSpecialtiesArgs
+  madeProducts?: boolean | InstructorProfileCountOutputTypeCountMadeProductsArgs
 }
 
 /**
@@ -3455,6 +3748,13 @@ export type InstructorProfileCountOutputTypeCountCourseInstructorsArgs<ExtArgs e
  */
 export type InstructorProfileCountOutputTypeCountSpecialtiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.CreatorSpecialtyWhereInput
+}
+
+/**
+ * InstructorProfileCountOutputType without action
+ */
+export type InstructorProfileCountOutputTypeCountMadeProductsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductWhereInput
 }
 
 
@@ -3512,6 +3812,7 @@ export type InstructorProfileSelect<ExtArgs extends runtime.Types.Extensions.Int
   courseInstructors?: boolean | Prisma.InstructorProfile$courseInstructorsArgs<ExtArgs>
   authorProfile?: boolean | Prisma.InstructorProfile$authorProfileArgs<ExtArgs>
   specialties?: boolean | Prisma.InstructorProfile$specialtiesArgs<ExtArgs>
+  madeProducts?: boolean | Prisma.InstructorProfile$madeProductsArgs<ExtArgs>
   _count?: boolean | Prisma.InstructorProfileCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["instructorProfile"]>
 
@@ -3671,6 +3972,7 @@ export type InstructorProfileInclude<ExtArgs extends runtime.Types.Extensions.In
   courseInstructors?: boolean | Prisma.InstructorProfile$courseInstructorsArgs<ExtArgs>
   authorProfile?: boolean | Prisma.InstructorProfile$authorProfileArgs<ExtArgs>
   specialties?: boolean | Prisma.InstructorProfile$specialtiesArgs<ExtArgs>
+  madeProducts?: boolean | Prisma.InstructorProfile$madeProductsArgs<ExtArgs>
   _count?: boolean | Prisma.InstructorProfileCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type InstructorProfileIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3691,6 +3993,10 @@ export type $InstructorProfilePayload<ExtArgs extends runtime.Types.Extensions.I
     courseInstructors: Prisma.$CourseInstructorPayload<ExtArgs>[]
     authorProfile: Prisma.$BookAuthorPayload<ExtArgs> | null
     specialties: Prisma.$CreatorSpecialtyPayload<ExtArgs>[]
+    /**
+     * Products an admin listed on this creator's behalf (owner stays the admin).
+     */
+    madeProducts: Prisma.$ProductPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -4143,6 +4449,7 @@ export interface Prisma__InstructorProfileClient<T, Null = never, ExtArgs extend
   courseInstructors<T extends Prisma.InstructorProfile$courseInstructorsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InstructorProfile$courseInstructorsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CourseInstructorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   authorProfile<T extends Prisma.InstructorProfile$authorProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InstructorProfile$authorProfileArgs<ExtArgs>>): Prisma.Prisma__BookAuthorClient<runtime.Types.Result.GetResult<Prisma.$BookAuthorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   specialties<T extends Prisma.InstructorProfile$specialtiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InstructorProfile$specialtiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreatorSpecialtyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  madeProducts<T extends Prisma.InstructorProfile$madeProductsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InstructorProfile$madeProductsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4768,6 +5075,30 @@ export type InstructorProfile$specialtiesArgs<ExtArgs extends runtime.Types.Exte
   take?: number
   skip?: number
   distinct?: Prisma.CreatorSpecialtyScalarFieldEnum | Prisma.CreatorSpecialtyScalarFieldEnum[]
+}
+
+/**
+ * InstructorProfile.madeProducts
+ */
+export type InstructorProfile$madeProductsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Product
+   */
+  select?: Prisma.ProductSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Product
+   */
+  omit?: Prisma.ProductOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductInclude<ExtArgs> | null
+  where?: Prisma.ProductWhereInput
+  orderBy?: Prisma.ProductOrderByWithRelationInput | Prisma.ProductOrderByWithRelationInput[]
+  cursor?: Prisma.ProductWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProductScalarFieldEnum | Prisma.ProductScalarFieldEnum[]
 }
 
 /**
