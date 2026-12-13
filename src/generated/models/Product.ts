@@ -1614,8 +1614,8 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     id: string
     ownerId: string
     /**
-     * The registered creator who made it, when an admin uploads it for them.
-     * They see it in their dashboard and on their creator page; the owner still sells it.
+     * The registered creator an admin listed it for. They are also the owner
+     * (edit rights, paid for sales); this records that an admin listed it.
      */
     makerProfileId: string | null
     title: string

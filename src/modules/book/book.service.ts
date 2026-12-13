@@ -59,6 +59,53 @@ const getAuthorizedAdmin = async (tx: TransactionClient, email?: string) => {
   return admin;
 };
 
+/**
+ * Admin uploads are made on the author's behalf: when an admin-owned book's
+ * main author is a registered (approved) instructor, the book becomes theirs,
+ * so they can edit it and are paid for its sales like their own uploads.
+ * Call before finalizeCommission so the instructor's commission rate applies.
+ * Returns the new owner's user id, or null when nothing changed.
+ */
+const handOverToAuthorInstructor = async (
+  tx: TransactionClient,
+  bookId: string
+): Promise<string | null> => {
+  const book = await tx.book.findUnique({
+    where: { id: bookId },
+    select: {
+      ownerId: true,
+      owner: { select: { assignedRole: { select: { role: true } } } },
+      authorProfile: {
+        select: {
+          instructorProfile: {
+            select: {
+              userId: true,
+              status: true,
+              deletedAt: true,
+              user: { select: { deletedAt: true, status: true } },
+            },
+          },
+        },
+      },
+    },
+  });
+  const instructor = book?.authorProfile?.instructorProfile;
+  if (
+    !book ||
+    !instructor ||
+    instructor.userId === book.ownerId ||
+    instructor.status !== ApplicationStatus.APPROVED ||
+    instructor.deletedAt ||
+    instructor.user.deletedAt ||
+    instructor.user.status !== 'ACTIVE' ||
+    !book.owner.assignedRole.some(role => role.role === 'ADMIN')
+  ) {
+    return null;
+  }
+  await tx.book.update({ where: { id: bookId }, data: { ownerId: instructor.userId } });
+  return instructor.userId;
+};
+
 const toSlug = (value: string) =>
   value
     .trim()
@@ -1738,6 +1785,10 @@ const approveBook = async (req: Request) => {
       if (book.status !== BookStatus.PENDING) {
         throw new Error('Only books in PENDING status can be approved.');
       }
+      if ((await handOverToAuthorInstructor(tx, modifiedBookId)) && book.commissionSource !== 'PRODUCT') {
+        // Let the instructor's own rate apply instead of one fixed for the admin owner.
+        await tx.book.update({ where: { id: modifiedBookId }, data: { commissionRate: null } });
+      }
       const updatedBook = await tx.book.update({
         where: { id: modifiedBookId },
         data: { status: BookStatus.APPROVED, ...await finalizeCommission(tx, 'book', modifiedBookId, req.body?.commissionRate) },
@@ -1772,6 +1823,25 @@ const approveBook = async (req: Request) => {
 
 /** Admin: put a draft saved from the admin form straight into the store. */
 const publishDraftBook = async (req: Request) => {
+  const { id, status, title, newOwnerId } = await publishDraftBookTx(req);
+  if (newOwnerId) {
+    await notifyBookHandedOver(newOwnerId, id, title);
+  }
+  return { id, status };
+};
+
+const notifyBookHandedOver = async (userId: string, bookId: string, title: string) =>
+  notificationService.create({
+    userId,
+    type: 'APPROVAL_UPDATE',
+    title: `${title} is now in your books`,
+    message: 'Aloskill published this book for you. You can edit it and you earn from its sales.',
+    entityType: 'BOOK',
+    entityId: bookId,
+    actionUrl: '/dashboard/instructor/books',
+  });
+
+const publishDraftBookTx = async (req: Request) => {
   const { bookId } = req.params as { bookId: string };
   const user = req.user;
   if (!user.email) {
@@ -1806,6 +1876,10 @@ const publishDraftBook = async (req: Request) => {
           throw new AppError('Upload the e-book PDF before publishing an e-book.', 400);
         }
 
+        const newOwnerId = await handOverToAuthorInstructor(tx, book.id);
+        if (newOwnerId && book.commissionSource !== 'PRODUCT') {
+          await tx.book.update({ where: { id: book.id }, data: { commissionRate: null } });
+        }
         const published = await tx.book.update({
           where: { id: book.id },
           data: {
@@ -1819,12 +1893,12 @@ const publishDraftBook = async (req: Request) => {
             action: 'BOOK_PUBLISHED',
             entityType: 'BOOK',
             entityId: published.id,
-            changesBefore: { status: book.status },
-            changesAfter: { status: published.status },
+            changesBefore: { status: book.status, ownerId: book.ownerId },
+            changesAfter: { status: published.status, ownerId: published.ownerId },
             ipAddress: req.ip ?? 'unknown',
           },
         });
-        return { id: published.id, status: published.status };
+        return { id: published.id, status: published.status, title: published.title, newOwnerId };
       }),
     'Publish Draft Book'
   );
@@ -2197,6 +2271,30 @@ const updateBookAuthor = async (req: Request) => {
           data: { author: author.name },
         });
       }
+      // Newly linked: books Aloskill already published for this author become theirs
+      // (admin drafts stay with the admin until published).
+      let handedOver = 0;
+      if (input.instructorProfileId !== undefined) {
+        const books = await tx.book.findMany({
+          where: { authorProfileId: authorId, deletedAt: null, status: { not: BookStatus.DRAFT } },
+          select: { id: true, commissionSource: true, commissionApprovedAt: true },
+        });
+        for (const book of books) {
+          if (!(await handOverToAuthorInstructor(tx, book.id))) {
+            continue;
+          }
+          handedOver += 1;
+          // Rates fixed earlier from the global default now follow the instructor's own rate.
+          if (book.commissionApprovedAt && book.commissionSource !== 'PRODUCT') {
+            // Clear the stored rate first, or it would be reused as a custom rate.
+            await tx.book.update({ where: { id: book.id }, data: { commissionRate: null } });
+            await tx.book.update({
+              where: { id: book.id },
+              data: await finalizeCommission(tx, 'book', book.id),
+            });
+          }
+        }
+      }
       await tx.auditLog.create({
         data: {
           userId: admin.id,
@@ -2204,12 +2302,12 @@ const updateBookAuthor = async (req: Request) => {
           entityType: 'BOOK_AUTHOR',
           entityId: authorId,
           changesBefore: JSON.parse(JSON.stringify(existing)),
-          changesAfter: JSON.parse(JSON.stringify(author)),
+          changesAfter: JSON.parse(JSON.stringify({ ...author, booksHandedOver: handedOver })),
           ipAddress: req.ip,
           userAgent: req.get('user-agent'),
         },
       });
-      return author;
+      return { ...author, booksHandedOver: handedOver };
     });
   }, 'Update Book Author');
 };

@@ -3994,7 +3994,7 @@ export type $InstructorProfilePayload<ExtArgs extends runtime.Types.Extensions.I
     authorProfile: Prisma.$BookAuthorPayload<ExtArgs> | null
     specialties: Prisma.$CreatorSpecialtyPayload<ExtArgs>[]
     /**
-     * Products an admin listed on this creator's behalf (owner stays the admin).
+     * Products an admin listed on this creator's behalf (they own them too).
      */
     madeProducts: Prisma.$ProductPayload<ExtArgs>[]
   }

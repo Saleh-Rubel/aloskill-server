@@ -569,7 +569,7 @@ model InstructorProfile {
   courseInstructors CourseInstructor[]
   authorProfile     BookAuthor?
   specialties       CreatorSpecialty[]
-  /// Products an admin listed on this creator's behalf (owner stays the admin).
+  /// Products an admin listed on this creator's behalf (they own them too).
   madeProducts      Product[]          @relation("ProductMaker")
 
   @@index([userId])
@@ -1771,8 +1771,8 @@ model Product {
   id String @id @default(uuid())
   ownerId String
   owner User @relation(fields: [ownerId], references: [id], onDelete: Restrict)
-  /// The registered creator who made it, when an admin uploads it for them.
-  /// They see it in their dashboard and on their creator page; the owner still sells it.
+  /// The registered creator an admin listed it for. They are also the owner
+  /// (edit rights, paid for sales); this records that an admin listed it.
   makerProfileId String?
   makerProfile InstructorProfile? @relation("ProductMaker", fields: [makerProfileId], references: [id], onDelete: SetNull)
   title String

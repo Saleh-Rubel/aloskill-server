@@ -95,15 +95,20 @@ async function saveSubmission(req: Request, editing = false) {
     return tx.product.create({ data: { ...data, ownerId: user.id } });
   });
 }
-async function checkMaker(tx: Prisma.TransactionClient, makerProfileId: string | null | undefined): Promise<string | null> {
+async function checkMaker(tx: Prisma.TransactionClient, makerProfileId: string | null | undefined): Promise<{ id: string; userId: string } | null> {
   if (!makerProfileId) {return null;}
   const maker = await tx.instructorProfile.findFirst({
-    where: { id: makerProfileId, status: "APPROVED", deletedAt: null, user: { deletedAt: null } },
-    select: { id: true },
+    where: { id: makerProfileId, status: "APPROVED", deletedAt: null, user: { deletedAt: null, status: "ACTIVE" } },
+    select: { id: true, userId: true },
   });
   if (!maker) {throw new AppError("Choose an approved creator as the maker, or leave it empty.", 400);}
-  return maker.id;
+  return maker;
 }
+/**
+ * Admin lists a product, live at once. With a maker it is listed on their
+ * behalf: the maker owns it (edits it like their own, is paid for its sales).
+ * Without one, Aloskill owns and sells it.
+ */
 function saveAdminProduct(req: Request, editing = false): Promise<unknown> {
   const { price, makerProfileId, ...data } = adminSubmission.parse(req.body);
   return transaction(async tx => {
@@ -112,23 +117,32 @@ function saveAdminProduct(req: Request, editing = false): Promise<unknown> {
     if (editing) {
       const old = await lockProduct(tx, String(req.params.id));
       const owner = await tx.user.findUnique({ where: { id: old.ownerId }, select: { assignedRole: { select: { role: true } } } });
-      if (!owner?.assignedRole.some(r => r.role === "ADMIN")) {
-        throw new AppError("This product belongs to an instructor. Use Review to change its price or status.", 409);
+      const ownerIsAdmin = Boolean(owner?.assignedRole.some(r => r.role === "ADMIN"));
+      if (!ownerIsAdmin && !old.makerProfileId) {
+        throw new AppError("This product was submitted by an instructor. Use Review to change its price or status.", 409);
       }
-      const updated = await tx.product.update({ where: { id: old.id }, data: {
-        ...data, proposedPrice: price, approvedPrice: price, makerProfileId: maker,
+      const ownerId = maker ? maker.userId : ownerIsAdmin ? old.ownerId : user.id;
+      let updated = await tx.product.update({ where: { id: old.id }, data: {
+        ...data, proposedPrice: price, approvedPrice: price, makerProfileId: maker?.id ?? null, ownerId,
       } });
+      // A new owner gets their own commission rate unless a custom one was set.
+      if (ownerId !== old.ownerId && old.commissionSource !== "PRODUCT") {
+        await tx.product.update({ where: { id: old.id }, data: { commissionRate: null } }); // else reused as a custom rate
+        updated = await tx.product.update({ where: { id: old.id }, data: await finalizeCommission(tx, "product", old.id) });
+      }
       await record(tx, user.id, old.id, "PRODUCT_ADMIN_UPDATED", {
-        previous: { title: old.title, approvedPrice: old.approvedPrice, makerProfileId: old.makerProfileId }, ...data, price, makerProfileId: maker,
+        previous: { title: old.title, approvedPrice: old.approvedPrice, makerProfileId: old.makerProfileId, ownerId: old.ownerId },
+        ...data, price, makerProfileId: maker?.id ?? null, ownerId,
       });
       return updated;
     }
     const created = await tx.product.create({ data: {
-      ...data, ownerId: user.id, makerProfileId: maker, proposedPrice: price, approvedPrice: price, status: "APPROVED",
+      ...data, ownerId: maker?.userId ?? user.id, makerProfileId: maker?.id ?? null,
+      proposedPrice: price, approvedPrice: price, status: "APPROVED",
     } });
     const commission = await finalizeCommission(tx, "product", created.id);
     const product = await tx.product.update({ where: { id: created.id }, data: commission });
-    await record(tx, user.id, created.id, "PRODUCT_ADMIN_CREATED", { ...data, price, makerProfileId: maker, ...commission });
+    await record(tx, user.id, created.id, "PRODUCT_ADMIN_CREATED", { ...data, price, makerProfileId: maker?.id ?? null, ownerId: product.ownerId, ...commission });
     return product;
   });
 }
@@ -164,7 +178,7 @@ router.get("/instructor", requireInstructor, handle(req => transaction(async tx 
     ] },
     orderBy: { createdAt: "desc" },
   });
-  return products.map(product => ({ ...product, listedByAloskill: product.ownerId !== user.id }));
+  return products.map(product => ({ ...product, listedByAloskill: Boolean(profileId) && product.makerProfileId === profileId }));
 })));
 router.post("/instructor", requireInstructor, handle(req => saveSubmission(req)));
 router.patch("/instructor/:id", requireInstructor, handle(req => saveSubmission(req, true)));
@@ -192,7 +206,7 @@ router.get("/admin", requireAdmin, handle(req => transaction(async tx => {
   ]);
   return {
     items: items.map(({ owner: { assignedRole, ...owner }, ...item }) => ({
-      ...item, owner, listedByAloskill: assignedRole.some(r => r.role === "ADMIN"),
+      ...item, owner, listedByAloskill: Boolean(item.makerProfileId) || assignedRole.some(r => r.role === "ADMIN"),
     })),
     total, page: p.page, pageSize: p.pageSize,
   };
