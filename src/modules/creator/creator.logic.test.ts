@@ -80,11 +80,14 @@ void test('an author applies without any course fields', () => {
   });
 });
 
-void test('each picked specialty needs its own answers', () => {
-  assert.throws(
-    () => body.parse({ ...base, specialties: ['AUTHOR'] }),
-    /Tell us about your writing/
-  );
+void test('authors and makers can sign up without book or product details', () => {
+  const parsed = body.parse({ ...base, specialties: ['AUTHOR', 'MAKER'] });
+  assert.deepEqual(parsed.specialties, ['AUTHOR', 'MAKER']);
+  assert.equal(specialtyAnswers(parsed, 'AUTHOR'), null);
+  assert.equal(specialtyAnswers(parsed, 'MAKER'), null);
+});
+
+void test('instructors still need their course answers', () => {
   assert.throws(
     () => body.parse({ ...base, specialties: ['INSTRUCTOR'] }),
     /Required for instructors/

@@ -254,16 +254,8 @@ const applicationBody = z
         }
       }
     }
-    if (data.specialties.includes('AUTHOR') && !data.author) {
-      ctx.addIssue({ code: 'custom', path: ['author'], message: 'Tell us about your writing.' });
-    }
-    if (data.specialties.includes('MAKER') && !data.maker) {
-      ctx.addIssue({
-        code: 'custom',
-        path: ['maker'],
-        message: 'Tell us about your tools and products.',
-      });
-    }
+    // Books and tools need no details at sign-up: creators add them from the dashboard later.
+    // `author` and `maker` are still accepted, and checked, when a client sends them.
     if (data.slug) {
       const problem = slugProblem(data.slug);
       if (problem) {
