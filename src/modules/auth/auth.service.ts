@@ -6,7 +6,13 @@
 import crypto from 'crypto';
 import { type Request } from 'express';
 import { executeDbOperation } from '../../config/database.js';
-import { AppError, ForbiddenError, UnauthorizedError } from '../../middleware/errorHandler.js';
+import {
+  AppError,
+  ForbiddenError,
+  NotFoundError,
+  UnauthorizedError,
+  ValidationError,
+} from '../../middleware/errorHandler.js';
 import { UserRole, UserStatus } from '../../generated/client.js';
 import type { DeviceInfo } from '../../types/deviceSessionStore.js';
 import { DeviceFingerprint } from '../../utils/deviceFingerprint.js';
@@ -15,6 +21,8 @@ import { encryptPhoneNumber } from '../../utils/phoneNumber.js';
 import { creatorService } from '../creator/creator.service.js';
 
 const REFRESH_TOKEN_TTL = 7 * 24 * 60 * 60 * 1000;
+// Two tabs (or two server renders) refreshing with the same token at once.
+const REFRESH_REUSE_GRACE_MS = 30 * 1000;
 
 const LOGIN_USER_SELECT = {
   id: true,
@@ -90,13 +98,13 @@ const loginUser = async (req: Request) => {
   const { refreshToken, hashedToken, expiresAt } = generateRefreshToken();
 
   if (data.password && data.googleId) {
-    throw new Error('Cannot use both password and Google ID');
+    throw new ValidationError('Cannot use both password and Google ID');
   }
   if (!data.password && !data.googleId) {
-    throw new Error('Invalid login method');
+    throw new ValidationError('Email and password, or Google sign-in, is required');
   }
   if (!data.email) {
-    throw new Error('Email is not provided for login');
+    throw new ValidationError('Email is not provided for login');
   }
 
   const user = await executeDbOperation(async prisma => {
@@ -111,32 +119,47 @@ const loginUser = async (req: Request) => {
   });
 
   if (!user) {
-    throw new Error('User does not exist');
+    // The Google sign-in on the frontend matches this exact text to create the account.
+    throw new NotFoundError('User does not exist');
   }
 
-  if (user.status !== UserStatus.ACTIVE) {
-    throw new Error('Your account has been deactivated or Suspended');
+  // A verified Google sign-in proves the email, so an account still waiting for
+  // its email link may sign in with Google (and is activated below).
+  const googleCanActivate = Boolean(data.googleId) && user.status === UserStatus.PENDING_VERIFICATION;
+  if (user.status !== UserStatus.ACTIVE && !googleCanActivate) {
+    throw new ForbiddenError(
+      user.status === UserStatus.PENDING_VERIFICATION
+        ? 'Please Verify Your Email'
+        : 'Your account has been deactivated or Suspended'
+    );
   }
 
   const hasAdminRole = user.assignedRole.some(role => role.role === UserRole.ADMIN);
 
   // Same message as a wrong password, so this page can't be used to find admin emails.
   if (hasAdminRole) {
-    throw new Error('Invalid email or password');
+    throw new UnauthorizedError('Invalid email or password');
   }
 
   // Enforce device limit (3 devices max)
   const activeSessions = user.sessions.filter(session => session.isActive);
   if (activeSessions.length >= 3) {
-    throw new Error('Device limit exceeded');
+    throw new ForbiddenError(
+      'Device limit exceeded. Sign out on another device (up to 3 devices), then try again.'
+    );
   }
 
   if (data.googleId) {
-    if (!user.googleId) {
-      throw new Error('Invalid login method');
-    }
-    if (user.googleId !== data.googleId) {
-      throw new Error('Google ID mismatch for existing user');
+    // `googleId` and `email` were set by verifyGoogleIdentity from a Google-signed
+    // token with a verified email, so the person owns this email address. An
+    // account made with email and password is linked to Google on first use
+    // instead of being refused (that refusal was an unhandled error, shown as
+    // "Internal server error").
+    const linkGoogle = !user.googleId;
+    if (user.googleId && user.googleId !== data.googleId) {
+      throw new UnauthorizedError(
+        'This email is linked to a different Google account. Sign in with that Google account or with your password.'
+      );
     }
 
     const result = await executeDbOperation(async prisma => {
@@ -149,6 +172,15 @@ const loginUser = async (req: Request) => {
           data: {
             lastLogin: new Date(),
             lastLoginIP: deviceData.ipAddress,
+            ...(linkGoogle
+              ? {
+                  googleId: data.googleId as string,
+                  isEmailVerified: true,
+                  emailVerificationTokenHash: null,
+                  emailVerificationExpires: null,
+                }
+              : {}),
+            ...(googleCanActivate ? { status: UserStatus.ACTIVE } : {}),
           },
           select: LOGIN_USER_SELECT,
         });
@@ -252,15 +284,17 @@ const loginUser = async (req: Request) => {
 
   if (data.password) {
     if (!data.password || typeof data.password !== 'string' || data.password.trim() === '') {
-      throw new Error('Invalid Password');
+      throw new ValidationError('Invalid Password');
     }
     if (!user.password) {
-      throw new Error('Invalid login method');
+      throw new ValidationError(
+        'This account signs in with Google. Use "Continue with Google", or reset your password to add one.'
+      );
     }
     if (!user.isEmailVerified) {
-      throw new Error('Please Verify Your Email');
+      throw new ForbiddenError('Please Verify Your Email');
     } else if (user.lockUntil && user.lockUntil > new Date()) {
-      throw new Error(`Account locked. Try again after ${user.lockUntil.toLocaleTimeString()}`);
+      throw new ForbiddenError(`Account locked. Try again after ${user.lockUntil.toLocaleTimeString()}`);
     }
 
     const isPasswordValid = await verifyHash(data.password as string, user.password);
@@ -293,7 +327,7 @@ const loginUser = async (req: Request) => {
           })(),
         });
       }, 'update user');
-      throw new Error(
+      throw new UnauthorizedError(
         updateUserFailedAttempt.lockUntil
           ? `Account locked. Try again after ${updateUserFailedAttempt.lockUntil.toLocaleTimeString()}`
           : 'Incorrect password'
@@ -414,7 +448,7 @@ const loginUser = async (req: Request) => {
     };
   }
 
-  throw new Error('Invalid login payload');
+  throw new ValidationError('Invalid login payload');
 };
 
 // One message for every credential failure, so the admin login can't be used
@@ -1210,77 +1244,112 @@ const logoutAllDevices = async (req: Request) => {
 };
 
 // === Refresh access token ===
+/**
+ * Refresh-token rotation with a safe allowance for lost rotations.
+ *
+ * The frontend refreshes inside NextAuth's jwt callback. When that runs during a
+ * server-rendered page, the rotated token is issued here but the browser cookie
+ * cannot be updated, so the browser keeps sending the previous (now revoked)
+ * token. Treating that as theft logged people out at random ("Refresh token is
+ * revoked."). A revoked token is now accepted again only while the token that
+ * replaced it has never been used: then nobody else holds a newer token, and the
+ * unused replacement is revoked and replaced. A token revoked in the last 30
+ * seconds is also accepted (parallel refreshes). Otherwise it is real reuse and
+ * the session is ended as before.
+ */
 const refreshAccessToken = async (req: Request) => {
   const { refreshToken, hashedToken, expiresAt } = generateRefreshToken();
   const oldRefreshToken = authHeadersValidate(req);
 
   if (!oldRefreshToken || typeof oldRefreshToken !== 'string') {
-    throw new Error('Refresh token not provided');
+    throw new UnauthorizedError('Refresh token not provided');
   }
 
   const hashedOldToken = hashRefreshToken(oldRefreshToken);
 
-  // 1️⃣ Find the existing refresh token
   const existingToken = await executeDbOperation(async prisma => {
     return await prisma.refreshToken.findUnique({
       where: { token: hashedOldToken },
-      include: { session: true },
+      include: { session: true, replacedBy: true },
     });
   }, 'Find Existing Refresh Token');
 
   if (!existingToken) {
-    throw new Error('Token not found');
-  }
-
-  // Check if expired or revoked
-  if (existingToken.revoked) {
-    await executeDbOperation(async prisma => {
-      return await prisma.userSession.update({
-        where: { id: existingToken.sessionId as string },
-        data: { isActive: false },
-      });
-    }, 'Deactivate Session on Revoked Token');
-    throw new Error('Refresh token is revoked.');
+    throw new UnauthorizedError('Refresh token not found. Please sign in again.');
   }
 
   if (existingToken.expiresAt < new Date()) {
-    throw new Error('Refresh token is expired.');
+    throw new UnauthorizedError('Refresh token is expired.');
   }
 
-  // Check if session is active and not expired
-  if (existingToken.session) {
-    if (!existingToken.session.isActive || existingToken.session.expiresAt < new Date()) {
-      throw new Error('Session is inactive or expired.');
+  const session = existingToken.session;
+  if (!session || !session.isActive || session.expiresAt < new Date()) {
+    throw new UnauthorizedError('Session is inactive or expired.');
+  }
+
+  // The token to revoke now: the presented one, its never-used replacement, or
+  // none (two tabs refreshing with the same token within a few seconds).
+  let tokenToRevokeId: string | null = existingToken.id;
+  if (existingToken.revoked) {
+    const unusedReplacement =
+      existingToken.replacedBy && !existingToken.replacedBy.revoked
+        ? existingToken.replacedBy
+        : null;
+    const revokedJustNow =
+      existingToken.revokedAt !== null &&
+      Date.now() - existingToken.revokedAt.getTime() < REFRESH_REUSE_GRACE_MS;
+    if (unusedReplacement) {
+      tokenToRevokeId = unusedReplacement.id;
+    } else if (revokedJustNow) {
+      tokenToRevokeId = null;
+    } else {
+      await executeDbOperation(async prisma => {
+        return await prisma.userSession.update({
+          where: { id: session.id },
+          data: { isActive: false },
+        });
+      }, 'Deactivate Session on Revoked Token');
+      throw new UnauthorizedError('Refresh token is revoked.');
     }
   }
+  const relinkPresentedToken = tokenToRevokeId !== null;
 
-  // 3️⃣ Transaction to rotate tokens
-  const rotateRefreshToken = await executeDbOperation(async prisma => {
+  const updatedSession = await executeDbOperation(async prisma => {
     return await prisma.$transaction(async tx => {
-      const revokedToken = await tx.refreshToken.update({
-        where: { id: existingToken.id },
-        data: {
-          revoked: true,
-          revokedAt: new Date(),
-        },
-      });
+      if (tokenToRevokeId) {
+        await tx.refreshToken.update({
+          where: { id: tokenToRevokeId },
+          data: { revoked: true, revokedAt: new Date() },
+        });
+      }
+
+      if (tokenToRevokeId && tokenToRevokeId !== existingToken.id) {
+        // Free the unique link so the presented token can point at the new one.
+        await tx.refreshToken.update({
+          where: { id: existingToken.id },
+          data: { replacedByTokenId: null },
+        });
+      }
 
       const newToken = await tx.refreshToken.create({
         data: {
           token: hashedToken,
-          sessionId: existingToken.sessionId,
+          sessionId: session.id,
           expiresAt,
-          replacesToken: { connect: { id: existingToken.id } },
         },
       });
 
-      await tx.refreshToken.update({
-        where: { id: existingToken.id },
-        data: { replacedByTokenId: newToken.id },
-      });
+      // The presented token points at the newest token issued from it, so a
+      // later reuse check looks at the right replacement.
+      if (relinkPresentedToken) {
+        await tx.refreshToken.update({
+          where: { id: existingToken.id },
+          data: { replacedByTokenId: newToken.id },
+        });
+      }
 
-      const updatedSession = await tx.userSession.update({
-        where: { id: existingToken.sessionId as string },
+      return await tx.userSession.update({
+        where: { id: session.id },
         data: { lastActivity: new Date() },
         include: {
           user: {
@@ -1288,31 +1357,11 @@ const refreshAccessToken = async (req: Request) => {
           },
         },
       });
-
-      return { revokedToken, newToken, updatedSession };
     });
   }, 'Rotate Tokens');
 
-  if (!rotateRefreshToken) {
-    throw new Error('Token rotation failed: no transaction result received.');
-  }
-
-  const { revokedToken, newToken, updatedSession } = rotateRefreshToken;
-
-  if (!revokedToken || !newToken || !updatedSession) {
-    throw new Error('Token rotation incomplete: missing data from transaction.');
-  }
-
-  if (!revokedToken.revoked) {
-    throw new Error('Old refresh token was not properly revoked.');
-  }
-
-  if (newToken.expiresAt <= new Date()) {
-    throw new Error('New refresh token has invalid expiry date.');
-  }
-
-  if (updatedSession.isActive === false) {
-    throw new Error('Session was inactive during rotation.');
+  if (!updatedSession?.isActive) {
+    throw new UnauthorizedError('Session is inactive or expired.');
   }
 
   return {
