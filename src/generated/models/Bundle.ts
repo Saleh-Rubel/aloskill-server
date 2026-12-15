@@ -39,6 +39,7 @@ export type BundleSumAggregateOutputType = {
 export type BundleMinAggregateOutputType = {
   id: string | null
   instructorId: string | null
+  sellerId: string | null
   title: string | null
   slug: string | null
   description: string | null
@@ -55,6 +56,7 @@ export type BundleMinAggregateOutputType = {
 export type BundleMaxAggregateOutputType = {
   id: string | null
   instructorId: string | null
+  sellerId: string | null
   title: string | null
   slug: string | null
   description: string | null
@@ -71,6 +73,7 @@ export type BundleMaxAggregateOutputType = {
 export type BundleCountAggregateOutputType = {
   id: number
   instructorId: number
+  sellerId: number
   title: number
   slug: number
   description: number
@@ -97,6 +100,7 @@ export type BundleSumAggregateInputType = {
 export type BundleMinAggregateInputType = {
   id?: true
   instructorId?: true
+  sellerId?: true
   title?: true
   slug?: true
   description?: true
@@ -113,6 +117,7 @@ export type BundleMinAggregateInputType = {
 export type BundleMaxAggregateInputType = {
   id?: true
   instructorId?: true
+  sellerId?: true
   title?: true
   slug?: true
   description?: true
@@ -129,6 +134,7 @@ export type BundleMaxAggregateInputType = {
 export type BundleCountAggregateInputType = {
   id?: true
   instructorId?: true
+  sellerId?: true
   title?: true
   slug?: true
   description?: true
@@ -231,7 +237,8 @@ export type BundleGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 
 export type BundleGroupByOutputType = {
   id: string
-  instructorId: string
+  instructorId: string | null
+  sellerId: string | null
   title: string
   slug: string
   description: string | null
@@ -270,7 +277,8 @@ export type BundleWhereInput = {
   OR?: Prisma.BundleWhereInput[]
   NOT?: Prisma.BundleWhereInput | Prisma.BundleWhereInput[]
   id?: Prisma.StringFilter<"Bundle"> | string
-  instructorId?: Prisma.StringFilter<"Bundle"> | string
+  instructorId?: Prisma.StringNullableFilter<"Bundle"> | string | null
+  sellerId?: Prisma.StringNullableFilter<"Bundle"> | string | null
   title?: Prisma.StringFilter<"Bundle"> | string
   slug?: Prisma.StringFilter<"Bundle"> | string
   description?: Prisma.StringNullableFilter<"Bundle"> | string | null
@@ -288,7 +296,8 @@ export type BundleWhereInput = {
 
 export type BundleOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  instructorId?: Prisma.SortOrder
+  instructorId?: Prisma.SortOrderInput | Prisma.SortOrder
+  sellerId?: Prisma.SortOrderInput | Prisma.SortOrder
   title?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -310,7 +319,8 @@ export type BundleWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.BundleWhereInput | Prisma.BundleWhereInput[]
   OR?: Prisma.BundleWhereInput[]
   NOT?: Prisma.BundleWhereInput | Prisma.BundleWhereInput[]
-  instructorId?: Prisma.StringFilter<"Bundle"> | string
+  instructorId?: Prisma.StringNullableFilter<"Bundle"> | string | null
+  sellerId?: Prisma.StringNullableFilter<"Bundle"> | string | null
   title?: Prisma.StringFilter<"Bundle"> | string
   description?: Prisma.StringNullableFilter<"Bundle"> | string | null
   thumbnailUrl?: Prisma.StringNullableFilter<"Bundle"> | string | null
@@ -327,7 +337,8 @@ export type BundleWhereUniqueInput = Prisma.AtLeast<{
 
 export type BundleOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  instructorId?: Prisma.SortOrder
+  instructorId?: Prisma.SortOrderInput | Prisma.SortOrder
+  sellerId?: Prisma.SortOrderInput | Prisma.SortOrder
   title?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -351,7 +362,8 @@ export type BundleScalarWhereWithAggregatesInput = {
   OR?: Prisma.BundleScalarWhereWithAggregatesInput[]
   NOT?: Prisma.BundleScalarWhereWithAggregatesInput | Prisma.BundleScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Bundle"> | string
-  instructorId?: Prisma.StringWithAggregatesFilter<"Bundle"> | string
+  instructorId?: Prisma.StringNullableWithAggregatesFilter<"Bundle"> | string | null
+  sellerId?: Prisma.StringNullableWithAggregatesFilter<"Bundle"> | string | null
   title?: Prisma.StringWithAggregatesFilter<"Bundle"> | string
   slug?: Prisma.StringWithAggregatesFilter<"Bundle"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Bundle"> | string | null
@@ -367,7 +379,8 @@ export type BundleScalarWhereWithAggregatesInput = {
 
 export type BundleCreateInput = {
   id?: string
-  instructorId: string
+  instructorId?: string | null
+  sellerId?: string | null
   title: string
   slug: string
   description?: string | null
@@ -385,7 +398,8 @@ export type BundleCreateInput = {
 
 export type BundleUncheckedCreateInput = {
   id?: string
-  instructorId: string
+  instructorId?: string | null
+  sellerId?: string | null
   title: string
   slug: string
   description?: string | null
@@ -403,7 +417,8 @@ export type BundleUncheckedCreateInput = {
 
 export type BundleUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  instructorId?: Prisma.StringFieldUpdateOperationsInput | string
+  instructorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sellerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -421,7 +436,8 @@ export type BundleUpdateInput = {
 
 export type BundleUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  instructorId?: Prisma.StringFieldUpdateOperationsInput | string
+  instructorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sellerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -439,7 +455,8 @@ export type BundleUncheckedUpdateInput = {
 
 export type BundleCreateManyInput = {
   id?: string
-  instructorId: string
+  instructorId?: string | null
+  sellerId?: string | null
   title: string
   slug: string
   description?: string | null
@@ -455,7 +472,8 @@ export type BundleCreateManyInput = {
 
 export type BundleUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  instructorId?: Prisma.StringFieldUpdateOperationsInput | string
+  instructorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sellerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -471,7 +489,8 @@ export type BundleUpdateManyMutationInput = {
 
 export type BundleUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  instructorId?: Prisma.StringFieldUpdateOperationsInput | string
+  instructorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sellerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -493,6 +512,7 @@ export type BundleNullableScalarRelationFilter = {
 export type BundleCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   instructorId?: Prisma.SortOrder
+  sellerId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -513,6 +533,7 @@ export type BundleAvgOrderByAggregateInput = {
 export type BundleMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   instructorId?: Prisma.SortOrder
+  sellerId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -529,6 +550,7 @@ export type BundleMaxOrderByAggregateInput = {
 export type BundleMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   instructorId?: Prisma.SortOrder
+  sellerId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -583,7 +605,8 @@ export type BundleUpdateOneRequiredWithoutItemsNestedInput = {
 
 export type BundleCreateWithoutOrderItemsInput = {
   id?: string
-  instructorId: string
+  instructorId?: string | null
+  sellerId?: string | null
   title: string
   slug: string
   description?: string | null
@@ -600,7 +623,8 @@ export type BundleCreateWithoutOrderItemsInput = {
 
 export type BundleUncheckedCreateWithoutOrderItemsInput = {
   id?: string
-  instructorId: string
+  instructorId?: string | null
+  sellerId?: string | null
   title: string
   slug: string
   description?: string | null
@@ -633,7 +657,8 @@ export type BundleUpdateToOneWithWhereWithoutOrderItemsInput = {
 
 export type BundleUpdateWithoutOrderItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  instructorId?: Prisma.StringFieldUpdateOperationsInput | string
+  instructorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sellerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -650,7 +675,8 @@ export type BundleUpdateWithoutOrderItemsInput = {
 
 export type BundleUncheckedUpdateWithoutOrderItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  instructorId?: Prisma.StringFieldUpdateOperationsInput | string
+  instructorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sellerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -667,7 +693,8 @@ export type BundleUncheckedUpdateWithoutOrderItemsInput = {
 
 export type BundleCreateWithoutItemsInput = {
   id?: string
-  instructorId: string
+  instructorId?: string | null
+  sellerId?: string | null
   title: string
   slug: string
   description?: string | null
@@ -684,7 +711,8 @@ export type BundleCreateWithoutItemsInput = {
 
 export type BundleUncheckedCreateWithoutItemsInput = {
   id?: string
-  instructorId: string
+  instructorId?: string | null
+  sellerId?: string | null
   title: string
   slug: string
   description?: string | null
@@ -717,7 +745,8 @@ export type BundleUpdateToOneWithWhereWithoutItemsInput = {
 
 export type BundleUpdateWithoutItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  instructorId?: Prisma.StringFieldUpdateOperationsInput | string
+  instructorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sellerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -734,7 +763,8 @@ export type BundleUpdateWithoutItemsInput = {
 
 export type BundleUncheckedUpdateWithoutItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  instructorId?: Prisma.StringFieldUpdateOperationsInput | string
+  instructorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sellerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -792,6 +822,7 @@ export type BundleCountOutputTypeCountOrderItemsArgs<ExtArgs extends runtime.Typ
 export type BundleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   instructorId?: boolean
+  sellerId?: boolean
   title?: boolean
   slug?: boolean
   description?: boolean
@@ -811,6 +842,7 @@ export type BundleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
 export type BundleSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   instructorId?: boolean
+  sellerId?: boolean
   title?: boolean
   slug?: boolean
   description?: boolean
@@ -827,6 +859,7 @@ export type BundleSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
 export type BundleSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   instructorId?: boolean
+  sellerId?: boolean
   title?: boolean
   slug?: boolean
   description?: boolean
@@ -843,6 +876,7 @@ export type BundleSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
 export type BundleSelectScalar = {
   id?: boolean
   instructorId?: boolean
+  sellerId?: boolean
   title?: boolean
   slug?: boolean
   description?: boolean
@@ -856,7 +890,7 @@ export type BundleSelectScalar = {
   deletedAt?: boolean
 }
 
-export type BundleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "instructorId" | "title" | "slug" | "description" | "thumbnailUrl" | "price" | "isActive" | "disabledByAdminAt" | "disabledReason" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["bundle"]>
+export type BundleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "instructorId" | "sellerId" | "title" | "slug" | "description" | "thumbnailUrl" | "price" | "isActive" | "disabledByAdminAt" | "disabledReason" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["bundle"]>
 export type BundleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   items?: boolean | Prisma.Bundle$itemsArgs<ExtArgs>
   orderItems?: boolean | Prisma.Bundle$orderItemsArgs<ExtArgs>
@@ -874,9 +908,13 @@ export type $BundlePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     /**
-     * InstructorProfile id of the instructor who owns the bundle.
+     * InstructorProfile id of the instructor who owns the bundle (null for a seller combo).
      */
-    instructorId: string
+    instructorId: string | null
+    /**
+     * SellerProfile id of the seller who owns this combo (null for an instructor bundle).
+     */
+    sellerId: string | null
     title: string
     slug: string
     description: string | null
@@ -1318,6 +1356,7 @@ export interface Prisma__BundleClient<T, Null = never, ExtArgs extends runtime.T
 export interface BundleFieldRefs {
   readonly id: Prisma.FieldRef<"Bundle", 'String'>
   readonly instructorId: Prisma.FieldRef<"Bundle", 'String'>
+  readonly sellerId: Prisma.FieldRef<"Bundle", 'String'>
   readonly title: Prisma.FieldRef<"Bundle", 'String'>
   readonly slug: Prisma.FieldRef<"Bundle", 'String'>
   readonly description: Prisma.FieldRef<"Bundle", 'String'>

@@ -8,10 +8,13 @@ import { OrderStatus, type Prisma } from '../../generated/client.js';
 import { AppError } from '../../middleware/errorHandler.js';
 import { money, scaled } from '../finance/finance.math.js';
 import { effectiveCoursePrice } from '../order/checkout.pricing.js';
-import { type BundleRule, bundleKey } from './bundle.logic.js';
+import { type BundleRule, bundleKey, productBundleKey } from './bundle.logic.js';
+import { sellableProductWhere, shopCanSell, shopDisplayName } from '../seller/seller.logic.js';
 import {
   AdminBundleStatusSchema,
   CreateBundleSchema,
+  CreateComboSchema,
+  UpdateComboSchema,
   ListBundlesQuerySchema,
   UpdateBundleSchema,
 } from './bundle.validation.js';
@@ -57,32 +60,55 @@ const bookSelect = {
   category: { select: { name: true } },
 } satisfies Prisma.BookSelect;
 
+const productSelect = {
+  id: true,
+  title: true,
+  imageUrls: true,
+  category: true,
+  status: true,
+  approvedPrice: true,
+  weight: true,
+  stock: true,
+  ownerId: true,
+  sellerProfileId: true,
+} satisfies Prisma.ProductSelect;
+
 const bundleInclude = {
   items: {
     orderBy: { position: 'asc' },
-    select: { course: { select: courseSelect }, book: { select: bookSelect } },
+    select: {
+      quantity: true,
+      course: { select: courseSelect },
+      book: { select: bookSelect },
+      product: { select: productSelect },
+    },
   },
 } satisfies Prisma.BundleInclude;
 
 type BundleRow = Prisma.BundleGetPayload<{ include: typeof bundleInclude }>;
 type CourseRow = Prisma.CourseGetPayload<{ select: typeof courseSelect }>;
 type BookRow = Prisma.BookGetPayload<{ select: typeof bookSelect }>;
+type ProductRow = Prisma.ProductGetPayload<{ select: typeof productSelect }>;
 
 const ebookPrice = (book: BookRow) => book.digitalSalePrice ?? book.digitalRegularPrice;
 const courseAvailable = (c: CourseRow) => c.status === 'PUBLISHED' && !c.deletedAt;
 const bookAvailable = (b: BookRow) =>
   b.status === 'APPROVED' && !b.deletedAt && b.formats.includes('E_BOOK') && ebookPrice(b) !== null;
+/** A product line of a combo can sell when it is approved, priced and has enough stock. */
+const productAvailable = (p: ProductRow, quantity: number) =>
+  p.status === 'APPROVED' && p.approvedPrice !== null && p.stock >= quantity;
 
 /** Bundle as buyers and owners see it, priced at today's item prices. */
 const view = (bundle: BundleRow, instructorName?: string) => {
   let regular = 0n;
   let available = true;
   type ItemView = {
-    type: 'course' | 'ebook';
+    type: 'course' | 'ebook' | 'product';
     id: string;
     title: string;
     image: string | null;
     price: number | null;
+    quantity: number;
     available: boolean;
   };
   const items = bundle.items.flatMap((row): ItemView[] => {
@@ -98,6 +124,7 @@ const view = (bundle: BundleRow, instructorName?: string) => {
           title: row.course.title,
           image: row.course.thumbnailUrl,
           price: Number(price),
+          quantity: 1,
           available: ok,
         },
       ];
@@ -114,6 +141,25 @@ const view = (bundle: BundleRow, instructorName?: string) => {
           title: row.book.title,
           image: row.book.coverImage,
           price: price === null ? null : Number(price),
+          quantity: 1,
+          available: ok,
+        },
+      ];
+    }
+    if (row.product) {
+      const ok = productAvailable(row.product, row.quantity);
+      available &&= ok;
+      const line =
+        row.product.approvedPrice === null ? null : scaled(String(row.product.approvedPrice)) * BigInt(row.quantity);
+      regular += line ?? 0n;
+      return [
+        {
+          type: 'product',
+          id: row.product.id,
+          title: row.product.title,
+          image: row.product.imageUrls[0] ?? null,
+          price: line === null ? null : Number(money(line)),
+          quantity: row.quantity,
           available: ok,
         },
       ];
@@ -136,21 +182,44 @@ const view = (bundle: BundleRow, instructorName?: string) => {
     disabledReason: bundle.disabledReason,
     available: available && items.length >= 2,
     instructorId: bundle.instructorId,
+    sellerId: bundle.sellerId,
+    /** Instructor or shop name shown with the bundle. */
     instructorName: instructorName ?? null,
+    kind: bundle.sellerId ? 'products' : 'learning',
     items,
     createdAt: bundle.createdAt,
   };
 };
 
-const instructorNames = async (tx: Prisma.TransactionClient, ids: string[]) =>
-  new Map(
-    (
-      await tx.instructorProfile.findMany({
-        where: { id: { in: [...new Set(ids)] } },
-        select: { id: true, displayName: true, status: true, deletedAt: true },
-      })
-    ).map(p => [p.id, p])
+/** Name and on-sale state of each bundle's owner (instructor or seller shop), by bundle id. */
+const ownersOf = async (tx: Prisma.TransactionClient, rows: { id: string; instructorId: string | null; sellerId: string | null }[]) => {
+  const instructorIds = [...new Set(rows.flatMap(r => (r.instructorId ? [r.instructorId] : [])))];
+  const sellerIds = [...new Set(rows.flatMap(r => (r.sellerId ? [r.sellerId] : [])))];
+  const [instructors, sellers] = await Promise.all([
+    instructorIds.length
+      ? tx.instructorProfile.findMany({
+          where: { id: { in: instructorIds } },
+          select: { id: true, displayName: true, status: true, deletedAt: true },
+        })
+      : [],
+    sellerIds.length
+      ? tx.sellerProfile.findMany({
+          where: { id: { in: sellerIds } },
+          select: { id: true, shopName: true, contactName: true, status: true, suspendedAt: true },
+        })
+      : [],
+  ]);
+  return new Map(
+    rows.map(r => {
+      if (r.sellerId) {
+        const shop = sellers.find(x => x.id === r.sellerId);
+        return [r.id, { name: shop ? shopDisplayName(shop) : undefined, live: shopCanSell(shop) }] as const;
+      }
+      const o = instructors.find(x => x.id === r.instructorId);
+      return [r.id, { name: o?.displayName, live: Boolean(o && !o.deletedAt && o.status === 'APPROVED') }] as const;
+    })
   );
+};
 
 const liveWhere: Prisma.BundleWhereInput = { deletedAt: null, isActive: true, disabledByAdminAt: null };
 
@@ -163,19 +232,17 @@ const listPublic = async (req: Request) => {
       where: {
         ...liveWhere,
         ...(q.search ? { title: { contains: q.search, mode: 'insensitive' } } : {}),
-        ...(q.kind === 'books' ? { items: { some: {}, every: { courseId: null } } } : {}),
+        ...(q.kind === 'books' ? { items: { some: {}, every: { courseId: null, productId: null } } } : {}),
+        ...(q.kind === 'products' ? { sellerId: { not: null } } : {}),
       },
       include: bundleInclude,
       orderBy: { createdAt: 'desc' },
       take: 200,
     });
-    const owners = await instructorNames(prisma, rows.map(r => r.instructorId));
+    const owners = await ownersOf(prisma, rows);
     const visible = rows
-      .filter(r => {
-        const o = owners.get(r.instructorId);
-        return o && !o.deletedAt && o.status === 'APPROVED';
-      })
-      .map(r => view(r, owners.get(r.instructorId)?.displayName))
+      .filter(r => owners.get(r.id)?.live)
+      .map(r => view(r, owners.get(r.id)?.name))
       .filter(b => b.available);
     const start = (q.page - 1) * q.limit;
     return {
@@ -190,11 +257,11 @@ const loadLive = async (tx: Prisma.TransactionClient, where: Prisma.BundleWhereU
   if (!bundle || bundle.deletedAt || !bundle.isActive || bundle.disabledByAdminAt) {
     throw new AppError('This bundle is not available.', 404);
   }
-  const owner = (await instructorNames(tx, [bundle.instructorId])).get(bundle.instructorId);
-  if (!owner || owner.deletedAt || owner.status !== 'APPROVED') {
+  const owner = (await ownersOf(tx, [bundle])).get(bundle.id);
+  if (!owner?.live) {
     throw new AppError('This bundle is not available.', 404);
   }
-  const shown = view(bundle, owner.displayName);
+  const shown = view(bundle, owner.name);
   if (!shown.available) {
     throw new AppError('An item in this bundle is no longer for sale, so the bundle is unavailable.', 409);
   }
@@ -244,7 +311,23 @@ const getForCheckout = async (req: Request) => {
           ]
         : []
     );
-    return { bundle: shown, courses, books };
+    const products = bundle.items.flatMap(({ product: p, quantity }) =>
+      p
+        ? [
+            {
+              id: p.id,
+              title: p.title,
+              category: p.category,
+              thumbnailUrl: p.imageUrls[0] ?? undefined,
+              weight: p.weight,
+              stock: p.stock,
+              approvedPrice: Number(p.approvedPrice),
+              quantity,
+            },
+          ]
+        : []
+    );
+    return { bundle: shown, courses, books, products };
   }, 'Get bundle for checkout');
 };
 
@@ -261,7 +344,13 @@ export async function loadBundleRules(tx: Prisma.TransactionClient, bundleIds: s
       title: bundle.title,
       price: scaled(String(bundle.price)),
       keys: bundle.items.flatMap(row =>
-        row.course ? [bundleKey('course', row.course.id)] : row.book ? [bundleKey('ebook', row.book.id)] : []
+        row.course
+          ? [bundleKey('course', row.course.id)]
+          : row.book
+            ? [bundleKey('ebook', row.book.id)]
+            : row.product
+              ? [productBundleKey(row.product.id, row.quantity)]
+              : []
       ),
     });
   }
@@ -472,6 +561,168 @@ const deleteOwn = async (req: Request) => {
   );
 };
 
+// ─── Sellers (product combos) ────────────────────────────────────────────
+
+/** The signed-in seller, whose shop must be approved and not suspended. */
+const resolveSeller = async (tx: Prisma.TransactionClient, email: string | undefined) => {
+  if (!email) {throw new AppError('Please sign in.', 401);}
+  const user = await tx.user.findUnique({
+    where: { email, deletedAt: null, status: 'ACTIVE' },
+    select: { id: true, assignedRole: { select: { role: true } }, sellerProfile: true },
+  });
+  const shop = user?.sellerProfile;
+  if (!user || !shop || !user.assignedRole.some(r => r.role === 'SELLER') || !shopCanSell(shop)) {
+    throw new AppError('An approved seller shop is required to manage combo offers.', 403);
+  }
+  return { userId: user.id, sellerId: shop.id, displayName: shopDisplayName(shop) };
+};
+
+/** The seller's own products that can go in a combo. */
+const sellerEligibleItems = async (req: Request) =>
+  executeDbOperation(async prisma => {
+    const me = await resolveSeller(prisma, req.user?.email);
+    const products = await prisma.product.findMany({
+      where: { AND: [{ sellerProfileId: me.sellerId, ownerId: me.userId }, sellableProductWhere()] },
+      select: productSelect,
+      orderBy: { title: 'asc' },
+      take: 500,
+    });
+    return {
+      products: products.map(p => ({
+        id: p.id,
+        title: p.title,
+        image: p.imageUrls[0] ?? null,
+        price: Number(p.approvedPrice),
+        stock: p.stock,
+      })),
+    };
+  }, 'Combo eligible items');
+
+/** Checks every product is the seller's own and on sale; returns the items' normal total. */
+const checkSellerItems = async (
+  tx: Prisma.TransactionClient,
+  me: { userId: string; sellerId: string },
+  items: { productId: string; quantity: number }[]
+) => {
+  const products = await tx.product.findMany({
+    where: { id: { in: items.map(i => i.productId) } },
+    select: productSelect,
+  });
+  if (
+    products.length !== items.length ||
+    products.some(p => p.sellerProfileId !== me.sellerId || p.ownerId !== me.userId)
+  ) {
+    throw new AppError('You can only put your own products in a combo.', 403);
+  }
+  const notOnSale = products.filter(p => p.status !== 'APPROVED' || p.approvedPrice === null);
+  if (notOnSale.length) {
+    throw new AppError(`${notOnSale.map(p => p.title).join(', ')} must be approved before it can go in a combo.`, 409);
+  }
+  return items.reduce((sum, i) => {
+    const p = products.find(x => x.id === i.productId)!;
+    return sum + scaled(String(p.approvedPrice)) * BigInt(i.quantity);
+  }, 0n);
+};
+
+const productItemRows = (items: { productId: string; quantity: number }[]) =>
+  items.map((item, position) => ({ productId: item.productId, quantity: item.quantity, position }));
+
+const sellerListOwn = async (req: Request) =>
+  executeDbOperation(async prisma => {
+    const me = await resolveSeller(prisma, req.user?.email);
+    const rows = await prisma.bundle.findMany({
+      where: { sellerId: me.sellerId, deletedAt: null },
+      include: bundleInclude,
+      orderBy: { createdAt: 'desc' },
+      take: 200,
+    });
+    const sales = await salesFor(prisma, rows.map(r => r.id));
+    return rows.map(r => ({ ...view(r, me.displayName), sales: sales.get(r.id) ?? 0 }));
+  }, 'List own combos');
+
+const sellerCreate = async (req: Request) => {
+  const input = CreateComboSchema.parse(req.body ?? {});
+  return executeDbOperation(
+    prisma =>
+      prisma.$transaction(async tx => {
+        const me = await resolveSeller(tx, req.user?.email);
+        const regular = await checkSellerItems(tx, me, input.items);
+        assertSaving(input.price, regular);
+        const bundle = await tx.bundle.create({
+          data: {
+            sellerId: me.sellerId,
+            title: input.title,
+            slug: slugFor(input.title),
+            description: input.description ?? null,
+            thumbnailUrl: input.thumbnailUrl ?? null,
+            price: input.price,
+            isActive: input.isActive,
+            items: { create: productItemRows(input.items) },
+          },
+          include: bundleInclude,
+        });
+        return { ...view(bundle, me.displayName), sales: 0 };
+      }),
+    'Create combo'
+  );
+};
+
+const sellerUpdate = async (req: Request) => {
+  const input = UpdateComboSchema.parse(req.body ?? {});
+  const id = String(req.params.bundleId ?? '');
+  return executeDbOperation(
+    prisma =>
+      prisma.$transaction(async tx => {
+        const me = await resolveSeller(tx, req.user?.email);
+        const before = await tx.bundle.findFirst({ where: { id, sellerId: me.sellerId, deletedAt: null }, include: bundleInclude });
+        if (!before) {throw new AppError('Combo not found.', 404);}
+        if (input.isActive && before.disabledByAdminAt) {
+          throw new AppError('An admin turned this combo off. Contact support to turn it back on.', 403);
+        }
+        const items =
+          input.items ??
+          before.items.flatMap(i => (i.product ? [{ productId: i.product.id, quantity: i.quantity }] : []));
+        if (input.price !== undefined || input.items !== undefined) {
+          const regular = await checkSellerItems(tx, me, items);
+          assertSaving(input.price ?? Number(before.price), regular);
+        }
+        if (input.items !== undefined) {
+          await tx.bundleItem.deleteMany({ where: { bundleId: id } });
+          await tx.bundleItem.createMany({ data: productItemRows(items).map(r => ({ ...r, bundleId: id })) });
+        }
+        const saved = await tx.bundle.update({
+          where: { id },
+          data: {
+            ...(input.title !== undefined ? { title: input.title } : {}),
+            ...(input.description !== undefined ? { description: input.description } : {}),
+            ...(input.thumbnailUrl !== undefined ? { thumbnailUrl: input.thumbnailUrl } : {}),
+            ...(input.price !== undefined ? { price: input.price } : {}),
+            ...(input.isActive !== undefined ? { isActive: input.isActive } : {}),
+          },
+          include: bundleInclude,
+        });
+        const sales = await salesFor(tx, [id]);
+        return { ...view(saved, me.displayName), sales: sales.get(id) ?? 0 };
+      }),
+    'Update combo'
+  );
+};
+
+const sellerDelete = async (req: Request) => {
+  const id = String(req.params.bundleId ?? '');
+  return executeDbOperation(
+    prisma =>
+      prisma.$transaction(async tx => {
+        const me = await resolveSeller(tx, req.user?.email);
+        const found = await tx.bundle.findFirst({ where: { id, sellerId: me.sellerId, deletedAt: null }, select: { id: true } });
+        if (!found) {throw new AppError('Combo not found.', 404);}
+        await tx.bundle.update({ where: { id }, data: { deletedAt: new Date(), isActive: false } });
+        return { id };
+      }),
+    'Delete combo'
+  );
+};
+
 // ─── Admin ───────────────────────────────────────────────────────────────
 
 const requireAdminUser = async (tx: Prisma.TransactionClient, email: string | undefined) => {
@@ -507,12 +758,9 @@ const listAdmin = async (req: Request) => {
       }),
       prisma.bundle.count({ where }),
     ]);
-    const [owners, sales] = await Promise.all([
-      instructorNames(prisma, rows.map(r => r.instructorId)),
-      salesFor(prisma, rows.map(r => r.id)),
-    ]);
+    const [owners, sales] = await Promise.all([ownersOf(prisma, rows), salesFor(prisma, rows.map(r => r.id))]);
     return {
-      items: rows.map(r => ({ ...view(r, owners.get(r.instructorId)?.displayName), sales: sales.get(r.id) ?? 0 })),
+      items: rows.map(r => ({ ...view(r, owners.get(r.id)?.name), sales: sales.get(r.id) ?? 0 })),
       pagination: { page: q.page, limit: q.limit, total, hasMore: q.page * q.limit < total },
     };
   }, 'Admin list bundles');
@@ -545,8 +793,8 @@ const setAdminStatus = async (req: Request) => {
             changesAfter: { disabledByAdminAt: saved.disabledByAdminAt, disabledReason: saved.disabledReason },
           },
         });
-        const owners = await instructorNames(tx, [saved.instructorId]);
-        return view(saved, owners.get(saved.instructorId)?.displayName);
+        const owners = await ownersOf(tx, [saved]);
+        return view(saved, owners.get(saved.id)?.name);
       }),
     'Admin set bundle status'
   );
@@ -563,4 +811,9 @@ export const bundleService = {
   deleteOwn,
   listAdmin,
   setAdminStatus,
+  sellerEligibleItems,
+  sellerListOwn,
+  sellerCreate,
+  sellerUpdate,
+  sellerDelete,
 };

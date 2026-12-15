@@ -12,7 +12,8 @@
 export const UserRole = {
   STUDENT: 'STUDENT',
   INSTRUCTOR: 'INSTRUCTOR',
-  ADMIN: 'ADMIN'
+  ADMIN: 'ADMIN',
+  SELLER: 'SELLER'
 } as const
 
 export type UserRole = (typeof UserRole)[keyof typeof UserRole]

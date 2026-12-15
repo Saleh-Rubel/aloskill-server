@@ -16,6 +16,8 @@ enum UserRole {
   STUDENT
   INSTRUCTOR
   ADMIN
+  /// Shop that sells educational tools (books, stationery, toys) through Aloskill.
+  SELLER
 }
 
 enum UserStatus {
@@ -302,6 +304,7 @@ model User {
   // Profiles
   studentProfile    StudentProfile?
   instructorProfile InstructorProfile?
+  sellerProfile     SellerProfile?
 
   // Counts
   enrollmentCount   Int @default(0)
@@ -579,6 +582,57 @@ model InstructorProfile {
   @@index([userId, status, deletedAt])
   @@index([displayName, status, deletedAt])
   @@map("instructor_profiles")
+}
+
+/// An educational tools shop. Products it lists are Product rows with
+/// sellerProfileId set; Aloskill stocks and ships them (sellers send stock in).
+model SellerProfile {
+  id            String  @id @default(uuid())
+  userId        String  @unique
+  user          User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// Person the team talks to.
+  contactName   String  @db.VarChar(100)
+  /// Shown to buyers as "Sold by"; falls back to contactName.
+  shopName      String? @db.VarChar(120)
+  slug          String  @unique @db.VarChar(60)
+  logoUrl       String?
+  encryptedPhone String
+  phoneLastFour String  @db.Char(4)
+  address       String  @db.VarChar(255)
+  district      String  @db.VarChar(40)
+
+  status       ApplicationStatus @default(PENDING)
+  reviewNote   String?           @db.VarChar(1000)
+  reviewedById String?
+  reviewedAt   DateTime?
+  /// Set while an admin has suspended the shop: products, combos and coupons stop selling.
+  suspendedAt   DateTime?
+  suspendReason String?  @db.VarChar(1000)
+
+  /// Commission override for this seller's products (percent). Null = global product rate.
+  productCommissionRate Decimal? @db.Decimal(5, 2)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  products Product[] @relation("SellerProducts")
+
+  @@index([status, createdAt])
+  @@map("seller_profiles")
+}
+
+/// Admin-managed list of product categories (Books, Stationery, ...).
+model ProductCategory {
+  id        String   @id @default(uuid())
+  name      String   @unique @db.VarChar(80)
+  slug      String   @unique @db.VarChar(100)
+  position  Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isActive, position])
+  @@map("product_categories")
 }
 
 enum CreatorSpecialtyType {
@@ -1775,6 +1829,9 @@ model Product {
   /// (edit rights, paid for sales); this records that an admin listed it.
   makerProfileId String?
   makerProfile InstructorProfile? @relation("ProductMaker", fields: [makerProfileId], references: [id], onDelete: SetNull)
+  /// Set when an educational tools seller listed it; the seller (owner) is paid for sales.
+  sellerProfileId String?
+  sellerProfile SellerProfile? @relation("SellerProducts", fields: [sellerProfileId], references: [id], onDelete: Restrict)
   title String
   description String @db.Text
   category String
@@ -1783,6 +1840,18 @@ model Product {
   approvedPrice Decimal? @db.Decimal(15, 2)
   weight Int
   stock Int @default(0)
+  /// Printed/maximum retail price, shown struck through when above the selling price.
+  mrp Decimal? @db.Decimal(15, 2)
+  /// Book details, for products in the Books category.
+  bookAuthor String? @db.VarChar(200)
+  bookPublisher String? @db.VarChar(200)
+  isbn String? @db.VarChar(20)
+  /// A seller's edit to an approved product, waiting for review. The live
+  /// listing keeps its current details until an admin approves the change.
+  pendingChanges Json?
+  pendingChangesAt DateTime?
+  /// Why an admin turned down the last change request.
+  changesReviewNote String?
   status ProductStatus @default(DRAFT)
   reviewNote String?
   commissionRate Decimal? @db.Decimal(5, 2)
@@ -1792,12 +1861,15 @@ model Product {
   relatedBookId String?
   receipts ProductReceipt[]
   orderItems OrderItem[]
+  bundleItems BundleItem[]
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@index([ownerId, createdAt])
   @@index([status, createdAt])
   @@index([makerProfileId])
+  @@index([sellerProfileId, createdAt])
+  @@index([category])
   @@map("products")
 }
 
@@ -1926,6 +1998,9 @@ model Coupon {
   /// InstructorProfile id of the instructor who owns and pays for this
   /// coupon; it applies only to their items. Null = platform coupon.
   instructorId   String?
+  /// SellerProfile id of the seller who owns and pays for this coupon; it
+  /// applies only to that seller's products.
+  sellerId       String?
   /// Set on a reward coupon bought with points: only this user can use it,
   /// and it is hidden from the admin and instructor coupon lists.
   ownerUserId    String?
@@ -1942,6 +2017,7 @@ model Coupon {
 
   @@index([isActive, deletedAt])
   @@index([instructorId])
+  @@index([sellerId])
   @@index([ownerUserId])
   @@map("coupons")
 }
@@ -1968,8 +2044,10 @@ model CouponRedemption {
 /// to their normal prices, so earnings and commission follow the bundle price.
 model Bundle {
   id           String    @id @default(uuid())
-  /// InstructorProfile id of the instructor who owns the bundle.
-  instructorId String
+  /// InstructorProfile id of the instructor who owns the bundle (null for a seller combo).
+  instructorId String?
+  /// SellerProfile id of the seller who owns this combo (null for an instructor bundle).
+  sellerId     String?
   title        String    @db.VarChar(120)
   slug         String    @unique @db.VarChar(140)
   description  String?
@@ -1987,25 +2065,32 @@ model Bundle {
   orderItems OrderItem[]
 
   @@index([instructorId, deletedAt])
+  @@index([sellerId, deletedAt])
   @@index([isActive, deletedAt])
   @@map("bundles")
 }
 
-/// A course or an e-book in a bundle (exactly one of courseId and bookId).
+/// A course, an e-book or a physical product in a bundle (exactly one of courseId, bookId and productId).
 model BundleItem {
-  id       String  @id @default(uuid())
-  bundleId String
-  bundle   Bundle  @relation(fields: [bundleId], references: [id], onDelete: Cascade)
-  courseId String?
-  course   Course? @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  bookId   String?
-  book     Book?   @relation(fields: [bookId], references: [id], onDelete: Cascade)
-  position Int     @default(0)
+  id        String   @id @default(uuid())
+  bundleId  String
+  bundle    Bundle   @relation(fields: [bundleId], references: [id], onDelete: Cascade)
+  courseId  String?
+  course    Course?  @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  bookId    String?
+  book      Book?    @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  productId String?
+  product   Product? @relation(fields: [productId], references: [id], onDelete: Cascade)
+  /// Units of the product in the combo (courses and e-books are always 1).
+  quantity  Int      @default(1)
+  position  Int      @default(0)
 
   @@unique([bundleId, courseId])
   @@unique([bundleId, bookId])
+  @@unique([bundleId, productId])
   @@index([courseId])
   @@index([bookId])
+  @@index([productId])
   @@map("bundle_items")
 }
 

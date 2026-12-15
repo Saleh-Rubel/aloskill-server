@@ -14,7 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace.js"
 
 /**
  * Model BundleItem
- * A course or an e-book in a bundle (exactly one of courseId and bookId).
+ * A course, an e-book or a physical product in a bundle (exactly one of courseId, bookId and productId).
  */
 export type BundleItemModel = runtime.Types.Result.DefaultSelection<Prisma.$BundleItemPayload>
 
@@ -27,10 +27,12 @@ export type AggregateBundleItem = {
 }
 
 export type BundleItemAvgAggregateOutputType = {
+  quantity: number | null
   position: number | null
 }
 
 export type BundleItemSumAggregateOutputType = {
+  quantity: number | null
   position: number | null
 }
 
@@ -39,6 +41,8 @@ export type BundleItemMinAggregateOutputType = {
   bundleId: string | null
   courseId: string | null
   bookId: string | null
+  productId: string | null
+  quantity: number | null
   position: number | null
 }
 
@@ -47,6 +51,8 @@ export type BundleItemMaxAggregateOutputType = {
   bundleId: string | null
   courseId: string | null
   bookId: string | null
+  productId: string | null
+  quantity: number | null
   position: number | null
 }
 
@@ -55,16 +61,20 @@ export type BundleItemCountAggregateOutputType = {
   bundleId: number
   courseId: number
   bookId: number
+  productId: number
+  quantity: number
   position: number
   _all: number
 }
 
 
 export type BundleItemAvgAggregateInputType = {
+  quantity?: true
   position?: true
 }
 
 export type BundleItemSumAggregateInputType = {
+  quantity?: true
   position?: true
 }
 
@@ -73,6 +83,8 @@ export type BundleItemMinAggregateInputType = {
   bundleId?: true
   courseId?: true
   bookId?: true
+  productId?: true
+  quantity?: true
   position?: true
 }
 
@@ -81,6 +93,8 @@ export type BundleItemMaxAggregateInputType = {
   bundleId?: true
   courseId?: true
   bookId?: true
+  productId?: true
+  quantity?: true
   position?: true
 }
 
@@ -89,6 +103,8 @@ export type BundleItemCountAggregateInputType = {
   bundleId?: true
   courseId?: true
   bookId?: true
+  productId?: true
+  quantity?: true
   position?: true
   _all?: true
 }
@@ -184,6 +200,8 @@ export type BundleItemGroupByOutputType = {
   bundleId: string
   courseId: string | null
   bookId: string | null
+  productId: string | null
+  quantity: number
   position: number
   _count: BundleItemCountAggregateOutputType | null
   _avg: BundleItemAvgAggregateOutputType | null
@@ -215,10 +233,13 @@ export type BundleItemWhereInput = {
   bundleId?: Prisma.StringFilter<"BundleItem"> | string
   courseId?: Prisma.StringNullableFilter<"BundleItem"> | string | null
   bookId?: Prisma.StringNullableFilter<"BundleItem"> | string | null
+  productId?: Prisma.StringNullableFilter<"BundleItem"> | string | null
+  quantity?: Prisma.IntFilter<"BundleItem"> | number
   position?: Prisma.IntFilter<"BundleItem"> | number
   bundle?: Prisma.XOR<Prisma.BundleScalarRelationFilter, Prisma.BundleWhereInput>
   course?: Prisma.XOR<Prisma.CourseNullableScalarRelationFilter, Prisma.CourseWhereInput> | null
   book?: Prisma.XOR<Prisma.BookNullableScalarRelationFilter, Prisma.BookWhereInput> | null
+  product?: Prisma.XOR<Prisma.ProductNullableScalarRelationFilter, Prisma.ProductWhereInput> | null
 }
 
 export type BundleItemOrderByWithRelationInput = {
@@ -226,33 +247,42 @@ export type BundleItemOrderByWithRelationInput = {
   bundleId?: Prisma.SortOrder
   courseId?: Prisma.SortOrderInput | Prisma.SortOrder
   bookId?: Prisma.SortOrderInput | Prisma.SortOrder
+  productId?: Prisma.SortOrderInput | Prisma.SortOrder
+  quantity?: Prisma.SortOrder
   position?: Prisma.SortOrder
   bundle?: Prisma.BundleOrderByWithRelationInput
   course?: Prisma.CourseOrderByWithRelationInput
   book?: Prisma.BookOrderByWithRelationInput
+  product?: Prisma.ProductOrderByWithRelationInput
 }
 
 export type BundleItemWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   bundleId_courseId?: Prisma.BundleItemBundleIdCourseIdCompoundUniqueInput
   bundleId_bookId?: Prisma.BundleItemBundleIdBookIdCompoundUniqueInput
+  bundleId_productId?: Prisma.BundleItemBundleIdProductIdCompoundUniqueInput
   AND?: Prisma.BundleItemWhereInput | Prisma.BundleItemWhereInput[]
   OR?: Prisma.BundleItemWhereInput[]
   NOT?: Prisma.BundleItemWhereInput | Prisma.BundleItemWhereInput[]
   bundleId?: Prisma.StringFilter<"BundleItem"> | string
   courseId?: Prisma.StringNullableFilter<"BundleItem"> | string | null
   bookId?: Prisma.StringNullableFilter<"BundleItem"> | string | null
+  productId?: Prisma.StringNullableFilter<"BundleItem"> | string | null
+  quantity?: Prisma.IntFilter<"BundleItem"> | number
   position?: Prisma.IntFilter<"BundleItem"> | number
   bundle?: Prisma.XOR<Prisma.BundleScalarRelationFilter, Prisma.BundleWhereInput>
   course?: Prisma.XOR<Prisma.CourseNullableScalarRelationFilter, Prisma.CourseWhereInput> | null
   book?: Prisma.XOR<Prisma.BookNullableScalarRelationFilter, Prisma.BookWhereInput> | null
-}, "id" | "bundleId_courseId" | "bundleId_bookId">
+  product?: Prisma.XOR<Prisma.ProductNullableScalarRelationFilter, Prisma.ProductWhereInput> | null
+}, "id" | "bundleId_courseId" | "bundleId_bookId" | "bundleId_productId">
 
 export type BundleItemOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   bundleId?: Prisma.SortOrder
   courseId?: Prisma.SortOrderInput | Prisma.SortOrder
   bookId?: Prisma.SortOrderInput | Prisma.SortOrder
+  productId?: Prisma.SortOrderInput | Prisma.SortOrder
+  quantity?: Prisma.SortOrder
   position?: Prisma.SortOrder
   _count?: Prisma.BundleItemCountOrderByAggregateInput
   _avg?: Prisma.BundleItemAvgOrderByAggregateInput
@@ -269,15 +299,19 @@ export type BundleItemScalarWhereWithAggregatesInput = {
   bundleId?: Prisma.StringWithAggregatesFilter<"BundleItem"> | string
   courseId?: Prisma.StringNullableWithAggregatesFilter<"BundleItem"> | string | null
   bookId?: Prisma.StringNullableWithAggregatesFilter<"BundleItem"> | string | null
+  productId?: Prisma.StringNullableWithAggregatesFilter<"BundleItem"> | string | null
+  quantity?: Prisma.IntWithAggregatesFilter<"BundleItem"> | number
   position?: Prisma.IntWithAggregatesFilter<"BundleItem"> | number
 }
 
 export type BundleItemCreateInput = {
   id?: string
+  quantity?: number
   position?: number
   bundle: Prisma.BundleCreateNestedOneWithoutItemsInput
   course?: Prisma.CourseCreateNestedOneWithoutBundleItemsInput
   book?: Prisma.BookCreateNestedOneWithoutBundleItemsInput
+  product?: Prisma.ProductCreateNestedOneWithoutBundleItemsInput
 }
 
 export type BundleItemUncheckedCreateInput = {
@@ -285,15 +319,19 @@ export type BundleItemUncheckedCreateInput = {
   bundleId: string
   courseId?: string | null
   bookId?: string | null
+  productId?: string | null
+  quantity?: number
   position?: number
 }
 
 export type BundleItemUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
   position?: Prisma.IntFieldUpdateOperationsInput | number
   bundle?: Prisma.BundleUpdateOneRequiredWithoutItemsNestedInput
   course?: Prisma.CourseUpdateOneWithoutBundleItemsNestedInput
   book?: Prisma.BookUpdateOneWithoutBundleItemsNestedInput
+  product?: Prisma.ProductUpdateOneWithoutBundleItemsNestedInput
 }
 
 export type BundleItemUncheckedUpdateInput = {
@@ -301,6 +339,8 @@ export type BundleItemUncheckedUpdateInput = {
   bundleId?: Prisma.StringFieldUpdateOperationsInput | string
   courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
   position?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -309,11 +349,14 @@ export type BundleItemCreateManyInput = {
   bundleId: string
   courseId?: string | null
   bookId?: string | null
+  productId?: string | null
+  quantity?: number
   position?: number
 }
 
 export type BundleItemUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
   position?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -322,6 +365,8 @@ export type BundleItemUncheckedUpdateManyInput = {
   bundleId?: Prisma.StringFieldUpdateOperationsInput | string
   courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
   position?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -345,15 +390,23 @@ export type BundleItemBundleIdBookIdCompoundUniqueInput = {
   bookId: string
 }
 
+export type BundleItemBundleIdProductIdCompoundUniqueInput = {
+  bundleId: string
+  productId: string
+}
+
 export type BundleItemCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   bundleId?: Prisma.SortOrder
   courseId?: Prisma.SortOrder
   bookId?: Prisma.SortOrder
+  productId?: Prisma.SortOrder
+  quantity?: Prisma.SortOrder
   position?: Prisma.SortOrder
 }
 
 export type BundleItemAvgOrderByAggregateInput = {
+  quantity?: Prisma.SortOrder
   position?: Prisma.SortOrder
 }
 
@@ -362,6 +415,8 @@ export type BundleItemMaxOrderByAggregateInput = {
   bundleId?: Prisma.SortOrder
   courseId?: Prisma.SortOrder
   bookId?: Prisma.SortOrder
+  productId?: Prisma.SortOrder
+  quantity?: Prisma.SortOrder
   position?: Prisma.SortOrder
 }
 
@@ -370,10 +425,13 @@ export type BundleItemMinOrderByAggregateInput = {
   bundleId?: Prisma.SortOrder
   courseId?: Prisma.SortOrder
   bookId?: Prisma.SortOrder
+  productId?: Prisma.SortOrder
+  quantity?: Prisma.SortOrder
   position?: Prisma.SortOrder
 }
 
 export type BundleItemSumOrderByAggregateInput = {
+  quantity?: Prisma.SortOrder
   position?: Prisma.SortOrder
 }
 
@@ -461,6 +519,48 @@ export type BundleItemUncheckedUpdateManyWithoutBookNestedInput = {
   deleteMany?: Prisma.BundleItemScalarWhereInput | Prisma.BundleItemScalarWhereInput[]
 }
 
+export type BundleItemCreateNestedManyWithoutProductInput = {
+  create?: Prisma.XOR<Prisma.BundleItemCreateWithoutProductInput, Prisma.BundleItemUncheckedCreateWithoutProductInput> | Prisma.BundleItemCreateWithoutProductInput[] | Prisma.BundleItemUncheckedCreateWithoutProductInput[]
+  connectOrCreate?: Prisma.BundleItemCreateOrConnectWithoutProductInput | Prisma.BundleItemCreateOrConnectWithoutProductInput[]
+  createMany?: Prisma.BundleItemCreateManyProductInputEnvelope
+  connect?: Prisma.BundleItemWhereUniqueInput | Prisma.BundleItemWhereUniqueInput[]
+}
+
+export type BundleItemUncheckedCreateNestedManyWithoutProductInput = {
+  create?: Prisma.XOR<Prisma.BundleItemCreateWithoutProductInput, Prisma.BundleItemUncheckedCreateWithoutProductInput> | Prisma.BundleItemCreateWithoutProductInput[] | Prisma.BundleItemUncheckedCreateWithoutProductInput[]
+  connectOrCreate?: Prisma.BundleItemCreateOrConnectWithoutProductInput | Prisma.BundleItemCreateOrConnectWithoutProductInput[]
+  createMany?: Prisma.BundleItemCreateManyProductInputEnvelope
+  connect?: Prisma.BundleItemWhereUniqueInput | Prisma.BundleItemWhereUniqueInput[]
+}
+
+export type BundleItemUpdateManyWithoutProductNestedInput = {
+  create?: Prisma.XOR<Prisma.BundleItemCreateWithoutProductInput, Prisma.BundleItemUncheckedCreateWithoutProductInput> | Prisma.BundleItemCreateWithoutProductInput[] | Prisma.BundleItemUncheckedCreateWithoutProductInput[]
+  connectOrCreate?: Prisma.BundleItemCreateOrConnectWithoutProductInput | Prisma.BundleItemCreateOrConnectWithoutProductInput[]
+  upsert?: Prisma.BundleItemUpsertWithWhereUniqueWithoutProductInput | Prisma.BundleItemUpsertWithWhereUniqueWithoutProductInput[]
+  createMany?: Prisma.BundleItemCreateManyProductInputEnvelope
+  set?: Prisma.BundleItemWhereUniqueInput | Prisma.BundleItemWhereUniqueInput[]
+  disconnect?: Prisma.BundleItemWhereUniqueInput | Prisma.BundleItemWhereUniqueInput[]
+  delete?: Prisma.BundleItemWhereUniqueInput | Prisma.BundleItemWhereUniqueInput[]
+  connect?: Prisma.BundleItemWhereUniqueInput | Prisma.BundleItemWhereUniqueInput[]
+  update?: Prisma.BundleItemUpdateWithWhereUniqueWithoutProductInput | Prisma.BundleItemUpdateWithWhereUniqueWithoutProductInput[]
+  updateMany?: Prisma.BundleItemUpdateManyWithWhereWithoutProductInput | Prisma.BundleItemUpdateManyWithWhereWithoutProductInput[]
+  deleteMany?: Prisma.BundleItemScalarWhereInput | Prisma.BundleItemScalarWhereInput[]
+}
+
+export type BundleItemUncheckedUpdateManyWithoutProductNestedInput = {
+  create?: Prisma.XOR<Prisma.BundleItemCreateWithoutProductInput, Prisma.BundleItemUncheckedCreateWithoutProductInput> | Prisma.BundleItemCreateWithoutProductInput[] | Prisma.BundleItemUncheckedCreateWithoutProductInput[]
+  connectOrCreate?: Prisma.BundleItemCreateOrConnectWithoutProductInput | Prisma.BundleItemCreateOrConnectWithoutProductInput[]
+  upsert?: Prisma.BundleItemUpsertWithWhereUniqueWithoutProductInput | Prisma.BundleItemUpsertWithWhereUniqueWithoutProductInput[]
+  createMany?: Prisma.BundleItemCreateManyProductInputEnvelope
+  set?: Prisma.BundleItemWhereUniqueInput | Prisma.BundleItemWhereUniqueInput[]
+  disconnect?: Prisma.BundleItemWhereUniqueInput | Prisma.BundleItemWhereUniqueInput[]
+  delete?: Prisma.BundleItemWhereUniqueInput | Prisma.BundleItemWhereUniqueInput[]
+  connect?: Prisma.BundleItemWhereUniqueInput | Prisma.BundleItemWhereUniqueInput[]
+  update?: Prisma.BundleItemUpdateWithWhereUniqueWithoutProductInput | Prisma.BundleItemUpdateWithWhereUniqueWithoutProductInput[]
+  updateMany?: Prisma.BundleItemUpdateManyWithWhereWithoutProductInput | Prisma.BundleItemUpdateManyWithWhereWithoutProductInput[]
+  deleteMany?: Prisma.BundleItemScalarWhereInput | Prisma.BundleItemScalarWhereInput[]
+}
+
 export type BundleItemCreateNestedManyWithoutBundleInput = {
   create?: Prisma.XOR<Prisma.BundleItemCreateWithoutBundleInput, Prisma.BundleItemUncheckedCreateWithoutBundleInput> | Prisma.BundleItemCreateWithoutBundleInput[] | Prisma.BundleItemUncheckedCreateWithoutBundleInput[]
   connectOrCreate?: Prisma.BundleItemCreateOrConnectWithoutBundleInput | Prisma.BundleItemCreateOrConnectWithoutBundleInput[]
@@ -505,15 +605,19 @@ export type BundleItemUncheckedUpdateManyWithoutBundleNestedInput = {
 
 export type BundleItemCreateWithoutCourseInput = {
   id?: string
+  quantity?: number
   position?: number
   bundle: Prisma.BundleCreateNestedOneWithoutItemsInput
   book?: Prisma.BookCreateNestedOneWithoutBundleItemsInput
+  product?: Prisma.ProductCreateNestedOneWithoutBundleItemsInput
 }
 
 export type BundleItemUncheckedCreateWithoutCourseInput = {
   id?: string
   bundleId: string
   bookId?: string | null
+  productId?: string | null
+  quantity?: number
   position?: number
 }
 
@@ -551,20 +655,26 @@ export type BundleItemScalarWhereInput = {
   bundleId?: Prisma.StringFilter<"BundleItem"> | string
   courseId?: Prisma.StringNullableFilter<"BundleItem"> | string | null
   bookId?: Prisma.StringNullableFilter<"BundleItem"> | string | null
+  productId?: Prisma.StringNullableFilter<"BundleItem"> | string | null
+  quantity?: Prisma.IntFilter<"BundleItem"> | number
   position?: Prisma.IntFilter<"BundleItem"> | number
 }
 
 export type BundleItemCreateWithoutBookInput = {
   id?: string
+  quantity?: number
   position?: number
   bundle: Prisma.BundleCreateNestedOneWithoutItemsInput
   course?: Prisma.CourseCreateNestedOneWithoutBundleItemsInput
+  product?: Prisma.ProductCreateNestedOneWithoutBundleItemsInput
 }
 
 export type BundleItemUncheckedCreateWithoutBookInput = {
   id?: string
   bundleId: string
   courseId?: string | null
+  productId?: string | null
+  quantity?: number
   position?: number
 }
 
@@ -594,17 +704,65 @@ export type BundleItemUpdateManyWithWhereWithoutBookInput = {
   data: Prisma.XOR<Prisma.BundleItemUpdateManyMutationInput, Prisma.BundleItemUncheckedUpdateManyWithoutBookInput>
 }
 
+export type BundleItemCreateWithoutProductInput = {
+  id?: string
+  quantity?: number
+  position?: number
+  bundle: Prisma.BundleCreateNestedOneWithoutItemsInput
+  course?: Prisma.CourseCreateNestedOneWithoutBundleItemsInput
+  book?: Prisma.BookCreateNestedOneWithoutBundleItemsInput
+}
+
+export type BundleItemUncheckedCreateWithoutProductInput = {
+  id?: string
+  bundleId: string
+  courseId?: string | null
+  bookId?: string | null
+  quantity?: number
+  position?: number
+}
+
+export type BundleItemCreateOrConnectWithoutProductInput = {
+  where: Prisma.BundleItemWhereUniqueInput
+  create: Prisma.XOR<Prisma.BundleItemCreateWithoutProductInput, Prisma.BundleItemUncheckedCreateWithoutProductInput>
+}
+
+export type BundleItemCreateManyProductInputEnvelope = {
+  data: Prisma.BundleItemCreateManyProductInput | Prisma.BundleItemCreateManyProductInput[]
+  skipDuplicates?: boolean
+}
+
+export type BundleItemUpsertWithWhereUniqueWithoutProductInput = {
+  where: Prisma.BundleItemWhereUniqueInput
+  update: Prisma.XOR<Prisma.BundleItemUpdateWithoutProductInput, Prisma.BundleItemUncheckedUpdateWithoutProductInput>
+  create: Prisma.XOR<Prisma.BundleItemCreateWithoutProductInput, Prisma.BundleItemUncheckedCreateWithoutProductInput>
+}
+
+export type BundleItemUpdateWithWhereUniqueWithoutProductInput = {
+  where: Prisma.BundleItemWhereUniqueInput
+  data: Prisma.XOR<Prisma.BundleItemUpdateWithoutProductInput, Prisma.BundleItemUncheckedUpdateWithoutProductInput>
+}
+
+export type BundleItemUpdateManyWithWhereWithoutProductInput = {
+  where: Prisma.BundleItemScalarWhereInput
+  data: Prisma.XOR<Prisma.BundleItemUpdateManyMutationInput, Prisma.BundleItemUncheckedUpdateManyWithoutProductInput>
+}
+
 export type BundleItemCreateWithoutBundleInput = {
   id?: string
+  quantity?: number
   position?: number
   course?: Prisma.CourseCreateNestedOneWithoutBundleItemsInput
   book?: Prisma.BookCreateNestedOneWithoutBundleItemsInput
+  product?: Prisma.ProductCreateNestedOneWithoutBundleItemsInput
 }
 
 export type BundleItemUncheckedCreateWithoutBundleInput = {
   id?: string
   courseId?: string | null
   bookId?: string | null
+  productId?: string | null
+  quantity?: number
   position?: number
 }
 
@@ -638,20 +796,26 @@ export type BundleItemCreateManyCourseInput = {
   id?: string
   bundleId: string
   bookId?: string | null
+  productId?: string | null
+  quantity?: number
   position?: number
 }
 
 export type BundleItemUpdateWithoutCourseInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
   position?: Prisma.IntFieldUpdateOperationsInput | number
   bundle?: Prisma.BundleUpdateOneRequiredWithoutItemsNestedInput
   book?: Prisma.BookUpdateOneWithoutBundleItemsNestedInput
+  product?: Prisma.ProductUpdateOneWithoutBundleItemsNestedInput
 }
 
 export type BundleItemUncheckedUpdateWithoutCourseInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bundleId?: Prisma.StringFieldUpdateOperationsInput | string
   bookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
   position?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -659,6 +823,8 @@ export type BundleItemUncheckedUpdateManyWithoutCourseInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bundleId?: Prisma.StringFieldUpdateOperationsInput | string
   bookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
   position?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -666,20 +832,26 @@ export type BundleItemCreateManyBookInput = {
   id?: string
   bundleId: string
   courseId?: string | null
+  productId?: string | null
+  quantity?: number
   position?: number
 }
 
 export type BundleItemUpdateWithoutBookInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
   position?: Prisma.IntFieldUpdateOperationsInput | number
   bundle?: Prisma.BundleUpdateOneRequiredWithoutItemsNestedInput
   course?: Prisma.CourseUpdateOneWithoutBundleItemsNestedInput
+  product?: Prisma.ProductUpdateOneWithoutBundleItemsNestedInput
 }
 
 export type BundleItemUncheckedUpdateWithoutBookInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bundleId?: Prisma.StringFieldUpdateOperationsInput | string
   courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
   position?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -687,6 +859,44 @@ export type BundleItemUncheckedUpdateManyWithoutBookInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bundleId?: Prisma.StringFieldUpdateOperationsInput | string
   courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+}
+
+export type BundleItemCreateManyProductInput = {
+  id?: string
+  bundleId: string
+  courseId?: string | null
+  bookId?: string | null
+  quantity?: number
+  position?: number
+}
+
+export type BundleItemUpdateWithoutProductInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  bundle?: Prisma.BundleUpdateOneRequiredWithoutItemsNestedInput
+  course?: Prisma.CourseUpdateOneWithoutBundleItemsNestedInput
+  book?: Prisma.BookUpdateOneWithoutBundleItemsNestedInput
+}
+
+export type BundleItemUncheckedUpdateWithoutProductInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  bundleId?: Prisma.StringFieldUpdateOperationsInput | string
+  courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+}
+
+export type BundleItemUncheckedUpdateManyWithoutProductInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  bundleId?: Prisma.StringFieldUpdateOperationsInput | string
+  courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
   position?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -694,20 +904,26 @@ export type BundleItemCreateManyBundleInput = {
   id?: string
   courseId?: string | null
   bookId?: string | null
+  productId?: string | null
+  quantity?: number
   position?: number
 }
 
 export type BundleItemUpdateWithoutBundleInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
   position?: Prisma.IntFieldUpdateOperationsInput | number
   course?: Prisma.CourseUpdateOneWithoutBundleItemsNestedInput
   book?: Prisma.BookUpdateOneWithoutBundleItemsNestedInput
+  product?: Prisma.ProductUpdateOneWithoutBundleItemsNestedInput
 }
 
 export type BundleItemUncheckedUpdateWithoutBundleInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
   position?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -715,6 +931,8 @@ export type BundleItemUncheckedUpdateManyWithoutBundleInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
   position?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -725,10 +943,13 @@ export type BundleItemSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   bundleId?: boolean
   courseId?: boolean
   bookId?: boolean
+  productId?: boolean
+  quantity?: boolean
   position?: boolean
   bundle?: boolean | Prisma.BundleDefaultArgs<ExtArgs>
   course?: boolean | Prisma.BundleItem$courseArgs<ExtArgs>
   book?: boolean | Prisma.BundleItem$bookArgs<ExtArgs>
+  product?: boolean | Prisma.BundleItem$productArgs<ExtArgs>
 }, ExtArgs["result"]["bundleItem"]>
 
 export type BundleItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -736,10 +957,13 @@ export type BundleItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   bundleId?: boolean
   courseId?: boolean
   bookId?: boolean
+  productId?: boolean
+  quantity?: boolean
   position?: boolean
   bundle?: boolean | Prisma.BundleDefaultArgs<ExtArgs>
   course?: boolean | Prisma.BundleItem$courseArgs<ExtArgs>
   book?: boolean | Prisma.BundleItem$bookArgs<ExtArgs>
+  product?: boolean | Prisma.BundleItem$productArgs<ExtArgs>
 }, ExtArgs["result"]["bundleItem"]>
 
 export type BundleItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -747,10 +971,13 @@ export type BundleItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   bundleId?: boolean
   courseId?: boolean
   bookId?: boolean
+  productId?: boolean
+  quantity?: boolean
   position?: boolean
   bundle?: boolean | Prisma.BundleDefaultArgs<ExtArgs>
   course?: boolean | Prisma.BundleItem$courseArgs<ExtArgs>
   book?: boolean | Prisma.BundleItem$bookArgs<ExtArgs>
+  product?: boolean | Prisma.BundleItem$productArgs<ExtArgs>
 }, ExtArgs["result"]["bundleItem"]>
 
 export type BundleItemSelectScalar = {
@@ -758,24 +985,29 @@ export type BundleItemSelectScalar = {
   bundleId?: boolean
   courseId?: boolean
   bookId?: boolean
+  productId?: boolean
+  quantity?: boolean
   position?: boolean
 }
 
-export type BundleItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "bundleId" | "courseId" | "bookId" | "position", ExtArgs["result"]["bundleItem"]>
+export type BundleItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "bundleId" | "courseId" | "bookId" | "productId" | "quantity" | "position", ExtArgs["result"]["bundleItem"]>
 export type BundleItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   bundle?: boolean | Prisma.BundleDefaultArgs<ExtArgs>
   course?: boolean | Prisma.BundleItem$courseArgs<ExtArgs>
   book?: boolean | Prisma.BundleItem$bookArgs<ExtArgs>
+  product?: boolean | Prisma.BundleItem$productArgs<ExtArgs>
 }
 export type BundleItemIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   bundle?: boolean | Prisma.BundleDefaultArgs<ExtArgs>
   course?: boolean | Prisma.BundleItem$courseArgs<ExtArgs>
   book?: boolean | Prisma.BundleItem$bookArgs<ExtArgs>
+  product?: boolean | Prisma.BundleItem$productArgs<ExtArgs>
 }
 export type BundleItemIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   bundle?: boolean | Prisma.BundleDefaultArgs<ExtArgs>
   course?: boolean | Prisma.BundleItem$courseArgs<ExtArgs>
   book?: boolean | Prisma.BundleItem$bookArgs<ExtArgs>
+  product?: boolean | Prisma.BundleItem$productArgs<ExtArgs>
 }
 
 export type $BundleItemPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -784,12 +1016,18 @@ export type $BundleItemPayload<ExtArgs extends runtime.Types.Extensions.Internal
     bundle: Prisma.$BundlePayload<ExtArgs>
     course: Prisma.$CoursePayload<ExtArgs> | null
     book: Prisma.$BookPayload<ExtArgs> | null
+    product: Prisma.$ProductPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     bundleId: string
     courseId: string | null
     bookId: string | null
+    productId: string | null
+    /**
+     * Units of the product in the combo (courses and e-books are always 1).
+     */
+    quantity: number
     position: number
   }, ExtArgs["result"]["bundleItem"]>
   composites: {}
@@ -1188,6 +1426,7 @@ export interface Prisma__BundleItemClient<T, Null = never, ExtArgs extends runti
   bundle<T extends Prisma.BundleDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BundleDefaultArgs<ExtArgs>>): Prisma.Prisma__BundleClient<runtime.Types.Result.GetResult<Prisma.$BundlePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   course<T extends Prisma.BundleItem$courseArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BundleItem$courseArgs<ExtArgs>>): Prisma.Prisma__CourseClient<runtime.Types.Result.GetResult<Prisma.$CoursePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   book<T extends Prisma.BundleItem$bookArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BundleItem$bookArgs<ExtArgs>>): Prisma.Prisma__BookClient<runtime.Types.Result.GetResult<Prisma.$BookPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  product<T extends Prisma.BundleItem$productArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BundleItem$productArgs<ExtArgs>>): Prisma.Prisma__ProductClient<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1221,6 +1460,8 @@ export interface BundleItemFieldRefs {
   readonly bundleId: Prisma.FieldRef<"BundleItem", 'String'>
   readonly courseId: Prisma.FieldRef<"BundleItem", 'String'>
   readonly bookId: Prisma.FieldRef<"BundleItem", 'String'>
+  readonly productId: Prisma.FieldRef<"BundleItem", 'String'>
+  readonly quantity: Prisma.FieldRef<"BundleItem", 'Int'>
   readonly position: Prisma.FieldRef<"BundleItem", 'Int'>
 }
     
@@ -1653,6 +1894,25 @@ export type BundleItem$bookArgs<ExtArgs extends runtime.Types.Extensions.Interna
    */
   include?: Prisma.BookInclude<ExtArgs> | null
   where?: Prisma.BookWhereInput
+}
+
+/**
+ * BundleItem.product
+ */
+export type BundleItem$productArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Product
+   */
+  select?: Prisma.ProductSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Product
+   */
+  omit?: Prisma.ProductOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductInclude<ExtArgs> | null
+  where?: Prisma.ProductWhereInput
 }
 
 /**

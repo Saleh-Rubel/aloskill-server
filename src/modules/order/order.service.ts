@@ -2484,6 +2484,8 @@ const adminUpdateOrderStatus = async (req: Request) => {
           status: true,
           paymentMethod: true,
           totalAmount: true,
+          userId: true,
+          financeSettledAt: true,
           deliveryCourierName: true,
           deliveryTrackingNumber: true,
           orderItems: {
@@ -2540,6 +2542,28 @@ const adminUpdateOrderStatus = async (req: Request) => {
             where: { ...physical, status: { not: OrderItemStatus.REFUNDED } },
             data: { status: OrderItemStatus.DELIVERED, deliveredAt: now },
           });
+          // Cash on delivery: the cash is collected now, so record the payment
+          // and credit instructors and sellers (holding period starts today).
+          // Online orders were settled when the payment was verified.
+          if (
+            order.paymentMethod === PaymentMethod.CASH_ON_DELIVERY &&
+            !order.financeSettledAt &&
+            !order.totalAmount.isZero()
+          ) {
+            const payment = await tx.paymentTransaction.create({
+              data: {
+                userId: order.userId,
+                orderId,
+                amount: order.totalAmount,
+                currency: 'BDT',
+                provider: PaymentProviders.CASH_ON_DELIVERY,
+                paymentMethod: PaymentMethod.CASH_ON_DELIVERY,
+                status: 'SUCCEEDED',
+                type: 'PURCHASE',
+              },
+            });
+            await settleVerifiedOrder(tx, orderId, payment.id, now);
+          }
         } else if (next === 'CONFIRMED' || next === 'PROCESSING') {
           // Stepping back from Shipped to fix a wrong click.
           await tx.orderItem.updateMany({

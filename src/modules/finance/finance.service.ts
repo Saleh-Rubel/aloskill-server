@@ -119,6 +119,31 @@ export async function actor(tx: Tx, req: Request, admin = false) {
     {throw new ForbiddenError("Approved instructor required.");}
   return u;
 }
+/**
+ * Someone who earns from sales: an approved instructor, or an approved seller
+ * whose shop is not suspended (a suspended shop cannot request payouts).
+ */
+export async function earner(tx: Tx, req: Request) {
+  const u = await tx.user.findUnique({
+    where: { email: req.user.email },
+    include: { assignedRole: true, instructorProfile: true, sellerProfile: true },
+  });
+  if (!u || u.deletedAt || u.status !== "ACTIVE")
+    {throw new ForbiddenError("Active account required.");}
+  const roles = u.assignedRole.map((r) => r.role);
+  const instructor =
+    roles.includes("INSTRUCTOR") &&
+    u.instructorProfile &&
+    !u.instructorProfile.deletedAt &&
+    u.instructorProfile.status === "APPROVED";
+  const seller =
+    roles.includes("SELLER") &&
+    u.sellerProfile?.status === "APPROVED" &&
+    !u.sellerProfile.suspendedAt;
+  if (!instructor && !seller)
+    {throw new ForbiddenError("An approved instructor or seller account is required.");}
+  return u;
+}
 export async function lockInstructor(tx: Tx, userId: string) {
   await tx.$queryRaw`SELECT id FROM users WHERE id = ${userId} FOR UPDATE`;
 }
@@ -133,7 +158,7 @@ export async function resolveCommission(
     type === "product"
       ? await tx.product.findUniqueOrThrow({
           where: { id },
-          include: { owner: { include: { instructorProfile: true } } },
+          include: { owner: { include: { instructorProfile: true } }, sellerProfile: true },
         })
       : type === "book"
       ? await tx.book.findUniqueOrThrow({
@@ -144,10 +169,16 @@ export async function resolveCommission(
           where: { id },
           include: { createdBy: true },
         });
-  const profile =
-    "owner" in product ? product.owner.instructorProfile : product.createdBy;
+  // A seller's product earns for the seller (their own commission override),
+  // even if the same person is also an instructor.
+  const seller = "sellerProfile" in product ? product.sellerProfile : null;
+  const profile = seller
+    ? null
+    : "owner" in product ? product.owner.instructorProfile : product.createdBy;
   const override =
-    type === "product"
+    seller
+      ? seller.productCommissionRate
+      : type === "product"
       ? profile?.productCommissionRate
       : type === "book"
       ? profile?.bookCommissionRate
@@ -161,13 +192,18 @@ export async function resolveCommission(
   return {
     product,
     profile,
+    seller,
+    /** User credited with the sale; null = Aloskill's own item. */
+    earnerId: seller ? seller.userId : (profile?.userId ?? null),
+    /** Owner key used for coupon funding (see seller.logic ownerKey). */
+    ownerKey: seller ? `seller:${seller.id}` : profile ? `instructor:${profile.id}` : null,
     settings,
     commissionRate: product.commissionRate ?? override ?? global,
     source:
       product.commissionRate !== null
         ? "PRODUCT"
         : override !== null && override !== undefined
-          ? "INSTRUCTOR"
+          ? seller ? "SELLER" : "INSTRUCTOR"
           : "GLOBAL",
   };
 }
@@ -200,7 +236,7 @@ export async function settleVerifiedOrder(
     where: { id: orderId },
     include: {
       orderItems: { orderBy: { id: "asc" } },
-      coupon: { select: { instructorId: true } },
+      coupon: { select: { instructorId: true, sellerId: true } },
     },
   });
   if (order.financeSettledAt) {return;}
@@ -243,15 +279,22 @@ export async function settleVerifiedOrder(
     }),
   );
   const users = [
-    ...new Set(resolved.flatMap((r) => (r.profile ? [r.profile.userId] : []))),
+    ...new Set(resolved.flatMap((r) => (r.earnerId ? [r.earnerId] : []))),
   ].sort();
+  const couponOwner = order.coupon
+    ? order.coupon.instructorId
+      ? `instructor:${order.coupon.instructorId}`
+      : order.coupon.sellerId
+        ? `seller:${order.coupon.sellerId}`
+        : null
+    : null;
   for (const userId of users) {await lockInstructor(tx, userId);}
   for (let i = 0; i < order.orderItems.length; i++) {
     const item = order.orderItems[i],
       r = resolved[i];
-    const commissionRate = r.profile ? r.commissionRate : D(100);
+    const commissionRate = r.earnerId ? r.commissionRate : D(100);
     const feeType =
-      item.courseId && r.profile ? settings.coursePlatformFeeType : "NONE";
+      item.courseId && r.earnerId ? settings.coursePlatformFeeType : "NONE";
     const feeValue =
       feeType === "NONE" ? D(0) : settings.coursePlatformFeeValue;
     const couponDiscount = couponDiscounts[i];
@@ -267,9 +310,7 @@ export async function settleVerifiedOrder(
     const funded = applyCouponFunding(
       split,
       couponDiscount,
-      order.coupon?.instructorId && r.profile?.id === order.coupon.instructorId
-        ? "INSTRUCTOR"
-        : "PLATFORM",
+      couponOwner && r.ownerKey === couponOwner ? "INSTRUCTOR" : "PLATFORM",
     );
     await tx.financialEntry.create({
       data: {
@@ -277,7 +318,7 @@ export async function settleVerifiedOrder(
         orderId,
         orderItemId: item.id,
         paymentId,
-        instructorId: r.profile?.userId ?? null,
+        instructorId: r.earnerId,
         productId: (item.courseId ?? item.bookId ?? item.productId)!,
         productType: item.productId ? "PRODUCT" : item.courseId ? "COURSE" : "BOOK",
         productTitle: r.product.title,
@@ -287,7 +328,7 @@ export async function settleVerifiedOrder(
         discountAmount: money(lines[i] - nets[i] + couponDiscount),
         netSaleAmount: money(nets[i]),
         commissionRate,
-        commissionSource: r.profile ? r.source : "PLATFORM_OWNED",
+        commissionSource: r.earnerId ? r.source : "PLATFORM_OWNED",
         commissionAmount: money(split.commissionAmount),
         platformFeeType: feeType,
         platformFeeValue: feeValue,
@@ -302,7 +343,7 @@ export async function settleVerifiedOrder(
         createdAt: paidAt,
         note:
           couponDiscount > 0n
-            ? `Coupon ${order.couponCode ?? ""} discount ${money(couponDiscount)} paid by ${order.coupon?.instructorId && r.profile?.id === order.coupon.instructorId ? "instructor" : "platform"}; commission on pre-coupon price; shipping excluded.`
+            ? `Coupon ${order.couponCode ?? ""} discount ${money(couponDiscount)} paid by ${couponOwner && r.ownerKey === couponOwner ? (r.seller ? "seller" : "instructor") : "platform"}; commission on pre-coupon price; shipping excluded.`
             : "Line price is the stored checkout total after product discounts. Additional order discount allocated proportionally; shipping excluded.",
       },
     });
@@ -483,6 +524,7 @@ async function listPayouts(tx: Tx, req: Request, instructorId?: string) {
           select: {
             email: true,
             instructorProfile: { select: { displayName: true } },
+            sellerProfile: { select: { shopName: true, contactName: true } },
           },
         },
         amount: true,
@@ -521,25 +563,28 @@ const write = <T>(work: (tx: Tx) => Promise<T>) =>
     (prisma) => prisma.$transaction(work, { timeout: 20000 }),
     "Finance write",
   ).catch(businessError);
+/** Admin for admin routes; otherwise the instructor or seller who earns. */
+const who = (tx: Tx, req: Request, admin: boolean) =>
+  admin ? actor(tx, req, true) : earner(tx, req);
 const myOverview = (req: Request) =>
   read(async (tx) => {
-    const u = await actor(tx, req);
+    const u = await earner(tx, req);
     await releaseMaturedEarnings(tx);
     return balances(tx, u.id);
   });
 const transactions = (req: Request, admin = false) =>
   read(async (tx) => {
-    const u = await actor(tx, req, admin);
+    const u = await who(tx, req, admin);
     return listEntries(tx, req, admin ? undefined : u.id);
   });
 const payouts = (req: Request, admin = false) =>
   read(async (tx) => {
-    const u = await actor(tx, req, admin);
+    const u = await who(tx, req, admin);
     return listPayouts(tx, req, admin ? undefined : u.id);
   });
 const methods = (req: Request) =>
   read(async (tx) => {
-    const u = await actor(tx, req);
+    const u = await earner(tx, req);
     return (
       await tx.payoutMethod.findMany({
         where: { instructorId: u.id, encryptedAccount: { not: null } },
@@ -549,7 +594,7 @@ const methods = (req: Request) =>
   });
 const saveMethod = (req: Request) =>
   write(async (tx) => {
-    const u = await actor(tx, req);
+    const u = await earner(tx, req);
     await lockInstructor(tx, u.id);
     const b = req.body;
     if (!["BANK_TRANSFER", "BKASH", "NAGAD"].includes(b.method))
@@ -604,7 +649,7 @@ const saveMethod = (req: Request) =>
   });
 const requestPayout = (req: Request) =>
   write(async (tx) => {
-    const u = await actor(tx, req);
+    const u = await earner(tx, req);
     await lockInstructor(tx, u.id);
     await releaseMaturedEarnings(tx);
     const requestKey = text(req.body.requestKey, 80);
@@ -710,7 +755,7 @@ const requestPayout = (req: Request) =>
   });
 const payoutDetail = (req: Request, admin = false) =>
   read(async (tx) => {
-    const u = await actor(tx, req, admin);
+    const u = await who(tx, req, admin);
     const p = await tx.payout.findFirst({
       where: {
         id: String(req.params.id),
@@ -722,6 +767,7 @@ const payoutDetail = (req: Request, admin = false) =>
           select: {
             email: true,
             instructorProfile: { select: { displayName: true } },
+            sellerProfile: { select: { shopName: true, contactName: true } },
           },
         },
       },
@@ -737,7 +783,7 @@ const payoutDetail = (req: Request, admin = false) =>
   });
 const updatePayout = (req: Request, admin = true) =>
   write(async (tx) => {
-    const u = await actor(tx, req, admin);
+    const u = await who(tx, req, admin);
     const id = String(req.params.id),
       initial = await tx.payout.findUnique({ where: { id } });
     if (!initial?.workflowStatus) {fail("Payout not found.");}

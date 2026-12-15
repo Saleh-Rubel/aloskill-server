@@ -4,6 +4,7 @@ import { type Request } from 'express';
 import { effectiveCoursePrice } from '../order/checkout.pricing.js';
 import { executeDbOperation } from '../../config/database.js';
 import { BookStatus, CourseStatus } from '../../generated/browser.js';
+import { sellableProductWhere } from '../seller/seller.logic.js';
 
 const getCartItems = async (req: Request) => {
   const data = req.body as { products?: { productId: string }[]; courses?: string[]; books?: { bookId: string; format: string }[] };
@@ -16,8 +17,7 @@ const getCartItems = async (req: Request) => {
 
   if (data.products?.length) {
     const products = await executeDbOperation(db => db.product.findMany({
-      where: { id: { in: data.products!.map(p => p.productId) }, status: "APPROVED", approvedPrice: { not: null },
-        owner: { deletedAt: null, status: "ACTIVE", instructorProfile: { deletedAt: null, status: "APPROVED" } } },
+      where: { AND: [{ id: { in: data.products!.map(p => p.productId) } }, sellableProductWhere()] },
       select: { id: true, title: true, imageUrls: true, category: true, weight: true, stock: true, approvedPrice: true },
     }));
     responseData.products = products.map(({ imageUrls, approvedPrice, ...product }) => ({ ...product, thumbnailUrl: imageUrls[0], approvedPrice: Number(approvedPrice) }));

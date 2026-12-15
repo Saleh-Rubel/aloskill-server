@@ -31,6 +31,7 @@ export type ProductAvgAggregateOutputType = {
   approvedPrice: runtime.Decimal | null
   weight: number | null
   stock: number | null
+  mrp: runtime.Decimal | null
   commissionRate: runtime.Decimal | null
 }
 
@@ -39,6 +40,7 @@ export type ProductSumAggregateOutputType = {
   approvedPrice: runtime.Decimal | null
   weight: number | null
   stock: number | null
+  mrp: runtime.Decimal | null
   commissionRate: runtime.Decimal | null
 }
 
@@ -46,6 +48,7 @@ export type ProductMinAggregateOutputType = {
   id: string | null
   ownerId: string | null
   makerProfileId: string | null
+  sellerProfileId: string | null
   title: string | null
   description: string | null
   category: string | null
@@ -53,6 +56,12 @@ export type ProductMinAggregateOutputType = {
   approvedPrice: runtime.Decimal | null
   weight: number | null
   stock: number | null
+  mrp: runtime.Decimal | null
+  bookAuthor: string | null
+  bookPublisher: string | null
+  isbn: string | null
+  pendingChangesAt: Date | null
+  changesReviewNote: string | null
   status: $Enums.ProductStatus | null
   reviewNote: string | null
   commissionRate: runtime.Decimal | null
@@ -68,6 +77,7 @@ export type ProductMaxAggregateOutputType = {
   id: string | null
   ownerId: string | null
   makerProfileId: string | null
+  sellerProfileId: string | null
   title: string | null
   description: string | null
   category: string | null
@@ -75,6 +85,12 @@ export type ProductMaxAggregateOutputType = {
   approvedPrice: runtime.Decimal | null
   weight: number | null
   stock: number | null
+  mrp: runtime.Decimal | null
+  bookAuthor: string | null
+  bookPublisher: string | null
+  isbn: string | null
+  pendingChangesAt: Date | null
+  changesReviewNote: string | null
   status: $Enums.ProductStatus | null
   reviewNote: string | null
   commissionRate: runtime.Decimal | null
@@ -90,6 +106,7 @@ export type ProductCountAggregateOutputType = {
   id: number
   ownerId: number
   makerProfileId: number
+  sellerProfileId: number
   title: number
   description: number
   category: number
@@ -98,6 +115,13 @@ export type ProductCountAggregateOutputType = {
   approvedPrice: number
   weight: number
   stock: number
+  mrp: number
+  bookAuthor: number
+  bookPublisher: number
+  isbn: number
+  pendingChanges: number
+  pendingChangesAt: number
+  changesReviewNote: number
   status: number
   reviewNote: number
   commissionRate: number
@@ -116,6 +140,7 @@ export type ProductAvgAggregateInputType = {
   approvedPrice?: true
   weight?: true
   stock?: true
+  mrp?: true
   commissionRate?: true
 }
 
@@ -124,6 +149,7 @@ export type ProductSumAggregateInputType = {
   approvedPrice?: true
   weight?: true
   stock?: true
+  mrp?: true
   commissionRate?: true
 }
 
@@ -131,6 +157,7 @@ export type ProductMinAggregateInputType = {
   id?: true
   ownerId?: true
   makerProfileId?: true
+  sellerProfileId?: true
   title?: true
   description?: true
   category?: true
@@ -138,6 +165,12 @@ export type ProductMinAggregateInputType = {
   approvedPrice?: true
   weight?: true
   stock?: true
+  mrp?: true
+  bookAuthor?: true
+  bookPublisher?: true
+  isbn?: true
+  pendingChangesAt?: true
+  changesReviewNote?: true
   status?: true
   reviewNote?: true
   commissionRate?: true
@@ -153,6 +186,7 @@ export type ProductMaxAggregateInputType = {
   id?: true
   ownerId?: true
   makerProfileId?: true
+  sellerProfileId?: true
   title?: true
   description?: true
   category?: true
@@ -160,6 +194,12 @@ export type ProductMaxAggregateInputType = {
   approvedPrice?: true
   weight?: true
   stock?: true
+  mrp?: true
+  bookAuthor?: true
+  bookPublisher?: true
+  isbn?: true
+  pendingChangesAt?: true
+  changesReviewNote?: true
   status?: true
   reviewNote?: true
   commissionRate?: true
@@ -175,6 +215,7 @@ export type ProductCountAggregateInputType = {
   id?: true
   ownerId?: true
   makerProfileId?: true
+  sellerProfileId?: true
   title?: true
   description?: true
   category?: true
@@ -183,6 +224,13 @@ export type ProductCountAggregateInputType = {
   approvedPrice?: true
   weight?: true
   stock?: true
+  mrp?: true
+  bookAuthor?: true
+  bookPublisher?: true
+  isbn?: true
+  pendingChanges?: true
+  pendingChangesAt?: true
+  changesReviewNote?: true
   status?: true
   reviewNote?: true
   commissionRate?: true
@@ -285,6 +333,7 @@ export type ProductGroupByOutputType = {
   id: string
   ownerId: string
   makerProfileId: string | null
+  sellerProfileId: string | null
   title: string
   description: string
   category: string
@@ -293,6 +342,13 @@ export type ProductGroupByOutputType = {
   approvedPrice: runtime.Decimal | null
   weight: number
   stock: number
+  mrp: runtime.Decimal | null
+  bookAuthor: string | null
+  bookPublisher: string | null
+  isbn: string | null
+  pendingChanges: runtime.JsonValue | null
+  pendingChangesAt: Date | null
+  changesReviewNote: string | null
   status: $Enums.ProductStatus
   reviewNote: string | null
   commissionRate: runtime.Decimal | null
@@ -331,6 +387,7 @@ export type ProductWhereInput = {
   id?: Prisma.StringFilter<"Product"> | string
   ownerId?: Prisma.StringFilter<"Product"> | string
   makerProfileId?: Prisma.StringNullableFilter<"Product"> | string | null
+  sellerProfileId?: Prisma.StringNullableFilter<"Product"> | string | null
   title?: Prisma.StringFilter<"Product"> | string
   description?: Prisma.StringFilter<"Product"> | string
   category?: Prisma.StringFilter<"Product"> | string
@@ -339,6 +396,13 @@ export type ProductWhereInput = {
   approvedPrice?: Prisma.DecimalNullableFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weight?: Prisma.IntFilter<"Product"> | number
   stock?: Prisma.IntFilter<"Product"> | number
+  mrp?: Prisma.DecimalNullableFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: Prisma.StringNullableFilter<"Product"> | string | null
+  bookPublisher?: Prisma.StringNullableFilter<"Product"> | string | null
+  isbn?: Prisma.StringNullableFilter<"Product"> | string | null
+  pendingChanges?: Prisma.JsonNullableFilter<"Product">
+  pendingChangesAt?: Prisma.DateTimeNullableFilter<"Product"> | Date | string | null
+  changesReviewNote?: Prisma.StringNullableFilter<"Product"> | string | null
   status?: Prisma.EnumProductStatusFilter<"Product"> | $Enums.ProductStatus
   reviewNote?: Prisma.StringNullableFilter<"Product"> | string | null
   commissionRate?: Prisma.DecimalNullableFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -350,14 +414,17 @@ export type ProductWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   owner?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   makerProfile?: Prisma.XOR<Prisma.InstructorProfileNullableScalarRelationFilter, Prisma.InstructorProfileWhereInput> | null
+  sellerProfile?: Prisma.XOR<Prisma.SellerProfileNullableScalarRelationFilter, Prisma.SellerProfileWhereInput> | null
   receipts?: Prisma.ProductReceiptListRelationFilter
   orderItems?: Prisma.OrderItemListRelationFilter
+  bundleItems?: Prisma.BundleItemListRelationFilter
 }
 
 export type ProductOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
   makerProfileId?: Prisma.SortOrderInput | Prisma.SortOrder
+  sellerProfileId?: Prisma.SortOrderInput | Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   category?: Prisma.SortOrder
@@ -366,6 +433,13 @@ export type ProductOrderByWithRelationInput = {
   approvedPrice?: Prisma.SortOrderInput | Prisma.SortOrder
   weight?: Prisma.SortOrder
   stock?: Prisma.SortOrder
+  mrp?: Prisma.SortOrderInput | Prisma.SortOrder
+  bookAuthor?: Prisma.SortOrderInput | Prisma.SortOrder
+  bookPublisher?: Prisma.SortOrderInput | Prisma.SortOrder
+  isbn?: Prisma.SortOrderInput | Prisma.SortOrder
+  pendingChanges?: Prisma.SortOrderInput | Prisma.SortOrder
+  pendingChangesAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  changesReviewNote?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   reviewNote?: Prisma.SortOrderInput | Prisma.SortOrder
   commissionRate?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -377,8 +451,10 @@ export type ProductOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   owner?: Prisma.UserOrderByWithRelationInput
   makerProfile?: Prisma.InstructorProfileOrderByWithRelationInput
+  sellerProfile?: Prisma.SellerProfileOrderByWithRelationInput
   receipts?: Prisma.ProductReceiptOrderByRelationAggregateInput
   orderItems?: Prisma.OrderItemOrderByRelationAggregateInput
+  bundleItems?: Prisma.BundleItemOrderByRelationAggregateInput
 }
 
 export type ProductWhereUniqueInput = Prisma.AtLeast<{
@@ -388,6 +464,7 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ProductWhereInput | Prisma.ProductWhereInput[]
   ownerId?: Prisma.StringFilter<"Product"> | string
   makerProfileId?: Prisma.StringNullableFilter<"Product"> | string | null
+  sellerProfileId?: Prisma.StringNullableFilter<"Product"> | string | null
   title?: Prisma.StringFilter<"Product"> | string
   description?: Prisma.StringFilter<"Product"> | string
   category?: Prisma.StringFilter<"Product"> | string
@@ -396,6 +473,13 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   approvedPrice?: Prisma.DecimalNullableFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weight?: Prisma.IntFilter<"Product"> | number
   stock?: Prisma.IntFilter<"Product"> | number
+  mrp?: Prisma.DecimalNullableFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: Prisma.StringNullableFilter<"Product"> | string | null
+  bookPublisher?: Prisma.StringNullableFilter<"Product"> | string | null
+  isbn?: Prisma.StringNullableFilter<"Product"> | string | null
+  pendingChanges?: Prisma.JsonNullableFilter<"Product">
+  pendingChangesAt?: Prisma.DateTimeNullableFilter<"Product"> | Date | string | null
+  changesReviewNote?: Prisma.StringNullableFilter<"Product"> | string | null
   status?: Prisma.EnumProductStatusFilter<"Product"> | $Enums.ProductStatus
   reviewNote?: Prisma.StringNullableFilter<"Product"> | string | null
   commissionRate?: Prisma.DecimalNullableFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -407,14 +491,17 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   owner?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   makerProfile?: Prisma.XOR<Prisma.InstructorProfileNullableScalarRelationFilter, Prisma.InstructorProfileWhereInput> | null
+  sellerProfile?: Prisma.XOR<Prisma.SellerProfileNullableScalarRelationFilter, Prisma.SellerProfileWhereInput> | null
   receipts?: Prisma.ProductReceiptListRelationFilter
   orderItems?: Prisma.OrderItemListRelationFilter
+  bundleItems?: Prisma.BundleItemListRelationFilter
 }, "id">
 
 export type ProductOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
   makerProfileId?: Prisma.SortOrderInput | Prisma.SortOrder
+  sellerProfileId?: Prisma.SortOrderInput | Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   category?: Prisma.SortOrder
@@ -423,6 +510,13 @@ export type ProductOrderByWithAggregationInput = {
   approvedPrice?: Prisma.SortOrderInput | Prisma.SortOrder
   weight?: Prisma.SortOrder
   stock?: Prisma.SortOrder
+  mrp?: Prisma.SortOrderInput | Prisma.SortOrder
+  bookAuthor?: Prisma.SortOrderInput | Prisma.SortOrder
+  bookPublisher?: Prisma.SortOrderInput | Prisma.SortOrder
+  isbn?: Prisma.SortOrderInput | Prisma.SortOrder
+  pendingChanges?: Prisma.SortOrderInput | Prisma.SortOrder
+  pendingChangesAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  changesReviewNote?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   reviewNote?: Prisma.SortOrderInput | Prisma.SortOrder
   commissionRate?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -446,6 +540,7 @@ export type ProductScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Product"> | string
   ownerId?: Prisma.StringWithAggregatesFilter<"Product"> | string
   makerProfileId?: Prisma.StringNullableWithAggregatesFilter<"Product"> | string | null
+  sellerProfileId?: Prisma.StringNullableWithAggregatesFilter<"Product"> | string | null
   title?: Prisma.StringWithAggregatesFilter<"Product"> | string
   description?: Prisma.StringWithAggregatesFilter<"Product"> | string
   category?: Prisma.StringWithAggregatesFilter<"Product"> | string
@@ -454,6 +549,13 @@ export type ProductScalarWhereWithAggregatesInput = {
   approvedPrice?: Prisma.DecimalNullableWithAggregatesFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weight?: Prisma.IntWithAggregatesFilter<"Product"> | number
   stock?: Prisma.IntWithAggregatesFilter<"Product"> | number
+  mrp?: Prisma.DecimalNullableWithAggregatesFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: Prisma.StringNullableWithAggregatesFilter<"Product"> | string | null
+  bookPublisher?: Prisma.StringNullableWithAggregatesFilter<"Product"> | string | null
+  isbn?: Prisma.StringNullableWithAggregatesFilter<"Product"> | string | null
+  pendingChanges?: Prisma.JsonNullableWithAggregatesFilter<"Product">
+  pendingChangesAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Product"> | Date | string | null
+  changesReviewNote?: Prisma.StringNullableWithAggregatesFilter<"Product"> | string | null
   status?: Prisma.EnumProductStatusWithAggregatesFilter<"Product"> | $Enums.ProductStatus
   reviewNote?: Prisma.StringNullableWithAggregatesFilter<"Product"> | string | null
   commissionRate?: Prisma.DecimalNullableWithAggregatesFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -475,6 +577,13 @@ export type ProductCreateInput = {
   approvedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weight: number
   stock?: number
+  mrp?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: string | null
+  bookPublisher?: string | null
+  isbn?: string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Date | string | null
+  changesReviewNote?: string | null
   status?: $Enums.ProductStatus
   reviewNote?: string | null
   commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -486,14 +595,17 @@ export type ProductCreateInput = {
   updatedAt?: Date | string
   owner: Prisma.UserCreateNestedOneWithoutProductsInput
   makerProfile?: Prisma.InstructorProfileCreateNestedOneWithoutMadeProductsInput
+  sellerProfile?: Prisma.SellerProfileCreateNestedOneWithoutProductsInput
   receipts?: Prisma.ProductReceiptCreateNestedManyWithoutProductInput
   orderItems?: Prisma.OrderItemCreateNestedManyWithoutProductInput
+  bundleItems?: Prisma.BundleItemCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateInput = {
   id?: string
   ownerId: string
   makerProfileId?: string | null
+  sellerProfileId?: string | null
   title: string
   description: string
   category: string
@@ -502,6 +614,13 @@ export type ProductUncheckedCreateInput = {
   approvedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weight: number
   stock?: number
+  mrp?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: string | null
+  bookPublisher?: string | null
+  isbn?: string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Date | string | null
+  changesReviewNote?: string | null
   status?: $Enums.ProductStatus
   reviewNote?: string | null
   commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -513,6 +632,7 @@ export type ProductUncheckedCreateInput = {
   updatedAt?: Date | string
   receipts?: Prisma.ProductReceiptUncheckedCreateNestedManyWithoutProductInput
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
+  bundleItems?: Prisma.BundleItemUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductUpdateInput = {
@@ -525,6 +645,13 @@ export type ProductUpdateInput = {
   approvedPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weight?: Prisma.IntFieldUpdateOperationsInput | number
   stock?: Prisma.IntFieldUpdateOperationsInput | number
+  mrp?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookPublisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  changesReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -536,14 +663,17 @@ export type ProductUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutProductsNestedInput
   makerProfile?: Prisma.InstructorProfileUpdateOneWithoutMadeProductsNestedInput
+  sellerProfile?: Prisma.SellerProfileUpdateOneWithoutProductsNestedInput
   receipts?: Prisma.ProductReceiptUpdateManyWithoutProductNestedInput
   orderItems?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
+  bundleItems?: Prisma.BundleItemUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
   makerProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sellerProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
@@ -552,6 +682,13 @@ export type ProductUncheckedUpdateInput = {
   approvedPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weight?: Prisma.IntFieldUpdateOperationsInput | number
   stock?: Prisma.IntFieldUpdateOperationsInput | number
+  mrp?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookPublisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  changesReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -563,12 +700,14 @@ export type ProductUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   receipts?: Prisma.ProductReceiptUncheckedUpdateManyWithoutProductNestedInput
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
+  bundleItems?: Prisma.BundleItemUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateManyInput = {
   id?: string
   ownerId: string
   makerProfileId?: string | null
+  sellerProfileId?: string | null
   title: string
   description: string
   category: string
@@ -577,6 +716,13 @@ export type ProductCreateManyInput = {
   approvedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weight: number
   stock?: number
+  mrp?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: string | null
+  bookPublisher?: string | null
+  isbn?: string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Date | string | null
+  changesReviewNote?: string | null
   status?: $Enums.ProductStatus
   reviewNote?: string | null
   commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -598,6 +744,13 @@ export type ProductUpdateManyMutationInput = {
   approvedPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weight?: Prisma.IntFieldUpdateOperationsInput | number
   stock?: Prisma.IntFieldUpdateOperationsInput | number
+  mrp?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookPublisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  changesReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -613,6 +766,7 @@ export type ProductUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
   makerProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sellerProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
@@ -621,6 +775,13 @@ export type ProductUncheckedUpdateManyInput = {
   approvedPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weight?: Prisma.IntFieldUpdateOperationsInput | number
   stock?: Prisma.IntFieldUpdateOperationsInput | number
+  mrp?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookPublisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  changesReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -651,6 +812,7 @@ export type ProductCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
   makerProfileId?: Prisma.SortOrder
+  sellerProfileId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   category?: Prisma.SortOrder
@@ -659,6 +821,13 @@ export type ProductCountOrderByAggregateInput = {
   approvedPrice?: Prisma.SortOrder
   weight?: Prisma.SortOrder
   stock?: Prisma.SortOrder
+  mrp?: Prisma.SortOrder
+  bookAuthor?: Prisma.SortOrder
+  bookPublisher?: Prisma.SortOrder
+  isbn?: Prisma.SortOrder
+  pendingChanges?: Prisma.SortOrder
+  pendingChangesAt?: Prisma.SortOrder
+  changesReviewNote?: Prisma.SortOrder
   status?: Prisma.SortOrder
   reviewNote?: Prisma.SortOrder
   commissionRate?: Prisma.SortOrder
@@ -675,6 +844,7 @@ export type ProductAvgOrderByAggregateInput = {
   approvedPrice?: Prisma.SortOrder
   weight?: Prisma.SortOrder
   stock?: Prisma.SortOrder
+  mrp?: Prisma.SortOrder
   commissionRate?: Prisma.SortOrder
 }
 
@@ -682,6 +852,7 @@ export type ProductMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
   makerProfileId?: Prisma.SortOrder
+  sellerProfileId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   category?: Prisma.SortOrder
@@ -689,6 +860,12 @@ export type ProductMaxOrderByAggregateInput = {
   approvedPrice?: Prisma.SortOrder
   weight?: Prisma.SortOrder
   stock?: Prisma.SortOrder
+  mrp?: Prisma.SortOrder
+  bookAuthor?: Prisma.SortOrder
+  bookPublisher?: Prisma.SortOrder
+  isbn?: Prisma.SortOrder
+  pendingChangesAt?: Prisma.SortOrder
+  changesReviewNote?: Prisma.SortOrder
   status?: Prisma.SortOrder
   reviewNote?: Prisma.SortOrder
   commissionRate?: Prisma.SortOrder
@@ -704,6 +881,7 @@ export type ProductMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
   makerProfileId?: Prisma.SortOrder
+  sellerProfileId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   category?: Prisma.SortOrder
@@ -711,6 +889,12 @@ export type ProductMinOrderByAggregateInput = {
   approvedPrice?: Prisma.SortOrder
   weight?: Prisma.SortOrder
   stock?: Prisma.SortOrder
+  mrp?: Prisma.SortOrder
+  bookAuthor?: Prisma.SortOrder
+  bookPublisher?: Prisma.SortOrder
+  isbn?: Prisma.SortOrder
+  pendingChangesAt?: Prisma.SortOrder
+  changesReviewNote?: Prisma.SortOrder
   status?: Prisma.SortOrder
   reviewNote?: Prisma.SortOrder
   commissionRate?: Prisma.SortOrder
@@ -727,6 +911,7 @@ export type ProductSumOrderByAggregateInput = {
   approvedPrice?: Prisma.SortOrder
   weight?: Prisma.SortOrder
   stock?: Prisma.SortOrder
+  mrp?: Prisma.SortOrder
   commissionRate?: Prisma.SortOrder
 }
 
@@ -819,6 +1004,48 @@ export type ProductUncheckedUpdateManyWithoutMakerProfileNestedInput = {
   deleteMany?: Prisma.ProductScalarWhereInput | Prisma.ProductScalarWhereInput[]
 }
 
+export type ProductCreateNestedManyWithoutSellerProfileInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutSellerProfileInput, Prisma.ProductUncheckedCreateWithoutSellerProfileInput> | Prisma.ProductCreateWithoutSellerProfileInput[] | Prisma.ProductUncheckedCreateWithoutSellerProfileInput[]
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutSellerProfileInput | Prisma.ProductCreateOrConnectWithoutSellerProfileInput[]
+  createMany?: Prisma.ProductCreateManySellerProfileInputEnvelope
+  connect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+}
+
+export type ProductUncheckedCreateNestedManyWithoutSellerProfileInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutSellerProfileInput, Prisma.ProductUncheckedCreateWithoutSellerProfileInput> | Prisma.ProductCreateWithoutSellerProfileInput[] | Prisma.ProductUncheckedCreateWithoutSellerProfileInput[]
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutSellerProfileInput | Prisma.ProductCreateOrConnectWithoutSellerProfileInput[]
+  createMany?: Prisma.ProductCreateManySellerProfileInputEnvelope
+  connect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+}
+
+export type ProductUpdateManyWithoutSellerProfileNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutSellerProfileInput, Prisma.ProductUncheckedCreateWithoutSellerProfileInput> | Prisma.ProductCreateWithoutSellerProfileInput[] | Prisma.ProductUncheckedCreateWithoutSellerProfileInput[]
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutSellerProfileInput | Prisma.ProductCreateOrConnectWithoutSellerProfileInput[]
+  upsert?: Prisma.ProductUpsertWithWhereUniqueWithoutSellerProfileInput | Prisma.ProductUpsertWithWhereUniqueWithoutSellerProfileInput[]
+  createMany?: Prisma.ProductCreateManySellerProfileInputEnvelope
+  set?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  disconnect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  delete?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  connect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  update?: Prisma.ProductUpdateWithWhereUniqueWithoutSellerProfileInput | Prisma.ProductUpdateWithWhereUniqueWithoutSellerProfileInput[]
+  updateMany?: Prisma.ProductUpdateManyWithWhereWithoutSellerProfileInput | Prisma.ProductUpdateManyWithWhereWithoutSellerProfileInput[]
+  deleteMany?: Prisma.ProductScalarWhereInput | Prisma.ProductScalarWhereInput[]
+}
+
+export type ProductUncheckedUpdateManyWithoutSellerProfileNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutSellerProfileInput, Prisma.ProductUncheckedCreateWithoutSellerProfileInput> | Prisma.ProductCreateWithoutSellerProfileInput[] | Prisma.ProductUncheckedCreateWithoutSellerProfileInput[]
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutSellerProfileInput | Prisma.ProductCreateOrConnectWithoutSellerProfileInput[]
+  upsert?: Prisma.ProductUpsertWithWhereUniqueWithoutSellerProfileInput | Prisma.ProductUpsertWithWhereUniqueWithoutSellerProfileInput[]
+  createMany?: Prisma.ProductCreateManySellerProfileInputEnvelope
+  set?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  disconnect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  delete?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  connect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  update?: Prisma.ProductUpdateWithWhereUniqueWithoutSellerProfileInput | Prisma.ProductUpdateWithWhereUniqueWithoutSellerProfileInput[]
+  updateMany?: Prisma.ProductUpdateManyWithWhereWithoutSellerProfileInput | Prisma.ProductUpdateManyWithWhereWithoutSellerProfileInput[]
+  deleteMany?: Prisma.ProductScalarWhereInput | Prisma.ProductScalarWhereInput[]
+}
+
 export type ProductCreateNestedOneWithoutOrderItemsInput = {
   create?: Prisma.XOR<Prisma.ProductCreateWithoutOrderItemsInput, Prisma.ProductUncheckedCreateWithoutOrderItemsInput>
   connectOrCreate?: Prisma.ProductCreateOrConnectWithoutOrderItemsInput
@@ -862,6 +1089,22 @@ export type ProductUpdateOneRequiredWithoutReceiptsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutReceiptsInput, Prisma.ProductUpdateWithoutReceiptsInput>, Prisma.ProductUncheckedUpdateWithoutReceiptsInput>
 }
 
+export type ProductCreateNestedOneWithoutBundleItemsInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutBundleItemsInput, Prisma.ProductUncheckedCreateWithoutBundleItemsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutBundleItemsInput
+  connect?: Prisma.ProductWhereUniqueInput
+}
+
+export type ProductUpdateOneWithoutBundleItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutBundleItemsInput, Prisma.ProductUncheckedCreateWithoutBundleItemsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutBundleItemsInput
+  upsert?: Prisma.ProductUpsertWithoutBundleItemsInput
+  disconnect?: Prisma.ProductWhereInput | boolean
+  delete?: Prisma.ProductWhereInput | boolean
+  connect?: Prisma.ProductWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutBundleItemsInput, Prisma.ProductUpdateWithoutBundleItemsInput>, Prisma.ProductUncheckedUpdateWithoutBundleItemsInput>
+}
+
 export type ProductCreateWithoutOwnerInput = {
   id?: string
   title: string
@@ -872,6 +1115,13 @@ export type ProductCreateWithoutOwnerInput = {
   approvedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weight: number
   stock?: number
+  mrp?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: string | null
+  bookPublisher?: string | null
+  isbn?: string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Date | string | null
+  changesReviewNote?: string | null
   status?: $Enums.ProductStatus
   reviewNote?: string | null
   commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -882,13 +1132,16 @@ export type ProductCreateWithoutOwnerInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   makerProfile?: Prisma.InstructorProfileCreateNestedOneWithoutMadeProductsInput
+  sellerProfile?: Prisma.SellerProfileCreateNestedOneWithoutProductsInput
   receipts?: Prisma.ProductReceiptCreateNestedManyWithoutProductInput
   orderItems?: Prisma.OrderItemCreateNestedManyWithoutProductInput
+  bundleItems?: Prisma.BundleItemCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutOwnerInput = {
   id?: string
   makerProfileId?: string | null
+  sellerProfileId?: string | null
   title: string
   description: string
   category: string
@@ -897,6 +1150,13 @@ export type ProductUncheckedCreateWithoutOwnerInput = {
   approvedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weight: number
   stock?: number
+  mrp?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: string | null
+  bookPublisher?: string | null
+  isbn?: string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Date | string | null
+  changesReviewNote?: string | null
   status?: $Enums.ProductStatus
   reviewNote?: string | null
   commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -908,6 +1168,7 @@ export type ProductUncheckedCreateWithoutOwnerInput = {
   updatedAt?: Date | string
   receipts?: Prisma.ProductReceiptUncheckedCreateNestedManyWithoutProductInput
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
+  bundleItems?: Prisma.BundleItemUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutOwnerInput = {
@@ -943,6 +1204,7 @@ export type ProductScalarWhereInput = {
   id?: Prisma.StringFilter<"Product"> | string
   ownerId?: Prisma.StringFilter<"Product"> | string
   makerProfileId?: Prisma.StringNullableFilter<"Product"> | string | null
+  sellerProfileId?: Prisma.StringNullableFilter<"Product"> | string | null
   title?: Prisma.StringFilter<"Product"> | string
   description?: Prisma.StringFilter<"Product"> | string
   category?: Prisma.StringFilter<"Product"> | string
@@ -951,6 +1213,13 @@ export type ProductScalarWhereInput = {
   approvedPrice?: Prisma.DecimalNullableFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weight?: Prisma.IntFilter<"Product"> | number
   stock?: Prisma.IntFilter<"Product"> | number
+  mrp?: Prisma.DecimalNullableFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: Prisma.StringNullableFilter<"Product"> | string | null
+  bookPublisher?: Prisma.StringNullableFilter<"Product"> | string | null
+  isbn?: Prisma.StringNullableFilter<"Product"> | string | null
+  pendingChanges?: Prisma.JsonNullableFilter<"Product">
+  pendingChangesAt?: Prisma.DateTimeNullableFilter<"Product"> | Date | string | null
+  changesReviewNote?: Prisma.StringNullableFilter<"Product"> | string | null
   status?: Prisma.EnumProductStatusFilter<"Product"> | $Enums.ProductStatus
   reviewNote?: Prisma.StringNullableFilter<"Product"> | string | null
   commissionRate?: Prisma.DecimalNullableFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -972,6 +1241,13 @@ export type ProductCreateWithoutMakerProfileInput = {
   approvedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weight: number
   stock?: number
+  mrp?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: string | null
+  bookPublisher?: string | null
+  isbn?: string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Date | string | null
+  changesReviewNote?: string | null
   status?: $Enums.ProductStatus
   reviewNote?: string | null
   commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -982,13 +1258,16 @@ export type ProductCreateWithoutMakerProfileInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   owner: Prisma.UserCreateNestedOneWithoutProductsInput
+  sellerProfile?: Prisma.SellerProfileCreateNestedOneWithoutProductsInput
   receipts?: Prisma.ProductReceiptCreateNestedManyWithoutProductInput
   orderItems?: Prisma.OrderItemCreateNestedManyWithoutProductInput
+  bundleItems?: Prisma.BundleItemCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutMakerProfileInput = {
   id?: string
   ownerId: string
+  sellerProfileId?: string | null
   title: string
   description: string
   category: string
@@ -997,6 +1276,13 @@ export type ProductUncheckedCreateWithoutMakerProfileInput = {
   approvedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weight: number
   stock?: number
+  mrp?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: string | null
+  bookPublisher?: string | null
+  isbn?: string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Date | string | null
+  changesReviewNote?: string | null
   status?: $Enums.ProductStatus
   reviewNote?: string | null
   commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1008,6 +1294,7 @@ export type ProductUncheckedCreateWithoutMakerProfileInput = {
   updatedAt?: Date | string
   receipts?: Prisma.ProductReceiptUncheckedCreateNestedManyWithoutProductInput
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
+  bundleItems?: Prisma.BundleItemUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutMakerProfileInput = {
@@ -1036,7 +1323,7 @@ export type ProductUpdateManyWithWhereWithoutMakerProfileInput = {
   data: Prisma.XOR<Prisma.ProductUpdateManyMutationInput, Prisma.ProductUncheckedUpdateManyWithoutMakerProfileInput>
 }
 
-export type ProductCreateWithoutOrderItemsInput = {
+export type ProductCreateWithoutSellerProfileInput = {
   id?: string
   title: string
   description: string
@@ -1046,6 +1333,13 @@ export type ProductCreateWithoutOrderItemsInput = {
   approvedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weight: number
   stock?: number
+  mrp?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: string | null
+  bookPublisher?: string | null
+  isbn?: string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Date | string | null
+  changesReviewNote?: string | null
   status?: $Enums.ProductStatus
   reviewNote?: string | null
   commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1058,9 +1352,11 @@ export type ProductCreateWithoutOrderItemsInput = {
   owner: Prisma.UserCreateNestedOneWithoutProductsInput
   makerProfile?: Prisma.InstructorProfileCreateNestedOneWithoutMadeProductsInput
   receipts?: Prisma.ProductReceiptCreateNestedManyWithoutProductInput
+  orderItems?: Prisma.OrderItemCreateNestedManyWithoutProductInput
+  bundleItems?: Prisma.BundleItemCreateNestedManyWithoutProductInput
 }
 
-export type ProductUncheckedCreateWithoutOrderItemsInput = {
+export type ProductUncheckedCreateWithoutSellerProfileInput = {
   id?: string
   ownerId: string
   makerProfileId?: string | null
@@ -1072,6 +1368,13 @@ export type ProductUncheckedCreateWithoutOrderItemsInput = {
   approvedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weight: number
   stock?: number
+  mrp?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: string | null
+  bookPublisher?: string | null
+  isbn?: string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Date | string | null
+  changesReviewNote?: string | null
   status?: $Enums.ProductStatus
   reviewNote?: string | null
   commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1082,6 +1385,100 @@ export type ProductUncheckedCreateWithoutOrderItemsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   receipts?: Prisma.ProductReceiptUncheckedCreateNestedManyWithoutProductInput
+  orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
+  bundleItems?: Prisma.BundleItemUncheckedCreateNestedManyWithoutProductInput
+}
+
+export type ProductCreateOrConnectWithoutSellerProfileInput = {
+  where: Prisma.ProductWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductCreateWithoutSellerProfileInput, Prisma.ProductUncheckedCreateWithoutSellerProfileInput>
+}
+
+export type ProductCreateManySellerProfileInputEnvelope = {
+  data: Prisma.ProductCreateManySellerProfileInput | Prisma.ProductCreateManySellerProfileInput[]
+  skipDuplicates?: boolean
+}
+
+export type ProductUpsertWithWhereUniqueWithoutSellerProfileInput = {
+  where: Prisma.ProductWhereUniqueInput
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutSellerProfileInput, Prisma.ProductUncheckedUpdateWithoutSellerProfileInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutSellerProfileInput, Prisma.ProductUncheckedCreateWithoutSellerProfileInput>
+}
+
+export type ProductUpdateWithWhereUniqueWithoutSellerProfileInput = {
+  where: Prisma.ProductWhereUniqueInput
+  data: Prisma.XOR<Prisma.ProductUpdateWithoutSellerProfileInput, Prisma.ProductUncheckedUpdateWithoutSellerProfileInput>
+}
+
+export type ProductUpdateManyWithWhereWithoutSellerProfileInput = {
+  where: Prisma.ProductScalarWhereInput
+  data: Prisma.XOR<Prisma.ProductUpdateManyMutationInput, Prisma.ProductUncheckedUpdateManyWithoutSellerProfileInput>
+}
+
+export type ProductCreateWithoutOrderItemsInput = {
+  id?: string
+  title: string
+  description: string
+  category: string
+  imageUrls?: Prisma.ProductCreateimageUrlsInput | string[]
+  proposedPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weight: number
+  stock?: number
+  mrp?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: string | null
+  bookPublisher?: string | null
+  isbn?: string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Date | string | null
+  changesReviewNote?: string | null
+  status?: $Enums.ProductStatus
+  reviewNote?: string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
+  relatedCourseId?: string | null
+  relatedBookId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  owner: Prisma.UserCreateNestedOneWithoutProductsInput
+  makerProfile?: Prisma.InstructorProfileCreateNestedOneWithoutMadeProductsInput
+  sellerProfile?: Prisma.SellerProfileCreateNestedOneWithoutProductsInput
+  receipts?: Prisma.ProductReceiptCreateNestedManyWithoutProductInput
+  bundleItems?: Prisma.BundleItemCreateNestedManyWithoutProductInput
+}
+
+export type ProductUncheckedCreateWithoutOrderItemsInput = {
+  id?: string
+  ownerId: string
+  makerProfileId?: string | null
+  sellerProfileId?: string | null
+  title: string
+  description: string
+  category: string
+  imageUrls?: Prisma.ProductCreateimageUrlsInput | string[]
+  proposedPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weight: number
+  stock?: number
+  mrp?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: string | null
+  bookPublisher?: string | null
+  isbn?: string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Date | string | null
+  changesReviewNote?: string | null
+  status?: $Enums.ProductStatus
+  reviewNote?: string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
+  relatedCourseId?: string | null
+  relatedBookId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  receipts?: Prisma.ProductReceiptUncheckedCreateNestedManyWithoutProductInput
+  bundleItems?: Prisma.BundleItemUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutOrderItemsInput = {
@@ -1110,6 +1507,13 @@ export type ProductUpdateWithoutOrderItemsInput = {
   approvedPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weight?: Prisma.IntFieldUpdateOperationsInput | number
   stock?: Prisma.IntFieldUpdateOperationsInput | number
+  mrp?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookPublisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  changesReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1121,13 +1525,16 @@ export type ProductUpdateWithoutOrderItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutProductsNestedInput
   makerProfile?: Prisma.InstructorProfileUpdateOneWithoutMadeProductsNestedInput
+  sellerProfile?: Prisma.SellerProfileUpdateOneWithoutProductsNestedInput
   receipts?: Prisma.ProductReceiptUpdateManyWithoutProductNestedInput
+  bundleItems?: Prisma.BundleItemUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutOrderItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
   makerProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sellerProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1136,6 +1543,13 @@ export type ProductUncheckedUpdateWithoutOrderItemsInput = {
   approvedPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weight?: Prisma.IntFieldUpdateOperationsInput | number
   stock?: Prisma.IntFieldUpdateOperationsInput | number
+  mrp?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookPublisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  changesReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1146,6 +1560,7 @@ export type ProductUncheckedUpdateWithoutOrderItemsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   receipts?: Prisma.ProductReceiptUncheckedUpdateManyWithoutProductNestedInput
+  bundleItems?: Prisma.BundleItemUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateWithoutReceiptsInput = {
@@ -1158,6 +1573,13 @@ export type ProductCreateWithoutReceiptsInput = {
   approvedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weight: number
   stock?: number
+  mrp?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: string | null
+  bookPublisher?: string | null
+  isbn?: string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Date | string | null
+  changesReviewNote?: string | null
   status?: $Enums.ProductStatus
   reviewNote?: string | null
   commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1169,13 +1591,16 @@ export type ProductCreateWithoutReceiptsInput = {
   updatedAt?: Date | string
   owner: Prisma.UserCreateNestedOneWithoutProductsInput
   makerProfile?: Prisma.InstructorProfileCreateNestedOneWithoutMadeProductsInput
+  sellerProfile?: Prisma.SellerProfileCreateNestedOneWithoutProductsInput
   orderItems?: Prisma.OrderItemCreateNestedManyWithoutProductInput
+  bundleItems?: Prisma.BundleItemCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutReceiptsInput = {
   id?: string
   ownerId: string
   makerProfileId?: string | null
+  sellerProfileId?: string | null
   title: string
   description: string
   category: string
@@ -1184,6 +1609,13 @@ export type ProductUncheckedCreateWithoutReceiptsInput = {
   approvedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weight: number
   stock?: number
+  mrp?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: string | null
+  bookPublisher?: string | null
+  isbn?: string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Date | string | null
+  changesReviewNote?: string | null
   status?: $Enums.ProductStatus
   reviewNote?: string | null
   commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1194,6 +1626,7 @@ export type ProductUncheckedCreateWithoutReceiptsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
+  bundleItems?: Prisma.BundleItemUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutReceiptsInput = {
@@ -1222,6 +1655,13 @@ export type ProductUpdateWithoutReceiptsInput = {
   approvedPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weight?: Prisma.IntFieldUpdateOperationsInput | number
   stock?: Prisma.IntFieldUpdateOperationsInput | number
+  mrp?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookPublisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  changesReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1233,13 +1673,16 @@ export type ProductUpdateWithoutReceiptsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutProductsNestedInput
   makerProfile?: Prisma.InstructorProfileUpdateOneWithoutMadeProductsNestedInput
+  sellerProfile?: Prisma.SellerProfileUpdateOneWithoutProductsNestedInput
   orderItems?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
+  bundleItems?: Prisma.BundleItemUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutReceiptsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
   makerProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sellerProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1248,6 +1691,13 @@ export type ProductUncheckedUpdateWithoutReceiptsInput = {
   approvedPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weight?: Prisma.IntFieldUpdateOperationsInput | number
   stock?: Prisma.IntFieldUpdateOperationsInput | number
+  mrp?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookPublisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  changesReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1258,11 +1708,11 @@ export type ProductUncheckedUpdateWithoutReceiptsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
+  bundleItems?: Prisma.BundleItemUncheckedUpdateManyWithoutProductNestedInput
 }
 
-export type ProductCreateManyOwnerInput = {
+export type ProductCreateWithoutBundleItemsInput = {
   id?: string
-  makerProfileId?: string | null
   title: string
   description: string
   category: string
@@ -1271,6 +1721,163 @@ export type ProductCreateManyOwnerInput = {
   approvedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weight: number
   stock?: number
+  mrp?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: string | null
+  bookPublisher?: string | null
+  isbn?: string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Date | string | null
+  changesReviewNote?: string | null
+  status?: $Enums.ProductStatus
+  reviewNote?: string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
+  relatedCourseId?: string | null
+  relatedBookId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  owner: Prisma.UserCreateNestedOneWithoutProductsInput
+  makerProfile?: Prisma.InstructorProfileCreateNestedOneWithoutMadeProductsInput
+  sellerProfile?: Prisma.SellerProfileCreateNestedOneWithoutProductsInput
+  receipts?: Prisma.ProductReceiptCreateNestedManyWithoutProductInput
+  orderItems?: Prisma.OrderItemCreateNestedManyWithoutProductInput
+}
+
+export type ProductUncheckedCreateWithoutBundleItemsInput = {
+  id?: string
+  ownerId: string
+  makerProfileId?: string | null
+  sellerProfileId?: string | null
+  title: string
+  description: string
+  category: string
+  imageUrls?: Prisma.ProductCreateimageUrlsInput | string[]
+  proposedPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weight: number
+  stock?: number
+  mrp?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: string | null
+  bookPublisher?: string | null
+  isbn?: string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Date | string | null
+  changesReviewNote?: string | null
+  status?: $Enums.ProductStatus
+  reviewNote?: string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
+  relatedCourseId?: string | null
+  relatedBookId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  receipts?: Prisma.ProductReceiptUncheckedCreateNestedManyWithoutProductInput
+  orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
+}
+
+export type ProductCreateOrConnectWithoutBundleItemsInput = {
+  where: Prisma.ProductWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductCreateWithoutBundleItemsInput, Prisma.ProductUncheckedCreateWithoutBundleItemsInput>
+}
+
+export type ProductUpsertWithoutBundleItemsInput = {
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutBundleItemsInput, Prisma.ProductUncheckedUpdateWithoutBundleItemsInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutBundleItemsInput, Prisma.ProductUncheckedCreateWithoutBundleItemsInput>
+  where?: Prisma.ProductWhereInput
+}
+
+export type ProductUpdateToOneWithWhereWithoutBundleItemsInput = {
+  where?: Prisma.ProductWhereInput
+  data: Prisma.XOR<Prisma.ProductUpdateWithoutBundleItemsInput, Prisma.ProductUncheckedUpdateWithoutBundleItemsInput>
+}
+
+export type ProductUpdateWithoutBundleItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  imageUrls?: Prisma.ProductUpdateimageUrlsInput | string[]
+  proposedPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weight?: Prisma.IntFieldUpdateOperationsInput | number
+  stock?: Prisma.IntFieldUpdateOperationsInput | number
+  mrp?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookPublisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  changesReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  relatedCourseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  relatedBookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  owner?: Prisma.UserUpdateOneRequiredWithoutProductsNestedInput
+  makerProfile?: Prisma.InstructorProfileUpdateOneWithoutMadeProductsNestedInput
+  sellerProfile?: Prisma.SellerProfileUpdateOneWithoutProductsNestedInput
+  receipts?: Prisma.ProductReceiptUpdateManyWithoutProductNestedInput
+  orderItems?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateWithoutBundleItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  makerProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sellerProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  imageUrls?: Prisma.ProductUpdateimageUrlsInput | string[]
+  proposedPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weight?: Prisma.IntFieldUpdateOperationsInput | number
+  stock?: Prisma.IntFieldUpdateOperationsInput | number
+  mrp?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookPublisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  changesReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  relatedCourseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  relatedBookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  receipts?: Prisma.ProductReceiptUncheckedUpdateManyWithoutProductNestedInput
+  orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
+}
+
+export type ProductCreateManyOwnerInput = {
+  id?: string
+  makerProfileId?: string | null
+  sellerProfileId?: string | null
+  title: string
+  description: string
+  category: string
+  imageUrls?: Prisma.ProductCreateimageUrlsInput | string[]
+  proposedPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weight: number
+  stock?: number
+  mrp?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: string | null
+  bookPublisher?: string | null
+  isbn?: string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Date | string | null
+  changesReviewNote?: string | null
   status?: $Enums.ProductStatus
   reviewNote?: string | null
   commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1292,6 +1899,13 @@ export type ProductUpdateWithoutOwnerInput = {
   approvedPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weight?: Prisma.IntFieldUpdateOperationsInput | number
   stock?: Prisma.IntFieldUpdateOperationsInput | number
+  mrp?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookPublisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  changesReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1302,13 +1916,16 @@ export type ProductUpdateWithoutOwnerInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   makerProfile?: Prisma.InstructorProfileUpdateOneWithoutMadeProductsNestedInput
+  sellerProfile?: Prisma.SellerProfileUpdateOneWithoutProductsNestedInput
   receipts?: Prisma.ProductReceiptUpdateManyWithoutProductNestedInput
   orderItems?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
+  bundleItems?: Prisma.BundleItemUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutOwnerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   makerProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sellerProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1317,6 +1934,13 @@ export type ProductUncheckedUpdateWithoutOwnerInput = {
   approvedPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weight?: Prisma.IntFieldUpdateOperationsInput | number
   stock?: Prisma.IntFieldUpdateOperationsInput | number
+  mrp?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookPublisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  changesReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1328,11 +1952,13 @@ export type ProductUncheckedUpdateWithoutOwnerInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   receipts?: Prisma.ProductReceiptUncheckedUpdateManyWithoutProductNestedInput
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
+  bundleItems?: Prisma.BundleItemUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateManyWithoutOwnerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   makerProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sellerProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1341,6 +1967,13 @@ export type ProductUncheckedUpdateManyWithoutOwnerInput = {
   approvedPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weight?: Prisma.IntFieldUpdateOperationsInput | number
   stock?: Prisma.IntFieldUpdateOperationsInput | number
+  mrp?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookPublisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  changesReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1355,6 +1988,7 @@ export type ProductUncheckedUpdateManyWithoutOwnerInput = {
 export type ProductCreateManyMakerProfileInput = {
   id?: string
   ownerId: string
+  sellerProfileId?: string | null
   title: string
   description: string
   category: string
@@ -1363,6 +1997,13 @@ export type ProductCreateManyMakerProfileInput = {
   approvedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weight: number
   stock?: number
+  mrp?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: string | null
+  bookPublisher?: string | null
+  isbn?: string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Date | string | null
+  changesReviewNote?: string | null
   status?: $Enums.ProductStatus
   reviewNote?: string | null
   commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1384,6 +2025,13 @@ export type ProductUpdateWithoutMakerProfileInput = {
   approvedPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weight?: Prisma.IntFieldUpdateOperationsInput | number
   stock?: Prisma.IntFieldUpdateOperationsInput | number
+  mrp?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookPublisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  changesReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1394,13 +2042,16 @@ export type ProductUpdateWithoutMakerProfileInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutProductsNestedInput
+  sellerProfile?: Prisma.SellerProfileUpdateOneWithoutProductsNestedInput
   receipts?: Prisma.ProductReceiptUpdateManyWithoutProductNestedInput
   orderItems?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
+  bundleItems?: Prisma.BundleItemUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutMakerProfileInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  sellerProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1409,6 +2060,13 @@ export type ProductUncheckedUpdateWithoutMakerProfileInput = {
   approvedPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weight?: Prisma.IntFieldUpdateOperationsInput | number
   stock?: Prisma.IntFieldUpdateOperationsInput | number
+  mrp?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookPublisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  changesReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1420,11 +2078,13 @@ export type ProductUncheckedUpdateWithoutMakerProfileInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   receipts?: Prisma.ProductReceiptUncheckedUpdateManyWithoutProductNestedInput
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
+  bundleItems?: Prisma.BundleItemUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateManyWithoutMakerProfileInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  sellerProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1433,6 +2093,139 @@ export type ProductUncheckedUpdateManyWithoutMakerProfileInput = {
   approvedPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   weight?: Prisma.IntFieldUpdateOperationsInput | number
   stock?: Prisma.IntFieldUpdateOperationsInput | number
+  mrp?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookPublisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  changesReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  relatedCourseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  relatedBookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ProductCreateManySellerProfileInput = {
+  id?: string
+  ownerId: string
+  makerProfileId?: string | null
+  title: string
+  description: string
+  category: string
+  imageUrls?: Prisma.ProductCreateimageUrlsInput | string[]
+  proposedPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weight: number
+  stock?: number
+  mrp?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: string | null
+  bookPublisher?: string | null
+  isbn?: string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Date | string | null
+  changesReviewNote?: string | null
+  status?: $Enums.ProductStatus
+  reviewNote?: string | null
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: string | null
+  commissionApprovedAt?: Date | string | null
+  relatedCourseId?: string | null
+  relatedBookId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ProductUpdateWithoutSellerProfileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  imageUrls?: Prisma.ProductUpdateimageUrlsInput | string[]
+  proposedPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weight?: Prisma.IntFieldUpdateOperationsInput | number
+  stock?: Prisma.IntFieldUpdateOperationsInput | number
+  mrp?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookPublisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  changesReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  relatedCourseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  relatedBookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  owner?: Prisma.UserUpdateOneRequiredWithoutProductsNestedInput
+  makerProfile?: Prisma.InstructorProfileUpdateOneWithoutMadeProductsNestedInput
+  receipts?: Prisma.ProductReceiptUpdateManyWithoutProductNestedInput
+  orderItems?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
+  bundleItems?: Prisma.BundleItemUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateWithoutSellerProfileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  makerProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  imageUrls?: Prisma.ProductUpdateimageUrlsInput | string[]
+  proposedPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weight?: Prisma.IntFieldUpdateOperationsInput | number
+  stock?: Prisma.IntFieldUpdateOperationsInput | number
+  mrp?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookPublisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  changesReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  relatedCourseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  relatedBookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  receipts?: Prisma.ProductReceiptUncheckedUpdateManyWithoutProductNestedInput
+  orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
+  bundleItems?: Prisma.BundleItemUncheckedUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateManyWithoutSellerProfileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  makerProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  imageUrls?: Prisma.ProductUpdateimageUrlsInput | string[]
+  proposedPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weight?: Prisma.IntFieldUpdateOperationsInput | number
+  stock?: Prisma.IntFieldUpdateOperationsInput | number
+  mrp?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bookAuthor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookPublisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendingChanges?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  pendingChangesAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  changesReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1452,11 +2245,13 @@ export type ProductUncheckedUpdateManyWithoutMakerProfileInput = {
 export type ProductCountOutputType = {
   receipts: number
   orderItems: number
+  bundleItems: number
 }
 
 export type ProductCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   receipts?: boolean | ProductCountOutputTypeCountReceiptsArgs
   orderItems?: boolean | ProductCountOutputTypeCountOrderItemsArgs
+  bundleItems?: boolean | ProductCountOutputTypeCountBundleItemsArgs
 }
 
 /**
@@ -1483,11 +2278,19 @@ export type ProductCountOutputTypeCountOrderItemsArgs<ExtArgs extends runtime.Ty
   where?: Prisma.OrderItemWhereInput
 }
 
+/**
+ * ProductCountOutputType without action
+ */
+export type ProductCountOutputTypeCountBundleItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BundleItemWhereInput
+}
+
 
 export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   ownerId?: boolean
   makerProfileId?: boolean
+  sellerProfileId?: boolean
   title?: boolean
   description?: boolean
   category?: boolean
@@ -1496,6 +2299,13 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   approvedPrice?: boolean
   weight?: boolean
   stock?: boolean
+  mrp?: boolean
+  bookAuthor?: boolean
+  bookPublisher?: boolean
+  isbn?: boolean
+  pendingChanges?: boolean
+  pendingChangesAt?: boolean
+  changesReviewNote?: boolean
   status?: boolean
   reviewNote?: boolean
   commissionRate?: boolean
@@ -1507,8 +2317,10 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   updatedAt?: boolean
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   makerProfile?: boolean | Prisma.Product$makerProfileArgs<ExtArgs>
+  sellerProfile?: boolean | Prisma.Product$sellerProfileArgs<ExtArgs>
   receipts?: boolean | Prisma.Product$receiptsArgs<ExtArgs>
   orderItems?: boolean | Prisma.Product$orderItemsArgs<ExtArgs>
+  bundleItems?: boolean | Prisma.Product$bundleItemsArgs<ExtArgs>
   _count?: boolean | Prisma.ProductCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["product"]>
 
@@ -1516,6 +2328,7 @@ export type ProductSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   id?: boolean
   ownerId?: boolean
   makerProfileId?: boolean
+  sellerProfileId?: boolean
   title?: boolean
   description?: boolean
   category?: boolean
@@ -1524,6 +2337,13 @@ export type ProductSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   approvedPrice?: boolean
   weight?: boolean
   stock?: boolean
+  mrp?: boolean
+  bookAuthor?: boolean
+  bookPublisher?: boolean
+  isbn?: boolean
+  pendingChanges?: boolean
+  pendingChangesAt?: boolean
+  changesReviewNote?: boolean
   status?: boolean
   reviewNote?: boolean
   commissionRate?: boolean
@@ -1535,12 +2355,14 @@ export type ProductSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   updatedAt?: boolean
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   makerProfile?: boolean | Prisma.Product$makerProfileArgs<ExtArgs>
+  sellerProfile?: boolean | Prisma.Product$sellerProfileArgs<ExtArgs>
 }, ExtArgs["result"]["product"]>
 
 export type ProductSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   ownerId?: boolean
   makerProfileId?: boolean
+  sellerProfileId?: boolean
   title?: boolean
   description?: boolean
   category?: boolean
@@ -1549,6 +2371,13 @@ export type ProductSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   approvedPrice?: boolean
   weight?: boolean
   stock?: boolean
+  mrp?: boolean
+  bookAuthor?: boolean
+  bookPublisher?: boolean
+  isbn?: boolean
+  pendingChanges?: boolean
+  pendingChangesAt?: boolean
+  changesReviewNote?: boolean
   status?: boolean
   reviewNote?: boolean
   commissionRate?: boolean
@@ -1560,12 +2389,14 @@ export type ProductSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   updatedAt?: boolean
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   makerProfile?: boolean | Prisma.Product$makerProfileArgs<ExtArgs>
+  sellerProfile?: boolean | Prisma.Product$sellerProfileArgs<ExtArgs>
 }, ExtArgs["result"]["product"]>
 
 export type ProductSelectScalar = {
   id?: boolean
   ownerId?: boolean
   makerProfileId?: boolean
+  sellerProfileId?: boolean
   title?: boolean
   description?: boolean
   category?: boolean
@@ -1574,6 +2405,13 @@ export type ProductSelectScalar = {
   approvedPrice?: boolean
   weight?: boolean
   stock?: boolean
+  mrp?: boolean
+  bookAuthor?: boolean
+  bookPublisher?: boolean
+  isbn?: boolean
+  pendingChanges?: boolean
+  pendingChangesAt?: boolean
+  changesReviewNote?: boolean
   status?: boolean
   reviewNote?: boolean
   commissionRate?: boolean
@@ -1585,21 +2423,25 @@ export type ProductSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ownerId" | "makerProfileId" | "title" | "description" | "category" | "imageUrls" | "proposedPrice" | "approvedPrice" | "weight" | "stock" | "status" | "reviewNote" | "commissionRate" | "commissionSource" | "commissionApprovedAt" | "relatedCourseId" | "relatedBookId" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
+export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ownerId" | "makerProfileId" | "sellerProfileId" | "title" | "description" | "category" | "imageUrls" | "proposedPrice" | "approvedPrice" | "weight" | "stock" | "mrp" | "bookAuthor" | "bookPublisher" | "isbn" | "pendingChanges" | "pendingChangesAt" | "changesReviewNote" | "status" | "reviewNote" | "commissionRate" | "commissionSource" | "commissionApprovedAt" | "relatedCourseId" | "relatedBookId" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
 export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   makerProfile?: boolean | Prisma.Product$makerProfileArgs<ExtArgs>
+  sellerProfile?: boolean | Prisma.Product$sellerProfileArgs<ExtArgs>
   receipts?: boolean | Prisma.Product$receiptsArgs<ExtArgs>
   orderItems?: boolean | Prisma.Product$orderItemsArgs<ExtArgs>
+  bundleItems?: boolean | Prisma.Product$bundleItemsArgs<ExtArgs>
   _count?: boolean | Prisma.ProductCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProductIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   makerProfile?: boolean | Prisma.Product$makerProfileArgs<ExtArgs>
+  sellerProfile?: boolean | Prisma.Product$sellerProfileArgs<ExtArgs>
 }
 export type ProductIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   makerProfile?: boolean | Prisma.Product$makerProfileArgs<ExtArgs>
+  sellerProfile?: boolean | Prisma.Product$sellerProfileArgs<ExtArgs>
 }
 
 export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1607,8 +2449,10 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   objects: {
     owner: Prisma.$UserPayload<ExtArgs>
     makerProfile: Prisma.$InstructorProfilePayload<ExtArgs> | null
+    sellerProfile: Prisma.$SellerProfilePayload<ExtArgs> | null
     receipts: Prisma.$ProductReceiptPayload<ExtArgs>[]
     orderItems: Prisma.$OrderItemPayload<ExtArgs>[]
+    bundleItems: Prisma.$BundleItemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1618,6 +2462,10 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
      * (edit rights, paid for sales); this records that an admin listed it.
      */
     makerProfileId: string | null
+    /**
+     * Set when an educational tools seller listed it; the seller (owner) is paid for sales.
+     */
+    sellerProfileId: string | null
     title: string
     description: string
     category: string
@@ -1626,6 +2474,26 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     approvedPrice: runtime.Decimal | null
     weight: number
     stock: number
+    /**
+     * Printed/maximum retail price, shown struck through when above the selling price.
+     */
+    mrp: runtime.Decimal | null
+    /**
+     * Book details, for products in the Books category.
+     */
+    bookAuthor: string | null
+    bookPublisher: string | null
+    isbn: string | null
+    /**
+     * A seller's edit to an approved product, waiting for review. The live
+     * listing keeps its current details until an admin approves the change.
+     */
+    pendingChanges: runtime.JsonValue | null
+    pendingChangesAt: Date | null
+    /**
+     * Why an admin turned down the last change request.
+     */
+    changesReviewNote: string | null
     status: $Enums.ProductStatus
     reviewNote: string | null
     commissionRate: runtime.Decimal | null
@@ -2031,8 +2899,10 @@ export interface Prisma__ProductClient<T, Null = never, ExtArgs extends runtime.
   readonly [Symbol.toStringTag]: "PrismaPromise"
   owner<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   makerProfile<T extends Prisma.Product$makerProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$makerProfileArgs<ExtArgs>>): Prisma.Prisma__InstructorProfileClient<runtime.Types.Result.GetResult<Prisma.$InstructorProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  sellerProfile<T extends Prisma.Product$sellerProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$sellerProfileArgs<ExtArgs>>): Prisma.Prisma__SellerProfileClient<runtime.Types.Result.GetResult<Prisma.$SellerProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   receipts<T extends Prisma.Product$receiptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$receiptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductReceiptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   orderItems<T extends Prisma.Product$orderItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$orderItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  bundleItems<T extends Prisma.Product$bundleItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$bundleItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BundleItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2065,6 +2935,7 @@ export interface ProductFieldRefs {
   readonly id: Prisma.FieldRef<"Product", 'String'>
   readonly ownerId: Prisma.FieldRef<"Product", 'String'>
   readonly makerProfileId: Prisma.FieldRef<"Product", 'String'>
+  readonly sellerProfileId: Prisma.FieldRef<"Product", 'String'>
   readonly title: Prisma.FieldRef<"Product", 'String'>
   readonly description: Prisma.FieldRef<"Product", 'String'>
   readonly category: Prisma.FieldRef<"Product", 'String'>
@@ -2073,6 +2944,13 @@ export interface ProductFieldRefs {
   readonly approvedPrice: Prisma.FieldRef<"Product", 'Decimal'>
   readonly weight: Prisma.FieldRef<"Product", 'Int'>
   readonly stock: Prisma.FieldRef<"Product", 'Int'>
+  readonly mrp: Prisma.FieldRef<"Product", 'Decimal'>
+  readonly bookAuthor: Prisma.FieldRef<"Product", 'String'>
+  readonly bookPublisher: Prisma.FieldRef<"Product", 'String'>
+  readonly isbn: Prisma.FieldRef<"Product", 'String'>
+  readonly pendingChanges: Prisma.FieldRef<"Product", 'Json'>
+  readonly pendingChangesAt: Prisma.FieldRef<"Product", 'DateTime'>
+  readonly changesReviewNote: Prisma.FieldRef<"Product", 'String'>
   readonly status: Prisma.FieldRef<"Product", 'ProductStatus'>
   readonly reviewNote: Prisma.FieldRef<"Product", 'String'>
   readonly commissionRate: Prisma.FieldRef<"Product", 'Decimal'>
@@ -2497,6 +3375,25 @@ export type Product$makerProfileArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 /**
+ * Product.sellerProfile
+ */
+export type Product$sellerProfileArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SellerProfile
+   */
+  select?: Prisma.SellerProfileSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SellerProfile
+   */
+  omit?: Prisma.SellerProfileOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SellerProfileInclude<ExtArgs> | null
+  where?: Prisma.SellerProfileWhereInput
+}
+
+/**
  * Product.receipts
  */
 export type Product$receiptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2542,6 +3439,30 @@ export type Product$orderItemsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.OrderItemScalarFieldEnum | Prisma.OrderItemScalarFieldEnum[]
+}
+
+/**
+ * Product.bundleItems
+ */
+export type Product$bundleItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BundleItem
+   */
+  select?: Prisma.BundleItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BundleItem
+   */
+  omit?: Prisma.BundleItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BundleItemInclude<ExtArgs> | null
+  where?: Prisma.BundleItemWhereInput
+  orderBy?: Prisma.BundleItemOrderByWithRelationInput | Prisma.BundleItemOrderByWithRelationInput[]
+  cursor?: Prisma.BundleItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BundleItemScalarFieldEnum | Prisma.BundleItemScalarFieldEnum[]
 }
 
 /**

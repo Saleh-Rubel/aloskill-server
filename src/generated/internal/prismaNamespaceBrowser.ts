@@ -59,6 +59,8 @@ export const ModelName = {
   RolePermission: 'RolePermission',
   StudentProfile: 'StudentProfile',
   InstructorProfile: 'InstructorProfile',
+  SellerProfile: 'SellerProfile',
+  ProductCategory: 'ProductCategory',
   CreatorSpecialty: 'CreatorSpecialty',
   InstructorSkill: 'InstructorSkill',
   SocialLink: 'SocialLink',
@@ -322,6 +324,44 @@ export const InstructorProfileScalarFieldEnum = {
 } as const
 
 export type InstructorProfileScalarFieldEnum = (typeof InstructorProfileScalarFieldEnum)[keyof typeof InstructorProfileScalarFieldEnum]
+
+
+export const SellerProfileScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  contactName: 'contactName',
+  shopName: 'shopName',
+  slug: 'slug',
+  logoUrl: 'logoUrl',
+  encryptedPhone: 'encryptedPhone',
+  phoneLastFour: 'phoneLastFour',
+  address: 'address',
+  district: 'district',
+  status: 'status',
+  reviewNote: 'reviewNote',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  suspendedAt: 'suspendedAt',
+  suspendReason: 'suspendReason',
+  productCommissionRate: 'productCommissionRate',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SellerProfileScalarFieldEnum = (typeof SellerProfileScalarFieldEnum)[keyof typeof SellerProfileScalarFieldEnum]
+
+
+export const ProductCategoryScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  slug: 'slug',
+  position: 'position',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProductCategoryScalarFieldEnum = (typeof ProductCategoryScalarFieldEnum)[keyof typeof ProductCategoryScalarFieldEnum]
 
 
 export const CreatorSpecialtyScalarFieldEnum = {
@@ -1161,6 +1201,7 @@ export const ProductScalarFieldEnum = {
   id: 'id',
   ownerId: 'ownerId',
   makerProfileId: 'makerProfileId',
+  sellerProfileId: 'sellerProfileId',
   title: 'title',
   description: 'description',
   category: 'category',
@@ -1169,6 +1210,13 @@ export const ProductScalarFieldEnum = {
   approvedPrice: 'approvedPrice',
   weight: 'weight',
   stock: 'stock',
+  mrp: 'mrp',
+  bookAuthor: 'bookAuthor',
+  bookPublisher: 'bookPublisher',
+  isbn: 'isbn',
+  pendingChanges: 'pendingChanges',
+  pendingChangesAt: 'pendingChangesAt',
+  changesReviewNote: 'changesReviewNote',
   status: 'status',
   reviewNote: 'reviewNote',
   commissionRate: 'commissionRate',
@@ -1258,6 +1306,7 @@ export const CouponScalarFieldEnum = {
   perUserLimit: 'perUserLimit',
   isActive: 'isActive',
   instructorId: 'instructorId',
+  sellerId: 'sellerId',
   ownerUserId: 'ownerUserId',
   firstPurchaseOnly: 'firstPurchaseOnly',
   createdById: 'createdById',
@@ -1284,6 +1333,7 @@ export type CouponRedemptionScalarFieldEnum = (typeof CouponRedemptionScalarFiel
 export const BundleScalarFieldEnum = {
   id: 'id',
   instructorId: 'instructorId',
+  sellerId: 'sellerId',
   title: 'title',
   slug: 'slug',
   description: 'description',
@@ -1305,6 +1355,8 @@ export const BundleItemScalarFieldEnum = {
   bundleId: 'bundleId',
   courseId: 'courseId',
   bookId: 'bookId',
+  productId: 'productId',
+  quantity: 'quantity',
   position: 'position'
 } as const
 

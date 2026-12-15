@@ -2,6 +2,7 @@ import { registrationGuard } from '../settings/siteGuards.js';
 import express from 'express';
 import { optionalAuth } from '../../middleware/auth.js';
 import { CreatorApplicationSchema } from '../creator/creator.logic.js';
+import { SellerSignupSchema } from '../seller/seller.logic.js';
 import { verifyGoogleIdentity } from '../../middleware/googleIdentity.js';
 import { adminLoginLimiter, authLimiter } from '../../middleware/security.js';
 import { validate } from '../../middleware/validation.js';
@@ -47,6 +48,13 @@ for (const path of ['/register-creator', '/register-instructor']) {
     authController.registerInstructor
   );
 }
+router.post(
+  '/register-seller',
+  registrationGuard,
+  optionalAuth,
+  validate(SellerSignupSchema),
+  authController.registerSeller
+);
 router.post('/verify-user', validate(verifyUserSchema), authController.verifyUser);
 router.post(
   '/resend-verification',

@@ -6,6 +6,13 @@ import { bundleController } from './bundle.controller.js';
 const router = express.Router({ caseSensitive: true });
 router.use(generalLimiter);
 
+// Seller: combo offers of their own approved products (shop checked in the database).
+router.get('/seller', requireAuth, bundleController.sellerListOwn);
+router.get('/seller/items', requireAuth, bundleController.sellerEligibleItems);
+router.post('/seller', requireAuth, bundleController.sellerCreate);
+router.patch('/seller/:bundleId', requireAuth, bundleController.sellerUpdate);
+router.delete('/seller/:bundleId', requireAuth, bundleController.sellerDelete);
+
 // Instructor: own bundles of their own courses and e-books.
 router.get('/instructor', requireInstructor, bundleController.listOwn);
 router.get('/instructor/items', requireInstructor, bundleController.eligibleItems);

@@ -20,6 +20,14 @@ import {
   UpdateCouponSchema,
   ValidateCouponSchema,
 } from './coupon.validation.js';
+import { couponOwnerKey, shopCanSell, shopDisplayName } from '../seller/seller.logic.js';
+
+/** A seller coupon stops working while the seller's shop is not approved or is suspended. */
+const assertSellerLive = async (tx: Prisma.TransactionClient, code: string, sellerId: string | null) => {
+  if (!sellerId) {return;}
+  const shop = await tx.sellerProfile.findUnique({ where: { id: sellerId }, select: { status: true, suspendedAt: true } });
+  if (!shopCanSell(shop)) {throw new AppError(`Coupon ${code} is not available right now.`, 400);}
+};
 
 /** Orders in these states do not use up a coupon. */
 const NOT_COUNTED: OrderStatus[] = [OrderStatus.FAILED, OrderStatus.CANCELLED];
@@ -84,6 +92,7 @@ export async function applyCoupon(
   if (!coupon || (coupon.ownerUserId && coupon.ownerUserId !== userId)) {
     throw new AppError(`Coupon ${code} does not exist.`, 400);
   }
+  await assertSellerLive(tx, code, coupon.sellerId);
   await assertFirstPurchase(tx, code, coupon, userId);
   try {
     assertCouponUsable(code, coupon, await usageFor(tx, coupon.id, userId));
@@ -95,7 +104,7 @@ export async function applyCoupon(
         maxDiscount: coupon.maxDiscount?.toFixed(2) ?? null,
         minOrderAmount: coupon.minOrderAmount?.toFixed(2) ?? null,
         scope: coupon.scope,
-        ownerId: coupon.instructorId,
+        ownerId: couponOwnerKey(coupon),
       },
       lines
     );
@@ -108,6 +117,7 @@ export async function applyCoupon(
 const publicView = (c: {
   code: string;
   instructorId?: string | null;
+  sellerId?: string | null;
   description: string | null;
   discountType: string;
   discountValue: Prisma.Decimal;
@@ -126,6 +136,7 @@ const publicView = (c: {
   scope: c.scope,
   endsAt: c.endsAt,
   instructorOnly: Boolean(c.instructorId),
+  sellerOnly: Boolean(c.sellerId),
   firstPurchaseOnly: Boolean(c.firstPurchaseOnly),
 });
 
@@ -142,6 +153,7 @@ const validateForUser = async (req: Request) => {
     if (!coupon || (coupon.ownerUserId && coupon.ownerUserId !== user.id)) {
       throw new AppError(`Coupon ${code} does not exist.`, 400);
     }
+    await assertSellerLive(prisma, code, coupon.sellerId);
     await assertFirstPurchase(prisma, code, coupon, user.id);
     try {
       assertCouponUsable(code, coupon, await usageFor(prisma, coupon.id, user.id));
@@ -154,17 +166,18 @@ const validateForUser = async (req: Request) => {
 
 // ─── Admin ───────────────────────────────────────────────────────────────
 
-type Actor = { userId: string; instructorId: string | null };
+type Mode = 'admin' | 'instructor' | 'seller';
+type Actor = { userId: string; instructorId: string | null; sellerId: string | null };
 
 /**
- * Admins manage platform coupons and can see every coupon. Instructors manage
- * only their own coupons, which apply to their own items and are paid for out
- * of their earnings.
+ * Admins manage platform coupons and can see every coupon. Instructors and
+ * sellers manage only their own coupons, which apply to their own items and
+ * are paid for out of their earnings.
  */
 const resolveActor = async (
   tx: Prisma.TransactionClient,
   email: string | undefined,
-  mode: 'admin' | 'instructor'
+  mode: Mode
 ): Promise<Actor> => {
   if (!email) {throw new AppError('Please sign in.', 401);}
   const user = await tx.user.findUnique({
@@ -173,6 +186,7 @@ const resolveActor = async (
       id: true,
       assignedRole: { select: { role: true } },
       instructorProfile: { select: { id: true, status: true, deletedAt: true } },
+      sellerProfile: { select: { id: true, status: true, suspendedAt: true } },
     },
   });
   const roles = user?.assignedRole.map(r => String(r.role)) ?? [];
@@ -180,18 +194,28 @@ const resolveActor = async (
     if (!user || !roles.some(r => ['ADMIN', 'SUPERADMIN'].includes(r))) {
       throw new AppError('Admin access required.', 403);
     }
-    return { userId: user.id, instructorId: null };
+    return { userId: user.id, instructorId: null, sellerId: null };
+  }
+  if (mode === 'seller') {
+    if (!user || !roles.includes('SELLER') || !shopCanSell(user.sellerProfile)) {
+      throw new AppError('An approved seller shop is required to manage coupons.', 403);
+    }
+    return { userId: user.id, instructorId: null, sellerId: user.sellerProfile!.id };
   }
   const profile = user?.instructorProfile;
   if (!user || !roles.includes('INSTRUCTOR') || !profile || profile.deletedAt || profile.status !== 'APPROVED') {
     throw new AppError('An approved instructor account is required to manage coupons.', 403);
   }
-  return { userId: user.id, instructorId: profile.id };
+  return { userId: user.id, instructorId: profile.id, sellerId: null };
 };
 
 /** Coupons this actor may see and change. */
 const ownedWhere = (actor: Actor): Prisma.CouponWhereInput =>
-  actor.instructorId ? { instructorId: actor.instructorId } : { ownerUserId: null };
+  actor.instructorId
+    ? { instructorId: actor.instructorId }
+    : actor.sellerId
+      ? { sellerId: actor.sellerId }
+      : { ownerUserId: null };
 
 const statusWhere = (status: string, now: Date): Prisma.CouponWhereInput => {
   if (status === 'disabled') {return { isActive: false };}
@@ -220,11 +244,21 @@ const adminView = async (tx: Prisma.TransactionClient, coupons: Awaited<ReturnTy
       })
     : [];
   const ownerIds = [...new Set(coupons.flatMap(c => (c.instructorId ? [c.instructorId] : [])))];
+  const sellerIds = [...new Set(coupons.flatMap(c => (c.sellerId ? [c.sellerId] : [])))];
   const owners = new Map(
     (ownerIds.length
       ? await tx.instructorProfile.findMany({ where: { id: { in: ownerIds } }, select: { id: true, displayName: true } })
       : []
     ).map(p => [p.id, p.displayName ?? 'Instructor'])
+  );
+  const shops = new Map(
+    (sellerIds.length
+      ? await tx.sellerProfile.findMany({
+          where: { id: { in: sellerIds } },
+          select: { id: true, shopName: true, contactName: true },
+        })
+      : []
+    ).map(p => [p.id, shopDisplayName(p)])
   );
   const now = new Date();
   return coupons.map(c => {
@@ -242,7 +276,12 @@ const adminView = async (tx: Prisma.TransactionClient, coupons: Awaited<ReturnTy
       ...publicView(c),
       id: c.id,
       instructorId: c.instructorId,
-      owner: c.instructorId ? (owners.get(c.instructorId) ?? 'Instructor') : 'Platform',
+      sellerId: c.sellerId,
+      owner: c.instructorId
+        ? (owners.get(c.instructorId) ?? 'Instructor')
+        : c.sellerId
+          ? (shops.get(c.sellerId) ?? 'Seller')
+          : 'Platform',
       startsAt: c.startsAt,
       usageLimit: c.usageLimit,
       perUserLimit: c.perUserLimit,
@@ -255,7 +294,7 @@ const adminView = async (tx: Prisma.TransactionClient, coupons: Awaited<ReturnTy
   });
 };
 
-const listCoupons = (req: Request, mode: 'admin' | 'instructor') =>
+const listCoupons = (req: Request, mode: Mode) =>
   executeDbOperation(async prisma => {
     const actor = await resolveActor(prisma, req.user?.email, mode);
     const q = ListCouponsQuerySchema.parse(req.query);
@@ -299,7 +338,7 @@ const toData = (input: Partial<ReturnType<typeof CreateCouponSchema.parse>>) => 
     : {}),
 });
 
-const createCoupon = (req: Request, mode: 'admin' | 'instructor') =>
+const createCoupon = (req: Request, mode: Mode) =>
   executeDbOperation(
     prisma =>
       prisma.$transaction(async tx => {
@@ -315,7 +354,10 @@ const createCoupon = (req: Request, mode: 'admin' | 'instructor') =>
             code: input.code,
             discountType: input.discountType,
             discountValue: data.discountValue!,
+            // A seller's coupon only covers products (their own, enforced at checkout).
+            ...(actor.sellerId ? { scope: 'PRODUCTS' as const } : {}),
             instructorId: actor.instructorId,
+            sellerId: actor.sellerId,
             createdById: actor.userId,
           },
         });
@@ -327,7 +369,7 @@ const createCoupon = (req: Request, mode: 'admin' | 'instructor') =>
     'Admin Create Coupon'
   );
 
-const updateCoupon = (req: Request, mode: 'admin' | 'instructor') =>
+const updateCoupon = (req: Request, mode: Mode) =>
   executeDbOperation(
     prisma =>
       prisma.$transaction(async tx => {
@@ -359,7 +401,10 @@ const updateCoupon = (req: Request, mode: 'admin' | 'instructor') =>
           const clash = await tx.coupon.findUnique({ where: { code: input.code }, select: { id: true } });
           if (clash) {throw new AppError(`A coupon with code ${input.code} already exists.`, 409);}
         }
-        const saved = await tx.coupon.update({ where: { id }, data: toData(input) });
+        const saved = await tx.coupon.update({
+          where: { id },
+          data: { ...toData(input), ...(actor.sellerId ? { scope: 'PRODUCTS' as const } : {}) },
+        });
         await tx.auditLog.create({
           data: {
             userId: admin.id,
@@ -376,7 +421,7 @@ const updateCoupon = (req: Request, mode: 'admin' | 'instructor') =>
   );
 
 /** Soft delete: past orders keep their coupon reference and the code stays reserved. */
-const deleteCoupon = (req: Request, mode: 'admin' | 'instructor') =>
+const deleteCoupon = (req: Request, mode: Mode) =>
   executeDbOperation(
     prisma =>
       prisma.$transaction(async tx => {

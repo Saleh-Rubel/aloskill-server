@@ -21,4 +21,10 @@ router.post('/instructor', requireInstructor, couponController.instructor.create
 router.patch('/instructor/:couponId', requireInstructor, couponController.instructor.update);
 router.delete('/instructor/:couponId', requireInstructor, couponController.instructor.remove);
 
+// Sellers: their own coupons, for their own products only (role and shop checked in the database)
+router.get('/seller', requireAuth, couponController.seller.list);
+router.post('/seller', requireAuth, couponController.seller.create);
+router.patch('/seller/:couponId', requireAuth, couponController.seller.update);
+router.delete('/seller/:couponId', requireAuth, couponController.seller.remove);
+
 export const CouponRoutes = router;

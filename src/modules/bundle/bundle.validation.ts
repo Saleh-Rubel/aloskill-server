@@ -44,8 +44,11 @@ export const ListBundlesQuerySchema = z.object({
   limit: z.coerce.number().int().min(1).max(50).default(20),
   search: z.string().trim().max(120).optional(),
   status: z.enum(['all', 'active', 'inactive', 'disabled']).default('all'),
-  /** `books` keeps only bundles made entirely of e-books (the "Books Bundle Offer" menu item). */
-  kind: z.enum(['all', 'books']).default('all'),
+  /**
+   * `books` keeps only bundles made entirely of e-books (the "Books Bundle Offer" menu item);
+   * `products` keeps sellers' product combos.
+   */
+  kind: z.enum(['all', 'books', 'products']).default('all'),
 });
 
 export const AdminBundleStatusSchema = z
@@ -58,3 +61,37 @@ export const AdminBundleStatusSchema = z
     path: ['reason'],
     message: 'Give the instructor a reason for turning the bundle off.',
   });
+
+// ─── Seller product combos ───────────────────────────────────────────────
+
+const comboItems = z
+  .array(
+    z
+      .object({
+        productId: z.string().uuid(),
+        quantity: z.coerce.number().int().min(1).max(20),
+      })
+      .strict()
+  )
+  .min(2, 'A combo needs at least 2 different products.')
+  .max(20, 'A combo can have at most 20 products.')
+  .refine(items => new Set(items.map(i => i.productId)).size === items.length, 'A product was added twice.');
+
+const comboBase = z.object({
+  title: z.string().trim().min(3).max(120),
+  description: z.string().trim().max(2000).nullable().optional(),
+  thumbnailUrl: z
+    .string()
+    .trim()
+    .url()
+    .max(2048)
+    .refine(url => /^https?:\/\//i.test(url), 'Use an http(s) image URL.')
+    .nullable()
+    .optional(),
+  price,
+  items: comboItems,
+  isActive: z.boolean().default(true),
+});
+
+export const CreateComboSchema = comboBase.strict();
+export const UpdateComboSchema = comboBase.partial().strict();

@@ -1,5 +1,6 @@
 import { ProductRoutes } from "../modules/product/product.routes.js";
 import { CreatorRoutes } from '../modules/creator/creator.routes.js';
+import { SellerRoutes } from '../modules/seller/seller.routes.js';
 import express from 'express';
 import { AssessmentRoutes } from '../modules/assessment/assessment.routes.js';
 import { FinanceRoutes } from '../modules/finance/finance.routes.js';
@@ -27,6 +28,7 @@ const router = express.Router({ caseSensitive: true });
 const moduleRoutes = [
   { path: '/product', route: ProductRoutes },
   { path: '/creator', route: CreatorRoutes },
+  { path: '/seller', route: SellerRoutes },
   { path: '/assessments', route: AssessmentRoutes },
   { path: '/finance', route: FinanceRoutes },
   { path: '/auth', route: AuthRoutes },

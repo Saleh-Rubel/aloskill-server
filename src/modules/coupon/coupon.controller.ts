@@ -3,7 +3,7 @@ import catchAsync from '../../utils/asyncHandler.js';
 import ResponseHandler from '../../utils/response.js';
 import { couponService } from './coupon.service.js';
 
-type Mode = 'admin' | 'instructor';
+type Mode = 'admin' | 'instructor' | 'seller';
 
 const forMode = (mode: Mode) => ({
   list: catchAsync(async (req, res): Promise<void> => {
@@ -28,4 +28,5 @@ export const couponController = {
   }),
   admin: forMode('admin'),
   instructor: forMode('instructor'),
+  seller: forMode('seller'),
 };

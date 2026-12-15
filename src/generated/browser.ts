@@ -58,6 +58,17 @@ export type StudentProfile = Prisma.StudentProfileModel
  */
 export type InstructorProfile = Prisma.InstructorProfileModel
 /**
+ * Model SellerProfile
+ * An educational tools shop. Products it lists are Product rows with
+ * sellerProfileId set; Aloskill stocks and ships them (sellers send stock in).
+ */
+export type SellerProfile = Prisma.SellerProfileModel
+/**
+ * Model ProductCategory
+ * Admin-managed list of product categories (Books, Stationery, ...).
+ */
+export type ProductCategory = Prisma.ProductCategoryModel
+/**
  * Model CreatorSpecialty
  * What a creator publishes. Approved per specialty; the INSTRUCTOR role still gates uploads.
  */
@@ -336,7 +347,7 @@ export type CouponRedemption = Prisma.CouponRedemptionModel
 export type Bundle = Prisma.BundleModel
 /**
  * Model BundleItem
- * A course or an e-book in a bundle (exactly one of courseId and bookId).
+ * A course, an e-book or a physical product in a bundle (exactly one of courseId, bookId and productId).
  */
 export type BundleItem = Prisma.BundleItemModel
 /**

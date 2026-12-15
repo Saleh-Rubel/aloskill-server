@@ -22,4 +22,11 @@ export const bundleController = {
   deleteOwn: ok('Bundle deleted', bundleService.deleteOwn),
   listAdmin: ok('Bundles retrieved', bundleService.listAdmin),
   setAdminStatus: ok('Bundle updated', bundleService.setAdminStatus),
+  sellerEligibleItems: ok('Items retrieved', bundleService.sellerEligibleItems),
+  sellerListOwn: ok('Combos retrieved', bundleService.sellerListOwn),
+  sellerCreate: catchAsync(async (req, res): Promise<void> => {
+    ResponseHandler.created(res, 'Combo created', await bundleService.sellerCreate(req));
+  }),
+  sellerUpdate: ok('Combo updated', bundleService.sellerUpdate),
+  sellerDelete: ok('Combo deleted', bundleService.sellerDelete),
 };

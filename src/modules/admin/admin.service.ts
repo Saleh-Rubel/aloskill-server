@@ -3,7 +3,8 @@
 /* eslint-disable @typescript-eslint/explicit-function-return-type */
 import { type Request } from 'express';
 import { executeDbOperation } from '../../config/database.js';
-import type { Prisma } from '../../generated/client.js';
+import { Prisma } from '../../generated/client.js';
+import { decryptPhoneNumber } from '../../utils/phoneNumber.js';
 import { finalizeCommission } from '../finance/finance.service.js';
 import { notificationService } from '../notification/notification.service.js';
 import { AdminCourseActionSchema, AdminCoursesQuerySchema } from './admin.validation.js';
@@ -25,7 +26,7 @@ export const requireAdmin = async (tx: any, email: string | undefined) => {
 const allApprovals = async (req: Request) =>
   executeDbOperation(async prisma => {
     await requireAdmin(prisma, req.user.email);
-    const [pendingBooks, pendingInstructors, pendingCourses, pendingProducts] = await Promise.all([
+    const [pendingBooks, pendingInstructors, pendingCourses, pendingProducts, pendingSellers, productChanges] = await Promise.all([
       prisma.book.findMany({
         where: { status: 'PENDING', deletedAt: null },
         select: { id: true, title: true, author: true, createdAt: true, coverImage: true },
@@ -55,13 +56,31 @@ const allApprovals = async (req: Request) =>
       prisma.product.findMany({
         where: { status: 'PENDING' },
         select: {
-          id: true, title: true, createdAt: true, imageUrls: true,
+          id: true, title: true, createdAt: true, imageUrls: true, category: true,
           owner: { select: { email: true, instructorProfile: { select: { displayName: true } } } },
+          sellerProfile: { select: { id: true, shopName: true, contactName: true } },
         },
         orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
       }),
+      prisma.sellerProfile.findMany({
+        where: { status: 'PENDING' },
+        select: {
+          id: true, contactName: true, shopName: true, district: true, createdAt: true, logoUrl: true,
+          user: { select: { email: true, isEmailVerified: true } },
+        },
+        orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+      }),
+      // Edits to live seller products, waiting for review (the live listing stays on sale).
+      prisma.product.findMany({
+        where: { pendingChanges: { not: Prisma.DbNull } },
+        select: {
+          id: true, title: true, imageUrls: true, pendingChangesAt: true,
+          sellerProfile: { select: { id: true, shopName: true, contactName: true } },
+        },
+        orderBy: [{ pendingChangesAt: 'asc' }, { id: 'asc' }],
+      }),
     ]);
-    return { pendingBooks, pendingInstructors, pendingCourses, pendingProducts };
+    return { pendingBooks, pendingInstructors, pendingCourses, pendingProducts, pendingSellers, productChanges };
   }, 'Fetch Pending Approvals');
 
 const approvalDetail = async (req: Request) =>
@@ -73,12 +92,26 @@ const approvalDetail = async (req: Request) =>
     }
     if (type === 'product') {
       return prisma.product.findFirst({
-        where: { id: id as string, status: 'PENDING' },
-        include: { owner: { select: {
-          id: true, email: true, avatarUrl: true,
-          instructorProfile: { select: { id: true, displayName: true, bio: true } },
-        } } },
+        where: { id: id as string, OR: [{ status: 'PENDING' }, { pendingChanges: { not: Prisma.DbNull } }] },
+        include: {
+          owner: { select: {
+            id: true, email: true, avatarUrl: true,
+            instructorProfile: { select: { id: true, displayName: true, bio: true } },
+          } },
+          sellerProfile: { select: { id: true, shopName: true, contactName: true, district: true, productCommissionRate: true } },
+        },
       });
+    }
+    if (type === 'seller') {
+      const seller = await prisma.sellerProfile.findFirst({
+        where: { id: id as string },
+        include: { user: { select: { id: true, email: true, isEmailVerified: true, status: true, createdAt: true } } },
+      });
+      if (!seller) {
+        return null;
+      }
+      const { encryptedPhone, ...rest } = seller;
+      return { ...rest, phoneNumber: decryptPhoneNumber(encryptedPhone) };
     }
     if (type === 'book') {
       return prisma.book.findFirst({
@@ -151,7 +184,7 @@ const decideApproval = async (req: Request) => {
         const approvalType = String(type);
         const { decision, note } = req.body as { decision: 'APPROVE' | 'REJECT'; note: string };
         if (
-          !['book', 'course', 'instructor'].includes(approvalType) ||
+          !['book', 'course', 'instructor', 'seller'].includes(approvalType) ||
           !['APPROVE', 'REJECT'].includes(decision) ||
           (decision === 'REJECT' && (!note?.trim() || note.trim().length < 5))
         ) {
@@ -207,6 +240,26 @@ const decideApproval = async (req: Request) => {
               status: decision === 'APPROVE' ? 'PUBLISHED' : 'DRAFT',
               adminNote: note?.trim() || null,
             },
+          });
+        } else if (approvalType === 'seller') {
+          const seller = await tx.sellerProfile.findFirst({ where: { id: key, status: 'PENDING' } });
+          if (!seller) {
+            throw new Error('Seller is no longer pending.');
+          }
+          recipientId = seller.userId;
+          subject = 'Your shop';
+          await tx.sellerProfile.update({
+            where: { id: key },
+            data: {
+              status: decision === 'APPROVE' ? 'APPROVED' : 'REJECTED',
+              reviewNote: note?.trim() || null,
+              reviewedById: admin.id,
+              reviewedAt: new Date(),
+            },
+          });
+          await tx.userRoleAssignment.createMany({
+            data: [{ userId: seller.userId, role: 'SELLER', grantedById: admin.id }],
+            skipDuplicates: true,
           });
         } else {
           const profile = await tx.instructorProfile.findFirst({
@@ -282,7 +335,9 @@ const decideApproval = async (req: Request) => {
         ? '/dashboard/instructor/books'
         : result.type === 'course'
           ? '/dashboard/instructor/course'
-          : '/dashboard/instructor/settings',
+          : result.type === 'seller'
+            ? '/dashboard/seller'
+            : '/dashboard/instructor/settings',
   });
   return { id: result.id, type: result.type, decision: result.decision };
 };
@@ -944,7 +999,7 @@ const navCounts = async (req: Request) =>
   executeDbOperation(async prisma => {
     await requireAdmin(prisma, req.user.email);
     const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
-    const [newUsers, pendingInstructors, pendingCourses, pendingBooks, pendingProducts, flaggedReviews, ordersToDispatch] =
+    const [newUsers, pendingInstructors, pendingCourses, pendingBooks, pendingProducts, flaggedReviews, ordersToDispatch, pendingSellers, productChanges] =
       await Promise.all([
         prisma.user.count({ where: { createdAt: { gte: weekAgo }, deletedAt: null } }),
         prisma.instructorProfile.count({ where: { status: 'PENDING', deletedAt: null } }),
@@ -955,13 +1010,16 @@ const navCounts = async (req: Request) =>
         prisma.order.count({
           where: { status: 'PAID', courierTrackingCode: null, orderItems: { some: { format: 'PHYSICAL' } } },
         }),
+        prisma.sellerProfile.count({ where: { status: 'PENDING' } }),
+        prisma.product.count({ where: { pendingChanges: { not: Prisma.DbNull } } }),
       ]);
     return {
       users: newUsers,
       instructors: pendingInstructors,
       reviews: flaggedReviews,
       orders: ordersToDispatch,
-      approvals: pendingInstructors + pendingCourses + pendingBooks + pendingProducts,
+      sellers: pendingSellers,
+      approvals: pendingInstructors + pendingCourses + pendingBooks + pendingProducts + pendingSellers + productChanges,
     };
   }, 'Fetch Admin Nav Counts');
 

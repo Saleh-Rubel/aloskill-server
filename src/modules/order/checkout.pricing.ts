@@ -7,7 +7,8 @@ import { calculateShippingCost, getDeliveryArea } from '../../services/shipping.
 import { money, scaled } from '../finance/finance.math.js';
 import type { EPSPayload } from './order.validation.js';
 import { applyCoupon } from '../coupon/coupon.service.js';
-import { applyBundles, BundleRuleError, bundleKey } from '../bundle/bundle.logic.js';
+import { applyBundles, BundleRuleError, bundleKey, productBundleKey } from '../bundle/bundle.logic.js';
+import { ownerKey, productOwnerKey, sellableProductWhere } from '../seller/seller.logic.js';
 import { loadBundleRules } from '../bundle/bundle.service.js';
 
 type CheckoutInput = EPSPayload['body'];
@@ -90,16 +91,7 @@ export async function buildCheckoutQuote(
     throw new AppError('Book selections and quantities do not match. Refresh your cart.', 400);
   }
   const products = await tx.product.findMany({
-    where: {
-      id: { in: productIds },
-      status: 'APPROVED',
-      approvedPrice: { not: null },
-      owner: {
-        deletedAt: null,
-        status: 'ACTIVE',
-        instructorProfile: { deletedAt: null, status: 'APPROVED' },
-      },
-    },
+    where: { AND: [{ id: { in: productIds } }, sellableProductWhere()] },
     select: {
       id: true,
       title: true,
@@ -107,6 +99,7 @@ export async function buildCheckoutQuote(
       weight: true,
       stock: true,
       ownerId: true,
+      sellerProfileId: true,
       owner: { select: { instructorProfile: { select: { id: true } } } },
     },
   });
@@ -177,8 +170,8 @@ export async function buildCheckoutQuote(
     discountAmount?: string;
     bundleId?: string;
   }[] = [];
-  // InstructorProfile id that owns each line (same order as items); used to
-  // limit instructor coupons to that instructor's own items.
+  // Owner key of each line (same order as items): `instructor:<profile id>` or
+  // `seller:<shop id>`. Limits instructor and seller coupons to their own items.
   const lineOwners: (string | null)[] = [];
   for (const entry of productQuantities) {
     const product = products.find(p => p.id === entry.productId)!;
@@ -191,7 +184,7 @@ export async function buildCheckoutQuote(
     const line = scaled(String(product.approvedPrice)) * BigInt(entry.quantity);
     subtotal += line;
     totalWeight += (product.weight / 1000) * entry.quantity;
-    lineOwners.push(product.owner.instructorProfile?.id ?? null);
+    lineOwners.push(productOwnerKey(product));
     items.push({
       productId: product.id,
       title: product.title,
@@ -203,7 +196,7 @@ export async function buildCheckoutQuote(
   for (const course of courses) {
     const price = effectiveCoursePrice(course);
     subtotal += scaled(price);
-    lineOwners.push(course.createdById ?? null);
+    lineOwners.push(ownerKey('instructor', course.createdById));
     items.push({
       courseId: course.id,
       title: course.title,
@@ -240,7 +233,7 @@ export async function buildCheckoutQuote(
     if (physical) {
       totalWeight += Number(book.weight) * entry.quantity;
     }
-    lineOwners.push(book.owner?.instructorProfile?.id ?? null);
+    lineOwners.push(ownerKey('instructor', book.owner?.instructorProfile?.id));
     items.push({
       bookId: book.id,
       title: book.title,
@@ -263,7 +256,9 @@ export async function buildCheckoutQuote(
             ? bundleKey('course', item.courseId)
             : item.bookId && item.format === 'DIGITAL' && item.quantity === 1
               ? bundleKey('ebook', item.bookId)
-              : null,
+              : item.productId
+                ? productBundleKey(item.productId, item.quantity)
+                : null,
           amount: scaled(item.price),
         })),
         rules

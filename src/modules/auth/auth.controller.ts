@@ -7,6 +7,7 @@ import catchAsync from '../../utils/asyncHandler.js';
 import JwtService from '../../utils/jwt.js';
 import ResponseHandler from '../../utils/response.js';
 import { authService } from './auth.service.js';
+import { sellerService } from '../seller/seller.service.js';
 
 const loginUser = catchAsync(async (req, res): Promise<void> => {
   const result = await authService.loginUser(req);
@@ -124,6 +125,22 @@ const registerInstructor = catchAsync(async (req, res): Promise<void> => {
   ResponseHandler.ok(res, 'Register Successful', {
     ...restData,
     redirectToVerificationPage: emailVerificationToken ? true : false,
+  });
+});
+
+/** "Join as an educational tools seller": new account (or the signed-in user's) plus a pending shop. */
+const registerSeller = catchAsync(async (req, res): Promise<void> => {
+  const result = await sellerService.register(req);
+  const { emailVerificationToken, ...restData } = result;
+  if (emailVerificationToken) {
+    await MailService.sendEmail(result.email, 'Welcome to Aloskill!', signupWelcomeTemplate, {
+      name: result.displayName ?? 'AloSkill User',
+      verificationLink: `${process.env.FRONTEND_URL}/auth/verify-user?id=${result.id}&token=${emailVerificationToken}`,
+    });
+  }
+  ResponseHandler.ok(res, 'Register Successful', {
+    ...restData,
+    redirectToVerificationPage: Boolean(emailVerificationToken),
   });
 });
 
@@ -253,6 +270,7 @@ export const authController = {
   loginUser,
   registerStudent,
   registerInstructor,
+  registerSeller,
   verifyUser,
   resendVerificationEmail,
   forgotPassword,

@@ -17,6 +17,12 @@ export class BundleRuleError extends Error {
 
 /** Identifies a checkout line a bundle can cover: `course:<id>` or `ebook:<id>`. */
 export const bundleKey = (kind: 'course' | 'ebook', id: string) => `${kind}:${id}`;
+/**
+ * A physical product line a combo covers. The quantity is part of the key, so
+ * a combo of "2 pens + 1 notebook" only matches a checkout with exactly those
+ * quantities (the combo checkout puts them in).
+ */
+export const productBundleKey = (id: string, quantity: number) => `product:${id}:${quantity}`;
 
 export type BundleLine = { key: string | null; amount: bigint };
 export type BundleRule = { id: string; title: string; price: bigint; keys: string[] };

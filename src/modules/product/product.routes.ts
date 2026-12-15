@@ -1,13 +1,16 @@
 import express, { type Request } from "express";
 import { z } from "zod";
 import { executeDbOperation, DatabaseQueryError } from "../../config/database.js";
-import type { Prisma } from "../../generated/client.js";
+import { Prisma } from "../../generated/client.js";
 import { requireAdmin, requireInstructor } from "../../middleware/auth.js";
 import { AppError } from "../../middleware/errorHandler.js";
 import { generalLimiter } from "../../middleware/security.js";
 import catchAsync from "../../utils/asyncHandler.js";
 import ResponseHandler from "../../utils/response.js";
 import { actor, finalizeCommission } from "../finance/finance.service.js";
+import { notificationService } from "../notification/notification.service.js";
+import { readPendingChanges, sellableProductWhere, shopDisplayName } from "../seller/seller.logic.js";
+import { productCategoryRoutes } from "./product.categories.js";
 
 const decimal = z.number().finite().positive().max(9999999999999.99).multipleOf(0.01);
 const submission = z.object({
@@ -48,20 +51,26 @@ const pagination = z.object({
   pageSize: z.coerce.number().int().min(1).max(100).default(20),
   status: z.enum(["DRAFT", "PENDING", "APPROVED", "REJECTED", "SUSPENDED"]).optional(),
 });
-/** Approved instructors sell their own products; admins sell the ones they list. */
-const sellableOwner = {
-  deletedAt: null, status: "ACTIVE" as const,
-  OR: [
-    { instructorProfile: { status: "APPROVED" as const, deletedAt: null } },
-    { assignedRole: { some: { role: "ADMIN" as const } } },
-  ],
-} satisfies Prisma.UserWhereInput;
 const makerSelect = { select: { id: true, displayName: true, slug: true } } as const;
+const sellerSelect = { select: { id: true, shopName: true, contactName: true, slug: true, logoUrl: true } } as const;
 const publicSelect = {
   id: true, title: true, description: true, category: true, imageUrls: true,
-  approvedPrice: true, weight: true, stock: true, relatedCourseId: true, relatedBookId: true,
-  makerProfile: makerSelect,
+  approvedPrice: true, mrp: true, weight: true, stock: true, relatedCourseId: true, relatedBookId: true,
+  bookAuthor: true, bookPublisher: true, isbn: true,
+  makerProfile: makerSelect, sellerProfile: sellerSelect,
 } satisfies Prisma.ProductSelect;
+type PublicRow = Prisma.ProductGetPayload<{ select: typeof publicSelect }>;
+/** Adds "Sold by" (the seller's shop name) and drops the seller's private fields. */
+const publicView = ({ sellerProfile, ...product }: PublicRow): Omit<PublicRow, "sellerProfile"> & { soldBy: { id: string; name: string; slug: string; logoUrl: string | null } | null } => ({
+  ...product,
+  soldBy: sellerProfile ? { id: sellerProfile.id, name: shopDisplayName(sellerProfile), slug: sellerProfile.slug, logoUrl: sellerProfile.logoUrl } : null,
+});
+const publicQuery = z.object({
+  page: z.coerce.number().int().min(1).max(10000).default(1),
+  pageSize: z.coerce.number().int().min(1).max(100).default(20),
+  category: z.string().trim().max(80).optional(),
+  q: z.string().trim().max(100).optional(),
+});
 const transaction = <T>(work: (tx: Prisma.TransactionClient) => Promise<T>) =>
   executeDbOperation(db => db.$transaction(work, { timeout: 20000 }), "Product request").catch((error: unknown) => {
     if (error instanceof DatabaseQueryError && error.cause instanceof AppError) throw error.cause;
@@ -88,7 +97,7 @@ async function saveSubmission(req: Request, editing = false) {
     } })) throw new AppError("Choose one of your approved books.", 400);
     if (editing) {
       const old = await lockProduct(tx, String(req.params.id));
-      if (old.ownerId !== user.id) throw new AppError("You cannot edit this product.", 403);
+      if (old.ownerId !== user.id || old.sellerProfileId) throw new AppError("You cannot edit this product.", 403);
       if (!["DRAFT", "REJECTED"].includes(old.status)) throw new AppError("Only draft or rejected submissions can be edited. Contact Aloskill for approved product changes.", 409);
       return tx.product.update({ where: { id: old.id }, data: { ...data, reviewNote: null } });
     }
@@ -118,6 +127,9 @@ function saveAdminProduct(req: Request, editing = false): Promise<unknown> {
       const old = await lockProduct(tx, String(req.params.id));
       const owner = await tx.user.findUnique({ where: { id: old.ownerId }, select: { assignedRole: { select: { role: true } } } });
       const ownerIsAdmin = Boolean(owner?.assignedRole.some(r => r.role === "ADMIN"));
+      if (old.sellerProfileId) {
+        throw new AppError("This product belongs to a seller. Use Review to change its price or status.", 409);
+      }
       if (!ownerIsAdmin && !old.makerProfileId) {
         throw new AppError("This product was submitted by an instructor. Use Review to change its price or status.", 409);
       }
@@ -146,34 +158,57 @@ function saveAdminProduct(req: Request, editing = false): Promise<unknown> {
     return product;
   });
 }
+/** Tells the product's owner about a review decision (best effort: never fails the request). */
+async function notifyOwner(product: { id: string; ownerId: string; sellerProfileId: string | null }, adminId: string, title: string, message: string | null): Promise<void> {
+  if (product.ownerId === adminId) {
+    return;
+  }
+  await notificationService.create({
+    userId: product.ownerId, actorId: adminId, type: "APPROVAL_UPDATE", title, message,
+    entityType: "PRODUCT", entityId: product.id,
+    actionUrl: product.sellerProfileId ? "/dashboard/seller/products" : "/dashboard/instructor/products",
+  }).catch(() => undefined);
+}
 const router = express.Router({ caseSensitive: true });
 router.use(generalLimiter);
+router.use(productCategoryRoutes);
 const handle = (work: (req: Request) => Promise<unknown>) => catchAsync(async (req, res) => {
   ResponseHandler.ok(res, "Product request completed.", await work(req));
 });
 router.get("/public", handle(req => transaction(async tx => {
-  const p = pagination.parse(req.query);
-  const where = { status: "APPROVED" as const, approvedPrice: { not: null }, owner: sellableOwner };
+  const p = publicQuery.parse(req.query);
+  const where: Prisma.ProductWhereInput = {
+    AND: [
+      sellableProductWhere(),
+      ...(p.category ? [{ category: { equals: p.category, mode: "insensitive" as const } }] : []),
+      ...(p.q ? [{ OR: [
+        { title: { contains: p.q, mode: "insensitive" as const } },
+        { bookAuthor: { contains: p.q, mode: "insensitive" as const } },
+      ] }] : []),
+    ],
+  };
   const [items, total] = await Promise.all([
     tx.product.findMany({ where, select: publicSelect, orderBy: [{ createdAt: "desc" }, { id: "asc" }], skip: (p.page - 1) * p.pageSize, take: p.pageSize }),
     tx.product.count({ where }),
   ]);
-  return { items, total, page: p.page, pageSize: p.pageSize };
+  return { items: items.map(publicView), total, page: p.page, pageSize: p.pageSize };
 })));
 router.get("/public/:id", handle(req => transaction(async tx => {
-  const product = await tx.product.findFirst({ where: {
-    id: String(req.params.id), status: "APPROVED", approvedPrice: { not: null }, owner: sellableOwner,
-  }, select: publicSelect });
+  const product = await tx.product.findFirst({ where: { AND: [{ id: String(req.params.id) }, sellableProductWhere()] }, select: publicSelect });
   if (!product) throw new AppError("Product not found.", 404);
-  return product;
+  return publicView(product);
 })));
+/** Active product categories (the list sellers pick from and buyers filter by). */
+router.get("/categories", handle(() => transaction(tx => tx.productCategory.findMany({
+  where: { isActive: true }, orderBy: [{ position: "asc" }, { name: "asc" }], select: { id: true, name: true, slug: true },
+}))));
 router.get("/instructor", requireInstructor, handle(req => transaction(async tx => {
   const user = await actor(tx, req);
   const profileId = user.instructorProfile?.id ?? "";
   // Their own submissions, plus live products an admin listed with them as the maker.
   const products = await tx.product.findMany({
     where: { OR: [
-      { ownerId: user.id },
+      { ownerId: user.id, sellerProfileId: null },
       { makerProfileId: profileId, status: "APPROVED" },
     ] },
     orderBy: { createdAt: "desc" },
@@ -198,22 +233,30 @@ router.get("/admin/makers", requireAdmin, handle(req => transaction(async tx => 
 })));
 router.get("/admin", requireAdmin, handle(req => transaction(async tx => {
   await actor(tx, req, true);
-  const p = pagination.parse(req.query), where = p.status ? { status: p.status } : {};
+  const p = pagination.parse(req.query);
+  const source = typeof req.query.source === "string" ? req.query.source : "all";
+  const where: Prisma.ProductWhereInput = {
+    ...(p.status ? { status: p.status } : {}),
+    ...(source === "seller" ? { sellerProfileId: { not: null } } : source === "creator" ? { sellerProfileId: null } : {}),
+    ...(req.query.changes === "1" ? { pendingChanges: { not: Prisma.DbNull } } : {}),
+  };
   const [items, total] = await Promise.all([
     tx.product.findMany({ where, orderBy: [{ createdAt: "desc" }, { id: "asc" }], skip: (p.page - 1) * p.pageSize, take: p.pageSize,
-      include: { owner: { select: { email: true, instructorProfile: { select: { displayName: true } }, assignedRole: { select: { role: true } } } }, makerProfile: makerSelect, receipts: { orderBy: { createdAt: "desc" }, take: 5 } } }),
+      include: { owner: { select: { email: true, instructorProfile: { select: { displayName: true } }, assignedRole: { select: { role: true } } } }, makerProfile: makerSelect, sellerProfile: sellerSelect, receipts: { orderBy: { createdAt: "desc" }, take: 5 } } }),
     tx.product.count({ where }),
   ]);
   return {
-    items: items.map(({ owner: { assignedRole, ...owner }, ...item }) => ({
-      ...item, owner, listedByAloskill: Boolean(item.makerProfileId) || assignedRole.some(r => r.role === "ADMIN"),
+    items: items.map(({ owner: { assignedRole, ...owner }, sellerProfile, ...item }) => ({
+      ...item, owner,
+      seller: sellerProfile ? { id: sellerProfile.id, name: shopDisplayName(sellerProfile) } : null,
+      listedByAloskill: !sellerProfile && (Boolean(item.makerProfileId) || assignedRole.some(r => r.role === "ADMIN")),
     })),
     total, page: p.page, pageSize: p.pageSize,
   };
 })));
-router.patch("/admin/:id/review", requireAdmin, handle(req => {
+router.patch("/admin/:id/review", requireAdmin, handle(async req => {
   const data = review.parse(req.body);
-  return transaction(async tx => {
+  const reviewed = await transaction(async tx => {
     const user = await actor(tx, req, true), old = await lockProduct(tx, String(req.params.id));
     if (data.expectedStatus && old.status !== data.expectedStatus) throw new AppError("Product is no longer pending. Refresh approvals before deciding.", 409);
     if (old.status === "DRAFT") throw new AppError("The instructor must submit this draft first.", 409);
@@ -223,8 +266,63 @@ router.patch("/admin/:id/review", requireAdmin, handle(req => {
       ...(data.status === "APPROVED" ? { approvedPrice: data.approvedPrice, ...commission } : {}),
     } });
     await record(tx, user.id, old.id, "PRODUCT_REVIEWED", { previous: { status: old.status, approvedPrice: old.approvedPrice }, ...data, ...commission });
-    return updated;
+    return { updated, adminId: user.id };
   });
+  await notifyOwner(reviewed.updated, reviewed.adminId,
+    data.status === "APPROVED" ? `${reviewed.updated.title} is approved and on sale`
+      : data.status === "REJECTED" ? `${reviewed.updated.title} was not approved`
+      : `${reviewed.updated.title} was suspended`,
+    data.reviewNote ?? null);
+  return reviewed.updated;
+}));
+const changesReview = z.object({
+  decision: z.enum(["APPROVE", "REJECT"]),
+  approvedPrice: decimal.optional(),
+  note: z.string().trim().max(1000).optional(),
+}).strict().refine(v => v.decision === "APPROVE" || (v.note?.length ?? 0) >= 5, { path: ["note"], message: "Give the seller a reason of at least 5 characters." });
+/**
+ * Approve or reject a seller's change to a live product. Approving copies the
+ * waiting fields onto the listing (price as confirmed by the admin); the
+ * product stays on sale throughout.
+ */
+router.patch("/admin/:id/changes", requireAdmin, handle(async req => {
+  const data = changesReview.parse(req.body);
+  const result = await transaction(async tx => {
+    const user = await actor(tx, req, true), old = await lockProduct(tx, String(req.params.id));
+    if (!old.pendingChanges) {
+      throw new AppError("This product has no change waiting. Refresh approvals.", 409);
+    }
+    const changes = readPendingChanges(old.pendingChanges);
+    let updated;
+    if (data.decision === "APPROVE") {
+      const { proposedPrice, mrp, ...rest } = changes;
+      const price = data.approvedPrice !== undefined ? data.approvedPrice.toFixed(2) : proposedPrice ?? old.approvedPrice?.toFixed(2);
+      if (price !== undefined && price !== null && mrp !== undefined && mrp !== null && Number(mrp) < Number(price)) {
+        throw new AppError("MRP cannot be lower than the selling price.", 400);
+      }
+      if (rest.category && !await tx.productCategory.findFirst({ where: { name: rest.category } })) {
+        throw new AppError("The requested category no longer exists. Reject the change and ask the seller to pick another.", 409);
+      }
+      updated = await tx.product.update({ where: { id: old.id }, data: {
+        ...rest,
+        ...(mrp !== undefined ? { mrp } : {}),
+        ...(proposedPrice !== undefined || data.approvedPrice !== undefined ? { proposedPrice: proposedPrice ?? price!, approvedPrice: price! } : {}),
+        pendingChanges: Prisma.DbNull, pendingChangesAt: null, changesReviewNote: null,
+      } });
+    } else {
+      updated = await tx.product.update({ where: { id: old.id }, data: {
+        pendingChanges: Prisma.DbNull, pendingChangesAt: null, changesReviewNote: data.note ?? null,
+      } });
+    }
+    await record(tx, user.id, old.id, data.decision === "APPROVE" ? "PRODUCT_CHANGES_APPROVED" : "PRODUCT_CHANGES_REJECTED", {
+      changes, approvedPrice: data.approvedPrice ?? null, note: data.note ?? null,
+    });
+    return { updated, adminId: user.id };
+  });
+  await notifyOwner(result.updated, result.adminId,
+    data.decision === "APPROVE" ? `Your changes to ${result.updated.title} are live` : `Your changes to ${result.updated.title} were not approved`,
+    data.note ?? null);
+  return result.updated;
 }));
 router.post("/admin/:id/receipts", requireAdmin, handle(req => {
   const data = receipt.parse(req.body);
